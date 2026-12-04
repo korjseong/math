@@ -1,0 +1,969 @@
+\documentclass[12pt]{article}
+\usepackage{amsthm}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{geometry}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+
+\newcommand{\rn}{\mathbb{R}^n}
+\newcommand{\scc}{\mathscr{S}}
+\newcommand{\tpd}{\mathscr{S}'}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\ift}{^\vee}
+\newcommand{\vp}{\varphi}
+\newcommand{\les}{\lesssim}
+\newcommand{\ges}{\gtrsim}
+\newcommand{\hs}[3]{\dot{H}^{#1}_{#2,#3}}
+\newcommand{\ihs}[3]{H^{#1}_{#2,#3}}
+\newcommand{\hsf}[4]{\dot{F}^{#1,#4}_{#2,#3}}
+\newcommand{\ihsf}[4]{F^{#1,#4}_{#2,#3}}
+\newcommand{\hsb}[4]{\dot{B}^{#1,#4}_{#2,#3}}
+\newcommand{\ihsb}[4]{B^{#1,#4}_{#2,#3}}
+\newcommand{\lpo}[2]{\Delta_j^{#1} #2}
+
+\title{A Complete Characterization of Interpolation Inequalities in Quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz Spaces}
+
+\author{Extended Manuscript Building on Byeon--Kim--Oh (JMAA, 2022)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We establish a complete necessary and sufficient characterization of multiplicative interpolation inequalities of the form
+\[
+\|f\|_{X} \lesssim \|f\|_{X_1}^{1-\theta} \|f\|_{X_2}^{\theta} \qquad (0 < \theta < 1)
+\]
+across the full quasi-Banach parameter range $0 < p, q, r \le \infty$ in both inhomogeneous and homogeneous Triebel--Lizorkin--Lorentz spaces ($F^{s,r}_{p,q}$, $\dot{F}^{s,r}_{p,q}$), Besov--Lorentz spaces ($B^{s,r}_{p,q}$, $\dot{B}^{s,r}_{p,q}$), and Sobolev--Lorentz / Hardy--Sobolev--Lorentz spaces ($H^{s}_{p,q}$, $\dot{H}^{s}_{p,q}$) on $\mathbb{R}^n$. In particular, we resolve in the negative the open problem posed by Byeon, Kim, and Oh [\emph{J. Math. Anal. Appl.} \textbf{517} (2022), 126519] concerning the critical diagonal regime $s_* = s$, $p_* = p$, $s_1 \neq s_2$, $p_1 \neq p_2$, $s_2 - s_1 \neq n/p_2 - n/p_1$, by constructing explicit frequency-localized, spatially separated multi-scale test functions in $\mathscr{S}_0(\mathbb{R}^n)$. On the positive side, we prove two new sharp interpolation inequalities in the diagonal regime that strictly weaken the hypotheses $\max(r_1,r_2) \le r$ (for $F$-spaces) and $\max(q_1,q_2) \le q$ (for $B$-spaces) to the optimal conditions $r_* < r$ and $q_* < q$, respectively, and extend all sufficiency and necessity results to the full quasi-Banach range $0 < p, q, r \le \infty$. Furthermore, we establish a unified necessary and sufficient characterization for all eight cross-scale ($F \leftrightarrow B$) interpolation inequalities in the non-diagonal regime $s_* > s$, governed by the effective scaling exponent $\tau(F^{s,r}_{p,q}) = q$, $\tau(B^{s,r}_{p,q}) = r$. The resulting complete classification exhibits an exact duality between the $F$- and $B$-scales and yields the Lorentz-space analogue of the Brezis--Mironescu classification of Gagliardo--Nirenberg inequalities.
+
+\medskip
+\noindent \textit{Keywords}: Interpolation inequalities, Gagliardo--Nirenberg inequalities, Triebel--Lizorkin--Lorentz spaces, Besov--Lorentz spaces, Sobolev--Lorentz spaces, Quasi-Banach spaces, Cross-scale embeddings, Necessary and sufficient conditions.
+
+\medskip
+\noindent \textit{Mathematics Subject Classification (2020)}: 46E35, 42B35, 35A23.
+\end{abstract}
+
+\section{Introduction}
+
+By an interpolation inequality in quasi-Banach spaces $X_1, X_2$, and $X$ with $X_1 \cap X_2 \subset X$, we mean an estimate of the form
+\begin{equation}\label{eq:abstract-interp}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \qquad \text{for all } f \in X_1 \cap X_2,
+\end{equation}
+where $0 < \theta < 1$. Here, for nonnegative quantities $a$ and $b$, we write $a \les b$ if $a \le C b$ for a positive constant $C$ independent of $f$, and $a \sim b$ if $a \les b$ and $b \les a$.
+
+Originating with the classical Gagliardo--Nirenberg inequalities \cite{Ga,Niren}, the systematic classification of all parameter tuples for which \eqref{eq:abstract-interp} holds has become a central theme in harmonic analysis and partial differential equations. For classical fractional Sobolev spaces $W^{s,p}(\rn)$, Brezis and Mironescu \cite{BreMir} achieved a complete necessary and sufficient classification (``the full story''); see also \cite{Ozawa,Wa1} for Triebel--Lizorkin and Besov spaces, and \cite{dao,HaYuZh,McC1,Wa2,WWY} for Lorentz-type refinements.
+
+In a foundational paper \cite{BKO}, Byeon, Kim, and Oh systematically investigated general interpolation inequalities in inhomogeneous and homogeneous Triebel--Lizorkin--Lorentz spaces ($\ihsf{s}{p}{q}{r}$, $\hsf{s}{p}{q}{r}$) and Besov--Lorentz spaces ($\ihsb{s}{p}{q}{r}$, $\hsb{s}{p}{q}{r}$) within the Banach/quasi-Banach range $1 \le p, q, r \le \infty$:
+\begin{align}
+\|f\|_{\ihsf{s}{p}{q}{r}} &\les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta}\|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}, \label{eq:itp-inhomf}\\
+\|f\|_{\hsf{s}{p}{q}{r}} &\les \|f\|_{\hsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta}\|f\|_{\hsf{s_2}{p_2}{q_2}{r_2}}^{\theta}, \label{eq:itp-homf}\\
+\|f\|_{\ihsb{s}{p}{q}{r}} &\les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta}\|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\theta}, \label{eq:itp-inhomb}\\
+\|f\|_{\hsb{s}{p}{q}{r}} &\les \|f\|_{\hsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta}\|f\|_{\hsb{s_2}{p_2}{q_2}{r_2}}^{\theta}. \label{eq:itp-homb}
+\end{align}
+Throughout the present paper, we work in the \textbf{full quasi-Banach range} $s, s_1, s_2 \in \mathbb{R}$, $0 < p, p_1, p_2, q, q_1, q_2, r, r_1, r_2 \le \infty$, and $0 < \theta < 1$, and define the interpolated indices $s_*, p_*, q_*, r_*$ by
+\[
+s_* := (1-\theta)s_1 + \theta s_2, \qquad \frac{1}{p_*} := \frac{1-\theta}{p_1} + \frac{\theta}{p_2}, \qquad \frac{1}{q_*} := \frac{1-\theta}{q_1} + \frac{\theta}{q_2}, \qquad \frac{1}{r_*} := \frac{1-\theta}{r_1} + \frac{\theta}{r_2}.
+\]
+We adopt the standard convention $q = \infty$ whenever $p = \infty$ (and $q_i = \infty$ whenever $p_i = \infty$ for $i=1,2$).
+
+In \cite{BKO}, the authors proved broad sufficient conditions for \eqref{eq:itp-inhomf}--\eqref{eq:itp-homb} together with several necessary conditions at endpoint exponents ($q = 1 < q_* = \infty$ or $r = 1 < r_* = \infty$, under $1 < p, p_1, p_2 < \infty$). However, four fundamental gaps remained open in \cite{BKO}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{The open problem in the critical diagonal regime.} For the strongest endpoint inequalities
+\[
+\|f\|_{\ihsf{s}{p}{1}{1}} \les \|f\|_{\ihsf{s_1}{p_1}{\infty}{\infty}}^{1-\theta}\|f\|_{\ihsf{s_2}{p_2}{\infty}{\infty}}^{\theta}
+\quad\text{and}\quad
+\|f\|_{\ihsb{s}{p}{1}{1}} \les \|f\|_{\ihsb{s_1}{p_1}{\infty}{\infty}}^{1-\theta}\|f\|_{\ihsb{s_2}{p_2}{\infty}{\infty}}^{\theta},
+\]
+as well as their homogeneous counterparts, \cite[Theorems 3.6, 3.11, and 4.7]{BKO} proved that one of four conditions must hold, the first of which is
+\begin{equation}\label{eq:open-cond}
+s_* = s, \quad p_* = p, \quad s_1 \neq s_2, \quad p_1 \neq p_2, \quad s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}.
+\end{equation}
+While the other three conditions were shown to be sufficient, the authors explicitly remarked that whether \eqref{eq:open-cond} is sufficient remained open. Analogous gaps remained for $F^{s,r_*}_{p,1}$ in \cite[Theorem 3.5]{BKO} and $B^{s,1}_{p,q_*}$ in \cite[Theorem 4.6]{BKO}.
+
+\item \textbf{Sharpness of secondary/microscopic exponents in the diagonal regime.} When $s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$ in \eqref{eq:itp-inhomf}, \cite[Theorem 3.2(ii)]{BKO} required $\max(r_1, r_2) \le r$ to allow arbitrary $q < q_*$. Dually, when $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$ in \eqref{eq:itp-inhomb}, \cite[Theorem 4.1(iv)]{BKO} required $\max(q_1, q_2) \le q$ to allow arbitrary $r < r_*$. The intermediate ranges $r_* < r < \max(r_1, r_2)$ and $q_* < q < \max(q_1, q_2)$ were not addressed.
+
+\item \textbf{Arbitrary exponents and endpoint integrability.} The necessity arguments in \cite{BKO} relied on real interpolation duality and Banach space normability, restricting to $1 < p, p_1, p_2 < \infty$ and specific endpoint values ($q = 1, q_1 = q_2 = \infty$ or $r = 1, r_1 = r_2 = \infty$).
+
+\item \textbf{The quasi-Banach range $0 < p, q, r < 1$.} Both the sufficiency and necessity theories in \cite{BKO} were restricted to $1 \le p, q, r \le \infty$, leaving open the quasi-Banach regime $0 < p, q, r < 1$ (which is essential, e.g., for Hardy--Lorentz spaces $\mathcal{H}^{p,q} = \dot{F}^{0,2}_{p,q}$ with $0 < p \le 1$).
+\end{enumerate}
+
+The main purpose of this paper is to resolve all four problems simultaneously and obtain the \textbf{complete necessary and sufficient characterization} of \eqref{eq:itp-inhomf}--\eqref{eq:itp-homb} across the entire quasi-Banach parameter range $0 < p, q, r \le \infty$, as well as for Sobolev--Lorentz and Hardy--Sobolev--Lorentz spaces.
+
+Our key findings are summarized as follows:
+\begin{itemize}
+\item \textbf{Negative resolution of the open problem \eqref{eq:open-cond}.} We prove that in the diagonal regime $s_* = s$, $p_* = p$ with $s_1 \neq s_2$ and $p_1 \neq p_2$ (regardless of whether $s_2 - s_1 = n/p_2 - n/p_1$ or not), the condition $q_* \le q$ is \emph{necessary} for \eqref{eq:itp-inhomf}--\eqref{eq:itp-homf} and the condition $r_* \le r$ is \emph{necessary} for \eqref{eq:itp-inhomb}--\eqref{eq:itp-homb}. In particular, condition \eqref{eq:open-cond} is \emph{never} sufficient in either scale.
+
+\item \textbf{New sharp positive results in the diagonal regime.} For all $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$:
+  \begin{itemize}
+  \item In Triebel--Lizorkin--Lorentz spaces ($0 < p, p_1, p_2 < \infty$) with $s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$: the interpolation inequality holds for \emph{all} $q, q_1, q_2$ whenever $r_* < r$ (or $r_1 = r_2 = r$), and fails for $q < q_*$ when $r = r_*$ with $r_1 \neq r_2$.
+  \item In Besov--Lorentz spaces ($0 < p, p_1, p_2 \le \infty$) with $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$: the interpolation inequality holds for \emph{all} $r, r_1, r_2$ whenever $q_* < q$ (or $q_1 = q_2 = q$), and fails for $r < r_*$ when $q = q_*$ with $q_1 \neq q_2$.
+  \end{itemize}
+
+\item \textbf{Complete classifications across the full quasi-Banach range.} By establishing a unified multi-scale bump estimate in $L^{p,q}(\ell^r)$ for all $0 < p < \infty$, $0 < q, r \le \infty$ (Lemma~\ref{lem:disjoint-lorentz}) together with quasi-Banach embedding and interpolation tools, we obtain complete if-and-only-if characterizations for:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+  \item inhomogeneous $\ihsf{s}{p}{q}{r}$ and homogeneous $\hsf{s}{p}{q}{r}$ for all $0 < p, p_1, p_2 < \infty$ and $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$ (Theorems~\ref{thm:full-inhomf} and \ref{thm:full-homf});
+  \item inhomogeneous $\ihsb{s}{p}{q}{r}$ and homogeneous $\hsb{s}{p}{q}{r}$ for all $0 < p, p_1, p_2 \le \infty$ and $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$ (Theorems~\ref{thm:full-inhomb} and \ref{thm:full-homb});
+  \item inhomogeneous $\ihs{s}{p}{q}$ and homogeneous $\hs{s}{p}{q}$ Sobolev--Lorentz spaces ($1 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2 \le \infty$), as well as Hardy--Sobolev--Lorentz spaces ($0 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2 \le \infty$) (Theorems~\ref{thm:full-inhomh} and \ref{thm:full-homh}).
+  \end{enumerate}
+\end{itemize}
+
+Table~\ref{tab:summary} summarizes the complete necessary and sufficient conditions on $(q,r)$ in each regime of $(s,p)$ (given the necessary condition $s_* - s \ge n/p_* - n/p \ge 0$ in the inhomogeneous case, or $s_* - s = n/p_* - n/p \ge 0$ in the homogeneous case), highlighting the exact duality between the $F$-scale and the $B$-scale.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete necessary and sufficient conditions on $(q,r) \in (0,\infty]^2$ in each regime of $(s,p)$ (assuming $s_* - s \ge n/p_* - n/p \ge 0$). In the homogeneous case, only the rows with $s_* - s = n/p_* - n/p$ occur.}
+\label{tab:summary}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime of $(s,p)$ & Necessary \& sufficient for $F^{s,r}_{p,q}$ & Necessary \& sufficient for $B^{s,r}_{p,q}$ \\
+\midrule
+$s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$ & Always holds & Always holds \\
+$s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0,\ s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$ & Always holds & Always holds \\
+$s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0,\ s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$ & $q_* \le q$ & $r_* \le r$ \\
+$s_* > s,\ p_* = p,\ p_1 \neq p_2$ & Always holds & Always holds \\
+$s_* > s,\ p_* = p,\ p_1 = p_2$ & $q_* \le q$ & $q_* \le q$ \\
+$s_* = s,\ p_* = p,\ s_1 \neq s_2,\ p_1 \neq p_2$ & $q_* \le q$ & $r_* \le r$ \\
+$s_* = s,\ p_* = p,\ s_1 \neq s_2,\ p_1 = p_2$ & $q_* \le q$ & $q_* < q$, or ($q_* = q$ and [$q_1=q_2$ or $r_* \le r$]) \\
+$s_* = s,\ p_* = p,\ s_1 = s_2,\ p_1 \neq p_2$ & $r_* < r$, or ($r_* = r$ and [$r_1=r_2$ or $q_* \le q$]) & $r_* \le r$ \\
+$s_* = s,\ p_* = p,\ s_1 = s_2,\ p_1 = p_2$ & $q_* \le q$ and $r_* \le r$ & $q_* \le q$ and $r_* \le r$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The remainder of the paper is organized as follows. In Section~2, we recall the quasi-Banach definitions, embeddings, and interpolation tools for Triebel--Lizorkin--Lorentz and Besov--Lorentz spaces, and prove our sharp two-sided multi-scale bump estimate in $L^{p,q}(\ell^r)$ (Lemma~\ref{lem:disjoint-lorentz}). Section~3 establishes the complete characterization for inhomogeneous and homogeneous Triebel--Lizorkin--Lorentz spaces. Section~4 establishes the complete characterization for inhomogeneous and homogeneous Besov--Lorentz spaces. Section~5 deduces the complete classification of Gagliardo--Nirenberg inequalities in Sobolev--Lorentz and Hardy--Sobolev--Lorentz spaces. Finally, Section~6 establishes the unified necessary and sufficient characterization for all eight cross-scale ($F \leftrightarrow B$) interpolation inequalities in the non-diagonal regime $s_* > s$, including improved Sobolev--Besov Gagliardo--Nirenberg inequalities.
+
+\section{Preliminaries and Multi-Scale Bump Estimates}
+
+\subsection{Quasi-Banach function spaces of Sobolev--Lorentz type}
+
+For $0 < p < \infty$, $0 < q \le \infty$, or $p = q = \infty$, the Lorentz space $L^{p,q} = L^{p,q}(\rn)$ consists of all measurable functions $f$ on $\rn$ with finite quasi-norm
+\[
+\|f\|_{L^{p,q}} :=
+\begin{cases}
+\displaystyle \left( p \int_0^\infty \big[\alpha \, \mu_f(\alpha)^{1/p}\big]^q \frac{d\alpha}{\alpha} \right)^{1/q} & \text{if } 0 < p, q < \infty, \\
+\displaystyle \sup_{\alpha > 0} \alpha \, \mu_f(\alpha)^{1/p} & \text{if } 0 < p < \infty, \, q = \infty, \\
+\displaystyle \inf \{ \alpha > 0 : \mu_f(\alpha) = 0 \} & \text{if } p = q = \infty,
+\end{cases}
+\]
+where $\mu_f(\alpha) := |\{x \in \rn : |f(x)| > \alpha\}|$ is the distribution function of $f$. We set $L^{\infty,q} := \{0\}$ for $0 < q < \infty$, and adopt the convention $N^{1/\infty} := 1$ for $N \ge 1$. Recall that $L^{p,p} = L^p$, that $L^{p,q_1} \hookrightarrow L^{p,q_2}$ if and only if $0 < q_1 \le q_2 \le \infty$, and that $\||f|^a\|_{L^{p/a, q/a}} = \|f\|_{L^{p,q}}^a$ for every $a > 0$. In particular, for any $0 < p < \infty$, $0 < q \le \infty$, and $0 < a < \min(1, p, q)$, the space $L^{p/a, q/a}$ is normable (since $p/a > 1$), which yields the $a$-triangle inequality
+\begin{equation}\label{eq:a-triangle}
+\left\| \sum_{m=1}^N |h_m| \right\|_{L^{p,q}}^a \le \left\| \sum_{m=1}^N |h_m|^a \right\|_{L^{p/a, q/a}} \les \sum_{m=1}^N \|h_m\|_{L^{p,q}}^a.
+\end{equation}
+
+We record the quasi-Banach versions of O'Neil's H\"older inequality \cite{oneil}, real interpolation of Lorentz spaces \cite[Theorem 5.3.1]{Bergh}, and sequence-space interpolation \cite[Theorem 1.18.2]{Tri2}.
+
+\begin{lem}\label{lem:holder-lorentz}
+Let $0 < p, p_1, p_2, q, q_1, q_2 \le \infty$ satisfy $1/p = 1/p_1 + 1/p_2$ and $1/q \le 1/q_1 + 1/q_2$. Then $\|fg\|_{L^{p,q}} \les \|f\|_{L^{p_1,q_1}} \|g\|_{L^{p_2,q_2}}$ for all $f \in L^{p_1,q_1}$ and $g \in L^{p_2,q_2}$.
+\end{lem}
+
+\begin{proof}
+Choose $a := \min(1, p, q, q_1, q_2) > 0$. Since $1/p = 1/p_1 + 1/p_2$ implies $p_1, p_2 \ge p \ge a$, all six rescaled exponents $p/a, p_1/a, p_2/a, q/a, q_1/a, q_2/a$ lie in $[1, \infty]$. Applying O'Neil's H\"older inequality \cite[Theorem 3.4]{oneil} to $|f|^a$ and $|g|^a$ gives $\|fg\|_{L^{p,q}}^a = \||f|^a |g|^a\|_{L^{p/a,q/a}} \les \||f|^a\|_{L^{p_1/a,q_1/a}} \||g|^a\|_{L^{p_2/a,q_2/a}} = \|f\|_{L^{p_1,q_1}}^a \|g\|_{L^{p_2,q_2}}^a$.
+\end{proof}
+
+\begin{lem}[{\cite[Theorem 5.3.1]{Bergh}}]\label{lem:interp-lp}
+Let $0 < p, p_1, p_2 \le \infty$ and $0 < \theta < 1$ satisfy $p_1 \neq p_2$ and $1/p = (1-\theta)/p_1 + \theta/p_2$. Then for all $0 < q, q_1, q_2, r \le \infty$ (with $q_i = \infty$ if $p_i = \infty$),
+\[
+\big(L^{p_1,q_1},\, L^{p_2,q_2}\big)_{\theta, q} = L^{p,q}.
+\]
+In particular, applying this to the scalar function $x \mapsto \|\{f_j(x)\}\|_{\ell^r}$ yields
+\[
+\|\{f_j\}\|_{L^{p,q}(\ell^r)} \les \|\{f_j\}\|_{L^{p_1,q_1}(\ell^r)}^{1-\theta} \|\{f_j\}\|_{L^{p_2,q_2}(\ell^r)}^{\theta}.
+\]
+\end{lem}
+
+\begin{lem}\label{lem:seq-interp}
+Let $s_1, s_2 \in \mathbb{R}$ with $s_1 \neq s_2$, $0 < \theta < 1$, and $0 < r \le \infty$. Then for any complex sequence $\{a_j\}_{j \in \Gamma}$,
+\[
+\big\|\{2^{js_*} a_j\}_{j \in \Gamma}\big\|_{\ell^r} \les \left(\sup_{j \in \Gamma} 2^{js_1} |a_j|\right)^{1-\theta} \left(\sup_{j \in \Gamma} 2^{js_2} |a_j|\right)^{\theta}.
+\]
+\end{lem}
+
+\begin{proof}
+For $r = \infty$ this is trivial. For $0 < r < \infty$, applying \cite[Theorem 1.18.2]{Tri2} to the sequence $\{|a_j|^r\}$ with exponents $r s_1 \neq r s_2$ and $r s_* = (1-\theta)r s_1 + \theta r s_2$ gives
+\[
+\sum_{j \in \Gamma} 2^{j r s_*} |a_j|^r \les \left(\sup_{j \in \Gamma} 2^{j r s_1} |a_j|^r\right)^{1-\theta} \left(\sup_{j \in \Gamma} 2^{j r s_2} |a_j|^r\right)^{\theta},
+\]
+and taking $r$-th roots yields the desired inequality.
+\end{proof}
+
+Let $\scc = \scc(\rn)$ be the Schwartz class, $\tpd$ its dual, and $\scc_0 := \{\psi \in \scc : D^\alpha \hat{\psi}(0) = 0 \text{ for all multi-indices } \alpha\}$ with dual $\scc_0'$. Fix a radial function $\psi_0 \in C_c^\infty(\rn)$ such that $\supp \psi_0 \subset \{|\xi| \le 3/2\}$ and $\psi_0(\xi) = 1$ for $|\xi| \le 1$, and define $\psi_j(\xi) := \psi_0(2^{-j}\xi) - \psi_0(2^{-j+1}\xi)$ for $j \in \mathbb{Z}$. Set $\vp_j := \psi_j$ for $j \in \mathbb{Z}$. Then for every $j \in \mathbb{Z}$,
+\begin{equation}\label{eq:lp-support}
+\supp \vp_j \subset \{2^{j-1} \le |\xi| \le 3 \cdot 2^{j-1}\}
+\quad\text{and}\quad
+\vp_j(\xi) = 1 \text{ on } \{3 \cdot 2^{j-2} \le |\xi| \le 2^j\}.
+\end{equation}
+Let $\Delta_j^\psi f := (\psi_j \hat{f})\ift$ ($j \in \mathbb{N}_0$, $f \in \tpd$) and $\Delta_j^\vp f := (\vp_j \hat{F})\ift$ ($j \in \mathbb{Z}$, $f \in \scc_0'$, where $F \in \tpd$ is any extension of $f$).
+
+For $s \in \mathbb{R}$, $0 < p < \infty$, and $0 < q, r \le \infty$, the inhomogeneous and homogeneous Triebel--Lizorkin--Lorentz spaces are defined by
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} := \big\|\{2^{js}\Delta_j^\psi f\}_{j \in \mathbb{N}_0}\big\|_{L^{p,q}(\ell^r)},
+\qquad
+\|f\|_{\hsf{s}{p}{q}{r}} := \big\|\{2^{js}\Delta_j^\vp f\}_{j \in \mathbb{Z}}\big\|_{L^{p,q}(\ell^r)}.
+\]
+For $s \in \mathbb{R}$ and $0 < p, q, r \le \infty$ (with $q = \infty$ if $p = \infty$), the inhomogeneous and homogeneous Besov--Lorentz spaces are defined by
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}} := \big\|\{2^{js}\Delta_j^\psi f\}_{j \in \mathbb{N}_0}\big\|_{\ell^r(L^{p,q})},
+\qquad
+\|f\|_{\hsb{s}{p}{q}{r}} := \big\|\{2^{js}\Delta_j^\vp f\}_{j \in \mathbb{Z}}\big\|_{\ell^r(L^{p,q})}.
+\]
+
+We next record the quasi-Banach embedding theorems needed for our sufficiency proofs. For inhomogeneous spaces, these are due to Seeger and Trebels \cite{seeger}.
+
+\begin{thm}[{\cite[Theorems 1.5 and 1.6]{seeger}}]\label{thm:seeger-inhom}
+Let $s_1, s_2 \in \mathbb{R}$ and $0 < q_1, q_2, r_1, r_2 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $0 < p_1, p_2 < \infty$, the embedding $\ihsf{s_1}{p_1}{q_1}{r_1} \hookrightarrow \ihsf{s_2}{p_2}{q_2}{r_2}$ holds if and only if one of the following holds:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $s_1 = s_2$, $p_1 = p_2$, $q_1 \le q_2$, $r_1 \le r_2$;
+  \item $s_1 > s_2$, $p_1 = p_2$, $q_1 \le q_2$;
+  \item $s_1 - s_2 = n/p_1 - n/p_2 > 0$, $q_1 \le q_2$;
+  \item $s_1 - s_2 > n/p_1 - n/p_2 > 0$.
+  \end{enumerate}
+\item For $0 < p_1, p_2 \le \infty$ (with $q_i = \infty$ if $p_i = \infty$), the embedding $\ihsb{s_1}{p_1}{q_1}{r_1} \hookrightarrow \ihsb{s_2}{p_2}{q_2}{r_2}$ holds if and only if one of \textup{(i)}, \textup{(ii)}, \textup{(iv)} above or \textup{(iii$'$)} $s_1 - s_2 = n/p_1 - n/p_2 > 0$, $r_1 \le r_2$ holds.
+\end{enumerate}
+\end{thm}
+
+We also record the corresponding homogeneous embeddings across the full quasi-Banach range.
+
+\begin{thm}\label{thm:hom-ebd-qb}
+Let $s_1, s_2 \in \mathbb{R}$ and $0 < q_1, q_2, r_1, r_2 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $0 < p_1, p_2 < \infty$. If either ($s_1 = s_2$, $p_1 = p_2$, $q_1 \le q_2$, $r_1 \le r_2$) or ($s_1 - s_2 = n/p_1 - n/p_2 > 0$, $q_1 \le q_2$), then $\hsf{s_1}{p_1}{q_1}{r_1} \hookrightarrow \hsf{s_2}{p_2}{q_2}{r_2}$.
+\item Let $0 < p_1, p_2 \le \infty$ (with $q_i = \infty$ if $p_i = \infty$). If either ($s_1 = s_2$, $p_1 = p_2$, $q_1 \le q_2$, $r_1 \le r_2$) or ($s_1 - s_2 = n/p_1 - n/p_2 > 0$, $r_1 \le r_2$), then $\hsb{s_1}{p_1}{q_1}{r_1} \hookrightarrow \hsb{s_2}{p_2}{q_2}{r_2}$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(a) The first case is immediate. For the second case, let $0 < p_1 < p_2 < \infty$ with $s_1 - s_2 = n/p_1 - n/p_2 > 0$. By Jawerth's embedding \cite[Theorem 2.1]{Jaw1}, $\dot{F}^{s_1, \infty}_{\tilde{p}_1} \hookrightarrow \dot{F}^{s_2, r_2}_{\tilde{p}_2}$ holds for all $0 < \tilde{p}_1 < \tilde{p}_2 < \infty$ and $0 < r_2 \le \infty$ satisfying $s_1 - s_2 = n/\tilde{p}_1 - n/\tilde{p}_2$. Moreover, by the $\vp$-transform retraction of $\dot{F}^{s,r}_{p,q}$ onto the discrete sequence space $\dot{f}^{s,r}_{p,q}$ \cite{Fra1} (see also \cite[Section 2]{seeger}), real interpolation gives $(\dot{F}^{s,r}_{\overline{p}_1}, \dot{F}^{s,r}_{\overline{p}_2})_{\eta, q} = \dot{F}^{s,r}_{p,q}$ for all $0 < \overline{p}_1 \neq \overline{p}_2 < \infty$ and $0 < q, r \le \infty$. Choosing $\overline{p}_1 < p_1 < \overline{p}_2 < p_2$ with $2/p_1 = 1/\overline{p}_1 + 1/\overline{p}_2$ and corresponding $\tilde{p}_i$ with $n/\overline{p}_i - n/\tilde{p}_i = s_1 - s_2$ (so $2/p_2 = 1/\tilde{p}_1 + 1/\tilde{p}_2$), real interpolation at $(\frac{1}{2}, q_2)$ yields $\hsf{s_1}{p_1}{q_1}{r_1} \hookrightarrow \hsf{s_1}{p_1}{q_2}{\infty} \hookrightarrow \hsf{s_2}{p_2}{q_2}{r_2}$.
+
+(b) It suffices to prove the quasi-Banach Bernstein inequality: if $0 < p_1 < p_2 \le \infty$, $0 < q_1, q_2 \le \infty$, and $g \in L^{p_1, q_1} \cap \tpd$ satisfies $\supp \hat{g} \subset \{|\xi| \le R\}$, then
+\begin{equation}\label{eq:bernstein-qb}
+\|g\|_{L^{p_2, q_2}} \les R^{n(1/p_1 - 1/p_2)} \|g\|_{L^{p_1, q_1}}.
+\end{equation}
+To see \eqref{eq:bernstein-qb}, fix $\eta \in \scc(\rn)$ with $\eta(0) = 1$ and $\supp \hat{\eta} \subset \{|\xi| \le R\}$, and set $g_\delta(x) := \eta(\delta x) g(x)$ for $0 < \delta < 1$. By the Paley--Wiener--Schwartz theorem, $g$ is a smooth function of polynomial growth on $\rn$, so $g_\delta \in \scc(\rn) \subset L^\infty$ and $\supp \hat{g}_\delta \subset \{|\xi| \le 2R\}$. Applying the Plancherel--P\'olya--Nikol'skij inequality \cite[Theorem 1.3.2]{Tri1} with exponent $2p_1$ together with Lemma~\ref{lem:interp-lp} (since $(L^{p_1,\infty}, L^\infty)_{1/2, 2p_1} = L^{2p_1}$) gives
+\[
+\|g_\delta\|_{L^\infty} \les R^{n/(2p_1)} \|g_\delta\|_{L^{2p_1}} \les R^{n/(2p_1)} \|g_\delta\|_{L^{p_1,\infty}}^{1/2} \|g_\delta\|_{L^\infty}^{1/2},
+\]
+whence $\|g_\delta\|_{L^\infty} \les R^{n/p_1} \|g_\delta\|_{L^{p_1,\infty}} \les R^{n/p_1} \|\eta\|_{L^\infty} \|g\|_{L^{p_1, q_1}}$ uniformly in $\delta \in (0, 1)$. Letting $\delta \downarrow 0$ yields $\|g\|_{L^\infty} \les R^{n/p_1} \|g\|_{L^{p_1, q_1}}$, and a further application of Lemma~\ref{lem:interp-lp} between $L^{p_1, q_1}$ and $L^\infty$ gives \eqref{eq:bernstein-qb}. Applying \eqref{eq:bernstein-qb} to $g = \Delta_j^\vp f$ with $R = 3 \cdot 2^{j-1}$ proves (b) (and similarly proves the $p_2 = \infty$ case of Theorem~\ref{thm:seeger-inhom}(b)).
+\end{proof}
+
+\subsection{Key technical lemmas for multi-scale test functions}
+
+The heart of our necessity proofs is the following sharp two-sided estimate in $L^{p,q}(\ell^r)$ across the entire quasi-Banach range $0 < p < \infty$, $0 < q, r \le \infty$.
+
+\begin{lem}\label{lem:disjoint-lorentz}
+Let $\Phi \in \scc(\rn)$ satisfy $\Phi(0) = 1$, and let $\mathcal{P} \subset (0,\infty)$, $\mathcal{Q} \subset (0,\infty]$, and $\mathcal{R} \subset (0,\infty]$ be finite sets of exponents. Let $N \in \mathbb{N}$ and let $\{k_m\}_{m=1}^N \subset \mathbb{Z}$ be a strictly monotone sequence of integers (so $|k_{m+1} - k_m| \ge 1$ for all $1 \le m \le N-1$). Then there exist centers $\{x_m\}_{m=1}^N \subset \rn$ such that for every $p \in \mathcal{P}$, $q \in \mathcal{Q}$, and $r \in \mathcal{R}$, the function
+\[
+G_{N,p,r}(x) := \big\| \big\{ 2^{k_m n / p} \Phi(2^{k_m}(x - x_m)) \big\}_{m=1}^N \big\|_{\ell^r}
+\]
+satisfies
+\begin{equation}\label{eq:disjoint-lorentz-est}
+c \, N^{1/q} \le \|G_{N,p,r}\|_{L^{p,q}} \le C \, N^{1/q},
+\end{equation}
+where $c, C > 0$ depend only on $n, \Phi, \mathcal{P}, \mathcal{Q}$, and $\mathcal{R}$ (and are independent of $N$ and $\{k_m\}_{m=1}^N$).
+\end{lem}
+
+\begin{proof}
+Set $a := \frac{1}{2} \min\big(\{1\} \cup \mathcal{P} \cup \mathcal{Q} \cup \mathcal{R}\big) \in (0, 1/2]$. Then for every $p \in \mathcal{P}$, $q \in \mathcal{Q}$, and $r \in \mathcal{R}$, we have $p/a \ge 2 > 1$, $a < q$, and $a < r$. Since $\Phi \in \scc(\rn)$, we have $\|\Phi \mathbf{1}_{\{|y| \ge R_0\}}\|_{L^{p,a}} \to 0$ as $R_0 \to \infty$, so we may choose $R_0 = R_0(N, \mathcal{P}, \mathcal{Q}, \mathcal{R}, \Phi) > 1$ such that
+\[
+\|\Phi \mathbf{1}_{\{|y| \ge R_0\}}\|_{L^{p,a}}^a \le \frac{1}{N} \qquad \text{for all } p \in \mathcal{P}.
+\]
+Choose centers $x_1, \dots, x_N \in \rn$ sufficiently far apart so that the balls $B_m := B(x_m, R_0 2^{-k_m})$ ($1 \le m \le N$) are pairwise disjoint.
+
+Fix $p \in \mathcal{P}$, $q \in \mathcal{Q}$, and $r \in \mathcal{R}$. Set $a_m := 2^{k_m n / p}$ and $h_m(x) := a_m |\Phi(2^{k_m}(x - x_m))|$. Decompose $h_m = h_m^{\mathrm{main}} + h_m^{\mathrm{tail}}$, where $h_m^{\mathrm{main}} := h_m \mathbf{1}_{B_m}$ and $h_m^{\mathrm{tail}} := h_m \mathbf{1}_{B_m^c}$. Note that
+\[
+G_{N,p,r}(x) \les \big\|\{h_m^{\mathrm{main}}(x)\}_{m=1}^N\big\|_{\ell^r} + \big\|\{h_m^{\mathrm{tail}}(x)\}_{m=1}^N\big\|_{\ell^r} =: G^{\mathrm{main}}(x) + G^{\mathrm{tail}}(x),
+\]
+where the implicit constant depends only on $r$ (in fact, at most $2^{\max(0, 1/r - 1)}$).
+
+\smallskip
+\noindent\emph{Step 1: Tail estimate.} Since $a < r$, we have $\|\{h_m^{\mathrm{tail}}(x)\}\|_{\ell^r} \le \|\{h_m^{\mathrm{tail}}(x)\}\|_{\ell^a} = \big(\sum_{m=1}^N (h_m^{\mathrm{tail}}(x))^a\big)^{1/a}$. Since $a < q$ and $p/a > 1$, the embedding $L^{p,a} \hookrightarrow L^{p,q}$ and normability of $L^{p/a, 1}$ give
+\[
+\|G^{\mathrm{tail}}\|_{L^{p,q}}^a \les \|G^{\mathrm{tail}}\|_{L^{p,a}}^a \le \left\| \sum_{m=1}^N (h_m^{\mathrm{tail}})^a \right\|_{L^{p/a, 1}} \les \sum_{m=1}^N \|h_m^{\mathrm{tail}}\|_{L^{p,a}}^a = N \|\Phi \mathbf{1}_{\{|y| \ge R_0\}}\|_{L^{p,a}}^a \le 1 \le N^{a/q}.
+\]
+
+\smallskip
+\noindent\emph{Step 2: Upper bound for $G^{\mathrm{main}}$.} Because the balls $B_1, \dots, B_N$ are pairwise disjoint, at each point $x \in \rn$ at most one term $h_m^{\mathrm{main}}(x)$ is nonzero; hence $G^{\mathrm{main}}(x) = \sum_{m=1}^N h_m^{\mathrm{main}}(x)$ independently of $r$, and for every $\alpha > 0$,
+\[
+\mu_{G^{\mathrm{main}}}(\alpha) = \sum_{m=1}^N \mu_{h_m^{\mathrm{main}}}(\alpha) \le \sum_{m=1}^N \mu_{h_m}(\alpha) = \sum_{m=1}^N 2^{-k_m n} \mu_{|\Phi|}(\alpha / a_m).
+\]
+Let $M := \|\Phi\|_{L^\infty} \ge 1$. Since $\Phi \in \scc(\rn)$, there is $C_1 > 0$ such that $|\Phi(y)| \le C_1 (1 + |y|)^{-2n/p}$ for all $y \in \rn$. Hence $\mu_{|\Phi|}(u) = 0$ for $u > M$, and $\mu_{|\Phi|}(u) \le C_2 u^{-p/2}$ for $0 < u \le M$. Consequently, for every $\alpha > 0$,
+\begin{equation}\label{eq:dist-upper}
+\alpha^p \mu_{G^{\mathrm{main}}}(\alpha) \le C_2 \sum_{\substack{1 \le m \le N \\ a_m M \ge \alpha}} \alpha^p 2^{-k_m n} \left(\frac{\alpha}{a_m}\right)^{-p/2} = C_2 \sum_{\substack{1 \le m \le N \\ a_m M \ge \alpha}} \left(\frac{\alpha}{a_m}\right)^{p/2}.
+\end{equation}
+For each $\alpha \in (0, M \max_{1 \le m \le N} a_m]$, let $m(\alpha) \in \{1,\dots,N\}$ be the unique index minimizing $a_m$ subject to $a_m \ge \alpha / M$. Since $\{k_m\}$ is strictly monotone, the values $\{a_m : a_m \ge a_{m(\alpha)}\}$ are separated by factors of at least $2^{n/p}$. As $p/2 > 0$, summing the geometric series in \eqref{eq:dist-upper} gives
+\[
+\alpha^p \mu_{G^{\mathrm{main}}}(\alpha) \le C_2 \left(\frac{\alpha}{a_{m(\alpha)}}\right)^{p/2} \sum_{\ell=0}^\infty 2^{-\ell n / 2} = C_3 \left(\frac{\alpha}{a_{m(\alpha)}}\right)^{p/2}.
+\]
+If $q = \infty$, then $\alpha / a_{m(\alpha)} \le M$ yields $\|G^{\mathrm{main}}\|_{L^{p,\infty}} \le (C_3 M^{p/2})^{1/p}$. If $0 < q < \infty$, let $I_m := \{\alpha \in (0, M \max_j a_j] : m(\alpha) = m\}$. The sets $I_1, \dots, I_N$ are pairwise disjoint and $I_m \subset (0, a_m M]$. Therefore,
+\begin{align*}
+\|G^{\mathrm{main}}\|_{L^{p,q}}^q &= p \sum_{m=1}^N \int_{I_m} \big[\alpha \, \mu_{G^{\mathrm{main}}}(\alpha)^{1/p}\big]^q \frac{d\alpha}{\alpha} \\
+&\le p C_3^{q/p} \sum_{m=1}^N \int_0^{a_m M} \left(\frac{\alpha}{a_m}\right)^{q/2} \frac{d\alpha}{\alpha} = \frac{2p}{q} C_3^{q/p} M^{q/2} N.
+\end{align*}
+Combining Steps~1 and 2 via the quasi-triangle inequality in $L^{p,q}$ gives $\|G_{N,p,r}\|_{L^{p,q}} \le C N^{1/q}$.
+
+\smallskip
+\noindent\emph{Step 3: Lower bound for $G_{N,p,r}$.} Observe that $G_{N,p,r}(x) \ge \sup_{1 \le m \le N} h_m(x)$. Since $\Phi(0) = 1$ and $\Phi$ is continuous, there exists $\delta \in (0, 1)$ such that $|\Phi(y)| \ge 1/2$ for $|y| \le \delta$. Let $E_m := B(x_m, \delta 2^{-k_m}) \subset B_m$. Then $|E_m| = c_0 2^{-k_m n} = c_0 a_m^{-p}$ and $G_{N,p,r}(x) \ge \frac{1}{2} a_m$ on $E_m$. Re-indexing so that $a_1 < a_2 < \dots < a_N$, we have $a_{m+1} \ge \gamma a_m$ where $\gamma := 2^{n/p} > 1$. For every $\alpha \in J_m := \big(\frac{1}{2}\gamma^{-1/2} a_m, \frac{1}{2} a_m\big]$, we have $\mu_{G_{N,p,r}}(\alpha) \ge |E_m| = c_0 a_m^{-p}$, so
+\[
+\alpha \, \mu_{G_{N,p,r}}(\alpha)^{1/p} \ge \frac{1}{2} \gamma^{-1/2} c_0^{1/p} =: c_1 > 0.
+\]
+Since the intervals $J_1, \dots, J_N$ are pairwise disjoint, this immediately yields $\|G_{N,p,r}\|_{L^{p,\infty}} \ge c_1$, and for $0 < q < \infty$,
+\[
+\|G_{N,p,r}\|_{L^{p,q}}^q \ge p \sum_{m=1}^N \int_{J_m} c_1^q \frac{d\alpha}{\alpha} = p c_1^q N \ln(\gamma^{1/2}),
+\]
+which completes the proof of \eqref{eq:disjoint-lorentz-est}.
+\end{proof}
+
+We also record the frequency-localization property of modulated dilated Schwartz functions.
+
+\begin{lem}\label{lem:freq-block}
+Fix a nonzero function $\Phi \in \scc(\rn)$ with $\Phi(0) = 1$ and $\supp \hat{\Phi} \subset \{|\xi| \le 1/8\}$. For any $j \in \mathbb{N}$, set $\xi_j := \frac{7}{8} 2^j e_1$, where $e_1 = (1,0,\dots,0)$. If $k \in \mathbb{Z}$ satisfies $k \le j - 1$, $x_0 \in \rn$, and $g(x) := e^{2\pi i \xi_j \cdot x} \Phi(2^k(x - x_0))$, then $g \in \scc_0(\rn)$,
+\[
+\supp \hat{g} \subset \left\{ \frac{3}{4} 2^j \le |\xi| \le 2^j \right\},
+\]
+and consequently $\Delta_m^\psi g = \Delta_m^\vp g = \delta_{mj} g$ for all $m \in \mathbb{Z}$ (with $\Delta_m^\psi = 0$ for $m < 0$).
+\end{lem}
+
+\begin{proof}
+Since $\hat{g}(\xi) = 2^{-kn} e^{-2\pi i (\xi - \xi_j)\cdot x_0} \hat{\Phi}(2^{-k}(\xi - \xi_j))$ and $\supp \hat{\Phi} \subset \{|\eta| \le 1/8\}$, we have $|\xi - \xi_j| \le \frac{1}{8} 2^k \le \frac{1}{16} 2^j$ on $\supp \hat{g}$. As $|\xi_j| = \frac{7}{8} 2^j$, it follows that $\frac{13}{16} 2^j \le |\xi| \le \frac{15}{16} 2^j$ on $\supp \hat{g}$. Thus $\hat{g}$ vanishes in a neighborhood of $0$, so $g \in \scc_0(\rn)$, and by \eqref{eq:lp-support} we have $\psi_m \hat{g} = \vp_m \hat{g} = \delta_{mj} \hat{g}$.
+\end{proof}
+
+\section{Complete Characterization in Triebel--Lizorkin--Lorentz Spaces}
+
+Throughout Sections~3 and 4, $s, s_1, s_2 \in \mathbb{R}$, $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, and $0 < \theta < 1$ are arbitrary parameters, with $s_*, p_*, q_*, r_*$ defined as in Section~1.
+
+\begin{thm}\label{thm:full-inhomf}
+Let $0 < p, p_1, p_2 < \infty$. The interpolation inequality
+\begin{equation}\label{eq:thm-inhomf}
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}
+\end{equation}
+holds for all $f \in \ihsf{s_1}{p_1}{q_1}{r_1} \cap \ihsf{s_2}{p_2}{q_2}{r_2}$ if and only if
+\[
+s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0
+\]
+and one of the following seven conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$ and $r_* \le r$;
+\item $s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$, and either $r_* < r$ or $r_1 = r_2 = r$;
+\item $s_* = s$, $s_1 \neq s_2$, $p_* = p$, and $q_* \le q$;
+\item $s_* > s$ and $q_* \le q$;
+\item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+\item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$;
+\item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{thm:full-homf}
+Let $0 < p, p_1, p_2 < \infty$. The interpolation inequality
+\begin{equation}\label{eq:thm-homf}
+\|f\|_{\hsf{s}{p}{q}{r}} \les \|f\|_{\hsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\hsf{s_2}{p_2}{q_2}{r_2}}^{\theta}
+\end{equation}
+holds for all $f \in \hsf{s_1}{p_1}{q_1}{r_1} \cap \hsf{s_2}{p_2}{q_2}{r_2}$ if and only if
+\[
+s_* - s = \frac{n}{p_*} - \frac{n}{p} \ge 0
+\]
+and one of the following five conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$ and $r_* \le r$;
+\item $s = s_1 = s_2$, $p_1 \neq p_2$, and either $r_* < r$ or $r_1 = r_2 = r$;
+\item $s_* = s$, $s_1 \neq s_2$, and $q_* \le q$;
+\item $s_* > s$ and $q_* \le q$;
+\item $s_* > s$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+\end{thm}
+
+As an immediate consequence, we resolve the open problems from \cite[Theorems 3.5, 3.6, 3.10, and 3.11]{BKO} and extend them to all $0 < p, p_1, p_2 < \infty$ and arbitrary $0 < q, r < \infty$:
+
+\begin{cor}\label{cor:open-f}
+Let $0 < p, p_1, p_2 < \infty$ and $0 < q, r < \infty$. The endpoint interpolation inequality
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{\infty}{\infty}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{\infty}{\infty}}^{\theta}
+\]
+holds if and only if one of the following three conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+\item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$;
+\item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$.
+\end{enumerate}
+The corresponding homogeneous inequality $\|f\|_{\hsf{s}{p}{q}{r}} \les \|f\|_{\hsf{s_1}{p_1}{\infty}{\infty}}^{1-\theta} \|f\|_{\hsf{s_2}{p_2}{\infty}{\infty}}^{\theta}$ holds if and only if $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$. In particular, condition \eqref{eq:open-cond} is never sufficient.
+\end{cor}
+
+\begin{proof}[Proof of sufficiency in Theorems \ref{thm:full-inhomf} and \ref{thm:full-homf}]
+We prove sufficiency for Theorem~\ref{thm:full-inhomf}; the proof for Theorem~\ref{thm:full-homf} is identical upon replacing $\Delta_j^\psi$ and Theorem~\ref{thm:seeger-inhom}(a) by $\Delta_j^\vp$ and Theorem~\ref{thm:hom-ebd-qb}(a).
+
+\smallskip
+\noindent\emph{Case I ($p_* = p$, $q_* \le q$, $r_* \le r$).} By H\"older's inequality in $\ell^r$ (valid for all $0 < r, r_1, r_2 \le \infty$) and Lemma~\ref{lem:holder-lorentz},
+\begin{align*}
+\|f\|_{\ihsf{s}{p}{q}{r}} &\les \|f\|_{\ihsf{s_*}{p}{q}{r}} \\
+&\les \big\|\{2^{(1-\theta)js_1}|\Delta_j^\psi f|^{1-\theta}\}\big\|_{L^{\frac{p_1}{1-\theta},\frac{q_1}{1-\theta}}(\ell^{\frac{r_1}{1-\theta}})} \big\|\{2^{\theta js_2}|\Delta_j^\psi f|^{\theta}\}\big\|_{L^{\frac{p_2}{\theta},\frac{q_2}{\theta}}(\ell^{\frac{r_2}{\theta}})} \\
+&= \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\end{align*}
+
+\noindent\emph{Case II (Condition (ii): $s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$, and either $r_* < r$ or $r_1 = r_2 = r$).} If $\max(r_1, r_2) \le r$, then Lemma~\ref{lem:interp-lp} directly yields
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s}{p_1}{q_1}{r}}^{1-\theta} \|f\|_{\ihsf{s}{p_2}{q_2}{r}}^{\theta} \le \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\]
+Suppose now that $r_* < r < \max(r_1, r_2)$. Then $r_1 \neq r_2$; by symmetry (replacing $\theta$ by $1-\theta$), assume $r_1 < r_* < r < r_2 \le \infty$. Since $1/r_2 < 1/r < 1/r_* < 1/r_1$, there exists a unique $\lambda \in (\theta, 1)$ such that
+\[
+\frac{1}{r} = \frac{1-\lambda}{r_1} + \frac{\lambda}{r_2}.
+\]
+Define $\tilde{p}_2 \in (0,\infty)$ by $1/\tilde{p}_2 := (1-\lambda)/p_1 + \lambda/p_2$, and set $\nu := \theta / \lambda \in (0,1)$. Then $p_1 \neq \tilde{p}_2$ and $(1-\nu)/p_1 + \nu/\tilde{p}_2 = 1/p$. By Case~I with parameter $\lambda$, we have $\|f\|_{\ihsf{s}{\tilde{p}_2}{\infty}{r}} \les \|f\|_{\ihsf{s}{p_1}{q_1}{r_1}}^{1-\lambda} \|f\|_{\ihsf{s}{p_2}{q_2}{r_2}}^{\lambda}$. Since $r_1 < r$ also gives $\|f\|_{\ihsf{s}{p_1}{\infty}{r}} \les \|f\|_{\ihsf{s}{p_1}{q_1}{r_1}}$, applying Lemma~\ref{lem:interp-lp} with $p_1 \neq \tilde{p}_2$ and fixed $r$ yields
+\begin{align*}
+\|f\|_{\ihsf{s}{p}{q}{r}} &\les \|f\|_{\ihsf{s}{p_1}{\infty}{r}}^{1-\nu} \|f\|_{\ihsf{s}{\tilde{p}_2}{\infty}{r}}^{\nu} \\
+&\les \|f\|_{\ihsf{s}{p_1}{q_1}{r_1}}^{1-\nu} \left( \|f\|_{\ihsf{s}{p_1}{q_1}{r_1}}^{1-\lambda} \|f\|_{\ihsf{s}{p_2}{q_2}{r_2}}^{\lambda} \right)^{\nu}
+= \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\end{align*}
+
+\noindent\emph{Case III (Condition (iii): $s_* = s$, $s_1 \neq s_2$, $p_* = p$, $q_* \le q$).} Applying Lemma~\ref{lem:seq-interp} pointwise in $x$ and then Lemma~\ref{lem:holder-lorentz} yields
+\begin{align*}
+\|f\|_{\ihsf{s}{p}{q}{r}} &\les \left\| \left(\sup_{j \in \mathbb{N}_0} 2^{js_1} |\Delta_j^\psi f|\right)^{1-\theta} \left(\sup_{j \in \mathbb{N}_0} 2^{js_2} |\Delta_j^\psi f|\right)^{\theta} \right\|_{L^{p,q}} \\
+&\les \|f\|_{\ihsf{s_1}{p_1}{q_1}{\infty}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{\infty}}^{\theta} \le \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\end{align*}
+
+\noindent\emph{Case IV (Condition (iv): $s_* > s$ and $q_* \le q$, and Condition (i) with $p_* < p$).} By Case~I (at $(s_*, p_*, q, \infty)$) and Theorem~\ref{thm:seeger-inhom}(a),
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s_*}{p_*}{q}{\infty}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\]
+Together with Case~I, this also completes the proof of Condition (i).
+
+\noindent\emph{Case V (Condition (v): $s_* > s$, $p_* = p$, and $p_1 \neq p_2$).} By symmetry, assume $0 < p_1 < p < p_2 < \infty$, so $0 < \theta = (1/p_1 - 1/p)/(1/p_1 - 1/p_2) < 1$. Choose $\overline{p}_1 \in (p_1, p)$ sufficiently close to $p$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\frac{2}{p} - \frac{1}{\overline{p}_1} > \frac{1}{p_2} > 0$, so $\overline{p}_2 := \big(\frac{2}{p} - \frac{1}{\overline{p}_1}\big)^{-1}$ satisfies $p < \overline{p}_2 < p_2 < \infty$ (in particular, $\overline{p}_1, \overline{p}_2 \in (0,\infty)$);
+\item $\mu := \frac{1/p_1 - 1/\overline{p}_1}{1/p_1 - 1/p_2} \in (0, \theta)$ and $\lambda := 2\theta - \mu = \frac{1/p_1 - 1/\overline{p}_2}{1/p_1 - 1/p_2} \in (\theta, 1)$;
+\item $(1-\mu)s_1 + \mu s_2 - s > 0$ and $(1-\lambda)s_1 + \lambda s_2 - s > 0$ (which holds by continuity as $\overline{p}_1 \to p^-$ since $s_* - s > 0$).
+\end{enumerate}
+Since $(1-\mu)/p_1 + \mu/p_2 = 1/\overline{p}_1$ and $(1-\lambda)/p_1 + \lambda/p_2 = 1/\overline{p}_2$, applying Case~IV (with secondary Lorentz index $\infty \ge q_*$ and fixed microscopic index $r \in (0,\infty]$) yields
+\[
+\|f\|_{\ihsf{s}{\overline{p}_1}{\infty}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\mu} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\mu}
+\quad\text{and}\quad
+\|f\|_{\ihsf{s}{\overline{p}_2}{\infty}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\lambda} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\lambda}.
+\]
+As $\frac{1}{p} = \frac{1/2}{\overline{p}_1} + \frac{1/2}{\overline{p}_2}$, $\overline{p}_1 \neq \overline{p}_2$, and $\frac{\mu + \lambda}{2} = \theta$, applying Case~II (Lemma~\ref{lem:interp-lp} with fixed $r$) gives
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s}{\overline{p}_1}{\infty}{r}}^{1/2} \|f\|_{\ihsf{s}{\overline{p}_2}{\infty}{r}}^{1/2} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\]
+
+\noindent\emph{Case VI (Condition (vi): $s_* - s > n/p_* - n/p > 0$).} By Theorem~\ref{thm:seeger-inhom}(a) and Case~I,
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s_*}{p_*}{\infty}{\infty}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\]
+
+\noindent\emph{Case VII (Condition (vii): $s_* - s = n/p_* - n/p > 0$ and $s_2 - s_1 \neq n/p_2 - n/p_1$).} Set $D := (s_2 - n/p_2) - (s_1 - n/p_1) \neq 0$. Since $s_* - n/p_* = s - n/p$ and $0 < 1/p < 1/p_*$, we have
+\[
+0 < \theta = \frac{(s - n/p) - (s_1 - n/p_1)}{D} < 1.
+\]
+Choose $\delta \in \mathbb{R} \setminus \{0\}$ with $\mathrm{sgn}(\delta) = \mathrm{sgn}(D)$ (so $\delta n / D > 0$) and $|\delta| < \frac{1}{2p}$ sufficiently small, and define $\overline{p}, \tilde{p} \in (0,\infty)$ by
+\[
+\frac{1}{\overline{p}} := \frac{1}{p} + \delta > 0, \qquad \frac{1}{\tilde{p}} := \frac{1}{p} - \delta > 0.
+\]
+Set
+\[
+\lambda := \frac{(s - n/\overline{p}) - (s_1 - n/p_1)}{D} = \theta - \frac{\delta n}{D},
+\qquad
+\mu := \frac{(s - n/\tilde{p}) - (s_1 - n/p_1)}{D} = \theta + \frac{\delta n}{D}.
+\]
+Choosing $|\delta|$ small enough ensures $0 < \lambda < \theta < \mu < 1$, $\frac{1}{\overline{p}} < \frac{1-\lambda}{p_1} + \frac{\lambda}{p_2}$, and $\frac{1}{\tilde{p}} < \frac{1-\mu}{p_1} + \frac{\mu}{p_2}$ (by continuity as $\delta \to 0$, since $1/p < (1-\theta)/p_1 + \theta/p_2$). By definition of $\lambda$ and $\mu$,
+\[
+(1-\lambda)s_1 + \lambda s_2 - s = n\left(\frac{1-\lambda}{p_1} + \frac{\lambda}{p_2} - \frac{1}{\overline{p}}\right) > 0,
+\qquad
+(1-\mu)s_1 + \mu s_2 - s = n\left(\frac{1-\mu}{p_1} + \frac{\mu}{p_2} - \frac{1}{\tilde{p}}\right) > 0.
+\]
+Therefore Case~IV (with secondary Lorentz index $\infty$ and fixed microscopic index $r$) yields
+\[
+\|f\|_{\ihsf{s}{\overline{p}}{\infty}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\lambda} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\lambda}
+\quad\text{and}\quad
+\|f\|_{\ihsf{s}{\tilde{p}}{\infty}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\mu} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\mu}.
+\]
+Since $\frac{1}{p} = \frac{1/2}{\overline{p}} + \frac{1/2}{\tilde{p}}$, $\overline{p} \neq \tilde{p}$ (both in $(0,\infty)$), and $\frac{\lambda + \mu}{2} = \theta$, applying Case~II (Lemma~\ref{lem:interp-lp} with fixed $r$) gives
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} \les \|f\|_{\ihsf{s}{\overline{p}}{\infty}{r}}^{1/2} \|f\|_{\ihsf{s}{\tilde{p}}{\infty}{r}}^{1/2} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}. \qedhere
+\]
+\end{proof}
+
+We now prove the necessity part of Theorems~\ref{thm:full-inhomf} and \ref{thm:full-homf} simultaneously via five explicit families of test functions in $\scc_0(\rn)$. Note that for every $f \in \scc_0(\rn)$ whose Fourier support lies in $\{|\xi| \ge 1/2\}$, we have $\|f\|_{\ihsf{s}{p}{q}{r}} = \|f\|_{\hsf{s}{p}{q}{r}}$ (and $\|f\|_{\ihsb{s}{p}{q}{r}} = \|f\|_{\hsb{s}{p}{q}{r}}$), so every counterexample below applies simultaneously to inhomogeneous and homogeneous spaces.
+
+\begin{proof}[Proof of necessity in Theorems \ref{thm:full-inhomf} and \ref{thm:full-homf}]
+Suppose \eqref{eq:thm-inhomf} (respectively, \eqref{eq:thm-homf}) holds. Testing with dilations $f(2^k \cdot)$ of a function $f \in \scc(\rn)$ with $\supp \hat{f} \subset \{3/4 < |\xi| < 1\}$ exactly as in \cite[Remark 3.1]{BKO} (which relies only on the scaling invariance of $L^{p,q}$ and hence holds for all $0 < p, q, r \le \infty$) yields $s_* - s \ge n/p_* - n/p \ge 0$ in the inhomogeneous case (respectively, $s_* - s = n/p_* - n/p \ge 0$ in the homogeneous case). Let $\Phi \in \scc(\rn)$ be as in Lemma~\ref{lem:freq-block}. Consulting Table~\ref{tab:summary}, it suffices to verify the following five necessary conditions.
+
+\smallskip
+\noindent\emph{Necessity 1: If $p = p_1 = p_2$, then $q_* \le q$.}
+Fix $N \in \mathbb{N}$ and let $k_m := -m$ ($1 \le m \le N$). By Lemma~\ref{lem:disjoint-lorentz} with $\mathcal{P} = \{p\}$, $\mathcal{Q} = \{q, q_1, q_2\}$, and $\mathcal{R} = \{1\}$, choose centers $\{x_m\}_{m=1}^N \subset \rn$ and define
+\[
+f_N(x) := e^{2\pi i \xi_1 \cdot x} \sum_{m=1}^N 2^{-mn/p} \Phi(2^{-m}(x - x_m)).
+\]
+Since $k_m = -m \le 0 = 1 - 1$, Lemma~\ref{lem:freq-block} gives $\Delta_l^\psi f_N = \Delta_l^\vp f_N = \delta_{l1} f_N$. Moreover, by the proof of Lemma~\ref{lem:disjoint-lorentz} (since the main parts are disjoint, $|f_N|$ agrees with $G_{N,p,1}$ up to the negligible tail), for any $\tilde{s} \in \mathbb{R}$, $\tilde{q} \in \mathcal{Q}$, and $0 < \tilde{r} \le \infty$,
+\[
+\|f_N\|_{\ihsf{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsf{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} = 2^{\tilde{s}} \|f_N\|_{L^{p,\tilde{q}}} \sim N^{1/\tilde{q}}.
+\]
+Inserting $f_N$ into \eqref{eq:thm-inhomf} or \eqref{eq:thm-homf} gives $N^{1/q} \les N^{(1-\theta)/q_1 + \theta/q_2} = N^{1/q_*}$ for all $N \ge 1$, whence $q_* \le q$.
+
+\smallskip
+\noindent\emph{Necessity 2: If $s = s_1 = s_2$, then $r_* \le r$.}
+Fix $N \in \mathbb{N}$ and define $f_N(x) := \sum_{j=1}^N 2^{-js} e^{2\pi i \xi_j \cdot x} \Phi(x)$. By Lemma~\ref{lem:freq-block} (with $k = 0 \le j - 1$), we have $\Delta_l^\psi f_N = \Delta_l^\vp f_N = 2^{-ls} e^{2\pi i \xi_l \cdot x} \Phi(x)$ for $1 \le l \le N$ and $0$ otherwise. Thus, pointwise in $x$,
+\[
+\big\|\{2^{ls} \Delta_l^\psi f_N(x)\}\big\|_{\ell^{\tilde{r}}} = N^{1/\tilde{r}} |\Phi(x)|,
+\]
+so $\|f_N\|_{\ihsf{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsf{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}} = N^{1/\tilde{r}} \|\Phi\|_{L^{\tilde{p},\tilde{q}}} \sim N^{1/\tilde{r}}$. Therefore $N^{1/r} \les N^{(1-\theta)/r_1 + \theta/r_2} = N^{1/r_*}$ for all $N \ge 1$, whence $r_* \le r$.
+
+\smallskip
+\noindent\emph{Necessity 3: If $s_* - s = n/p_* - n/p > 0$ and $s_2 - s_1 = n/p_2 - n/p_1$, then $q_* \le q$.}
+In this case, $\sigma := s - n/p = s_1 - n/p_1 = s_2 - n/p_2$. Fix $N \in \mathbb{N}$ and set $k_m := m - 1$ for $1 \le m \le N$. By Lemma~\ref{lem:disjoint-lorentz} with $\mathcal{P} = \{p, p_1, p_2\}$, $\mathcal{Q} = \{q, q_1, q_2\}$, and $\mathcal{R} = \{r, r_1, r_2\}$, choose centers $\{x_m\}_{m=1}^N$ and define
+\[
+f_N(x) := \sum_{m=1}^N 2^{-m\sigma} e^{2\pi i \xi_m \cdot x} \Phi(2^{m-1}(x - x_m)).
+\]
+By Lemma~\ref{lem:freq-block}, $\Delta_l^\psi f_N = \Delta_l^\vp f_N = 2^{-l\sigma} e^{2\pi i \xi_l \cdot x} \Phi(2^{l-1}(x - x_l))$ for $1 \le l \le N$ and $0$ otherwise. For any $(\tilde{s}, \tilde{p}, \tilde{q}, \tilde{r}) \in \{(s,p,q,r), (s_1,p_1,q_1,r_1), (s_2,p_2,q_2,r_2)\}$, we have $\tilde{s} - \sigma = n/\tilde{p}$, so
+\[
+\big\|\{2^{m\tilde{s}} \Delta_m^\psi f_N(x)\}\big\|_{\ell^{\tilde{r}}} = 2^{n/\tilde{p}} G_{N,\tilde{p},\tilde{r}}(x).
+\]
+Lemma~\ref{lem:disjoint-lorentz} immediately gives $\|f_N\|_{\ihsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{q}}$. Consequently, $N^{1/q} \les N^{1/q_*}$ for all $N \ge 1$, so $q_* \le q$.
+
+\smallskip
+\noindent\emph{Necessity 4 (Resolution of the open problem \eqref{eq:open-cond}): If $s_* = s$, $p_* = p$, $s_1 \neq s_2$, and $p_1 \neq p_2$, then $q_* \le q$.}
+Define the nonzero ratio
+\[
+\alpha := \frac{s_2 - s_1}{\frac{n}{p_2} - \frac{n}{p_1}} \neq 0.
+\]
+Choose a positive integer $M$ so that $M |\alpha| \ge 2$. Fix $N \in \mathbb{N}$ and set $j_m := M m$ for $1 \le m \le N$. Define the shifted spatial scales
+\[
+k_m := \lfloor \alpha j_m \rfloor - L, \qquad \text{where } L := \max\big\{0,\, \lceil \alpha j_N \rceil\big\} + 2.
+\]
+Then: (a) $k_m \le -2 < j_m - 1$ for every $1 \le m \le N$; and (b) $\{k_m\}_{m=1}^N$ is strictly monotone with $|k_{m+1} - k_m| \ge M|\alpha| - 1 \ge 1$. Set $c_m := 2^{-j_m s_1 + k_m n / p_1}$. By Lemma~\ref{lem:disjoint-lorentz} with $\mathcal{P} = \{p, p_1, p_2\}$, $\mathcal{Q} = \{q, q_1, q_2\}$, and $\mathcal{R} = \{r, r_1, r_2\}$, choose centers $\{x_m\}_{m=1}^N$ and define
+\[
+f_N(x) := \sum_{m=1}^N c_m e^{2\pi i \xi_{j_m} \cdot x} \Phi(2^{k_m}(x - x_m)).
+\]
+By (a) and Lemma~\ref{lem:freq-block}, $\Delta_l^\psi f_N = \Delta_l^\vp f_N$ equals the $m$-th summand if $l = j_m$ and $0$ otherwise. Computing the amplitudes $2^{j_m \tilde{s}} c_m$:
+\begin{itemize}
+\item For $(s_1, p_1)$: $2^{j_m s_1} c_m = 2^{k_m n / p_1}$.
+\item For $(s_2, p_2)$: writing $\delta_m := \alpha j_m - \lfloor \alpha j_m \rfloor \in [0, 1)$,
+\[
+j_m(s_2 - s_1) + k_m\left(\frac{n}{p_1} - \frac{n}{p_2}\right) = (\delta_m + L)\left(\frac{n}{p_2} - \frac{n}{p_1}\right),
+\]
+so $2^{j_m s_2} c_m \sim 2^{L(n/p_2 - n/p_1)} 2^{k_m n / p_2}$, uniformly in $m$ and $N$.
+\item For $(s, p) = (s_*, p_*)$: $2^{j_m s} c_m = (2^{j_m s_1} c_m)^{1-\theta} (2^{j_m s_2} c_m)^{\theta} \sim 2^{\theta L(n/p_2 - n/p_1)} 2^{k_m n / p}$, uniformly in $m$ and $N$.
+\end{itemize}
+Applying Lemma~\ref{lem:disjoint-lorentz} to $G_{N,p_1,r_1}$, $G_{N,p_2,r_2}$, and $G_{N,p,r}$, we obtain
+\[
+\|f_N\|_{\ihsf{s_1}{p_1}{q_1}{r_1}} \sim N^{1/q_1}, \qquad
+\|f_N\|_{\ihsf{s_2}{p_2}{q_2}{r_2}} \sim 2^{L(n/p_2 - n/p_1)} N^{1/q_2}, \qquad
+\|f_N\|_{\ihsf{s}{p}{q}{r}} \sim 2^{\theta L(n/p_2 - n/p_1)} N^{1/q},
+\]
+with identical equivalences for the homogeneous norms. Substituting into \eqref{eq:thm-inhomf} or \eqref{eq:thm-homf}, the factor $2^{\theta L(n/p_2 - n/p_1)}$ cancels identically, leaving $N^{1/q} \les N^{1/q_*}$ for all $N \ge 1$. Hence $q_* \le q$.
+
+\smallskip
+\noindent\emph{Necessity 5: If $s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$, $r = r_*$, and $r_1 \neq r_2$, then $q_* \le q$.}
+By symmetry, assume $p_1 < p_2$, so $1/p_1 - 1/p_2 > 0$. Define $\beta := (1/r_1 - 1/r_2)/(1/p_1 - 1/p_2) \neq 0$. Fix $N \in \mathbb{N}$ and set $d := \lceil 2n / |\beta| \rceil \in \mathbb{N}$. For each $1 \le m \le N$, define
+\[
+\ell_m := d m, \qquad M_m := 2^{\ell_m}, \qquad k_m := \left\lfloor \frac{\beta}{n} \ell_m \right\rfloor.
+\]
+Then $\{k_m\}_{m=1}^N$ is strictly monotone with $|k_{m+1} - k_m| \ge 1$, and $M_m^{\beta} 2^{-k_m n} \in [1, 2^n)$. Let $K := \max\{1, \max_{1 \le m \le N} k_m + 2\}$, and choose $N$ pairwise disjoint subsets $I_1, \dots, I_N \subset \{j \in \mathbb{N} : j \ge K\}$ with $|I_m| = M_m$. Set $c_m := M_m^{-1/r_1} 2^{k_m n / p_1}$. By Lemma~\ref{lem:disjoint-lorentz} with $\mathcal{P} = \{p, p_1, p_2\}$, $\mathcal{Q} = \{q, q_1, q_2\}$, and $\mathcal{R} = \{r_*, r_1, r_2\}$, choose centers $\{x_m\}_{m=1}^N$ and define
+\[
+f_N(x) := \sum_{m=1}^N \sum_{j \in I_m} c_m 2^{-js} e^{2\pi i \xi_j \cdot x} \Phi(2^{k_m}(x - x_m)).
+\]
+Since $k_m \le j - 2$ for every $j \in I_m$ and the sets $I_m$ are pairwise disjoint, Lemma~\ref{lem:freq-block} gives that for every $\tilde{r} \in \{r_*, r_1, r_2\}$,
+\[
+\big\|\{2^{ls} \Delta_l^\psi f_N(x)\}\big\|_{\ell^{\tilde{r}}} = \big\|\{2^{ls} \Delta_l^\vp f_N(x)\}\big\|_{\ell^{\tilde{r}}} = \big\| \big\{ c_m M_m^{1/\tilde{r}} \Phi(2^{k_m}(x - x_m)) \big\}_{m=1}^N \big\|_{\ell^{\tilde{r}}}.
+\]
+Since $c_m M_m^{1/r_1} = 2^{k_m n / p_1}$, $c_m M_m^{1/r_2} = (M_m^\beta 2^{-k_m n})^{-(1/p_1 - 1/p_2)} 2^{k_m n / p_2} \sim 2^{k_m n / p_2}$, and $c_m M_m^{1/r_*} = (c_m M_m^{1/r_1})^{1-\theta} (c_m M_m^{1/r_2})^\theta \sim 2^{k_m n / p}$ uniformly in $m$ and $N$, Lemma~\ref{lem:disjoint-lorentz} gives $\|f_N\|_{\ihsf{s}{p_i}{q_i}{r_i}} \sim N^{1/q_i}$ ($i=1,2$) and $\|f_N\|_{\ihsf{s}{p}{q}{r_*}} \sim N^{1/q}$, with identical equivalences in $\hsf{s}{\cdot}{\cdot}{\cdot}$. Thus $N^{1/q} \les N^{1/q_*}$ for all $N \ge 1$, yielding $q_* \le q$.
+
+Checking Table~\ref{tab:summary}, Necessities 1--5 exhaust every case outside conditions (i)--(vii) of Theorem~\ref{thm:full-inhomf} and (i)--(v) of Theorem~\ref{thm:full-homf}.
+\end{proof}
+
+\section{Complete Characterization in Besov--Lorentz Spaces}
+
+We now establish the complete necessary and sufficient characterization for Besov--Lorentz spaces across the entire quasi-Banach range $0 < p, p_1, p_2 \le \infty$.
+
+\begin{thm}\label{thm:full-inhomb}
+Let $0 < p, p_1, p_2 \le \infty$ (with $q = \infty$ if $p = \infty$ and $q_i = \infty$ if $p_i = \infty$). The interpolation inequality
+\begin{equation}\label{eq:thm-inhomb}
+\|f\|_{\ihsb{s}{p}{q}{r}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\theta}
+\end{equation}
+holds for all $f \in \ihsb{s_1}{p_1}{q_1}{r_1} \cap \ihsb{s_2}{p_2}{q_2}{r_2}$ if and only if
+\[
+s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0
+\]
+and one of the following eight conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$ and $r_* \le r$;
+\item $p_* = p$, $p_1 \neq p_2$, and $r_* \le r$;
+\item $p_* < p$ and $r_* \le r$;
+\item $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$, and either $q_* < q$ or $q_1 = q_2 = q$;
+\item $s_* > s$, $p_* = p$, and $q_* \le q$;
+\item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+\item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$;
+\item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{thm:full-homb}
+Let $0 < p, p_1, p_2 \le \infty$ (with $q = \infty$ if $p = \infty$ and $q_i = \infty$ if $p_i = \infty$). The interpolation inequality
+\begin{equation}\label{eq:thm-homb}
+\|f\|_{\hsb{s}{p}{q}{r}} \les \|f\|_{\hsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\hsb{s_2}{p_2}{q_2}{r_2}}^{\theta}
+\end{equation}
+holds for all $f \in \hsb{s_1}{p_1}{q_1}{r_1} \cap \hsb{s_2}{p_2}{q_2}{r_2}$ if and only if
+\[
+s_* - s = \frac{n}{p_*} - \frac{n}{p} \ge 0
+\]
+and one of the following five conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$ and $r_* \le r$;
+\item $s_* = s$, $p_1 \neq p_2$, and $r_* \le r$;
+\item $s_* > s$ and $r_* \le r$;
+\item $s_* = s$, $s_1 \neq s_2$, $p_1 = p_2$, and either $q_* < q$ or $q_1 = q_2 = q$;
+\item $s_* > s$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+\end{thm}
+
+As an immediate corollary, we resolve the Besov--Lorentz open problems from \cite[Theorems 4.6 and 4.7]{BKO} across the full quasi-Banach range:
+
+\begin{cor}\label{cor:open-b}
+Let $0 < p, p_1, p_2 \le \infty$ and $0 < q, r < \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The inequality $\|f\|_{\ihsb{s}{p}{q_*}{r}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{\infty}}^{1-\theta} \|f\|_{\ihsb{s_2}{p_2}{q_2}{\infty}}^{\theta}$ holds if and only if one of the following holds:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$, and $q_1 = q_2$;
+  \item $s_* > s$ and $p_* = p$;
+  \item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$;
+  \item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$.
+  \end{enumerate}
+\item The inequality $\|f\|_{\ihsb{s}{p}{q}{r}} \les \|f\|_{\ihsb{s_1}{p_1}{\infty}{\infty}}^{1-\theta} \|f\|_{\ihsb{s_2}{p_2}{\infty}{\infty}}^{\theta}$ (for $p < \infty$) holds if and only if one of (ii)--(iv) above holds with $p_1 \neq p_2$ added to (ii).
+\end{enumerate}
+Analogous necessary and sufficient characterizations hold for $\hsb{s}{p}{q_*}{r}$ and $\hsb{s}{p}{q}{r}$ (requiring $s_* - s = n/p_* - n/p \ge 0$).
+\end{cor}
+
+\begin{proof}[Proof of sufficiency in Theorems \ref{thm:full-inhomb} and \ref{thm:full-homb}]
+We treat Theorem~\ref{thm:full-inhomb}; Theorem~\ref{thm:full-homb} follows identically upon replacing $\Delta_j^\psi$ and Theorem~\ref{thm:seeger-inhom}(b) by $\Delta_j^\vp$ and Theorem~\ref{thm:hom-ebd-qb}(b).
+
+\smallskip
+\noindent\emph{Cases I--III and V--VII.}
+If $p_* = p$, $q_* \le q$, and $r_* \le r$, then Lemma~\ref{lem:holder-lorentz} and H\"older's inequality in $\ell^r$ give $\|f\|_{\ihsb{s}{p}{q}{r}} \les \|f\|_{\ihsb{s_*}{p}{q}{r}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta}\|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\theta}$. If $p_* = p$, $p_1 \neq p_2$, and $r_* \le r$ (Condition (ii)), applying Lemma~\ref{lem:interp-lp} to each $\Delta_j^\psi f$ and then H\"older's inequality in $\ell^r$ gives the inequality for all $0 < q, q_1, q_2 \le \infty$. If $p_* < p$ and $r_* \le r$ (Condition (iii)), Case~I at $(s_*, p_*, \infty, r)$ followed by Theorem~\ref{thm:seeger-inhom}(b) gives the result (and together with Case~I proves Condition (i)). Similarly, Conditions (v), (vi), and (vii) follow immediately by combining Theorem~\ref{thm:seeger-inhom}(b) with Cases~I, II, and III, respectively (bounding $\|f\|_{\ihsb{s}{p}{q}{r}}$ by $\|f\|_{\ihsb{s_*}{p}{q}{\infty}}$ or $\|f\|_{\ihsb{s_*}{p_*}{\infty}{\infty}}$).
+
+\smallskip
+\noindent\emph{Case IV (Condition (iv): $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$, and either $q_* < q$ or $q_1 = q_2 = q$).} If $\max(q_1, q_2) \le q$ (which includes $q_1 = q_2 = q$ and $p = \infty$), then Lemma~\ref{lem:seq-interp} directly gives
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}} \les \left(\sup_{j \in \mathbb{N}_0} 2^{js_1}\|\Delta_j^\psi f\|_{L^{p,q}}\right)^{1-\theta} \left(\sup_{j \in \mathbb{N}_0} 2^{js_2}\|\Delta_j^\psi f\|_{L^{p,q}}\right)^{\theta} \les \|f\|_{\ihsb{s_1}{p}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p}{q_2}{r_2}}^{\theta}.
+\]
+Suppose now that $q_* < q < \max(q_1, q_2)$. Then $p < \infty$ and $q_1 \neq q_2$; by symmetry, assume $q_1 < q_* < q < q_2 \le \infty$. Choose the unique $\lambda \in (\theta, 1)$ satisfying
+\[
+\frac{1}{q} = \frac{1-\lambda}{q_1} + \frac{\lambda}{q_2}.
+\]
+Set $\tilde{s}_1 := s_1$, $\tilde{s}_2 := (1-\lambda)s_1 + \lambda s_2$, and $\nu := \theta / \lambda \in (0, 1)$. Then $\tilde{s}_2 - \tilde{s}_1 = \lambda(s_2 - s_1) \neq 0$ and $(1-\nu)\tilde{s}_1 + \nu \tilde{s}_2 = (1-\theta)s_1 + \theta s_2 = s_*$.
+
+For every $j \in \mathbb{N}_0$, Lemma~\ref{lem:holder-lorentz} applied to $|\Delta_j^\psi f|^{1-\lambda} \cdot |\Delta_j^\psi f|^{\lambda}$ gives
+\[
+\|\Delta_j^\psi f\|_{L^{p,q}} \les \|\Delta_j^\psi f\|_{L^{p,q_1}}^{1-\lambda} \|\Delta_j^\psi f\|_{L^{p,q_2}}^{\lambda},
+\]
+while $q_1 < q$ gives $\|\Delta_j^\psi f\|_{L^{p,q}} \les \|\Delta_j^\psi f\|_{L^{p,q_1}}$. Applying Lemma~\ref{lem:seq-interp} with exponents $\tilde{s}_1 \neq \tilde{s}_2$ and parameter $\nu$ yields
+\begin{align*}
+\|f\|_{\ihsb{s}{p}{q}{r}} &\les \left(\sup_{j \in \mathbb{N}_0} 2^{j\tilde{s}_1} \|\Delta_j^\psi f\|_{L^{p,q}}\right)^{1-\nu} \left(\sup_{j \in \mathbb{N}_0} 2^{j\tilde{s}_2} \|\Delta_j^\psi f\|_{L^{p,q}}\right)^{\nu} \\
+&\les \left(\sup_{j \in \mathbb{N}_0} 2^{js_1} \|\Delta_j^\psi f\|_{L^{p,q_1}}\right)^{1-\nu} \left(\sup_{j \in \mathbb{N}_0} \big(2^{js_1}\|\Delta_j^\psi f\|_{L^{p,q_1}}\big)^{1-\lambda} \big(2^{js_2}\|\Delta_j^\psi f\|_{L^{p,q_2}}\big)^{\lambda}\right)^{\nu} \\
+&\le \|f\|_{\ihsb{s_1}{p}{q_1}{\infty}}^{(1-\nu) + \nu(1-\lambda)} \|f\|_{\ihsb{s_2}{p}{q_2}{\infty}}^{\nu\lambda}
+\le \|f\|_{\ihsb{s_1}{p}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p}{q_2}{r_2}}^{\theta}.
+\end{align*}
+
+\smallskip
+\noindent\emph{Case VIII (Condition (viii): $s_* - s = n/p_* - n/p > 0$ and $s_2 - s_1 \neq n/p_2 - n/p_1$).} Set $D := (s_2 - n/p_2) - (s_1 - n/p_1) \neq 0$, choose $\delta \in \mathbb{R} \setminus \{0\}$ with $\mathrm{sgn}(\delta) = \mathrm{sgn}(D)$ and $|\delta|$ sufficiently small, and set $\lambda := \theta - \delta / D$ and $\mu := \theta + \delta / D$. For $|\delta|$ small enough, $0 < \lambda < \theta < \mu < 1$, $1/p < (1-\lambda)/p_1 + \lambda/p_2$, and $1/p < (1-\mu)/p_1 + \mu/p_2$, while
+\begin{align*}
+(1-\lambda)s_1 + \lambda s_2 - (s - \delta) &= n\left(\frac{1-\lambda}{p_1} + \frac{\lambda}{p_2} - \frac{1}{p}\right) > 0, \\
+(1-\mu)s_1 + \mu s_2 - (s + \delta) &= n\left(\frac{1-\mu}{p_1} + \frac{\mu}{p_2} - \frac{1}{p}\right) > 0.
+\end{align*}
+Hence Case~III (with fixed Lorentz index $q$ and microscopic index $\infty$) yields
+\[
+\|f\|_{\ihsb{s-\delta}{p}{q}{\infty}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\lambda} \|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\lambda}
+\quad\text{and}\quad
+\|f\|_{\ihsb{s+\delta}{p}{q}{\infty}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\mu} \|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\mu}.
+\]
+Applying Case~IV (with $q_1 = q_2 = q$, $s - \delta \neq s + \delta$, and $(\lambda + \mu)/2 = \theta$) gives
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}} \les \|f\|_{\ihsb{s-\delta}{p}{q}{\infty}}^{1/2} \|f\|_{\ihsb{s+\delta}{p}{q}{\infty}}^{1/2} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\theta}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of necessity in Theorems \ref{thm:full-inhomb} and \ref{thm:full-homb}]
+Suppose \eqref{eq:thm-inhomb} (respectively, \eqref{eq:thm-homb}) holds. By scaling as in \cite[Remark 3.1]{BKO}, $s_* - s \ge n/p_* - n/p \ge 0$ (respectively, $s_* - s = n/p_* - n/p \ge 0$). Let $\Phi \in \scc(\rn)$ be as in Lemma~\ref{lem:freq-block}. Consulting Table~\ref{tab:summary}, it suffices to prove five necessary conditions.
+
+\smallskip
+\noindent\emph{Necessity 1: If $p = p_1 = p_2$, then $q_* \le q$.}
+If $p = \infty$, then $q = q_1 = q_2 = \infty$ and $q_* \le q$ holds trivially. If $0 < p < \infty$, the single-frequency test function $f_N$ from Necessity~1 of Section~3 satisfies $\|f_N\|_{\ihsb{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsb{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} = 2^{\tilde{s}} \|f_N\|_{L^{p,\tilde{q}}} \sim N^{1/\tilde{q}}$, yielding $q_* \le q$.
+
+\smallskip
+\noindent\emph{Necessity 2: If $s = s_1 = s_2$, then $r_* \le r$.}
+The test function $f_N(x) = \sum_{j=1}^N 2^{-js} e^{2\pi i \xi_j \cdot x} \Phi(x)$ from Necessity~2 of Section~3 satisfies $2^{js}\|\Delta_j^\psi f_N\|_{L^{\tilde{p},\tilde{q}}} = \|\Phi\|_{L^{\tilde{p},\tilde{q}}} \sim 1$ for $1 \le j \le N$ (for all $0 < \tilde{p}, \tilde{q} \le \infty$). Thus $\|f_N\|_{\ihsb{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsb{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{r}}$, forcing $r_* \le r$.
+
+\smallskip
+\noindent\emph{Necessity 3: If $s_* - s = n/p_* - n/p > 0$ and $s_2 - s_1 = n/p_2 - n/p_1$, then $r_* \le r$.}
+Let $\sigma := s - n/p = s_1 - n/p_1 = s_2 - n/p_2$. For $N \in \mathbb{N}$, define
+\[
+f_N(x) := \sum_{m=1}^N 2^{-m\sigma} e^{2\pi i \xi_m \cdot x} \Phi(2^{m-1} x).
+\]
+By Lemma~\ref{lem:freq-block}, for every $(\tilde{s}, \tilde{p}) \in \{(s,p), (s_1,p_1), (s_2,p_2)\}$ (including $\tilde{p} = \infty$, with $1/\infty = 0$) and $1 \le m \le N$,
+\[
+2^{m\tilde{s}} \|\Delta_m^\psi f_N\|_{L^{\tilde{p},\tilde{q}}} = 2^{n/\tilde{p}} \|\Phi\|_{L^{\tilde{p},\tilde{q}}} \sim 1.
+\]
+Hence $\|f_N\|_{\ihsb{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} = \|f_N\|_{\hsb{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{r}}$, forcing $N^{1/r} \les N^{1/r_*}$ and thus $r_* \le r$.
+
+\smallskip
+\noindent\emph{Necessity 4 (Resolution of the open problem \eqref{eq:open-cond}): If $s_* = s$, $p_* = p$, $s_1 \neq s_2$, and $p_1 \neq p_2$, then $r_* \le r$.}
+Using the convention $1/\infty = 0$, the condition $p_1 \neq p_2$ ensures $n/p_2 - n/p_1 \neq 0$ even when $p_1 = \infty$ or $p_2 = \infty$ (and in all cases $p = p_* < \infty$ since $0 < \theta < 1$ and at least one of $p_1, p_2$ is finite). Let $\alpha := (s_2 - s_1)/(n/p_2 - n/p_1) \neq 0$. Fix $N \in \mathbb{N}$ and set $L := \max\{0, \lceil \alpha N \rceil\} + 2$ and $k_j := \lfloor \alpha j \rfloor - L \le -2 < j - 1$ for $1 \le j \le N$. With $c_j := 2^{-js_1 + k_j n / p_1}$, define
+\[
+f_N(x) := \sum_{j=1}^N c_j e^{2\pi i \xi_j \cdot x} \Phi(2^{k_j} x).
+\]
+Notice that each frequency block $\Delta_j^\psi f_N = \Delta_j^\vp f_N = c_j e^{2\pi i \xi_j \cdot x} \Phi(2^{k_j} x)$ ($1 \le j \le N$) consists of a single dilated bump (so Lemma~\ref{lem:disjoint-lorentz} is not needed here). By direct dilation scaling in $L^{\tilde{p},\tilde{q}}$---valid for every $0 < \tilde{p} \le \infty$, including the endpoint $\|\Phi(2^{k_j}\cdot)\|_{L^{\infty,\infty}} = \|\Phi\|_{L^\infty} = 2^{-k_j n/\infty}\|\Phi\|_{L^{\infty,\infty}}$---we obtain for every $1 \le j \le N$,
+\begin{align*}
+2^{js_1} \|\Delta_j^\psi f_N\|_{L^{p_1,q_1}} &= 2^{js_1} c_j 2^{-k_j n / p_1} \|\Phi\|_{L^{p_1,q_1}} = \|\Phi\|_{L^{p_1,q_1}} \sim 1, \\
+2^{js_2} \|\Delta_j^\psi f_N\|_{L^{p_2,q_2}} &= 2^{(\alpha j - \lfloor \alpha j \rfloor + L)(n/p_2 - n/p_1)} \|\Phi\|_{L^{p_2,q_2}} \sim 2^{L(n/p_2 - n/p_1)}, \\
+2^{js} \|\Delta_j^\psi f_N\|_{L^{p,q}} &= 2^{\theta(\alpha j - \lfloor \alpha j \rfloor + L)(n/p_2 - n/p_1)} \|\Phi\|_{L^{p,q}} \sim 2^{\theta L(n/p_2 - n/p_1)},
+\end{align*}
+uniformly in $j$ and $N$. Therefore $\|f_N\|_{\ihsb{s_1}{p_1}{q_1}{r_1}} \sim N^{1/r_1}$, $\|f_N\|_{\ihsb{s_2}{p_2}{q_2}{r_2}} \sim 2^{L(n/p_2 - n/p_1)} N^{1/r_2}$, and $\|f_N\|_{\ihsb{s}{p}{q}{r}} \sim 2^{\theta L(n/p_2 - n/p_1)} N^{1/r}$, with identical equivalences in $\hsb{s}{\cdot}{\cdot}{\cdot}$. Cancelling $2^{\theta L(n/p_2 - n/p_1)}$ gives $N^{1/r} \les N^{1/r_*}$ for all $N \ge 1$, hence $r_* \le r$.
+
+\smallskip
+\noindent\emph{Necessity 5: If $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$, $q = q_*$, and $q_1 \neq q_2$, then $r_* \le r$.}
+Since $q_1 \neq q_2$, we must have $0 < p < \infty$. By symmetry, assume $s_1 < s_2$, and define $\gamma := (s_2 - s_1)/(1/q_1 - 1/q_2) \neq 0$. Fix $N \in \mathbb{N}$. For each $1 \le j \le N$, set
+\[
+M_j := \begin{cases}
+\lceil 2^{j\gamma} \rceil & \text{if } \gamma > 0, \\
+\lceil 2^{(j - N)\gamma} \rceil & \text{if } \gamma < 0,
+\end{cases}
+\qquad\text{and}\qquad
+c_j := 2^{-js_1} M_j^{-1/q_1}.
+\]
+Then $M_j \ge 1$ and $M_j^{1/q_1 - 1/q_2} \sim C(N)^{-1} 2^{j(s_2 - s_1)}$ uniformly in $j$ and $N$, where $C(N) := 1$ if $\gamma > 0$ and $C(N) := 2^{N(s_2 - s_1)}$ if $\gamma < 0$. For each $1 \le j \le N$, apply Lemma~\ref{lem:disjoint-lorentz} with $\mathcal{P} = \{p\}$, $\mathcal{Q} = \{q_*, q_1, q_2\}$, $\mathcal{R} = \{1\}$, and $k_m = -m$ ($1 \le m \le M_j$) to choose centers $\{x_{j,m}\}_{m=1}^{M_j} \subset \rn$, and define
+\[
+g_j(x) := c_j e^{2\pi i \xi_j \cdot x} \sum_{m=1}^{M_j} 2^{-mn/p} \Phi(2^{-m}(x - x_{j,m})),
+\qquad
+f_N(x) := \sum_{j=1}^N g_j(x).
+\]
+Since $-m \le -1 < j - 1$, Lemma~\ref{lem:freq-block} gives $\Delta_l^\psi f_N = \Delta_l^\vp f_N = g_l$ for $1 \le l \le N$ and $0$ otherwise. By Lemma~\ref{lem:disjoint-lorentz}, for every $1 \le j \le N$,
+\begin{align*}
+2^{js_1} \|g_j\|_{L^{p,q_1}} &\sim 2^{js_1} c_j M_j^{1/q_1} = 1, \\
+2^{js_2} \|g_j\|_{L^{p,q_2}} &\sim 2^{js_2} c_j M_j^{1/q_2} = 2^{j(s_2 - s_1)} M_j^{1/q_2 - 1/q_1} \sim C(N), \\
+2^{js_*} \|g_j\|_{L^{p,q_*}} &\sim 2^{js_*} c_j M_j^{1/q_*} = \big(2^{js_1} c_j M_j^{1/q_1}\big)^{1-\theta} \big(2^{js_2} c_j M_j^{1/q_2}\big)^{\theta} \sim C(N)^{\theta},
+\end{align*}
+uniformly in $j$ and $N$. Therefore $\|f_N\|_{\ihsb{s_1}{p}{q_1}{r_1}} \sim N^{1/r_1}$, $\|f_N\|_{\ihsb{s_2}{p}{q_2}{r_2}} \sim C(N) N^{1/r_2}$, and $\|f_N\|_{\ihsb{s}{p}{q_*}{r}} \sim C(N)^{\theta} N^{1/r}$, with identical equivalences in $\hsb{s}{\cdot}{\cdot}{\cdot}$. Cancelling $C(N)^{\theta}$ yields $N^{1/r} \les N^{1/r_*}$ for all $N \ge 1$, hence $r_* \le r$.
+
+This exhausts all cases in Table~\ref{tab:summary} and completes the proof of Theorems~\ref{thm:full-inhomb} and \ref{thm:full-homb}.
+\end{proof}
+
+\section{Complete Characterization of Gagliardo--Nirenberg Inequalities in Sobolev--Lorentz Spaces}
+
+For $s \in \mathbb{R}$, $1 < p < \infty$, and $0 < q \le \infty$, the inhomogeneous and homogeneous Sobolev--Lorentz spaces $\ihs{s}{p}{q}$ and $\hs{s}{p}{q}$ are defined by
+\[
+\|f\|_{\ihs{s}{p}{q}} := \|J^s f\|_{L^{p,q}} = \|(I - \Delta)^{s/2} f\|_{L^{p,q}},
+\qquad
+\|f\|_{\hs{s}{p}{q}} := \|\Lambda^s f\|_{L^{p,q}} = \|(-\Delta)^{s/2} f\|_{L^{p,q}}.
+\]
+By real interpolation of $H^s_p = F^{s,2}_p$ and $\dot{H}^s_p = \dot{F}^{s,2}_p$ (see \cite[Theorem 5.1]{BKO} for $1 \le q \le \infty$, which extends verbatim to $0 < q \le \infty$ via Lemma~\ref{lem:interp-lp}), we have $\ihs{s}{p}{q} = \ihsf{s}{p}{q}{2}$ and $\hs{s}{p}{q} = \hsf{s}{p}{q}{2}$ for all $s \in \mathbb{R}$, $1 < p < \infty$, and $0 < q \le \infty$; moreover, for integer orders $k \in \mathbb{N}$, $\ihs{k}{p}{q} = W^{k,p,q}$ and $\hs{k}{p}{q} = \dot{W}^{k,p,q}$. More generally, for $0 < p \le 1$ and $0 < q \le \infty$, $\ihsf{s}{p}{q}{2}$ and $\hsf{s}{p}{q}{2}$ coincide with the inhomogeneous and homogeneous Hardy--Sobolev--Lorentz spaces (with $\hsf{0}{p}{q}{2} = \mathcal{H}^{p,q}$, the Hardy--Lorentz space).
+
+Specializing Theorems~\ref{thm:full-inhomf} and \ref{thm:full-homf} to $r = r_1 = r_2 = 2$ immediately yields the complete classification of Gagliardo--Nirenberg inequalities and non-inequalities in Sobolev--Lorentz and Hardy--Sobolev--Lorentz spaces:
+
+\begin{thm}\label{thm:full-inhomh}
+Let $s, s_1, s_2 \in \mathbb{R}$, $1 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2 \le \infty$, and $0 < \theta < 1$. Then the inhomogeneous Gagliardo--Nirenberg inequality
+\[
+\|J^s f\|_{L^{p,q}} \les \|J^{s_1} f\|_{L^{p_1,q_1}}^{1-\theta} \|J^{s_2} f\|_{L^{p_2,q_2}}^{\theta}
+\]
+holds for all $f \in \ihs{s_1}{p_1}{q_1} \cap \ihs{s_2}{p_2}{q_2}$ if and only if $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$ and one of the following five conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$;
+\item $s = s_1 = s_2$, $p_* = p$, and $p_1 \neq p_2$;
+\item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+\item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$;
+\item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+The exact same characterization holds for the Hardy--Sobolev--Lorentz spaces $\ihsf{s}{p}{q}{2}$ across the full range $0 < p, p_1, p_2 < \infty$ and $0 < q, q_1, q_2 \le \infty$.
+\end{thm}
+
+\begin{thm}\label{thm:full-homh}
+Let $s, s_1, s_2 \in \mathbb{R}$, $1 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2 \le \infty$, and $0 < \theta < 1$. Then the homogeneous Gagliardo--Nirenberg inequality
+\[
+\|\Lambda^s f\|_{L^{p,q}} \les \|\Lambda^{s_1} f\|_{L^{p_1,q_1}}^{1-\theta} \|\Lambda^{s_2} f\|_{L^{p_2,q_2}}^{\theta}
+\]
+holds for all $f \in \hs{s_1}{p_1}{q_1} \cap \hs{s_2}{p_2}{q_2}$ if and only if $s_* - s = \frac{n}{p_*} - \frac{n}{p} \ge 0$ and one of the following three conditions is satisfied:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q_* \le q$;
+\item $s = s_1 = s_2$ and $p_1 \neq p_2$;
+\item $s_* > s$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$.
+\end{enumerate}
+The exact same characterization holds for the homogeneous Hardy--Sobolev--Lorentz spaces $\hsf{s}{p}{q}{2}$ across the full range $0 < p, p_1, p_2 < \infty$ and $0 < q, q_1, q_2 \le \infty$.
+\end{thm}
+
+\begin{rmk}
+Theorems~\ref{thm:full-inhomh} and \ref{thm:full-homh} provide the exact quasi-Banach Lorentz-space counterpart of the Brezis--Mironescu classification \cite{BreMir}. In particular, in the homogeneous case, an improvement of the secondary Lorentz exponent below $q_*$ (even down to arbitrarily small $q > 0$) is possible \emph{if and only if} either all smoothness orders coincide ($s = s_1 = s_2$ with $p_1 \neq p_2$) or there is a strict gain of regularity ($s_* > s$ with $s_2 - s_1 \neq n/p_2 - n/p_1$). On the critical diagonal $s_* = s$, $p_* = p$ with $s_1 \neq s_2$ and $p_1 \neq p_2$, no Lorentz improvement beyond $q_*$ is possible.
+\end{rmk}
+
+\section{Unified Cross-Scale ($F \leftrightarrow B$) Interpolation Inequalities}
+
+In applications to nonlinear partial differential equations, one frequently encounters \emph{cross-scale} interpolation inequalities that bound a Triebel--Lizorkin--Lorentz or Sobolev--Lorentz norm by a Besov--Lorentz norm and a Sobolev--Lorentz norm (e.g., G\'erard--Meyer--Oru and Ledoux type improved Gagliardo--Nirenberg inequalities), or vice versa. In this section, we unify all eight combinations
+\[
+(X_1, X_2) \longrightarrow X, \qquad X \in \{\ihsf{s}{p}{q}{r},\, \ihsb{s}{p}{q}{r}\},\quad X_i \in \{\ihsf{s_i}{p_i}{q_i}{r_i},\, \ihsb{s_i}{p_i}{q_i}{r_i}\} \quad (i=1,2),
+\]
+and their homogeneous counterparts $(\dot{X}_1, \dot{X}_2) \to \dot{X}$ in the non-diagonal regime $s_* > s$.
+
+To state the result in a single unified form, define the \emph{effective scaling exponent} $\tau(Y)$ of a Triebel--Lizorkin--Lorentz or Besov--Lorentz space $Y$ by
+\[
+\tau\big(\ihsf{s}{p}{q}{r}\big) = \tau\big(\hsf{s}{p}{q}{r}\big) := q,
+\qquad
+\tau\big(\ihsb{s}{p}{q}{r}\big) = \tau\big(\hsb{s}{p}{q}{r}\big) := r,
+\]
+and set
+\[
+\frac{1}{\tau_*} := \frac{1-\theta}{\tau(X_1)} + \frac{\theta}{\tau(X_2)}.
+\]
+Notice that $\tau_* = q_*$ when $X_1, X_2$ are both $F$-spaces, $\tau_* = r_*$ when $X_1, X_2$ are both $B$-spaces, and $\tau_*$ mixes $q_1$ and $r_2$ (or $r_1$ and $q_2$) when $X_1$ and $X_2$ belong to different scales.
+
+We first recall the cross-scale embeddings of Seeger and Trebels \cite[Theorems 1.1 and 1.2]{seeger} and their homogeneous counterparts.
+
+\begin{lem}\label{lem:cross-ebd}
+Let $s_0, s_1 \in \mathbb{R}$, $0 < p_0, p_1 < \infty$, and $0 < q_0, q_1, r_0, r_1 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $s_0 > s_1$, $p_0 = p_1$, and $q_0 \le q_1$, then $\ihsb{s_0}{p_0}{q_0}{r_0} \hookrightarrow \ihsf{s_1}{p_1}{q_1}{r_1}$ and $\ihsf{s_0}{p_0}{q_0}{r_0} \hookrightarrow \ihsb{s_1}{p_1}{q_1}{r_1}$.
+\item If $s_0 - s_1 = n/p_0 - n/p_1 > 0$, then
+\[
+\ihsb{s_0}{p_0}{q_0}{r_0} \hookrightarrow \ihsf{s_1}{p_1}{q_1}{r_1} \iff r_0 \le q_1,
+\qquad
+\ihsf{s_0}{p_0}{q_0}{r_0} \hookrightarrow \ihsb{s_1}{p_1}{q_1}{r_1} \iff q_0 \le r_1,
+\]
+and the same sufficiency holds in the homogeneous case: $\hsb{s_0}{p_0}{\infty}{r_0} \hookrightarrow \hsf{s_1}{p_1}{r_0}{r_1}$ and $\hsf{s_0}{p_0}{q_0}{\infty} \hookrightarrow \hsb{s_1}{p_1}{1}{q_0}$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+The inhomogeneous statements are \cite[Theorems 1.1 and 1.2]{seeger}. The homogeneous embeddings follow by real interpolation exactly as in \cite[Theorem 2.11]{BKO}, extended to $0 < p_0 < p_1 < \infty$ and $0 < q_0, r_0, r_1 \le \infty$ via the $\vp$-transform real interpolation identity $(\dot{F}^{s,r}_{\overline{p}_1}, \dot{F}^{s,r}_{\overline{p}_2})_{1/2, q} = \dot{F}^{s,r}_{p,q}$ and Theorem~\ref{thm:hom-ebd-qb}(b).
+\end{proof}
+
+\begin{thm}[Unified Non-Diagonal Cross-Scale Characterization]\label{thm:cross-scale}
+Let $s, s_1, s_2 \in \mathbb{R}$, $0 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, and $0 < \theta < 1$. Let $X \in \{\ihsf{s}{p}{q}{r}, \ihsb{s}{p}{q}{r}\}$ and $X_i \in \{\ihsf{s_i}{p_i}{q_i}{r_i}, \ihsb{s_i}{p_i}{q_i}{r_i}\}$ ($i = 1, 2$).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Inhomogeneous case)} Assume $s_* > s$. Then the interpolation inequality
+\begin{equation}\label{eq:cross-inhom}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta} \|f\|_{X_2}^{\theta} \qquad \text{for all } f \in X_1 \cap X_2
+\end{equation}
+holds if and only if $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$ and one of the following five conditions is satisfied:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$;
+  \item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$;
+  \item $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$, $s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$, and $\tau_* \le \tau(X)$;
+  \item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+  \item $s_* > s$, $p_* = p$, $p_1 = p_2$, and $q_* \le q$.
+  \end{enumerate}
+\item \textup{(Homogeneous case)} Let $\dot{X} \in \{\hsf{s}{p}{q}{r}, \hsb{s}{p}{q}{r}\}$ and $\dot{X}_i \in \{\hsf{s_i}{p_i}{q_i}{r_i}, \hsb{s_i}{p_i}{q_i}{r_i}\}$ ($i = 1, 2$), and assume $s_* > s$. Then
+\begin{equation}\label{eq:cross-hom}
+\|f\|_{\dot{X}} \les \|f\|_{\dot{X}_1}^{1-\theta} \|f\|_{\dot{X}_2}^{\theta} \qquad \text{for all } f \in \dot{X}_1 \cap \dot{X}_2
+\end{equation}
+holds if and only if $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and either $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$, or ($s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$ and $\tau_* \le \tau(\dot{X})$).
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We first prove sufficiency. Recall the elementary embedding $\ihsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}} \hookrightarrow \ihsb{\tilde{s}}{\tilde{p}}{\tilde{q}}{\infty}$ (and $\hsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}} \hookrightarrow \hsb{\tilde{s}}{\tilde{p}}{\tilde{q}}{\infty}$), which holds for all $0 < \tilde{p} < \infty$ and $0 < \tilde{q}, \tilde{r} \le \infty$ since $\sup_j \|2^{j\tilde{s}}\Delta_j f\|_{L^{\tilde{p},\tilde{q}}} \le \|\sup_j 2^{j\tilde{s}}|\Delta_j f|\|_{L^{\tilde{p},\tilde{q}}}$. Thus $X_i \hookrightarrow \ihsb{s_i}{p_i}{q_i}{\infty}$ (and $\dot{X}_i \hookrightarrow \hsb{s_i}{p_i}{q_i}{\infty}$) for $i = 1, 2$.
+
+\begin{itemize}
+\item \emph{Conditions (i), (iv), (v):} For (i), set $d := n/p_* - n/p > 0$ and choose $\tilde{s} := s + (s_* - s - d)/2$, so that $\tilde{s} > s$ and $s_* - \tilde{s} = (s_* - s + d)/2 > d > 0$; for (iv)--(v), choose $\tilde{s} := (s + s_*)/2 \in (s, s_*)$. By Theorem~\ref{thm:full-inhomb} applied to $\ihsb{s_i}{p_i}{q_i}{\infty}$ ($i=1,2$), we obtain $\|f\|_{\ihsb{\tilde{s}}{p}{q}{\infty}} \les \|f\|_{X_1}^{1-\theta} \|f\|_{X_2}^{\theta}$ (for (i), using (vii) or (iii); for (iv), using (vi); for (v), using (v)). Since $\tilde{s} > s$, Lemma~\ref{lem:cross-ebd}(a) and Theorem~\ref{thm:seeger-inhom}(b) give $\ihsb{\tilde{s}}{p}{q}{\infty} \hookrightarrow X$.
+
+\item \emph{Condition (ii) (and homogeneous counterpart):} Choose $\tilde{p} \in (p_*, p)$ and set $\tilde{s} := s + n/\tilde{p} - n/p$. Then $s_* - \tilde{s} = n/p_* - n/\tilde{p} > 0$ and $s_2 - s_1 \neq n/p_2 - n/p_1$. By Theorem~\ref{thm:full-inhomb}(viii) (respectively, Theorem~\ref{thm:full-homb}(v)) applied to $X_i \hookrightarrow \ihsb{s_i}{p_i}{q_i}{\infty}$ (respectively, $\dot{X}_i \hookrightarrow \hsb{s_i}{p_i}{q_i}{\infty}$), we obtain $\|f\|_{\ihsb{\tilde{s}}{\tilde{p}}{\infty}{\tau(X)}} \les \|f\|_{X_1}^{1-\theta} \|f\|_{X_2}^{\theta}$ (and similarly in the homogeneous case). Since $\tilde{s} - s = n/\tilde{p} - n/p > 0$, Lemma~\ref{lem:cross-ebd}(b) and Theorem~\ref{thm:hom-ebd-qb}(b) give $\ihsb{\tilde{s}}{\tilde{p}}{\infty}{\tau(X)} \hookrightarrow X$ (and $\hsb{\tilde{s}}{\tilde{p}}{\infty}{\tau(\dot{X})} \hookrightarrow \dot{X}$).
+
+\item \emph{Condition (iii) (and homogeneous counterpart):} Since $1/p_* > 1/p$, we can choose $\tilde{p}_1 > p_1$ and $\tilde{p}_2 > p_2$ sufficiently close to $p_1$ and $p_2$, respectively, so that $1/\tilde{p}_* := (1-\theta)/\tilde{p}_1 + \theta/\tilde{p}_2 > 1/p$. Set $\tilde{s}_i := s_i - n/p_i + n/\tilde{p}_i$ ($i = 1, 2$). By Lemma~\ref{lem:cross-ebd}(b) (if $X_i$ is an $F$-space) or Theorem~\ref{thm:seeger-inhom}(b)/Theorem~\ref{thm:hom-ebd-qb}(b) (if $X_i$ is a $B$-space), we have
+\[
+X_i \hookrightarrow \ihsb{\tilde{s}_i}{\tilde{p}_i}{\infty}{\tau(X_i)} \qquad (\text{respectively, } \dot{X}_i \hookrightarrow \hsb{\tilde{s}_i}{\tilde{p}_i}{\infty}{\tau(\dot{X}_i)}) \qquad (i = 1, 2).
+\]
+Setting $\tilde{s}_* := (1-\theta)\tilde{s}_1 + \theta\tilde{s}_2$, we have $\tilde{s}_* - s = (s_* - s) - n(1/p_* - 1/\tilde{p}_*) = n(1/\tilde{p}_* - 1/p) > 0$. Applying Theorem~\ref{thm:full-inhomb}(i) (respectively, Theorem~\ref{thm:full-homb}(i)) yields
+\[
+\|f\|_{\ihsb{\tilde{s}_*}{\tilde{p}_*}{\infty}{\tau_*}} \les \|f\|_{\ihsb{\tilde{s}_1}{\tilde{p}_1}{\infty}{\tau(X_1)}}^{1-\theta} \|f\|_{\ihsb{\tilde{s}_2}{\tilde{p}_2}{\infty}{\tau(X_2)}}^{\theta} \les \|f\|_{X_1}^{1-\theta} \|f\|_{X_2}^{\theta}
+\]
+(and similarly in the homogeneous case). Since $\tau_* \le \tau(X)$, Lemma~\ref{lem:cross-ebd}(b) and Theorem~\ref{thm:hom-ebd-qb}(b) yield $\ihsb{\tilde{s}_*}{\tilde{p}_*}{\infty}{\tau_*} \hookrightarrow X$ (and $\hsb{\tilde{s}_*}{\tilde{p}_*}{\infty}{\tau_*} \hookrightarrow \dot{X}$).
+\end{itemize}
+
+For necessity, scaling yields $s_* - s \ge n/p_* - n/p \ge 0$ in (a) and $s_* - s = n/p_* - n/p > 0$ in (b). The only cases outside (i)--(v) are:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $s_* - s = n/p_* - n/p > 0$, $s_2 - s_1 = n/p_2 - n/p_1$, and $\tau(X) < \tau_*$: testing with the scaling disjoint-bump family $f_N(x) = \sum_{m=1}^N 2^{-m\sigma} e^{2\pi i \xi_m \cdot x} \Phi(2^{m-1}(x - x_m))$ from Necessity~3 of Section~3 gives $\|f_N\|_{X_i} = \|f_N\|_{\dot{X}_i} \sim N^{1/\tau(X_i)}$ ($i=1,2$) and $\|f_N\|_{X} = \|f_N\|_{\dot{X}} \sim N^{1/\tau(X)}$, forcing $N^{1/\tau(X)} \les N^{1/\tau_*}$, a contradiction.
+\item $s_* > s$, $p_* = p = p_1 = p_2$, and $q < q_*$ (inhomogeneous case): testing with the single-frequency disjoint-bump family $f_N$ from Necessity~1 of Section~3 gives $\|f_N\|_{X_i} \sim N^{1/q_i}$ and $\|f_N\|_{X} \sim N^{1/q}$, forcing $q_* \le q$, a contradiction. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{cor}[Sharp Improved Gagliardo--Nirenberg Inequalities]\label{cor:improved-gn}
+Let $s, s_1, s_2 \in \mathbb{R}$, $1 < p, p_2 < \infty$, $0 < p_1 < \infty$, $0 < q, q_1, q_2, r_1 \le \infty$, and $0 < \theta < 1$ satisfy $s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$. Then the improved Sobolev--Besov Gagliardo--Nirenberg inequality
+\[
+\|\Lambda^s f\|_{L^{p,q}} \les \|f\|_{\hsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|\Lambda^{s_2} f\|_{L^{p_2, q_2}}^{\theta}
+\]
+holds for all $f \in \hsb{s_1}{p_1}{q_1}{r_1} \cap \hs{s_2}{p_2}{q_2}$ if and only if either
+\[
+s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1},
+\qquad\text{or}\qquad
+\left( s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1} \quad\text{and}\quad \frac{1}{q} \le \frac{1-\theta}{r_1} + \frac{\theta}{q_2} \right).
+\]
+\end{cor}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bergh}
+J.~Bergh and J.~L\"ofstr\"om, \emph{Interpolation Spaces. An Introduction}, Grundlehren der Mathematischen Wissenschaften, Vol.~223, Springer-Verlag, Berlin--New York, 1976.
+
+\bibitem{BreMir}
+H.~Brezis and P.~Mironescu, Gagliardo--Nirenberg inequalities and non-inequalities: the full story, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{35} (2018), 1355--1376.
+
+\bibitem{BKO}
+J.~Byeon, H.~Kim, and J.~Oh, Interpolation inequalities in function spaces of Sobolev--Lorentz type, \emph{J. Math. Anal. Appl.} \textbf{517} (2022), no.~2, 126519 (arXiv:2109.07518).
+
+\bibitem{dao}
+N.~A.~Dao, J.~I.~D\'iaz, and Q.-H.~Nguyen, Generalized Gagliardo--Nirenberg inequalities using Lorentz spaces, BMO, H\"older spaces and fractional Sobolev spaces, \emph{Nonlinear Anal.} \textbf{173} (2018), 146--153.
+
+\bibitem{Fra1}
+M.~Frazier, B.~Jawerth, and G.~Weiss, \emph{Littlewood--Paley Theory and the Study of Function Spaces}, CBMS Regional Conference Series in Mathematics, Vol.~79, Amer. Math. Soc., Providence, RI, 1991.
+
+\bibitem{Ga}
+E.~Gagliardo, Ulteriori propriet\`a di alcune classi di funzioni in pi\`u variabili, \emph{Ricerche Mat.} \textbf{8} (1959), 24--51.
+
+\bibitem{Ozawa}
+H.~Hajaiej, L.~Molinet, T.~Ozawa, and B.~Wang, Necessary and sufficient conditions for the fractional Gagliardo--Nirenberg inequalities and applications to Navier--Stokes and generalized boson equations, in \emph{Harmonic Analysis and Nonlinear Partial Differential Equations}, RIMS K\^oky\^uroku Bessatsu \textbf{B26} (2011), 159--175.
+
+\bibitem{HaYuZh}
+H.~Hajaiej, X.~Yu, and Z.~Zhai, Fractional Gagliardo--Nirenberg and Hardy inequalities under Lorentz norms, \emph{J. Math. Anal. Appl.} \textbf{396} (2012), 569--577.
+
+\bibitem{Jaw1}
+B.~Jawerth, Some observations on Besov and Lizorkin--Triebel spaces, \emph{Math. Scand.} \textbf{40} (1977), 94--104.
+
+\bibitem{McC1}
+D.~S.~McCormick, J.~C.~Robinson, and J.~L.~Rodrigo, Generalised Gagliardo--Nirenberg inequalities using weak Lebesgue spaces and BMO, \emph{Milan J. Math.} \textbf{81} (2013), 265--289.
+
+\bibitem{Niren}
+L.~Nirenberg, On elliptic partial differential equations, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci. (3)} \textbf{13} (1959), 115--162.
+
+\bibitem{oneil}
+R.~O'Neil, Convolution operators and $L(p,q)$ spaces, \emph{Duke Math. J.} \textbf{30} (1963), 129--142.
+
+\bibitem{seeger}
+A.~Seeger and W.~Trebels, Embeddings for spaces of Lorentz--Sobolev type, \emph{Math. Ann.} \textbf{373} (2019), 1017--1056.
+
+\bibitem{Tri1}
+H.~Triebel, \emph{Theory of Function Spaces}, Birkh\"auser, Basel, 1983.
+
+\bibitem{Tri2}
+H.~Triebel, \emph{Interpolation Theory, Function Spaces, Differential Operators}, North-Holland Mathematical Library, Vol.~18, North-Holland, Amsterdam--New York, 1978.
+
+\bibitem{Wa1}
+H.~Wadade, Remarks on the Gagliardo--Nirenberg type inequality in the Besov and the Triebel--Lizorkin spaces in the limiting case, \emph{J. Fourier Anal. Appl.} \textbf{15} (2009), 857--870.
+
+\bibitem{Wa2}
+H.~Wadade, Quantitative estimates of embedding constants for Gagliardo--Nirenberg inequalities on critical Sobolev--Besov--Lorentz spaces, \emph{J. Fourier Anal. Appl.} \textbf{19} (2013), 1029--1059.
+
+\bibitem{WWY}
+Y.~Wang, W.~Wei, and Y.~Ye, Gagliardo--Nirenberg inequalities in Lorentz type spaces and energy equality for the Navier--Stokes system, arXiv:2106.11212.
+
+\end{thebibliography}
+
+\end{document}
