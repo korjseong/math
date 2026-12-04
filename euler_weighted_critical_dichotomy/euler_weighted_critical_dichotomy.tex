@@ -1,0 +1,315 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\curl}{\operatorname{curl}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{frontmatter}
+\title{An Exact Weighted Regularity Threshold for the Two-Dimensional Euler Equations}
+\begin{abstract}
+We characterize the critical threshold for the planar incompressible Euler equation in two weighted scales of function spaces. The weights are arbitrary nondecreasing dyadic sequences of uniformly subexponential growth under shifts, a class that includes iterated logarithms. Global Hadamard well-posedness holds on the closure of smooth data precisely when the reciprocal weight lies in \(\ell^{q'}\) for the Triebel--Lizorkin--Lorentz scale and in \(\ell^{r'}\) for the Besov--Lorentz scale. This closure is the full divergence-free critical space when the fine indices are finite. When the reciprocal weight fails the condition, smooth finite-energy data exhibit norm inflation in arbitrarily short times. In a complete bounded-vorticity, finite-energy data space, the essential supremum of the critical norm is infinite on every interval starting at zero for a residual set of data. The threshold agrees with the exact condition for a critical Lipschitz embedding. To prove the converse at all admissible divergent weights, we generate deformation with a variable-amplitude vorticity field and measure its action by weighted finite differences. A cancellation estimate controls the transported background even when the measurement occurs inside its support.
+\end{abstract}
+\begin{keyword}
+Incompressible Euler equations \sep critical regularity \sep generalized smoothness \sep
+Lorentz spaces \sep norm inflation
+\MSC[2020] 35Q31 \sep 76B03 \sep 46E35
+\end{keyword}
+\end{frontmatter}
+
+\section{The threshold}
+
+We study
+\begin{equation}\label{eq:euler}
+\partial_tu+u\cdot\nabla u+\nabla\pi=0,\qquad
+\operatorname{div}u=0,\qquad
+\omega=\curl u .
+\end{equation}
+The vorticity in dimension two obeys \(\partial_t\omega+u\cdot\nabla\omega=0\). For decaying velocities we use \(u=K*\omega\), with
+\(K(x)=(-x_2,x_1)/(2\pi|x|^2)\).
+
+Fix \(1<p<\infty\), \(1\le q\le\infty\), \(s=2/p\), and a smooth nonnegative inhomogeneous dyadic partition \(\{\phi_j\}_{j\geq0}\). Write \(\Delta_j=\phi_j(D)\). Given \(\sigma\in\R\), put
+\begin{align}
+\|f\|_{F^\sigma(w)}
+ &=\big\|\{w_j2^{j\sigma}\Delta_j f\}\big\|_{L^{p,q}(\ell^r)},
+ &&1<r<\infty,\label{eq:fnorm}\\
+\|f\|_{B^\sigma(w)}
+ &=\big\|\{w_j2^{j\sigma}\|\Delta_j f\|_{L^{p,q}}\}\big\|_{\ell^r},
+ &&1\le r\le\infty.\label{eq:bnorm}
+\end{align}
+Here the Lorentz norm is the equivalent Banach norm formed using \(f^{**}\), and vector norms are sums over components. We assume \(1\leq w_j\leq w_{j+1}\) and
+\begin{equation}\label{eq:weight}
+ \forall \eta>0\ \exists C_\eta<\infty:\qquad
+ w_j/w_k\leq C_\eta 2^{\eta(j-k)}\quad(j\ge k\ge0).
+\end{equation}
+The second condition concerns ratios uniformly in the starting index. All \(X^\sigma(w)\) below use one fixed choice of scale and indices. Write \(X=X^{1+s}(w)\),
+\[
+ \tau=q\quad\text{for }F,\qquad \tau=r\quad\text{for }B,\qquad
+ t(w)=\|w^{-1}\|_{\ell^{\tau'}}\in(0,\infty].
+\]
+Conjugates are interpreted in the usual way for \(1\) and \(\infty\).
+
+Let \(\cD_\sigma\) be the velocities \(Kg=K*g\) for real \(g\in C_c^\infty(\R^2)\) of integral zero. Denote its closure in \(X\) by \(X_\circ\), and its completion for
+\begin{equation}\label{eq:Y}
+ \|u_0\|_{\mathcal Y}=\|u_0\|_X+\|u_0\|_2+
+                  \|\curl u_0\|_1+\|\curl u_0\|_\infty
+\end{equation}
+by \(\mathcal Y\). These completions are viewed as subspaces of distributions. In particular \(\mathcal Y\) consists of finite-energy velocities with integrable, bounded vorticity, hence carries a unique global Yudovich solution.
+
+\begin{theorem}[Exact dichotomy]\label{thm:main}
+ Under \eqref{eq:weight}, the following assertions hold.
+ \begin{enumerate}
+ \item The uniform estimate \(\|\nabla u\|_\infty\lesssim\|u\|_X\) on \(\cD_\sigma\) is valid if and only if \(t(w)<\infty\).
+ \item If \(t(w)<\infty\), equation \eqref{eq:euler} is globally Hadamard well-posed in \(X_\circ\). The solution belongs to \(C([0,T];X_\circ)\) for every \(T<\infty\), and the solution map into this space is continuous. If \(q,r<\infty\), \(X_\circ\) equals the divergence-free subspace of \(X\).
+ \item If \(t(w)=\infty\), for every \(\varepsilon,T,A>0\) there exist \(u_0\in\cD_\sigma\) with \(\|u_0\|_{\mathcal Y}<\varepsilon\) and a time \(0<t<T\) such that the smooth solution has \(\|u(t)\|_X>A\). Such perturbations can be made near any datum in \(\cD_\sigma\), in the metric \eqref{eq:Y}. In addition, a residual subset of \(\mathcal Y\) consists of data whose Yudovich solutions satisfy
+ \[
+  \operatorname*{ess\,sup}_{0<t<T}\|u(t)\|_{X}=\infty
+  \qquad (T>0).
+ \]
+ \end{enumerate}
+\end{theorem}
+
+For example, consider the eventually nondecreasing weights
+\(w_j=(1+j)^\alpha(\log(e+j))^\beta\). Their ratios for \(j\ge k\) are bounded by a fixed power of \(1+j-k\), so they satisfy \eqref{eq:weight}. Replacing the finite initial segment by the first value of a nondecreasing tail and multiplying by a positive constant makes \(1\le w_j\le w_{j+1}\). These operations preserve both the convergence of the reciprocal-weight series and the space with equivalent norms. For \(1<\tau\le\infty\), the criterion is \(\alpha>1/\tau'\), or \(\alpha=1/\tau'\) and \(\beta>1/\tau'\). Further critical iterates are decided by the same series. For unweighted \(F\) the dividing Lorentz index is \(q=1\), and for unweighted \(B\) it is \(r=1\).
+
+Harrison and Radke proved sufficient conditions for local well-posedness and two-dimensional global continuation in Lebesgue-based spaces of generalized smoothness \cite{HR}. Their integrability conditions for the reciprocal frequency weight correspond to the sufficient criteria here on the Lebesgue slice \(q=p\). Cozzi, Harrison, and Radke proved strong ill-posedness on the divergent side for the logarithmically refined \(H^2\) family \cite{CHR}, following the classical large-deformation strategy of Bourgain and Li \cite{BL}. This paper gives the converse for every weight satisfying \eqref{eq:weight}, in both scales and with independent Lorentz and microscopic indices. The unweighted embeddings use the Lorentz-space estimates of Seeger and Trebels \cite{ST}.
+
+\section{Dyadic estimates}
+
+In both scales, convolution by a rescaled Schwartz kernel acting on a dyadically indexed input is bounded on the defining Lorentz sequence norm when the kernels have a uniform radial integrable majorant after rescaling. In the \(B\) scale this is the scalar Lorentz bound on each block. In the \(F\) scale it follows by domination by the Hardy--Littlewood maximal function and its vector-valued estimate, followed by real interpolation in the spatial exponent \(p\), with the sequence exponent \(r\) fixed. The same argument applies to uniformly smooth localized order-zero symbols. We will use these facts with finite shifts of block indices; by \eqref{eq:weight} such shifts preserve the norms up to a fixed factor.
+
+At the critical order \(s=2/p\),
+\begin{equation}\label{eq:Binf}
+ \big\|\{w_j\|\Delta_j g\|_\infty\}\big\|_{\ell^\tau}
+ \lesssim \|g\|_{X^s(w)}.
+\end{equation}
+For \(B\) this is blockwise Lorentz Bernstein. For \(F\), fix \(p<\tilde p<\infty\). In the notation of \eqref{eq:fnorm}, the unweighted estimate of Seeger and Trebels \cite[Theorem 1.2(iii)]{ST} reads
+\[
+ \big\|\{2^{2j/\tilde p}\|\Delta_j g\|_{L^{\tilde p,\infty}}\}\big\|_{\ell^q}
+ \lesssim \|g\|_{F^s(1)} .
+\]
+Blockwise Bernstein then gives \(\|\{\|\Delta_j g\|_\infty\}\|_{\ell^q}\lesssim\|g\|_{F^s(1)}\). Apply this estimate to \(Wg\), where \(W\) has symbol \(\sum_j w_j\phi_j(\xi)\). On an enlarged block the symbol divided by \(w_j\), and its reciprocal, have uniform rescaled smooth-symbol bounds. Inserting enlarged cutoffs and using the convolution estimates gives \(\|Wg\|_{F^s(1)}\lesssim\|g\|_{F^s(w)}\) and \(w_j\|\Delta_jg\|_\infty\lesssim\|\Delta_j Wg\|_\infty\). This yields \eqref{eq:Binf}.
+
+Differentiation is bounded \(X^{1+s}(w)\to X^s(w)\). At high frequencies the Biot--Savart inverse has the complementary order \(-1\), and
+\begin{equation}\label{eq:biot}
+ \|K*g\|_{X^{1+s}(w)}
+ \lesssim \|K*g\|_{L^{p,q}}+\|g\|_{X^s(w)}.
+\end{equation}
+These follow by the same localized kernel bounds; the low block of the inverse is kept as written. If \(g\) of mean zero is supported in a fixed ball, \(\|K*g\|_{L^{p,q}}+\|K*g\|_2\lesssim\|g\|_\infty\), with a support-dependent constant. This follows by integrability of \(K\) near zero and the cancellation \(K(x-y)-K(x)=O(|x|^{-2}|y|)\) outside a larger ball. At every positive \(\sigma\), \(X^\sigma(w)\hookrightarrow L^{p,q}\) by summing its blocks.
+
+\begin{lemma}[Finite differences]\label{lem:diff}
+ Let \(m>s\) be an integer, \(\delta_h f(x)=f(x+h)-f(x)\),
+ and \(J(h)=\lfloor\log_2(1/|h|)\rfloor\) for \(0<|h|\le1\). Then
+ \[
+ w_{J(h)}|h|^{-s}\|\delta_h^m g\|_{L^{p,q}}
+ \lesssim \|g\|_{X^s(w)}.
+ \]
+\end{lemma}
+\begin{proof}
+ Apply a reproducing cutoff to each block. Its difference kernel has \(L^1\) norm bounded by \(C\min(1,(2^j|h|)^m)\), while the \(j\)-th block of \(g\) has \(L^{p,q}\) norm bounded by \(w_j^{-1}2^{-js}\|g\|_{X^s(w)}\). Multiply by \(w_{J(h)}|h|^{-s}\) and sum. Below \(J(h)\) the ratio of weights is bounded by \(C_\eta2^{\eta(J(h)-j)}\) with \(\eta<m-s\); above it the ratio is at most one. Both series are geometric.
+\end{proof}
+
+\begin{lemma}[Variable amplitudes]\label{lem:packets}
+ For fixed \(\varphi\in C_c^\infty(\R^2)\) and a finite sequence of real amplitudes \(\{a_j\}_{j\ge1}\),
+ \[
+ \left\|\sum_{j\ge1}a_j\varphi(2^j\,\cdot)\right\|_{X^s(w)}
+ \lesssim \|\{w_j a_j\}\|_{\ell^\tau}.
+ \]
+\end{lemma}
+\begin{proof}
+ For \(\ell\le j\) a direct kernel estimate bounds \(\Delta_\ell[\varphi(2^j\cdot)](x)\) by \(C_M2^{2(\ell-j)}(1+2^\ell|x|)^{-M}\). For \(\ell>j\), differentiate the bump an even number \(d\) of times and insert the inverse power of \(|\xi|\) on the annulus to get \(C_{M,d}2^{-d(\ell-j)}(1+2^j|x|)^{-M}\). In \(B\), take Lorentz norms and multiply by \(w_\ell2^{\ell s}\). Since \(s=2/p\), each contribution is at most \(Cw_j2^{-c|\ell-j|}\) for some \(c>0\) by taking \(d>s+1\) and using \eqref{eq:weight}. Sum in \(\ell^r\).
+
+ In \(F\), choose \(s<M<s+2\), and use \((1+2^\ell|x|)^{-M}\leq2^{M(j-\ell)}(1+2^j|x|)^{-M}\) for \(\ell\le j\). Summing the weighted blocks in \(\ell\) produces the radial decreasing majorant
+ \[
+ C\sum_{j\ge1} |a_j|w_j2^{js}(1+2^j|x|)^{-M}.
+ \]
+ On \(|x|\asymp 2^{-k}\) with \(k\in\mathbb Z\), multiply this expression by \(2^{-ks}\). The result is bounded by the convolution of \(\{|a_j|w_j\}\) with an exponentially decreasing sequence on \(\mathbb Z\). Because the majorant is radial decreasing and \(s=2/p\), its Lorentz norm is equivalent to the \(\ell^q\) norm on these radius levels after this multiplication. The sequence convolution estimate proves the claim, including \(q=\infty\).
+\end{proof}
+
+\section{Global well-posedness when the series converges}
+
+By \eqref{eq:Binf} and the sequence H\"older inequality, when \(t(w)<\infty\),
+\begin{equation}\label{eq:baseline}
+ \|u\|_{B_{\infty,1}^1}+\|\curl u\|_{L^{p,q}}\lesssim\|u\|_X .
+\end{equation}
+The first term controls \(\|\nabla u\|_\infty\). To obtain stability in the full weighted norm, we use the following smooth a priori estimate with any weight satisfying \eqref{eq:weight}:
+\begin{equation}\label{eq:tame}
+ \|u(t)\|_{X^{\sigma}(w)}\leq \|u(0)\|_{X^\sigma(w)}
+  +C\int_0^t\|\nabla u(a)\|_\infty\,\|u(a)\|_{X^\sigma(w)}\,da,
+ \qquad \sigma>1.
+\end{equation}
+We give details of the weighted step. Bony decomposition gives the usual product estimate
+\(\|ab\|_{X^\nu(w)}\lesssim\|a\|_\infty\|b\|_{X^\nu(w)}+\|b\|_\infty\|a\|_{X^\nu(w)}\) for \(\nu>0\).
+ In a low--high term the output and the high input blocks differ by \(O(1)\). For a high--high interaction at input level \(k\) and output level \(j\le k+O(1)\), the sequence kernel acquires the factor \(2^{-\nu(k-j)}w_j/w_k\). This is summable; the comparison for the finitely many shifts towards greater \(j\) follows from \eqref{eq:weight}. Each output block convolution is estimated by a maximal function of the corresponding input integrable factor, or by its Lorentz norm in \(B\).
+
+ For the dyadic advection commutator, split \(u\cdot\nabla u\) into low--high, high--low and comparable frequencies. In the low--high piece at scale \(j\) the low velocity is moved through the block kernel. The difference of its values at the two kernel arguments is bounded by \(\|\nabla u\|_\infty |x-y|\); the first moment of the kernel supplies \(2^{-j}\), which cancels the high derivative. The low cutoffs can be frozen at scale \(j-O(1)\); the differences contain only blocks at comparable scales, whose velocities are \(O(2^{-j}\|\nabla u\|_\infty)\). In the other pieces place the derivative in \(L^\infty\). The terms in which the high velocity multiplies the differentiated output block are bounded by \(\|\nabla u\|_\infty\sum_{k\ge j-O(1)}|\Delta_k u|\). All comparable-frequency terms and this high tail have the same summable sequence factor \(2^{-\sigma(k-j)}w_j/w_k\). At the bottom block use the kernel difference directly, integrating by parts with \(\operatorname{div}u=0\). These estimates give the commutator bound by \(C\|\nabla u\|_\infty\|u\|_{X^\sigma(w)}\).
+
+ For the pressure at high frequencies, use \(-\Delta\pi=\sum_{i,k}\partial_i u_k\,\partial_k u_i\), the product estimate at order \(\sigma-1>0\), and the order \(-1\) localized multiplier. For the low block use \(\nabla\pi=\nabla(-\Delta)^{-1}\operatorname{div}(u\cdot\nabla u)\) and the Lorentz boundedness of the order-zero multiplier. Thus the pressure gradient obeys the same bound. Integrate each dyadic transport equation along the common volume-preserving flow. The Banach Lorentz norm is invariant under this flow, so Minkowski in the Lorentz and sequence norms gives \eqref{eq:tame}.
+
+ For data in \(\cD_\sigma\), the smooth vorticity remains compactly supported and mean zero at finite times. The velocity belongs to the spaces used in \eqref{eq:tame}; this follows from the high-frequency derivative estimates for smooth compactly supported vorticity, \eqref{eq:biot} and the low-frequency bound. The Vishik transport estimate at the \(B^0_{\infty,1}\) endpoint \cite{V,HK} gives
+ \[
+ \|\omega(t)\|_{B^0_{\infty,1}}\lesssim
+ \|\omega(0)\|_{B^0_{\infty,1}}\left(1+\int_0^t\|\nabla u(a)\|_\infty\,da\right).
+ \]
+ At high frequencies the Riesz multipliers mapping \(\omega\) to \(\nabla u\) are bounded blockwise on \(L^\infty\); at the low block use \(L^{p,q}\) multiplier boundedness followed by Bernstein. Since \(\|\omega(t)\|_{L^{p,q}}\) is conserved, \eqref{eq:baseline} and Gronwall give a uniform bound for \(\int_0^T\|\nabla u\|_\infty\) on every bounded set of initial \(X\) norms, for each fixed \(T\).
+
+ The difference \(z=u-v\) between smooth velocities satisfies a transport equation whose forcing is bounded in \(L^{p,q}\) by \(C(\|\nabla u\|_\infty+\|\nabla v\|_\infty)\|z\|_{L^{p,q}}\). For the pressure difference, apply the order-zero operator \(\nabla(-\Delta)^{-1}\operatorname{div}\) to \((z\cdot\nabla)(u+v)\); the identity follows by exchanging the two derivative indices and using incompressibility. Transport and Gronwall give
+ \begin{equation}\label{eq:lowstab}
+  \sup_{0\le t\le T}\|u(t)-v(t)\|_{L^{p,q}}\le C_T\|u(0)-v(0)\|_{L^{p,q}}
+ \end{equation}
+ with \(C_T\) bounded for uniformly bounded initial \(X\) norms.
+
+ Let a sequence in \(\cD_\sigma\) be Cauchy in \(X\); its initial values form a relatively compact set with uniformly vanishing high-frequency tails. Choose increasing integers \(N_\ell\) so all the tails from \(N_\ell\) onward have norm at most \(2^{-2\ell}\). Set \(v_j=1+\sum_{\ell\ge1}\mathbf1_{\{j\ge N_\ell\}}\). Then \(v_j\to\infty\) and \(v_j/v_k\le 1+j-k\) for \(j\ge k\). Thus \(wv\) satisfies \eqref{eq:weight}, and the initial data are uniformly bounded in \(X^{1+s}(wv)\) by Minkowski and the tail bounds. By \eqref{eq:tame} the same holds on \([0,T]\). When comparing the solutions in \(X\), the blocks from \(J\) onward are bounded by \(C_T/v_J\), uniformly in the sequence. The remaining blocks converge in \(C_t X\) by \eqref{eq:lowstab}. This proves convergence in \(C([0,T];X_\circ)\), since the smooth solutions remain in the core. It also proves continuity of the extension: for any convergent sequence of data in the closure, choose core approximants whose initial norms and solution distances to the corresponding extended solutions are within \(1/k\) on the fixed interval, and apply the just-proved Cauchy property to those approximants.
+
+ The limiting velocity satisfies the projected equation by distributional convergence of the nonlinearities, using convergence in \(C_t B^1_{\infty,1}\) from \eqref{eq:baseline} and in \(C_tL^{p,q}\). To justify \eqref{eq:lowstab} and uniqueness for limiting solutions, mollify the difference equation in space. For the advection commutator, cancellation of the velocity difference at distance \(O(\epsilon)\) bounds the error in \(L^\infty\) by \(C\epsilon\|\nabla u\|_\infty\|\nabla z\|_\infty\). The other mollified terms converge in local \(L^1\) along the volume-preserving flow, whose images of compact sets stay bounded on \([0,T]\). The characteristic identity and Lorentz Minkowski give the same bound. This proves uniqueness in the projected velocity formulation in \(C_t X_\circ\).
+
+ For finite \(q,r\) the high-frequency tails of any \(u_0\in X\) vanish by norm absolute continuity. A frequency cutoff then converges in \(X\). For a fixed cutoff, approximate the band-limited function by spatial cutoffs in \(W^{d,p,q}\) for an integer \(d>1+s\), using absolute continuity in \(L^{p,q}\) for every derivative. This Sobolev norm controls \(X\) by block estimates and \eqref{eq:weight}. Applied to such approximations, the Leray projection is bounded on \(X\) and preserves the convergence to a divergence-free \(u_0\); the projected compactly supported smooth velocities have compactly supported mean-zero curl and belong to \(\cD_\sigma\). This proves the closure assertion.
+
+\section{Large deformation for every divergent weight}
+
+Suppose \(t(w)=\infty\). Sequence duality shows that for any \(A,\delta>0\) there is a finite nonnegative sequence \(\{a_j\}_{j\ge1}\) satisfying
+\begin{equation}\label{eq:sequence}
+ \|\{w_j a_j\}\|_{\ell^\tau}<\delta,\qquad \sum_j a_j>A .
+\end{equation}
+For \(1<\tau<\infty\) take the normalized H\"older maximizer on a finite truncation of \(w^{-1}\), and for \(\tau=\infty\) take \(w_j a_j\) constant on the truncation. Divergence cannot occur at \(\tau=1\) under \(w_j\ge1\).
+
+Choose a fixed \(\varphi\) by extending a nonzero, nonnegative smooth first-quadrant bump near \((1/2,1/2)\) by odd reflection across each axis. Its support is in an annulus of outer radius less than one and ratio of outer to inner radius less than two. Set \(f=\sum_j a_j\varphi(2^j\cdot)\). The supports at different scales are disjoint, so \(\|f\|_1+\|f\|_\infty\lesssim\sup_j a_j\). By Lemma~\ref{lem:packets} and \eqref{eq:biot},
+\begin{equation}\label{eq:small}
+ \|K*f\|_{\mathcal Y}\lesssim\|\{w_j a_j\}\|_{\ell^\tau}.
+\end{equation}
+The strain at the origin for the initial velocity is \(c_\varphi\sum_j a_j\), for \(c_\varphi>0\), by the homogeneity of the strain kernel. This already proves the necessity in Theorem~\ref{thm:main}(1).
+
+Let \(\Phi(t)\) be the smooth Euler particle map starting from \(f\). Reflection symmetry preserves the axes, fixes the origin, and preserves the nonnegative sign of the vorticity in the first quadrant. At the origin \(\nabla u(t,0)\) is diagonal with entries \(S(t),-S(t)\), where
+\[
+ S(t)=\frac4\pi\int_{y_1,y_2>0}\frac{y_1y_2}{|y|^4}\omega(t,y)\,dy.
+\]
+The integral formula holds because the initial finite sum vanishes in a neighborhood of zero, and the diffeomorphism \(\Phi(t)\) fixes zero. Fix \(U>0\) and \(L>1\). Suppose \(\|D\Phi(t)\|_\infty\le L\) for \(0\le t\le U\). In dimension two volume preservation implies \(\|D\Phi(t)^{-1}\|_\infty\le L\), where the derivative here is that of the inverse map. Using invariance of the axes and the bi-Lipschitz bound, for \(z\) in the positive \(j\)-th bump one has \(\Phi_i(t,z)\ge z_i/L\), \(i=1,2\), and \(|\Phi(t,z)|\le L|z|\). For the first two bounds take distances to the coordinate axes. Consequently, changing variables back to labels and using positivity,
+\[
+ S(t)\ge c_\varphi L^{-6}\sum_j a_j \qquad (0\le t\le U).
+\]
+But \(\partial_1\Phi_1(U,0)=\exp(\int_0^U S(t)\,dt)\). Choose \(A\) in \eqref{eq:sequence} so that \(Uc_\varphi L^{-6}A>\log L\). The assumed bound is impossible. Therefore the deformation at some \(t_*\in(0,U]\) and some label \(z_*\in\R^2\) has norm larger than \(L\). In dimension two, the inverse transpose at the same label has the same operator norm. The location of this large deformation may depend on the amplitudes.
+
+\section{Measuring deformation inside the support}
+
+The next argument uses a fixed smooth background \(f\in C_c^\infty\) of zero mean. Denote its vorticity by \(\omega\) and its particle map by \(\Phi\) on \([0,t_*]\). Suppose \(D\Phi(t_*,z_*)^{-T}e=L_0 d\) for unit vectors \(e,d\) and \(L_0> \pi\). Here \(L_0\) can be any sufficiently large singular value furnished by the preceding section. Choose a ball \(B_\rho(z_*)\), with \(0<\rho<1\), so that on its final image the phase \(e\cdot(\Phi(t_*)^{-1}(x)-z_*)\) has directional derivative along \(d\) within \((\eta/2)L_0\) of \(L_0\). The constant \(\eta>0\) will be chosen in terms of \(m\) from Lemma~\ref{lem:diff}. Choose a fixed radial cutoff \(\chi\in C_c^\infty(B_1)\) equal to one on \(B_{1/2}\). With \(J_k=\lfloor\log_2 k\rfloor\) set
+\begin{equation}\label{eq:probe}
+ \beta_k(z)=A_k\,\chi((z-z_*)/\rho)\sin(k e\cdot(z-z_*)),\qquad
+ A_k=\lambda(k\rho)^{-s} w_{J_k}^{-1}.
+\end{equation}
+The integral is zero. Its \(L^{p,q}\) norm is at most \(C A_k\rho^{2/p}\) and its derivatives of even order \(D>s\) have norm bounded by \(C_D k^D A_k\rho^{2/p}\) when \(k\rho\ge1\). Splitting the weighted sum of block norms at \(J_k\), using \eqref{eq:weight} with \(\eta<D-s\) for the upper blocks, gives \(\|\beta_k\|_{X^s(w)}\le C\lambda\) in either scale. The constant is independent of \(k,\rho,z_*\). As \(k\to\infty\), the other norms of \(K*\beta_k\) in \eqref{eq:Y} tend to zero. Indeed the \(L^1,L^\infty\) vorticity norms tend to zero and the mean-zero velocity bound applies after translating to \(z_*\).
+
+Let \(\Phi_k\) and \(\omega_k\) denote the flow and vorticity for data \(f+\beta_k\). The perturbations tend to zero in \(C^\gamma\) for \(0<\gamma<\min(1,s)\). The flows and their inverses converge in \(C^1\) on compact subsets up to \(t_*\). For completeness, conservation of the vorticity \(L^1\) and \(L^\infty\) norms gives a common speed and support bound. Splitting the gradient singular integral below scale \(\zeta\), between \(\zeta\) and \(1\), and beyond \(1\) gives
+\[
+ \|\nabla u_k\|_\infty\lesssim_\gamma
+ \zeta^\gamma[\omega_k]_{C^\gamma}
+ + (1+|\log\zeta|)\|\omega_k\|_\infty+\|\omega_k\|_1 .
+\]
+ Optimizing \(\zeta\) and using transport of the Hölder seminorm gives uniform \(C^\gamma\) bounds by Gronwall on the integrated Lipschitz norm. The difference vorticity equation around the smooth background gives uniform convergence of vorticities in \(L^\infty\) by Gronwall, since velocities differ by at most a support-dependent constant times the sup norm of the difference. Apply the displayed gradient estimate to the difference, with \(\zeta\) fixed and then tending to zero, to obtain uniform convergence of gradients. The flow equations and their differentiated versions give the stated \(C^1\) convergence.
+
+ To measure \(\omega_k\) even if \(f(z_*)\ne0\), split the transported components:
+\[
+ W_k(t)=f\circ\Phi_k(t)^{-1},\qquad B_k(t)=\beta_k\circ\Phi_k(t)^{-1}.
+\]
+ We claim
+\begin{equation}\label{eq:cancel}
+ \sup_{0\le t\le t_*}\|K*B_k(t)\|_\infty=o(A_k),
+ \qquad
+ \sup_{0\le t\le t_*}\|W_k(t)-\omega(t)\|_\infty=o(A_k).
+\end{equation}
+ In the first claim divide by \(A_k\) and change variables to labels. Truncate \(K\) smoothly in a ball of radius \(\zeta\) near its singularity. By volume preservation, the discarded integral is bounded by \(C\zeta\) uniformly in \(t,x,k\). The truncated kernel has bounded first derivatives for fixed \(\zeta\). The uniform convergence \(\Phi_k\to\Phi\) on the fixed label support permits replacement by \(\Phi\) at error \(o(1)\), uniformly in \(t,x\). In the remaining integral integrate by parts once in direction \(e\); smoothness of \(\Phi\) on the compact label set gives \(O_\zeta(k^{-1})\). First let \(k\to\infty\) and then \(\zeta\downarrow0\). For the second claim, \(W_k-\omega\) has zero initial value and is advected by \(u_k\) with source \(-(K*(W_k-\omega)+K*B_k)\cdot\nabla\omega\). Its support stays in a fixed ball, so the first convolution is bounded by a constant times \(\|W_k-\omega\|_\infty\). Gronwall proves the second assertion.
+
+ Put \(h=\pi d/(k L_0)\) and \(x=\Phi_k(t_*,z)\) with \(z\in B_{\rho/4}(z_*)\). For large \(k\), all the points \(x+\ell h\), \(0\le\ell\le m\), have labels under \(\Phi_k(t_*)^{-1}\) in \(B_{\rho/2}(z_*)\); their phase increments differ from \(\ell\pi\) by at most \(\ell\pi\eta\), by the uniform convergence of the inverse derivatives. The binomial formula gives
+\[
+ A_k^{-1}\delta_h^m B_k(t_*,x)
+ =(-2)^m\sin(k e\cdot(z-z_*))+O_m(\eta).
+\]
+ The isolated smooth background satisfies \(\|\delta_h^m\omega(t_*)\|_\infty=O(k^{-m})=o(A_k)\), using \(m>s\) and \eqref{eq:weight}. By \eqref{eq:cancel} the difference of the background part from \(\omega\) is also \(o(A_k)\) after taking \(m\) finite differences. Fixing \(\eta\) small enough, there is a measurable set \(E_k\) of measure at least \(c\rho^2\) on which \(|\delta_h^m\omega_k(t_*,x)|\ge c_m A_k\). This follows by retaining the labels with \(|\sin(k e\cdot(z-z_*))|\ge 1/2\) and using volume preservation.
+
+ Since \(J(h)\ge J_k\), monotonicity of \(w\) and \(s=2/p\) give the lower bound
+\begin{equation}\label{eq:witness}
+ w_{J(h)}|h|^{-s}\,A_k |E_k|^{1/p}
+ \ge c\lambda L_0^s .
+\end{equation}
+ Lemma~\ref{lem:diff} and the curl estimate therefore imply
+\(\|u_k(t_*)\|_{X}\gtrsim \lambda L_0^s\).
+ Choose \(\lambda\) and the smallness target in \eqref{eq:small} first, then \(L\) sufficiently large in the deformation argument, then \(k\) large for that fixed base and deformation. With \(U<T\), this proves the small-data inflation assertion of Theorem~\ref{thm:main}(3). It yields finite-difference witnesses with constant factors independent of the achieved deformation.
+
+\section{Inflation near general data and a residual set}
+
+We first localize the influence of a smooth arbitrary background. Fix \(u_0^b=K*f^b\in\cD_\sigma\). Choose a small isolated inflation seed \(f^\sharp\) and its smooth vorticity \(\Omega\) with a witness \((t_*,h,E,A_k)\) as above. Translate this seed by a vector \(a\), leaving the background in place. In the full flow write the separately transported components as \(\omega^b\) and \(\omega^\sharp\). On the fixed comparison interval \([0,t_*]\), each support stays within a bounded distance of its initial support, by the global speed bound from the conserved \(L^1,L^\infty\) norms. In particular, on a fixed-size ball centered at \(a\) containing the seed support and the translated samples \(a+E+\{0,h,\ldots,mh\}\), the velocity from \(\omega^b\) is \(O(|a|^{-1})\) as \(|a|\to\infty\).
+
+ Comparing the seed to \(\Omega(\cdot-a)\) along the full flow gives
+\[
+ \sup_{0\le t\le t_*}\|\omega^\sharp(t)-\Omega(t,\cdot-a)\|_\infty
+ \lesssim |a|^{-1}.
+\]
+ In detail, the difference starts at zero and its source is the difference of full and isolated velocities times \(\nabla\Omega(t,\cdot-a)\). On the support of this gradient, the velocity induced by the vorticity difference is bounded by a constant times the sup norm of that difference, by local integrability of \(K\) on a ball containing the two seed supports. The other velocity is \(O(|a|^{-1})\), as above. Gronwall proves the estimate with a constant depending on the seed and the comparison interval. The differences in the full vorticity at the translated witness samples see only the seed component for \(|a|\) large. Choose \(|a|\) so large that the sup norm error times \(2^m\) is less than half the pointwise lower bound of the isolated witness. Then \eqref{eq:witness} holds for the full solution at \(t_*\), with a fixed factor loss. The perturbation is as small as desired in \(\mathcal Y\) by translation invariance. This proves inflation near each core datum.
+
+ We now establish the category assertion in Theorem~\ref{thm:main}. For \(v\in\cD_\sigma\), any other datum \(u_0\in\mathcal Y\) gives a Yudovich solution satisfying
+\begin{equation}\label{eq:energy-stab}
+ \|u(t)-v(t)\|_2\leq
+ \exp\left(\int_0^t\|\nabla v(a)\|_\infty\,da\right)\|u_0-v\|_2 .
+\end{equation}
+ Here \(v(t)\) is the smooth reference solution. This is the standard weak--strong energy estimate: use the kinetic energy inequality for \(u\), equality for \(v(t)\), and test the weak equation with the smooth reference solution. In the resulting difference-energy identity the only nonlinear term is bounded by \(\|\nabla v\|_\infty\|u-v\|_2^2\). Spatial and temporal cutoffs are allowed by finite energy and smoothness of the reference. Equivalently, the Yudovich solution conserves energy, and \eqref{eq:energy-stab} follows by polarization and the same computation \cite{CS}.
+
+ If a smooth solution has one of the witnesses above at \(t_*\), choose a real \(\phi\in C_c^\infty\) detecting it, with \(\|\phi\|_{L^{p',q'}}\lesssim |E|^{1/p'}\) and
+ \(\left|\langle\delta_h^m\omega(t_*),\phi\rangle\right|\gtrsim A_k |E|\).
+ This is done by smoothing the indicator of \(E\) times the sign of the observed difference, and taking the smoothing sufficiently fine. Lorentz H\"older and Lemma~\ref{lem:diff} then give, for every velocity in \(X\),
+\begin{equation}\label{eq:test}
+ \frac{w_{J(h)}|h|^{-s}}{\|\phi\|_{L^{p',q'}}}
+  \big|\langle\delta_h^m \curl u,\phi\rangle\big|
+ \lesssim \|u\|_{X}.
+\end{equation}
+ The normalized pairing for the smooth solution has size at least a fixed multiple of \(\lambda L_0^s\) by \eqref{eq:witness}. For fixed \(h,\phi\) it is continuous under \(L^2\) convergence of the velocities, by moving the difference and curl onto the smooth compactly supported test function. By \eqref{eq:energy-stab}, a sufficiently small open \(\mathcal Y\)-ball around the smooth reference datum retains the bound, up to a fixed factor, at \(t_*\).
+
+ For each pair of positive integers \(M,N\), let \(\mathcal O_{M,N}\) be the union of all open neighborhoods in \(\mathcal Y\) obtained in this way whose tests force \(\|u(t_*)\|_{X}>2M\) at some \(0<t_*<1/N\). The inflation near every smooth core datum gives density of \(\mathcal O_{M,N}\). Each test is continuous in time by \(L^2\) continuity of the velocity, so it forces \(\|u(t)\|_X>M\) on an open interval in \((0,1/N)\).
+
+ The extended norm \(t\mapsto\|u(t)\|_X\) is lower semicontinuous. Indeed, for \(G\ge0\) locally integrable and \(a>0\), the rearrangement formula and approximation by smooth tests give
+ \[
+  G^{**}(a)=\frac{1}{a}\sup_{\substack{\phi\in C_c^\infty(\R^2)\\
+                         0\le\phi\le1,\ \|\phi\|_1\le a}}
+                    \int_{\R^2}G(x)\phi(x)\,dx .
+ \]
+ Each fixed dyadic block of \(u(t)\) is continuous in \(L^\infty\) by convolution with an \(L^2\) kernel and continuity of \(u\) in \(L^2\). In the \(F\) scale apply the formula to the pointwise \(\ell^r\) norm of finitely many weighted blocks. In the \(B\) scale apply it to the modulus of each block and take the finite \(\ell^r\) norm after the Lorentz norms. Fatou's lemma for finite \(q\), and the supremum formula for \(q=\infty\), give lower semicontinuity for every truncation. The full norm is the increasing supremum of these truncations.
+ The Baire theorem in the complete space \(\mathcal Y\) now shows that \(\bigcap_{M,N}\mathcal O_{M,N}\) is residual and has the required essential-supremum property. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+J. Bourgain and D. Li, \emph{Strong ill-posedness of the incompressible Euler equation in borderline Sobolev spaces},
+\href{https://doi.org/10.1007/s00222-014-0548-6}{Invent. Math. \textbf{201} (2015), 97--157}.
+
+\bibitem{CHR}
+E. Cozzi, N. Harrison, and Z. Radke, \emph{Ill-posedness of the 2D Euler equations in a logarithmically refined critical Sobolev space},
+\href{https://doi.org/10.1007/s10884-026-10532-z}{J. Dyn. Differ. Equ. (2026)}.
+
+\bibitem{CS}
+G. Crippa and G. Stefani, \emph{An elementary proof of existence and uniqueness for the Euler flow in localized Yudovich spaces},
+\href{https://doi.org/10.1007/s00526-024-02750-4}{Calc. Var. Partial Differential Equations \textbf{63} (2024), article 168}.
+
+\bibitem{HR}
+N. Harrison and Z. Radke, \emph{Well-posedness for the Euler equations in function spaces of generalized smoothness},
+\href{https://www.sciencedirect.com/science/article/abs/pii/S0022039626004407}{J. Differential Equations (2026)}.
+
+\bibitem{HK}
+T. Hmidi and S. Keraani, \emph{Existence globale pour le syst\`eme d'Euler incompressible 2-D dans \(B_{\infty,1}^{1}\)},
+\href{https://doi.org/10.1016/j.crma.2005.09.045}{C. R. Math. Acad. Sci. Paris \textbf{341} (2005), 655--658}.
+
+\bibitem{ST}
+A. Seeger and W. Trebels, \emph{Embeddings for spaces of Lorentz--Sobolev type},
+\href{https://doi.org/10.1007/s00208-018-1730-8}{Math. Ann. \textbf{373} (2019), 1017--1056}.
+
+\bibitem{V}
+M. Vishik, \emph{Hydrodynamics in Besov spaces},
+\href{https://doi.org/10.1007/s002050050128}{Arch. Ration. Mech. Anal. \textbf{145} (1998), 197--214}.
+
+\end{thebibliography}
+\end{document}
+
