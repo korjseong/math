@@ -1,0 +1,295 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\F}[1]{F_{p,q}^{#1,r}(\R^2)}
+\newcommand{\Lpq}{L^{p,q}(\R^2)}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\begin{frontmatter}
+\title{Strong Ill-Posedness of Two-Dimensional Euler in Critical Triebel--Lizorkin--Lorentz Spaces}
+\begin{abstract}
+We prove norm inflation for the two-dimensional incompressible Euler equation in the critical velocity space \(F_{p,q}^{1+2/p,r}(\R^2)\) for every \(1<p<\infty\), \(1<q\leq\infty\), and \(1\leq r\leq\infty\). Inflation occurs at any prescribed positive time for smooth data with arbitrarily small critical norm and arbitrarily small bounded vorticity. For each fixed \(p\) we construct a single finite-energy datum that belongs to every one of these spaces and whose unique global Yudovich solution leaves all of them simultaneously at every positive rational time and on a residual set of times. Each critical norm has infinite essential supremum on every open time interval. The proof combines an integrated lower bound for strain in a vorticity-free neighborhood of a stagnation point with a finite-difference estimate on a transported oscillation. The estimate requires only \(C^1\) stability of the particle map and is valid at arbitrary positive fractional smoothness.
+\end{abstract}
+\begin{keyword}
+Incompressible Euler equations \sep Norm inflation \sep Lorentz spaces \sep
+Lagrangian deformation \sep Yudovich solutions
+\MSC[2020] 35Q31 \sep 76B03 \sep 46E35
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+
+We consider the planar incompressible Euler equation in vorticity form
+\begin{equation}\label{eq:euler}
+ \partial_t\omega+u\cdot\nabla\omega=0,\qquad
+ u=K*\omega,\qquad K(x)=\frac{(-x_2,x_1)}{2\pi|x|^2}.
+\end{equation}
+For \(s=2/p\), the critical velocity regularity in the Triebel--Lizorkin--Lorentz scale is \(1+s\). We use the inhomogeneous norm
+\[
+ \|f\|_{\F{\sigma}}
+ =\left\|\left\|\{2^{\ell\sigma}\Delta_\ell f\}_{\ell\geq0}
+                  \right\|_{\ell^r}\right\|_{\Lpq},
+\]
+where \(\Delta_0\) is the low-frequency block and \(\Delta_\ell\), \(\ell\geq 1\), form a smooth dyadic resolution. We use an equivalent Banach Lorentz norm, which may be taken to be the rearrangement norm defined using \(f^{**}(t)=t^{-1}\int_0^t f^*(v)\,dv\). Vector norms are sums of the component norms. We assign an infinite norm to nonmembers.
+
+Bourgain and Li's large-deformation argument established strong ill-posedness at critical Sobolev regularity \cite{BL}. Elgindi and Jeong used odd-odd vorticity to obtain a direct proof in critical \(H^1\) vorticity \cite{EJ}. Cozzi, Harrison, and Radke treated logarithmic frequency refinements of critical \(H^2\) for velocity \cite{CHR}. We establish strong ill-posedness for the full planar velocity throughout the critical Triebel--Lizorkin--Lorentz range \(q>1\). The range \(1<q<p\) with square-function index \(r=2\) includes strict Lorentz refinements of the critical Bessel-potential space. Bang and Cheskidov's Lorentz threshold concerns the weighted vorticity \(\omega^\theta/r\) of three-dimensional axisymmetric Euler \cite{BC}. The \(W^{3,1}\) velocity endpoint studied by Ban, Guo, and Zhang involves a different mechanism \cite{BGZ}.
+
+\begin{theorem}[Inflation at prescribed times]\label{thm:smooth}
+ Let \(1<p<\infty\), \(1<q\leq\infty\), \(1\leq r\leq\infty\), and \(s=2/p\).
+ For every \(\varepsilon>0\), \(A>0\), and \(T>0\), there exists a real
+ \(\omega_0\in C^\infty_c(B_1(0))\) of zero integral such that
+ \[
+ \|u_0\|_{\F{1+s}}+\|u_0\|_2+\|\omega_0\|_1+\|\omega_0\|_\infty<\varepsilon,
+ \qquad
+ \|u(T)\|_{\F{1+s}}>A.
+ \]
+ Here \(u_0=K*\omega_0\), and \(u\) is the smooth global Euler solution.
+\end{theorem}
+
+\begin{theorem}[A single datum for a residual set of times]\label{thm:single}
+ Fix \(1<p<\infty\), \(1<q_0\leq\infty\), and \(\varepsilon>0\).
+ There are finite-energy initial data with smooth \(\omega_0\in L^1\cap L^\infty\),
+ satisfying \(u_0\in F_{p,q}^{1+2/p,1}(\R^2)\) for every \(1<q\leq\infty\) and
+ \[
+ \|u_0\|_{F_{p,q_0}^{1+2/p,1}}+\|u_0\|_2
+       +\|\omega_0\|_1+\|\omega_0\|_\infty<\varepsilon.
+ \]
+ Its unique global Yudovich solution satisfies, simultaneously for all
+ \(1<q\leq\infty\) and \(1\leq r\leq\infty\),
+ \[
+ \|u(t)\|_{\F{1+s}}=\infty
+ \quad \text{for every }t\in\Q\cap(0,\infty)
+ \quad\text{and for all }t\text{ in a residual subset of }(0,\infty).
+ \]
+ Moreover, \(\operatorname*{ess\,sup}_{t\in I}\|u(t)\|_{\F{1+s}}=\infty\)
+ for each nonempty open interval \(I\subset(0,\infty)\).
+\end{theorem}
+
+The strain construction in Section~\ref{sec:strain} has unbounded integrated strain as the number of scales grows, although the initial norm tends to zero. In Section~\ref{sec:probe} the large derivative of the inverse particle map is measured using a finite difference at a smaller spatial step. The initial oscillation is supported where the background vorticity vanishes, so the full transported vorticity agrees there with the transported oscillation. This identity is also useful for passing from smooth inflation examples to a single bounded-vorticity solution.
+
+\section{Norm estimates}\label{sec:norm}
+
+Write \(\delta_h f(x)=f(x+h)-f(x)\). For \(s>0\), an integer \(m>s\), and \(0<|h|\leq1\), the following estimates hold:
+\begin{equation}\label{eq:difference}
+ \|\delta_h^m f\|_{\Lpq}\leq C_{\mathrm d}|h|^s\|f\|_{\F{s}},
+ \qquad
+ \|\curl v\|_{\F{s}}\leq C_{\mathrm c}\|v\|_{\F{1+s}}.
+\end{equation}
+For the first bound, apply a reproducing cutoff to each block. The \(L^1\) kernel bound for its \(m\)-th difference is at most \(C\min(1,(2^\ell |h|)^m)\). Each block has \(L^{p,q}\) norm at most \(2^{-\ell s}\|f\|_{\F{s}}\), and the resulting geometric series gives \eqref{eq:difference}. For the second bound, each rescaled differentiation kernel has a uniform Schwartz majorant at scale \(2^{-\ell}\). Apply the vector-valued maximal inequality when \(1<r<\infty\). At \(r=\infty\), use the scalar maximal inequality on the pointwise supremum. For \(r=1\), Peetre's maximal estimate \cite[Section~1.6.2]{Triebel} bounds the convolution on each band-limited input \(g_\ell\) by \(C[M(|g_\ell|^b)]^{1/b}\) for any fixed \(0<b<1\), where \(M\) is the Hardy--Littlewood maximal operator. The vector-valued maximal inequality on \(L^{p/b,q/b}(\ell^{1/b})\) then controls the \(\ell^1\) sum in \(L^{p,q}\). The Lorentz maximal bounds follow by real interpolation in the spatial exponent \cite{ST}. The same argument with the inverse curl symbol on annuli gives
+\begin{equation}\label{eq:recover}
+ \|K*f\|_{\F{1+s}}\leq C\bigl(\|K*f\|_{\Lpq}+\|f\|_{\F{s}}\bigr).
+\end{equation}
+In applying these multiplier estimates one inserts a smooth annular cutoff equal to one on the block support; the low block in \eqref{eq:recover} is estimated directly in \(L^{p,q}\). If \(f\) is bounded, supported in \(B_1(0)\), and has integral zero, then
+\begin{equation}\label{eq:low}
+ \|K*f\|_{L^{p,q}}+\|K*f\|_{L^2}\le C\|f\|_\infty .
+\end{equation}
+Indeed, the convolution is bounded on \(B_2(0)\) by local integrability of \(K\). Outside this ball, replacing \(K(x-y)\) by \(K(x-y)-K(x)\) gives \(C\|f\|_\infty |x|^{-2}\), which has the required integrability since \(p>1\).
+
+\begin{lemma}[Nested bumps]\label{lem:nested}
+ If \(\varphi\in C_c^\infty(\R^2)\), \(s=2/p>0\), and \(N\geq1\), then
+ \[
+ \left\|\sum_{j=1}^N\varphi(2^j\,\cdot)\right\|_{\F{s}}
+ \leq C N^{1/q},
+ \]
+ with \(N^{1/\infty}=1\).
+\end{lemma}
+\begin{proof}
+ For \(0\leq\ell\leq j\), the kernel bound and the support of the bump give, for any \(M>0\),
+ \[
+ |\Delta_\ell(\varphi(2^j\,\cdot))(x)|
+ \leq C_M 2^{2(\ell-j)}(1+2^\ell|x|)^{-M}.
+ \]
+ For \(\ell>j\), insert the annular inverse of an even power of \(|\xi|\) and differentiate the bump. This gives, for any even integer \(d>s\),
+ \[
+ |\Delta_\ell(\varphi(2^j\,\cdot))(x)|
+ \leq C_{M,d}2^{-d(\ell-j)}(1+2^j|x|)^{-M}.
+ \]
+ In the latter estimate the rescaled annular kernel has uniformly bounded weighted \(L^1\) norm at the bump scale \(2^{-j}\). For \(s<M<s+2\), sum the two inequalities in \(\ell\), weighted by \(2^{\ell s}\). In the low-frequency sum, the comparison
+ \((1+2^\ell|x|)^{-M}\leq 2^{(j-\ell)M}(1+2^j|x|)^{-M}\)
+ makes the series geometric. Thus the pointwise \(\ell^r\) norm for the sum of bumps is at most
+ \(C\sum_{j=1}^N 2^{js}(1+2^j|x|)^{-M}\).
+ On \(|x|\leq1\) this is bounded by \(C\min(2^{Ns},|x|^{-s})\) via a split at \(2^j|x|=1\). Outside \(B_1\) it is at most \(C|x|^{-M}\). The decreasing rearrangement of this radial majorant, multiplied by \(t^{1/p}\), is uniformly bounded on a logarithmic interval of length \(O(N)\) between measures comparable to \(2^{-2N}\) and \(1\). The integrals below and above that interval are bounded because \(s=2/p\) and \(M>s\). This gives \(C N^{1/q}\), including the supremum at \(q=\infty\).
+\end{proof}
+
+\section{Integrated strain from small critical data}\label{sec:strain}
+
+Fix a real odd-odd \(\varphi\) obtained by reflecting a nonnegative, nonzero smooth bump supported in a small ball about \((1/2,1/2)\) in the first quadrant. The ball is chosen so that the reflected support lies in a radial annulus of outer radius less than one and ratio of outer to inner radius less than two. For \(a>0\) set
+\[
+ f_N(x)=a\sum_{j=1}^N\varphi(2^jx).
+\]
+Its first-quadrant values are nonnegative, and the scales have disjoint supports. Lemma~\ref{lem:nested} and \eqref{eq:low}--\eqref{eq:recover} give
+\begin{equation}\label{eq:small-base}
+ \|K*f_N\|_{\F{1+s}}+\|K*f_N\|_2+\|f_N\|_1+\|f_N\|_\infty
+ \leq C aN^{1/q}.
+\end{equation}
+
+Let \(\Phi(t,\cdot)\) be the smooth particle map of \eqref{eq:euler} with initial vorticity \(f_N\). By reflection symmetry, the coordinate axes are invariant, the origin is fixed, and the vorticity remains odd in each coordinate. In particular its first-quadrant sign persists. The support remains a positive distance from the origin at every finite time because it is the image of a compact set disjoint from zero under a diffeomorphism fixing zero.
+
+For any compactly supported bounded vorticity the kernel gives
+\[
+ |u(x)-u(y)|\leq C(\|\omega\|_1+\|\omega\|_\infty)
+ |x-y|\bigl(1+\log^+(1/|x-y|)\bigr).
+\]
+For \(|x-y|<1/2\), split the kernel difference into the balls of radius \(2|x-y|\), the region out to radius one, and the remaining region. Use the integrability of \(K\), the bound \(|\nabla K(z)|\lesssim |z|^{-2}\), and the \(L^1\) norm on these regions, respectively. Boundedness of \(u\) gives the estimate for larger separations. Comparing to the projection onto the \(i\)-th coordinate hyperplane and using conservation of the \(L^1\) and \(L^\infty\) norms gives
+\[
+ |u_i(t,x)|\leq C a |x_i|\bigl(1+\log^+(1/|x_i|)\bigr).
+\]
+On the positive part of the \(j\)-th bump, \(z_i\asymp 2^{-j}\) for \(i=1,2\). For the trajectory starting at \(z\), write \(v_i(t)=\log(\Phi_i(t,z)/z_i)\). Then \(|v_i'|\leq Ca(1+j+|v_i|)\). Gronwall's inequality implies
+\begin{equation}\label{eq:particle}
+ |v_i(t)|\leq Ca t(j+1)\qquad (0\leq at\leq 1),
+\end{equation}
+with a constant independent of \(a,N,j\).
+
+The gradient at the origin is diagonal with entries \(S(t),-S(t)\), where
+\[
+ S(t)=\frac{4}{\pi}\int_{\{y_1,y_2>0\}}
+                 \frac{y_1y_2}{|y|^4}\,\omega(t,y)\,dy\geq0 .
+\]
+Differentiation under the integral is valid because the vorticity vanishes near zero at each fixed time. Change variables \(y=\Phi(t,z)\) using volume preservation. By \eqref{eq:particle}, the kernel on the \(j\)-th bump is bounded below by \(c\,2^{2j}\exp(-Ca t(j+1))\). The area scaling cancels \(2^{2j}\), and the positive bump has fixed nonzero integral. Hence
+\begin{equation}\label{eq:strain}
+ S(t)\geq ca\sum_{j=1}^N e^{-Ca t(j+1)},\qquad 0\leq at\leq1 .
+\end{equation}
+For \(\Lambda\geq 4\) and \(N\geq2\Lambda\), integrate \eqref{eq:strain} up to \(t_*=\Lambda/(aN)\). Retaining the indices \(j\geq\lceil N/\Lambda\rceil\) gives
+\[
+ \int_0^{t_*}S(t)\,dt
+ \geq c'\sum_{j=\lceil N/\Lambda\rceil}^{N}\frac{1}{j+1}
+ \geq c''\log\Lambda .
+\]
+The diagonal entries of \(D\Phi(t,0)\) are \(e^{\int_0^t S}\) and \(e^{-\int_0^t S}\). Given smallness in \eqref{eq:small-base}, choose \(a=\lambda_0 N^{-1/q}\) with \(\lambda_0>0\) small and independent of \(N\). Since \(q>1\), for fixed \(\Lambda\) the time \(t_*\) tends to zero as \(N\to\infty\). Since \(S\geq0\) for all times, for any prescribed \(T>0\) we can thus arrange
+\begin{equation}\label{eq:large-L}
+ D\Phi(T,0)=\operatorname{diag}(L,L^{-1})
+\end{equation}
+with \(L\) arbitrarily large, while making the left-hand side of \eqref{eq:small-base} arbitrarily small.
+
+\section{A finite difference of the transported vorticity}\label{sec:probe}
+
+\begin{lemma}[Stability about a smooth flow]\label{lem:stability}
+ Let smooth initial vorticities \(\omega_{0,k}\) and \(\omega_0\) have supports in a fixed ball. If \(\omega_{0,k}\to\omega_0\) in \(C^\gamma\) for some \(0<\gamma<1\), their smooth Euler particle maps converge in \(C^1\), uniformly on compact time and space sets. The inverse maps have the same convergence.
+\end{lemma}
+\begin{proof}
+ Uniform \(L^1\) and \(L^\infty\) bounds give a uniform bound for \(\|u_k\|_\infty\), so the transported supports stay in a fixed ball on each compact time interval. Splitting the singular integral for \(\nabla u_k\) at scales \(0<\eta\leq1\) and \(1\), and subtracting the vorticity at the evaluation point on scales below \(\eta\), gives
+ \[
+ \|\nabla u_k\|_\infty
+ \leq C_\gamma\eta^\gamma[\omega_k]_{C^\gamma}
+       +C\|\omega_k\|_\infty(1+|\log\eta|)+C\|\omega_k\|_1 .
+ \]
+ The possible local multiple of \(\omega_k\) in the differentiated kernel is included in the \(L^\infty\) term. Choose \(\eta\) comparable to \((1+[\omega_k]_{C^\gamma})^{-1/\gamma}\). Transport bounds the Hölder seminorm by its initial value times \(\exp(\gamma\int_0^t\|\nabla u_k\|_\infty)\). The resulting Gronwall estimate for the integral in this exponential gives a uniform \(C^\gamma\) bound on the interval.
+
+ The difference of vorticities obeys a transport equation forced by \(-(u_k-u)\cdot\nabla\omega\). On a fixed support ball, and also globally for the resulting velocity, \(\|u_k-u\|_\infty\leq C\|\omega_k-\omega\|_\infty\), by integrability of \(K\) at zero and its boundedness away from zero. Gronwall, using the smooth background \(\omega\), gives uniform convergence of the vorticities in \(L^\infty\). Apply the same singular-integral split to the difference, first keeping \(\eta\) fixed and then letting \(\eta\downarrow0\). This gives uniform convergence of the velocity gradients. The flow ODE and its differentiated equation now give \(C^1\) convergence, using uniform continuity of the background gradient on bounded time and space sets. The inverse statement follows from the same ODE with reversed time, or from the inverse derivative formula and the uniform Lipschitz bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+ Choose the base vorticity \(f_N\) and \(L\) as in \eqref{eq:large-L}. Let \(m>s\) be an integer. Take \(\rho>0\) sufficiently small that \(f_N=0\) on \(B_{2\rho}(0)\). Shrink \(\rho\) further so that the inverse flow at time \(T\) obeys
+ \[
+ \big|\partial_2(\Phi(T)^{-1})_2-L\big|\leq \tfrac12\eta L
+ \quad\text{on }\Phi(T,B_{\rho}(0)),
+ \]
+ where \(0<\eta<1\) will be fixed in terms of \(m\). Use a fixed radial cutoff \(\chi\in C_c^\infty(B_1(0))\), equal to one on \(B_{1/2}(0)\), and set
+ \[
+ \beta_k(z)=\lambda(k\rho)^{-s}\chi(z/\rho)\sin(kz_2).
+ \]
+ Its mean is zero. For \(k\rho\geq1\), its \(L^{p,q}\) norm is at most \(C\lambda k^{-s}\) and its derivatives of order \(d\) have \(L^{p,q}\) norm at most \(C_d\lambda k^{d-s}\). Here \(s=2/p\) cancels the \(\rho\) factor. Splitting the dyadic sum at \(2^\ell\asymp k\) and using an even integer \(d>s\) on the high blocks gives
+ \[
+ \|\beta_k\|_{\F{s}}\leq \sum_{\ell\geq0}2^{\ell s}\|\Delta_\ell\beta_k\|_{\Lpq}
+ \leq C\lambda.
+ \]
+ The low-frequency velocity bound \eqref{eq:low} and the other initial norms in the theorem are likewise \(O(\lambda)\). For fixed \(\rho,L\), \(\beta_k\to0\) in \(C^\gamma\) for \(0<\gamma<\min(1,s)\), by its sup norm and first derivative bounds. Lemma~\ref{lem:stability} therefore gives \(C^1\) convergence of the perturbed map \(\Phi_k\) and its inverse to their background counterparts.
+
+ Let \(\Psi_k=\Phi_k(T)^{-1}\), \(h=\pi e_2/(kL)\), and \(y=\Phi_k(T,z)\) with \(z\in B_{\rho/4}(0)\). Take \(k\) large enough that \(kL\geq\pi\), so \(0<|h|\leq1\) as required in \eqref{eq:difference}. For large \(k\), the entire segment from \(y\) to \(y+mh\) lies in \(\Phi(T,B_\rho(0))\), and its labels under \(\Psi_k\) belong to \(B_{\rho/2}(0)\). Indeed \(\Phi(T,\overline B_{\rho/4})\) is a compact subset of the open image, and the inverse and forward maps converge uniformly there. Along the segment, \(|\partial_2(\Psi_k)_2-L|\leq\eta L\). Consequently
+ \[
+ \left|k(\Psi_k)_2(y+\ell h)-kz_2-\ell\pi\right|\leq \ell\pi\eta
+ \qquad (0\leq\ell\leq m).
+ \]
+ The full transported vorticity \(\omega_k\) at these sample points is exactly \(\lambda(k\rho)^{-s}\sin(k(\Psi_k)_2)\). This follows from \(f_N=0\) and \(\chi(z/\rho)=1\) throughout the relevant label ball. The binomial formula for the difference yields
+ \[
+ \left|\frac{\delta_h^m\omega_k(T,y)}{\lambda(k\rho)^{-s}}
+                -(-2)^m\sin(kz_2)\right|\leq C_m\eta.
+ \]
+ Fix \(\eta\) with \(C_m\eta\leq 2^{m-2}\). For sufficiently large \(k\rho\), the labels in \(B_{\rho/4}(0)\) with \(|\sin(kz_2)|\geq1/2\) have area at least \(c\rho^2\). Their image \(E\) has the same area. There is therefore a number \(b>0\) such that
+ \begin{equation}\label{eq:witness}
+ |\delta_h^m\omega_k(T,y)|\geq 2b \quad(y\in E),
+ \qquad
+ |h|^{-s}b |E|^{1/p}\geq c\lambda L^s .
+ \end{equation}
+ Combining \eqref{eq:difference} with the Lorentz lower bound for an indicator yields
+ \(\|u_k(T)\|_{\F{1+s}}\geq c'\lambda L^s\).
+ Choose \(\lambda\) and the base smallness first so the initial sum is below \(\varepsilon\). Then choose \(L\) sufficiently large and take \(k\) as above. This proves the theorem. The witnesses in \eqref{eq:witness} satisfy \(|h|\leq1\) and \(E\subset B_{1+VT}(0)\), where \(V\) is any common bound on the velocity from the initial \(L^1\) and \(L^\infty\) norms.
+\end{proof}
+
+\section{One finite-energy solution}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+ Choose a sequence \(T_j>0\) in which each positive rational occurs infinitely often. Put \(q_j=1+\min(1,q_0-1)/(j+1)\), interpreting the minimum as \(1\) when \(q_0=\infty\). Use the preceding construction with \(q=q_j\) and \(r=1\) to obtain real mean-zero seeds \(f_j\in C_c^\infty(B_1(0))\) and witnesses \((h_j,b_j,E_j)\) as in \eqref{eq:witness} for their isolated vorticities \(\Omega_j\). Choose the output sizes so that \(|h_j|^{-s} b_j|E_j|^{1/p}\geq j\).
+
+ For fixed \(p\) and \(Q>1\), the inclusions \(L^{p,v}\hookrightarrow L^{p,Q}\) have uniformly bounded norm for \(1\leq v\leq\min(2,Q)\). In fact \(\sup_t t^{1/p}f^*(t)\) is controlled by the \(L^{p,v}\) rearrangement norm by integrating on \((t/2,t)\), with a constant uniform for \(1\leq v\leq2\). For finite \(Q\), factor the remaining power \(Q-v\) out of the rearrangement integral using that supremum; for \(Q=\infty\) use the supremum alone. The equivalence with the Banach norm is uniform in \(v\) by Hardy's inequality. Applying this inclusion to the dyadic pointwise \(\ell^1\) norm, we choose each initial norm sum in the \(q_j\) space small enough that its sum in the \(q_0\) space is less than \(2^{-j-1}\varepsilon\), while the initial sums in the \(q_j\) spaces are themselves summable. A bound \(V\) on the speed for all isolated solutions and for the assembled solution follows from \(C(\|\omega_0\|_1+\|\omega_0\|_\infty)\); take \(V\geq C\varepsilon+1\).
+
+ Place the seed centers \(x_j\) on a line, with distances chosen below, and set \(\omega_0=\sum_j f_j(\cdot-x_j)\). This is a locally finite sum of smooth functions. It converges uniformly and in \(L^1\). The sum of the initial velocities converges in \(L^2\) and in \(F^{1+s,1}_{p,Q}\) for every \(Q>1\), including \(Q=\infty\). Indeed, eventually \(q_j\leq Q\), and the finitely many earlier velocities belong to \(F_{p,1}^{1+s,1}\) by smoothness of their compactly supported vorticities and \eqref{eq:recover}--\eqref{eq:low}. The sum represents \(K*\omega_0\) by continuity of convolution from \(L^1\cap L^\infty\) to \(L^\infty\). Thus the initial smallness bound is preserved. The classical Yudovich theory gives a unique global finite-energy solution and a volume-preserving particle map transporting \(\omega_0\) \cite{CS}. Write \(\omega_j^{\rm all}(t)\) for the transported \(j\)-th seed and \(\Omega_j^c(t)=\Omega_j(t,\cdot-x_j)\) for its isolated evolution.
+
+ Fix \(j\). On \(0\leq t\leq T_j+1\), both its full and isolated supports stay in \(B(x_j,1+V(T_j+1))\). Set \(R_j=m+3+V(T_j+1)\). Require all other transported supports to be at distance at least \(D_j\) from \(B(x_j,R_j)\) on this time interval, where \(D_j>0\) will be specified. This follows if the initial centers satisfy
+ \[
+ |x_i-x_j|>R_j+1+V(T_j+1)+D_j,\qquad i\ne j .
+ \]
+ For any prescribed sequences of radii and \(D_j\), these directed conditions can be fulfilled in both directions by placing each successive center sufficiently far from the finitely many earlier ones. Then, on \(B(x_j,R_j)\) and throughout the comparison interval,
+ \[
+ \left|K*\sum_{i\ne j}\omega_i^{\rm all}(t)\right|\leq C\varepsilon/D_j
+ \]
+ by the \(L^1\) bound and the kernel decay. With \(g_j=\omega_j^{\rm all}-\Omega_j^c\), following the full flow yields
+ \[
+ \|g_j(t)\|_\infty
+ \leq \int_0^t \|\nabla\Omega_j(\tau)\|_\infty
+   \left(C_{R_j}\|g_j(\tau)\|_\infty+C\varepsilon/D_j\right)d\tau .
+ \]
+ To see this, the equation for \(g_j\) has source
+ \(-(K*g_j+K*\sum_{i\ne j}\omega_i^{\rm all})\cdot\nabla\Omega_j^c\).
+ The source is supported in the isolated support, where convolution with \(g_j\) is bounded as indicated by local integrability of \(K\) and the support bound. The identity along the full flow follows by the classical chain rule on the smooth isolated vorticity and transport of the seed; it requires only the Yudovich particle map. Gronwall gives \(\sup_{0\leq t\leq T_j+1}\|g_j(t)\|_\infty\leq C_j\varepsilon/D_j\), where \(C_j\) is independent of the centers and of \(D_j\). Choose \(D_j\) large enough that this error is less than \(2^{-m-1}b_j\).
+
+ At time \(T_j\), all samples in the difference based at \(x_j+E_j\) lie in \(B(x_j,R_j)\). They see only \(\omega_j^{\rm all}\) and differ in vorticity value from the isolated samples by the sup norm of \(g_j\). Thus \(|\delta_{h_j}^m\omega(T_j,y)|\geq b_j\) on \(x_j+E_j\). The full vorticity is continuous in time locally uniformly, since the initial function is continuous and the inverse particle map is jointly continuous. Hence the same inequality with \(b_j/2\) holds on a nonempty open time interval \(I_j\) containing \(T_j\). Applying \eqref{eq:difference} and \eqref{eq:witness} gives \(\|u(t)\|_{\F{1+s}}\geq c(p,q,r)j\) on \(I_j\) for each \(q,r\) in the theorem. The intervals and the indicators used in the lower bound are independent of \(q,r\).
+
+ Every positive rational belongs to intervals \(I_j\) with arbitrarily large \(j\). For each integer \(J\), \(\bigcup_{j\geq J}I_j\) is open and dense, and their intersection is a residual set on which the norm is infinite. Every open interval contains a positive rational and therefore has an open subinterval on which the norm exceeds any specified bound. This proves the essential-supremum conclusion. The extended norm is measurable, for example by applying monotone truncations to its dyadic and rearrangement definitions.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BGZ}
+Y. Ban, M. Guo, and Q. Zhang, \emph{Compactly supported strong ill-posedness of the two-dimensional Euler flow in \(W^{3,1}(\R^2)\)},
+\href{https://arxiv.org/abs/2610.04872}{arXiv:2610.04872}, 2026.
+
+\bibitem{BC}
+J. Bang and A. Cheskidov, \emph{Sharp ill-posedness of the Euler equations in Lorentz spaces},
+\href{https://arxiv.org/abs/2605.16502}{arXiv:2605.16502}, 2026.
+
+\bibitem{BL}
+J. Bourgain and D. Li, \emph{Strong ill-posedness of the incompressible Euler equation in borderline Sobolev spaces},
+\href{https://doi.org/10.1007/s00222-014-0548-6}{Invent. Math. \textbf{201} (2015), 97--157}.
+
+\bibitem{CHR}
+E. Cozzi, N. Harrison, and Z. Radke, \emph{Ill-posedness of the 2D Euler equations in a logarithmically refined critical Sobolev space},
+\href{https://doi.org/10.1007/s10884-026-10532-z}{J. Dyn. Differ. Equ. (2026)}.
+
+\bibitem{CS}
+G. Crippa and G. Stefani, \emph{An elementary proof of existence and uniqueness for the Euler flow in localized Yudovich spaces},
+\href{https://doi.org/10.1007/s00526-024-02750-4}{Calc. Var. Partial Differential Equations \textbf{63} (2024), article 168}.
+
+\bibitem{EJ}
+T. M. Elgindi and I.-J. Jeong, \emph{Ill-posedness for the incompressible Euler equations in critical Sobolev spaces},
+\href{https://doi.org/10.1007/s40818-017-0027-7}{Ann. PDE \textbf{3} (2017), article 7}.
+
+\bibitem{ST}
+A. Seeger and W. Trebels, \emph{Embeddings for spaces of Lorentz--Sobolev type},
+\href{https://doi.org/10.1007/s00208-018-1730-8}{Math. Ann. \textbf{373} (2019), 1017--1056}.
+
+\bibitem{Triebel}
+H. Triebel, \emph{Theory of Function Spaces}, Monographs in Mathematics, vol. 78,
+\href{https://doi.org/10.1007/978-3-0346-0416-1}{Birkh\"auser, Basel, 1983}.
+\end{thebibliography}
+\end{document}
