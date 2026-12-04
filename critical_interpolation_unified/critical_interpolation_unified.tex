@@ -1,0 +1,1103 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsthm}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+
+\newcommand{\rn}{\mathbb{R}^n}
+\newcommand{\scc}{\mathscr{S}}
+\newcommand{\tpd}{\mathscr{S}'}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\vp}{\varphi}
+\newcommand{\les}{\lesssim}
+\newcommand{\ges}{\gtrsim}
+\newcommand{\hs}[3]{\dot{H}^{#1}_{#2,#3}}
+\newcommand{\ihs}[3]{H^{#1}_{#2,#3}}
+\newcommand{\hsf}[4]{\dot{F}^{#1,#4}_{#2,#3}}
+\newcommand{\ihsf}[4]{F^{#1,#4}_{#2,#3}}
+\newcommand{\hsb}[4]{\dot{B}^{#1,#4}_{#2,#3}}
+\newcommand{\ihsb}[4]{B^{#1,#4}_{#2,#3}}
+\newcommand{\Gsub}{\mathcal{G}_{\mathrm{sub}}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Sharp Crossover Laws and Logarithmic Interpolation in Lorentz Function Spaces}
+
+\begin{abstract}
+We determine the optimal loss in critical multiplicative interpolation between inhomogeneous Triebel--Lizorkin--Lorentz and Besov--Lorentz spaces as a function of the Sobolev gap and the prescribed ratio of the endpoint quasi-norms. When the gap is positive, the difference of the endpoint fine indices sets the transition from power to logarithmic growth. The formula is uniform as the gap tends to zero and yields sharp constants for both logarithmic interpolation and the corresponding linear Sobolev embedding. At slope one we obtain a power law in a specified range and divergence at every sufficiently large fixed ratio elsewhere. Below slope one, fixed-ratio divergence holds whenever the multiplicative estimate on the critical diagonal fails. The proof combines band-limited rearrangement estimates for high frequencies with wave packets whose envelopes can be dilated to set the endpoint ratio exactly. We also classify logarithmic estimates in the remaining inhomogeneous regimes, prove homogeneous rigidity under sub-polynomial corrections, and establish sharp critical $L^\infty$ inequalities with an application to the incompressible Euler equations.
+\end{abstract}
+
+\begin{keyword}
+Critical interpolation \sep Optimal logarithmic and power corrections \sep
+Triebel--Lizorkin--Lorentz spaces \sep Besov--Lorentz spaces \sep
+Sobolev--Lorentz spaces \sep Incompressible Euler equations
+\MSC[2020] 46E35 \sep 46B70 \sep 42B35 \sep 35Q31
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction and Main Results}
+
+When a multiplicative interpolation inequality
+\begin{equation}\label{eq:mult-abstract}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \qquad (0 < \theta < 1)
+\end{equation}
+fails at a critical parameter boundary, a classical question in harmonic analysis and partial differential equations is whether the failure can be quantified by a \emph{logarithmic} correction factor:
+\begin{equation}\label{eq:log-abstract}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \left[\log\!\left(e + \frac{\|f\|_{X_1}}{\|f\|_{X_2}} + \frac{\|f\|_{X_2}}{\|f\|_{X_1}}\right)\right]^{\beta} \qquad (\beta > 0).
+\end{equation}
+The archetype of this phenomenon is the celebrated Brezis--Gallou\"et--Wainger inequality \cite{BG,BW}: in the critical Sobolev space $H^{n/p}_{p}(\rn)$ ($1 < p < \infty$), where the embedding $H^{n/p}_{p}(\rn) \hookrightarrow L^\infty(\rn)$ fails, one nevertheless recovers
+\begin{equation}\label{eq:classical-bw}
+\|f\|_{L^\infty} \les \|f\|_{H^{n/p}_{p}} \left[\log\!\left(e + \frac{\|f\|_{H^{s_1}_{p_1}}}{\|f\|_{H^{n/p}_{p}}}\right)\right]^{1 - \frac{1}{p}},
+\end{equation}
+for $s_1>n/p_1$, with sharp exponent $1-1/p$. Kozono and Taniuchi \cite{KT} and Kozono, Ogawa, and Taniuchi \cite{KOT} obtained corresponding endpoint estimates with exponent $1$ in BMO and Besov spaces. These estimates are related to the Beale--Kato--Majda blow-up criterion for the incompressible Euler equations \cite{BKM}. See \cite{MSSW,Ozawa} for further sharp logarithmic inequalities.
+
+
+Byeon, Kim, and Oh \cite{BKO} studied the multiplicative problem for Sobolev--Lorentz type spaces. The companion classification \cite{Companion}, in the spirit of Brezis and Mironescu \cite{BreMir}, distinguishes several failure regimes across the quasi-Banach scales. Related Besov estimates of logarithmic type appear in Ogawa and Taniuchi \cite[Theorem~3.1]{OT}, with a reference Besov norm and additional regularity norms. Here the loss is allowed to depend only on the ratio of the two endpoint quasi-norms in \eqref{eq:mult-abstract}.
+
+Seeger and Trebels \cite{ST} determined the linear embedding conditions on these Lorentz scales, and Dom\'inguez and Tikhonov \cite{DT} developed extrapolation methods for limiting Sobolev embeddings. We first determine how the loss depends jointly on the endpoint norm ratio and the Sobolev gap at the critical diagonal with unequal endpoint smoothness and integrability. We then classify logarithmic estimates in the remaining parameter regions. Throughout, for $s,s_1,s_2\in\mathbb R$, $0<p,p_1,p_2,q,q_1,q_2,r,r_1,r_2\le\infty$, and $0<\theta<1$, we define the interpolated indices
+\[
+s_* := (1-\theta)s_1 + \theta s_2, \qquad
+\frac{1}{p_*} := \frac{1-\theta}{p_1} + \frac{\theta}{p_2}, \qquad
+\frac{1}{q_*} := \frac{1-\theta}{q_1} + \frac{\theta}{q_2}, \qquad
+\frac{1}{r_*} := \frac{1-\theta}{r_1} + \frac{\theta}{r_2},
+\]
+with the conventions $1/\infty := 0$ and $q = \infty$ whenever $p = \infty$ (and $q_i = \infty$ whenever $p_i = \infty$). Whenever $p_1 \neq p_2$, we define the \textbf{Sobolev scaling slope}
+\begin{equation}\label{eq:alpha-def}
+\alpha := \frac{s_2 - s_1}{\frac{n}{p_2} - \frac{n}{p_1}}.
+\end{equation}
+Notice that $\alpha$ is invariant under swapping $(s_1, p_1) \leftrightarrow (s_2, p_2)$, and that $\alpha > 1$ holds if and only if the endpoint with strictly smaller integrability index $p_i$ also has strictly larger Sobolev index $s_i - n/p_i$ (i.e., either $p_1 < p_2$ and $s_1 - n/p_1 > s_2 - n/p_2$, or $p_2 < p_1$ and $s_2 - n/p_2 > s_1 - n/p_1$).
+
+To state our negative results in maximum generality, we introduce the class $\Gsub$ of \textbf{sub-polynomial growth functions}: all nondecreasing functions $\Psi : [2, \infty) \to [1, \infty)$ satisfying
+\begin{equation}\label{eq:gsub-def}
+\lim_{t \to \infty} t^{-\varepsilon} \Psi(t) = 0 \qquad \text{for every } \varepsilon > 0.
+\end{equation}
+This class contains every logarithmic power $[\log(e + t)]^{\beta}$ ($\beta > 0$), all iterated logarithms, and all sub-power stretched exponentials $\exp((\log t)^{\gamma})$ ($0 < \gamma < 1$). For quasi-Banach spaces $X_1, X_2$ and $0 \neq f \in X_1 \cap X_2$, we write
+\[
+R(f; X_1, X_2) := \frac{\|f\|_{X_1}}{\|f\|_{X_2}} + \frac{\|f\|_{X_2}}{\|f\|_{X_1}} \ge 2, \qquad
+L(f; X_1, X_2) := \log\big(e + R(f; X_1, X_2)\big) \ge 1.
+\]
+We also adopt the convention that $\|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}\,\Psi(R(f; X_1, X_2)) := 0$ when $f = 0$.
+
+
+\subsection{Optimal profiles on the critical diagonal}
+
+Assume
+\begin{equation}\label{eq:profile-diagonal}
+ s=s_*,\qquad p=p_*,\qquad s_1\ne s_2,\qquad p_1<p_2 .
+\end{equation}
+The order $p_1<p_2$ can always be obtained by exchanging the endpoints and replacing $\theta$ by $1-\theta$. Use the $F$ triple
+$(\ihsf{s}{p}{q}{r},\ihsf{s_1}{p_1}{q_1}{r_1},\ihsf{s_2}{p_2}{q_2}{r_2})$ when $p_2<\infty$ or the $B$ triple $(\ihsb{s}{p}{q}{r},\ihsb{s_1}{p_1}{q_1}{r_1},\ihsb{s_2}{p_2}{q_2}{r_2})$ when $p_2\le\infty$. In the latter case $q_2=\infty$ if $p_2=\infty$. Define
+\[
+ (\tau,\tau_1,\tau_2,\tau_*)=
+ \begin{cases}
+ (q,q_1,q_2,q_*) & \text{for }F,\\
+ (r,r_1,r_2,r_*) & \text{for }B.
+ \end{cases}
+\]
+Write $D=n/p_1-n/p_2>0$ and $\delta=\alpha-1$, so that
+$s_1=s_2+(1+\delta)D$ and $\delta D$ is the difference of the endpoint Sobolev indices. Set
+\[
+ a=\frac1\tau,\qquad a_i=\frac1{\tau_i},\qquad
+ a_*=(1-\theta)a_1+\theta a_2=\frac1{\tau_*},\qquad
+ d=a_1-a_2,\qquad \beta_0=a-a_* .
+\]
+For $0\ne f\in X_1\cap X_2$ write $A=\|f\|_{X_1}$, $B=\|f\|_{X_2}$, and let
+\begin{equation}\label{eq:profile-definition}
+\begin{gathered}
+ u(f)=A/B,\qquad Q_\delta(f)=\frac{\|f\|_X}{A^{1-\theta}B^\theta},\\
+ P_\delta(u)=\sup_{u(f)=u}Q_\delta(f),\qquad
+ \mathcal M_\delta(T)=\sup_{u(f)+u(f)^{-1}\le T}Q_\delta(f).
+\end{gathered}
+\end{equation}
+The suprema run over $0\ne f\in X_1\cap X_2$, and the target quasi-norm can be infinite. Exact levels are taken with respect to the Littlewood--Paley quasi-norms in Section~\ref{sec:tools}. The result determines the order of the profile at each sufficiently large prescribed ratio.
+
+\begin{thm}[Sharp crossover at an exact endpoint ratio]\label{thm:profile}
+Under \eqref{eq:profile-diagonal} there is $u_0\ge2$ such that the following hold for $u\ge u_0$. The finite cases give upper estimates for $Q_\delta(f)$ at all $u(f)>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\beta_0\le0$, then $P_\delta(u)\sim1$.
+\item Suppose $\beta_0>0$ and $\delta>0$. Define
+\[
+ \gamma=(a-a_1)_+,\qquad
+ \kappa=
+ \begin{cases}
+  \beta_0/d,&a\le a_1,\\
+  \theta,&a>a_1 .
+ \end{cases}
+\]
+In the first branch $d>0$ and $0<\kappa\le\theta$. Put $\eta=\min\{\delta,1\}$. Then
+\begin{equation}\label{eq:crossover-law}
+ P_\delta(u)\sim\eta^{-\beta_0}
+ \begin{cases}
+  (u\eta^d)^\kappa,&u\eta^d\le1,\\
+  [1+\log(u\eta^d)]^{\beta_0},&u\eta^d\ge1 .
+ \end{cases}
+\end{equation}
+\item Suppose $\beta_0>0$ and $\delta=0$. If $a\le a_1$, then $P_0(u)\sim u^{\beta_0/d}$, and
+\[
+ \|f\|_X\les A^{1-\theta+\beta_0/d}B^{\theta-\beta_0/d}
+ \qquad (0\ne f\in X_1\cap X_2).
+\]
+If $a>a_1$, then $P_0(u)=\infty$.
+\item If $\beta_0>0$ and $\delta<0$, then $P_\delta(u)=\infty$.
+\end{enumerate}
+All lower bounds hold on Schwartz functions whose Fourier transforms have compact support away from zero. The comparison constants and $u_0$ are independent of $u$ and can be chosen uniformly for $1/2\le\alpha\le2$ with the other indices and $s_2$ fixed. For each fixed slope outside this interval they may depend on $\alpha$. In every case, $\mathcal M_\delta(T)\sim P_\delta(T)$ for $T\ge2u_0$, with equality of the infinite cases.
+\end{thm}
+
+For $d>0$ and $0<\delta\le1$, the crossover takes place at $u=\delta^{-d}$. On the power branch the right side of \eqref{eq:crossover-law} equals $u^{\beta_0/d}$ if $a\le a_1$, and $\delta^{-(a-a_1)}u^\theta$ if $a>a_1$. For $d=0$, both scales have profile $\delta^{-\beta_0}(1+\log u)^{\beta_0}$. For $d<0$ the logarithmic branch applies throughout the range $u\ge u_0$, and its logarithm has argument $u\delta^{-|d|}$. Consequently, at any fixed $u\ge u_0$, the profile is comparable to $\delta^{-\beta_0}(1+|\log\delta|)^{\beta_0}$ as $\delta\downarrow0$, with comparison constants allowed to depend on $u$.
+
+\begin{cor}[Optimal logarithmic and linear constants]\label{cor:constants}
+Assume \eqref{eq:profile-diagonal} and $0<\delta\le1$. If $\beta_0>0$, let $C_{\delta,\nu}$ be the optimal constant in
+\[
+ \|f\|_X\le C_{\delta,\nu} A^{1-\theta}B^\theta
+  [\log(e+A/B+B/A)]^\nu,\qquad \nu\ge0 .
+\]
+Then $C_{\delta,\nu}=\infty$ for $\nu<\beta_0$, and for $\nu\ge\beta_0$,
+\begin{equation}\label{eq:best-constants}
+ C_{\delta,\nu}\sim\delta^{-\beta_0}
+ \begin{cases}
+ (1+|\log\delta|)^{\beta_0-\nu},&d>0,\\
+ 1,&d=0,\\
+ (1+|\log\delta|)^{\beta_0},&d<0 .
+ \end{cases}
+\end{equation}
+For any $\beta_0$, the optimal constant $E_\delta$ in $\|f\|_X\le E_\delta\|f\|_{X_1}$ on $X_1$ satisfies $E_\delta\sim\delta^{-(a-a_1)_+}$. These comparisons are uniform in $0<\delta\le1$.
+\end{cor}
+
+Replacing the quasi-norms by uniformly equivalent ones preserves the order of $\mathcal M_\delta(T)$ above a fixed threshold and the orders of the constants in Corollary~\ref{cor:constants}.
+
+For classical Bessel potential endpoints $H^{s_i}_{p_i}$ with $1<p_1<p_2<\infty$, take $r=r_1=r_2=2$ and $q_i=p_i$. At $\alpha=1$ and $q<p$, the power regime for the target $H^s_{p,q}$ is $p_1\le q<p$ and its exponent is $(1/q-1/p)/(1/p_1-1/p_2)$. For $q<p_1$, divergence occurs at a fixed ratio.
+
+\subsection{Complete classification of logarithmic estimates}
+
+The next two theorems describe the full parameter range for multiplicative and logarithmic estimates. Theorem~\ref{thm:profile} gives the quantitative profile on the unequal-endpoint critical diagonal.
+
+\begin{thm}[Complete trichotomy and $\alpha = 1$ phase transition in $\ihsf{s}{p}{q}{r}$]\label{thm:log-inhomf}
+Let $0 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, $s, s_1, s_2 \in \mathbb{R}$, and $0 < \theta < 1$. Set $X := \ihsf{s}{p}{q}{r}$, $X_1 := \ihsf{s_1}{p_1}{q_1}{r_1}$, and $X_2 := \ihsf{s_2}{p_2}{q_2}{r_2}$. Then every parameter tuple falls into exactly one of the following three mutually exclusive regimes:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \textbf{Multiplicative regime ($\beta = 0$):} The multiplicative inequality $\|f\|_X \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ holds for all $f \in X_1 \cap X_2$. As characterized in \cite{Companion}, this occurs if and only if $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$ and one of the following holds:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $q_* \le q$ and $r_* \le r$;
+  \item $s_1 \neq s_2$, $p_* = p$, and $q_* \le q$;
+  \item $s_* > s$, $p_* = p$, and $q_* \le q$;
+  \item $p_* < p$ and $q_* \le q$;
+  \item $s_* = s$, $s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$, and either $r_* < r$ or $r_1 = r_2 = r$;
+  \item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+  \item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$, or ($s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$).
+  \end{enumerate}
+
+\item \textbf{Sharp logarithmic phase:} The parameters satisfy
+\begin{equation}\label{eq:f-log-phase}
+s_* = s, \quad p_* = p, \quad s_1 \neq s_2, \quad p_1 \neq p_2, \quad \alpha := \frac{s_2 - s_1}{\frac{n}{p_2} - \frac{n}{p_1}} > 1, \quad 0 < q < q_* \le \infty.
+\end{equation}
+In this regime, the logarithmic inequality
+\begin{equation}\label{eq:f-log-ineq}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \, L(f; X_1, X_2)^{\beta} \qquad \text{for all } f \in X_1 \cap X_2
+\end{equation}
+holds \textbf{if and only if}
+\[
+\beta \ge \frac{1}{q} - \frac{1}{q_*}.
+\]
+Moreover, if $p_1 < p_2$ (hence $s_1 - n/p_1 > s_2 - n/p_2$ and $X_1 \hookrightarrow X_2$), then \eqref{eq:f-log-ineq} holds with the sharper one-sided logarithmic factor $\big[\log(e + \|f\|_{X_1}/\|f\|_{X_2})\big]^{\frac{1}{q} - \frac{1}{q_*}}$ (and symmetrically with $\|f\|_{X_2}/\|f\|_{X_1}$ if $p_2 < p_1$).
+
+\item \textbf{Sub-polynomial impossibility regime:} Every parameter tuple outside \textup{(I)} and \textup{(II)}---including in particular the critical diagonal with $s_1\ne s_2$, $p_1\ne p_2$, $\alpha\le1$, and $q<q_*$, the collinear supercritical line $s_* - s = n/p_* - n/p > 0$ with $\alpha = 1$, all single-$p$ failure regimes ($p_1 = p_2$), and the diagonal regime $s_1 = s_2$, $p_1 \neq p_2$, $r = r_*$, $r_1 \neq r_2$, $q < q_*$. In this regime, for \textbf{every} sub-polynomial function $\Psi \in \Gsub$, the estimate
+\begin{equation}\label{eq:psi-fail}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \, \Psi\big(R(f; X_1, X_2)\big)
+\end{equation}
+\textbf{fails} on $\scc_0(\rn) \subset X_1 \cap X_2$ (and in particular \eqref{eq:f-log-ineq} fails for every $\beta > 0$).
+\end{enumerate}
+\end{thm}
+
+The next theorem gives the complete classification for inhomogeneous Besov--Lorentz spaces, including a further logarithmic regime at $p_1 = p_2$.
+
+\begin{thm}[Complete trichotomy and dual phase transitions in $\ihsb{s}{p}{q}{r}$]\label{thm:log-inhomb}
+Let $0 < p, p_1, p_2 \le \infty$ (with $q = \infty$ if $p = \infty$ and $q_i = \infty$ if $p_i = \infty$), $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, $s, s_1, s_2 \in \mathbb{R}$, and $0 < \theta < 1$. Set $X := \ihsb{s}{p}{q}{r}$, $X_1 := \ihsb{s_1}{p_1}{q_1}{r_1}$, and $X_2 := \ihsb{s_2}{p_2}{q_2}{r_2}$. Then every parameter tuple falls into exactly one of three mutually exclusive regimes:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \textbf{Multiplicative regime ($\beta = 0$):} The multiplicative inequality $\|f\|_X \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ holds, which by \cite{Companion} occurs if and only if $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$ and one of the following holds:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $q_* \le q$ and $r_* \le r$;
+  \item $p_* = p$, $p_1 \neq p_2$, and $r_* \le r$;
+  \item $p_* < p$ and $r_* \le r$;
+  \item $s_* = s$, $s_1 \neq s_2$, $p = p_1 = p_2$, and either $q_* < q$ or $q_1 = q_2 = q$;
+  \item $s_* > s$, $p_* = p$, and $q_* \le q$;
+  \item $s_* > s$, $p_* = p$, and $p_1 \neq p_2$;
+  \item $s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$, or ($s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$ and $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$).
+  \end{enumerate}
+
+\item \textbf{Sharp logarithmic phase:} The parameters satisfy $s_* = s$, $p_* = p$, $s_1 \neq s_2$, $0 < r < r_* \le \infty$, and \textbf{either}:
+  \begin{enumerate}[label=\textup{(\Alph*)}]
+  \item $p_1 \neq p_2$ and $\alpha := \dfrac{s_2 - s_1}{\frac{n}{p_2} - \frac{n}{p_1}} > 1$; \quad or
+  \item $p_1 = p_2 < \infty$, $q = q_*$, $q_1 \neq q_2$, and $(s_1 - s_2)\left(\dfrac{1}{q_1} - \dfrac{1}{q_2}\right) > 0$.
+  \end{enumerate}
+In both \textup{(A)} and \textup{(B)}, the logarithmic inequality \eqref{eq:f-log-ineq} holds \textbf{if and only if}
+\[
+\beta \ge \frac{1}{r} - \frac{1}{r_*}.
+\]
+Moreover, it holds with the one-sided logarithmic factor $\big[\log(e + \|f\|_{X_{\mathrm{hi}}}/\|f\|_{X_{\mathrm{lo}}})\big]^{\frac{1}{r} - \frac{1}{r_*}}$, where $X_{\mathrm{hi}}$ denotes the endpoint with strictly larger smoothness $s_i$ (which strictly embeds into $X_{\mathrm{lo}}$).
+
+\item \textbf{Sub-polynomial impossibility regime:} For every parameter tuple outside \textup{(I)} and \textup{(II)}---including \textup{(A)} with $\alpha \le 1$ and \textup{(B)} with $(s_1 - s_2)(1/q_1 - 1/q_2) < 0$---the estimate \eqref{eq:psi-fail} \textbf{fails} for every $\Psi \in \Gsub$ (and in particular \eqref{eq:f-log-ineq} fails for every $\beta > 0$).
+\end{enumerate}
+\end{thm}
+
+Specializing Theorems~\ref{thm:log-inhomf} and \ref{thm:log-inhomb} yields two striking corollaries in classical spaces.
+
+\begin{cor}[Sobolev--Lorentz spaces and classical Besov spaces]\label{cor:sl-and-besov}
+Let $0 < \theta < 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Lorentz-refined Gagliardo--Nirenberg inequalities.} Let $0 < p, p_1, p_2 < \infty$ (with $1 < p, p_1, p_2 < \infty$ for Sobolev--Lorentz spaces $\ihs{s}{p}{q} = \ihsf{s}{p}{q}{2}$, or $0 < p, p_1, p_2 < \infty$ for Hardy--Sobolev--Lorentz spaces $\ihsf{s}{p}{q}{2}$). Across all failure regimes of the multiplicative inequality $\|f\|_{\ihs{s}{p}{q}} \les \|f\|_{\ihs{s_1}{p_1}{q_1}}^{1-\theta}\|f\|_{\ihs{s_2}{p_2}{q_2}}^{\theta}$, a logarithmic bound with $\beta > 0$ holds \textbf{if and only if}
+\[
+s_* = s, \quad p_* = p, \quad s_1 \neq s_2, \quad p_1 \neq p_2, \quad \alpha > 1, \quad 0 < q < q_* \le \infty,
+\]
+with exact sharp threshold $\beta \ge \frac{1}{q} - \frac{1}{q_*}$. In particular, on the critical diagonal $s = s_*$, $p = p_*$ with $s_1 \neq s_2$ and $p_1 \neq p_2$, for classical Sobolev endpoints $H^{s_1}_{p_1} \cap H^{s_2}_{p_2}$ ($q_1 = p_1$, $q_2 = p_2$, so $q_* = p$) and any $0 < q < p$,
+\[
+\|f\|_{\ihs{s}{p}{q}} \les \|f\|_{H^{s_1}_{p_1}}^{1-\theta}\|f\|_{H^{s_2}_{p_2}}^{\theta} \left[\log\!\left(e + \frac{\|f\|_{H^{s_1}_{p_1}}}{\|f\|_{H^{s_2}_{p_2}}}\right)\right]^{\frac{1}{q} - \frac{1}{p}}
+\]
+holds when $p_1 < p_2$ and $s_1 - \frac{n}{p_1} > s_2 - \frac{n}{p_2}$ with sharp exponent $\frac{1}{q} - \frac{1}{p}$, whereas when $p_1 < p_2$ and $s_1 - \frac{n}{p_1} \le s_2 - \frac{n}{p_2}$ no sub-polynomial bound exists.
+\item \textbf{Phase transition in classical Besov spaces $B^{s}_{p,r}(\rn) = \ihsb{s}{p}{p}{r}$.} Let $0 < p, p_1, p_2 \le \infty$ and $0 < r, r_1, r_2 \le \infty$ with $s_* = s$, $p_* = p$, $s_1 \neq s_2$, $p_1 \neq p_2$, and $0 < r < r_* \le \infty$. Then
+\[
+\|f\|_{B^{s}_{p,r}} \les \|f\|_{B^{s_1}_{p_1,r_1}}^{1-\theta}\|f\|_{B^{s_2}_{p_2,r_2}}^{\theta} \left[\log\!\left(e + \frac{\|f\|_{B^{s_1}_{p_1,r_1}}}{\|f\|_{B^{s_2}_{p_2,r_2}}} + \frac{\|f\|_{B^{s_2}_{p_2,r_2}}}{\|f\|_{B^{s_1}_{p_1,r_1}}}\right)\right]^{\beta}
+\]
+holds if and only if $\alpha > 1$ and $\beta \ge \frac{1}{r} - \frac{1}{r_*}$; when $\alpha \le 1$, no sub-polynomial bound holds.
+\end{enumerate}
+\end{cor}
+
+In stark contrast to Theorems~\ref{thm:log-inhomf} and \ref{thm:log-inhomb}, homogeneous spaces exhibit complete rigidity:
+
+\begin{thm}[Rigidity of homogeneous spaces]\label{thm:hom-rigidity}
+Let $(X, X_1, X_2)$ be any triple of homogeneous Triebel--Lizorkin--Lorentz spaces $(\hsf{s}{p}{q}{r}, \hsf{s_1}{p_1}{q_1}{r_1}, \hsf{s_2}{p_2}{q_2}{r_2})$ ($0 < p, p_1, p_2 < \infty$), homogeneous Besov--Lorentz spaces $(\hsb{s}{p}{q}{r}, \hsb{s_1}{p_1}{q_1}{r_1}, \hsb{s_2}{p_2}{q_2}{r_2})$ ($0 < p, p_1, p_2 \le \infty$), or homogeneous Sobolev--Lorentz spaces $(\hs{s}{p}{q}, \hs{s_1}{p_1}{q_1}, \hs{s_2}{p_2}{q_2})$. Then there exists $\Psi \in \Gsub$ such that \eqref{eq:psi-fail} holds for all $f \in X_1 \cap X_2$ \textbf{if and only if} the multiplicative inequality $\|f\|_X \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ ($\Psi \equiv 1$) already holds.
+\end{thm}
+
+Table~\ref{tab:log-summary} records the multiplicative and logarithmic classification. In the row with $\alpha\le1$ and unequal endpoint smoothness and integrability, Theorem~\ref{thm:profile} distinguishes the exact power law from divergence at a fixed ratio.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete three-way classification of logarithmic interpolation in inhomogeneous $\ihsf{s}{p}{q}{r}$ and $\ihsb{s}{p}{q}{r}$ across all regimes with $s_* - s \ge n/p_* - n/p \ge 0$. Outside the listed multiplicative ($\beta = 0$) and sharp logarithmic phases, every sub-polynomial modulus $\Psi \in \Gsub$ fails.}
+\label{tab:log-summary}
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime of $(s,p)$ & Inhomogeneous $\ihsf{s}{p}{q}{r}$ & Inhomogeneous $\ihsb{s}{p}{q}{r}$ \\
+\midrule
+$s_* - s > \frac{n}{p_*} - \frac{n}{p} > 0$ & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0,\ s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$ & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0,\ s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$ & $\beta = 0$ iff $q_* \le q$; else $\Psi \in \Gsub$ fails & $\beta = 0$ iff $r_* \le r$; else $\Psi \in \Gsub$ fails \\
+$s_* > s,\ p_* = p,\ p_1 \neq p_2$ & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$s_* > s,\ p_* = p,\ p_1 = p_2$ & $\beta = 0$ iff $q_* \le q$; else $\Psi \in \Gsub$ fails & $\beta = 0$ iff $q_* \le q$; else $\Psi \in \Gsub$ fails \\
+\midrule
+$s_* = s,\ p_* = p,\ s_1 \neq s_2,\ p_1 \neq p_2$: & & \\
+\quad $\alpha > 1$ & $\beta = 0$ iff $q_* \le q$; \textbf{log iff $\beta \ge \frac{1}{q} - \frac{1}{q_*}$} & $\beta = 0$ iff $r_* \le r$; \textbf{log iff $\beta \ge \frac{1}{r} - \frac{1}{r_*}$} \\
+\quad $\alpha \le 1$ & $\beta = 0$ iff $q_* \le q$; else $\Psi \in \Gsub$ fails & $\beta = 0$ iff $r_* \le r$; else $\Psi \in \Gsub$ fails \\
+\midrule
+$s_* = s,\ p_* = p,\ s_1 \neq s_2,\ p_1 = p_2$ & $\beta = 0$ iff $q_* \le q$; else $\Psi \in \Gsub$ fails & $\beta = 0$ iff $q_* < q$ or ($q_*=q$, $[q_1=q_2 \text{ or } r_* \le r]$); \\
+ & & \textbf{if $q = q_*$, $r < r_*$, $(s_1-s_2)(\frac{1}{q_1}-\frac{1}{q_2}) > 0$: log iff $\beta \ge \frac{1}{r} - \frac{1}{r_*}$}; \\
+ & & else $\Psi \in \Gsub$ fails \\
+$s_* = s,\ p_* = p,\ s_1 = s_2,\ p_1 \neq p_2$ & $\beta = 0$ iff $r_* < r$ or ($r_*=r$, $[r_1=r_2 \text{ or } q_* \le q]$); & $\beta = 0$ iff $r_* \le r$; else $\Psi \in \Gsub$ fails \\
+ & else $\Psi \in \Gsub$ fails & \\
+$s_* = s,\ p_* = p,\ s_1 = s_2,\ p_1 = p_2$ & $\beta = 0$ iff $q_* \le q$ and $r_* \le r$; else $\Psi \in \Gsub$ fails & $\beta = 0$ iff $q_* \le q$ and $r_* \le r$; else $\Psi \in \Gsub$ fails \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The equal-integrability Besov logarithmic phase and the equal-smoothness Triebel--Lizorkin obstruction reflect different roles of spatial and frequency scales. The inhomogeneous frequency indices have a lowest block, whereas spatial volumes on $\rn$ have neither a positive lower bound nor a finite upper bound.
+
+\subsection{Unified Critical $L^\infty$ Inequalities and Application to the $n$D Euler Equations}
+
+At the critical endpoint $s_2=n/p_2$ we establish the following sharp logarithmic $L^\infty$ estimates in the Triebel--Lizorkin--Lorentz and Besov--Lorentz scales, including the Sobolev--Lorentz case.
+
+\begin{thm}[Unified critical $L^\infty$ BGW--KT inequalities]\label{thm:bgw-kt}
+Let $s_1 \in \mathbb{R}$, $0 < q_1, q_2, r_1, r_2 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Triebel--Lizorkin--Lorentz and Sobolev--Lorentz scale.} Let $0 < p_1, p_2 < \infty$ with $s_1 > n/p_1$. For every $f \in \ihsf{s_1}{p_1}{q_1}{r_1} \cap \ihsf{n/p_2}{p_2}{q_2}{r_2}$,
+\begin{equation}\label{eq:bgw-f}
+\|f\|_{L^\infty} \les \|f\|_{\ihsf{n/p_2}{p_2}{q_2}{r_2}} \left[\log\!\left(e + \frac{\|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}}{\|f\|_{\ihsf{n/p_2}{p_2}{q_2}{r_2}}}\right)\right]^{\max\!\left(0,\, 1 - \frac{1}{q_2}\right)}.
+\end{equation}
+In particular, for Sobolev--Lorentz spaces ($1 < p_1, p_2 < \infty$, $s_1 > n/p_1$),
+\begin{equation}\label{eq:bgw-h}
+\|f\|_{L^\infty} \les \|f\|_{\ihs{n/p_2}{p_2}{q_2}} \left[\log\!\left(e + \frac{\|f\|_{\ihs{s_1}{p_1}{q_1}}}{\|f\|_{\ihs{n/p_2}{p_2}{q_2}}}\right)\right]^{\max\!\left(0,\, 1 - \frac{1}{q_2}\right)}.
+\end{equation}
+\item \textbf{Besov--Lorentz scale.} Let $0 < p_1, p_2 \le \infty$ with $s_1 > n/p_1$ (with $q_i = \infty$ if $p_i = \infty$). For every $f \in \ihsb{s_1}{p_1}{q_1}{r_1} \cap \ihsb{n/p_2}{p_2}{q_2}{r_2}$,
+\begin{equation}\label{eq:bgw-b}
+\|f\|_{L^\infty} \les \|f\|_{\ihsb{n/p_2}{p_2}{q_2}{r_2}} \left[\log\!\left(e + \frac{\|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}}{\|f\|_{\ihsb{n/p_2}{p_2}{q_2}{r_2}}}\right)\right]^{\max\!\left(0,\, 1 - \frac{1}{r_2}\right)}.
+\end{equation}
+\item \textbf{Sharpness.} The exponents $\max(0, 1 - 1/q_2)$ in \eqref{eq:bgw-f}--\eqref{eq:bgw-h} and $\max(0, 1 - 1/r_2)$ in \eqref{eq:bgw-b} are sharp: no smaller exponent $\beta \ge 0$ can hold.
+\end{enumerate}
+\end{thm}
+
+Notice that \eqref{eq:bgw-h} seamlessly unifies three classical regimes in a single sharp formula:
+\begin{itemize}
+\item $0 < q_2 \le 1$: exponent $0$ (critical Sobolev--Lorentz embedding $\ihs{n/p_2}{p_2}{1} \hookrightarrow L^\infty$, see \cite{Stein});
+\item $q_2 = p_2 \in (1, \infty)$: exponent $1 - 1/p_2$ (classical Brezis--Wainger inequality \cite{BW});
+\item $q_2 = \infty$: exponent $1$ (critical Marcinkiewicz / Kozono--Taniuchi regime \cite{KT,KOT}).
+\end{itemize}
+Notice also the exact $F \leftrightarrow B$ duality: the critical logarithmic exponent is governed by the Lorentz index $q_2$ in the $F$-scale and by the microscopic index $r_2$ in the $B$-scale, with no restriction on $p_1$ relative to $p_2$.
+
+As a direct PDE application, consider the $n$-dimensional incompressible Euler equations ($n \ge 2$) on $\rn$:
+\begin{equation}\label{eq:euler}
+\partial_t u + (u \cdot \nabla) u + \nabla \pi = 0, \qquad \mathrm{div}\, u = 0, \qquad u|_{t=0} = u_0,
+\end{equation}
+with antisymmetric vorticity tensor $\Omega = (\Omega_{ij})_{1 \le i,j \le n}$, $\Omega_{ij} := \partial_i u_j - \partial_j u_i$. Integrating the logarithmic Gronwall ODE arising from Theorem~\ref{thm:bgw-kt} reveals a continuous transition from single-exponential growth ($q_2 \le 1$) through sub-double-exponential growth $\exp(t^{q_2})$ ($1 < q_2 < \infty$) to double-exponential growth ($q_2 = \infty$):
+
+\begin{thm}[Three-regime quantitative BKM criterion for the $n$D Euler equations]\label{thm:euler}
+Let $n \ge 2$, $s > \frac{n}{2} + 1$, $1 < p_2 < \infty$, $0 < q_2, r_2 \le \infty$, and let $u \in C([0, T); H^s(\rn))$ be a smooth solution of \eqref{eq:euler} with $u_0 \in H^s(\rn)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $M_T := \int_0^T \|\Omega(t)\|_{\ihs{n/p_2}{p_2}{q_2}}\,dt < \infty$, then $u$ extends smoothly beyond $T$, and for all $t \in [0, T)$ there exists a constant $C = C(n, s, p_2, q_2) > 0$ such that, setting $Z_0 := \log(e + \|u_0\|_{H^s})$,
+\begin{equation}\label{eq:euler-bounds}
+\|u(t)\|_{H^s} \le \begin{cases}
+\|u_0\|_{H^s} \exp\!\big(C M_T\big) & \text{if } 0 < q_2 \le 1, \\[4pt]
+\exp\!\left[\left(Z_0^{1/q_2} + \dfrac{C}{q_2}(t + M_T)\right)^{q_2}\right] & \text{if } 1 < q_2 < \infty, \\[8pt]
+\exp\!\Big[Z_0 \exp\!\big(C(t + M_T)\big)\Big] & \text{if } q_2 = \infty.
+\end{cases}
+\end{equation}
+\item The identical continuation criterion and three-regime bound \eqref{eq:euler-bounds} hold with $M_T := \int_0^T \|\Omega(t)\|_{\ihsb{n/p_2}{p_2}{q_2}{r_2}}\,dt$ and $q_2$ replaced by $r_2$ in \eqref{eq:euler-bounds} (for any $0 < q_2 \le \infty$).
+\end{enumerate}
+\end{thm}
+
+\medskip
+
+Section~\ref{sec:tools} gives the Littlewood--Paley tools and the separated bump estimates. Section~\ref{sec:profiles} establishes the high-frequency estimate, proves the exact-ratio crossover, and computes the optimal constants. Section~\ref{sec:classification} treats the remaining logarithmic classification and the homogeneous rigidity theorem. Sections~\ref{sec:endpoint} and~\ref{sec:euler} establish the critical $L^\infty$ estimates and the Euler application.
+
+
+\section{Preliminaries and Quasi-Banach Tools}\label{sec:tools}
+
+For nonnegative quantities $a$ and $b$, we write $a \les b$ if $a \le C b$ for a constant $C > 0$ independent of $f$ (and of cutoff parameters $J, N$), and $a \sim b$ if $a \les b$ and $b \les a$. We denote by $\scc(\rn)$ the Schwartz class, $\tpd(\rn)$ the space of tempered distributions, and $\scc_0(\rn) := \{f \in \scc(\rn) : 0 \notin \supp \widehat{f}\}$.
+
+\subsection{Lorentz and Littlewood--Paley Function Spaces}
+
+For a measurable function $g$ on $\rn$, let $g^*(t) := \inf\{\lambda > 0 : |\{x \in \rn : |g(x)| > \lambda\}| \le t\}$ ($t > 0$) be its decreasing rearrangement. For $0 < p < \infty$ and $0 < q \le \infty$, the Lorentz quasi-norm is
+\[
+\|g\|_{L^{p,q}} := \begin{cases}
+\left(\displaystyle\int_0^\infty \big(t^{1/p} g^*(t)\big)^q \frac{dt}{t}\right)^{1/q} & \text{if } 0 < q < \infty, \\[10pt]
+\displaystyle\sup_{t > 0} t^{1/p} g^*(t) & \text{if } q = \infty,
+\end{cases}
+\]
+and for $p = \infty$ we set $L^{\infty,\infty} := L^\infty$ with $\|g\|_{L^{\infty,\infty}} := \|g\|_{L^\infty}$. We recall that $L^{p, q_1} \hookrightarrow L^{p, q_2}$ whenever $0 < q_1 \le q_2 \le \infty$, that $\|g(\lambda \cdot)\|_{L^{p,q}} = \lambda^{-n/p}\|g\|_{L^{p,q}}$ for all $\lambda > 0$, and that for any $\sigma > 0$, $\||g|^\sigma\|_{L^{p/\sigma, q/\sigma}} = \|g\|_{L^{p,q}}^\sigma$. In particular, when $p/\sigma > 1$ and $q/\sigma > 1$, $L^{p/\sigma, q/\sigma}$ is normable (see \cite{Gra1,Hunt}), yielding the $\sigma$-triangle inequality
+\begin{equation}\label{eq:sigma-tri}
+\left\| \sum_j |h_j| \right\|_{L^{p,q}}^{\sigma} \les \sum_j \|h_j\|_{L^{p,q}}^{\sigma} \qquad \text{whenever } 0 < \sigma < \min(1, p, q).
+\end{equation}
+
+Fix radial functions $\psi, \vp \in \scc(\rn)$ such that $\supp \widehat{\psi} \subset \{|\xi| \le \frac{13}{8}\}$, $\widehat{\psi} \equiv 1$ on $\{|\xi| \le \frac{5}{4}\}$, $\supp \widehat{\vp} \subset \{\frac{5}{8} \le |\xi| \le \frac{13}{8}\}$, $\widehat{\vp} \equiv 1$ on $\{\frac{13}{16} \le |\xi| \le \frac{5}{4}\}$, and
+\[
+\widehat{\psi}(\xi) + \sum_{j=1}^{\infty} \widehat{\vp}(2^{-j}\xi) = 1 \quad (\xi \in \rn), \qquad \sum_{j \in \mathbb{Z}} \widehat{\vp}(2^{-j}\xi) = 1 \quad (\xi \in \rn \setminus \{0\}).
+\]
+Define $\Delta_j^\vp f := \mathcal{F}^{-1}(\widehat{\vp}(2^{-j}\cdot)\widehat{f})$ for $j \in \mathbb{Z}$, and $\Delta_0^\psi f := \mathcal{F}^{-1}(\widehat{\psi}\widehat{f})$, $\Delta_j^\psi f := \Delta_j^\vp f$ for $j \ge 1$. For $s \in \mathbb{R}$ and $0 < q, r \le \infty$:
+\begin{itemize}
+\item For $0 < p < \infty$, the inhomogeneous and homogeneous Triebel--Lizorkin--Lorentz quasi-norms are
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} := \left\|\big\|\{2^{js}\Delta_j^\psi f\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}\right\|_{L^{p,q}}, \qquad
+\|f\|_{\hsf{s}{p}{q}{r}} := \left\|\big\|\{2^{js}\Delta_j^\vp f\}_{j \in \mathbb{Z}}\big\|_{\ell^r}\right\|_{L^{p,q}}.
+\]
+\item For $0 < p \le \infty$ (with $q = \infty$ if $p = \infty$), the inhomogeneous and homogeneous Besov--Lorentz quasi-norms are
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}} := \big\|\{2^{js}\|\Delta_j^\psi f\|_{L^{p,q}}\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}, \qquad
+\|f\|_{\hsb{s}{p}{q}{r}} := \big\|\{2^{js}\|\Delta_j^\vp f\|_{L^{p,q}}\}_{j \in \mathbb{Z}}\big\|_{\ell^r}.
+\]
+\end{itemize}
+For $1 < p < \infty$ and $0 < q \le \infty$, the Sobolev--Lorentz spaces satisfy $\ihs{s}{p}{q} = \ihsf{s}{p}{q}{2}$ and $\hs{s}{p}{q} = \hsf{s}{p}{q}{2}$ with equivalent quasi-norms (and for $0 < p \le 1$, $\ihsf{s}{p}{q}{2}$, $\hsf{s}{p}{q}{2}$ give the Hardy--Sobolev--Lorentz spaces); see \cite{BKO,ST,Triebel}. As is standard, the homogeneous spaces $\hsf{s}{p}{q}{r}$, $\hsb{s}{p}{q}{r}$, and $\hs{s}{p}{q}$ are defined on the quotient $\tpd(\rn)/\mathcal{P}(\rn)$ of tempered distributions modulo polynomials, so that $\|f\|_{\dot{X}} = 0$ if and only if $f = 0$ in $\tpd(\rn)/\mathcal{P}(\rn)$ and the ratio $R(f; \dot{X}_1, \dot{X}_2)$ is well-defined for every nonzero $f \in \dot{X}_1 \cap \dot{X}_2$.
+
+\subsection{Self-Contained Quasi-Banach Lemmas}
+
+\begin{lem}[Band-limited rearrangement and Lorentz--Bernstein estimates]\label{lem:lorentz-bernstein}
+Let $R>0$ and $g\in\tpd(\rn)$ have Fourier support in $\{|\xi|\le R\}$. If $|g|\le U$ and $U$ has finite weak $L^b$ quasi-norm for some $0<b<\infty$, then for a constant $c>0$ depending only on $n$,
+\begin{equation}\label{eq:band-rearrangement}
+ \|g\|_{L^\infty}\le 2U^*(cR^{-n}).
+\end{equation}
+In particular, for $0<p_1<p_2\le\infty$ and $0<q_1,q_2\le\infty$, with $q_2=\infty$ if $p_2=\infty$,
+\begin{equation}\label{eq:lorentz-bernstein}
+ \|g\|_{L^{p_2,q_2}}
+ \les R^{n(1/p_1-1/p_2)}\|g\|_{L^{p_1,\infty}}
+ \les R^{n(1/p_1-1/p_2)}\|g\|_{L^{p_1,q_1}} .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For $g\in\scc(\rn)$, convolution with a smooth reproducing kernel gives $\|\nabla g\|_\infty\les R\|g\|_\infty$. A ball of radius $c_1R^{-1}$ around a point where $|g|$ attains its maximum lies in $\{|g|>\|g\|_\infty/2\}$ for sufficiently small $c_1>0$. This gives \eqref{eq:band-rearrangement}. For general $g$ with compact Fourier support, its derivatives are smooth and polynomially bounded. Choose $\zeta\in\scc(\rn)$ with compact Fourier support, $\zeta(0)=1$ and $|\zeta|\le1$. Then $g(x)\zeta(\epsilon R x)$ belongs to $\scc(\rn)$ and has Fourier support in a fixed multiple of the ball of radius $R$ for $0<\epsilon\le1$. Its absolute value is bounded by $U$. Apply the Schwartz case with a correspondingly smaller $c$ and let $\epsilon\downarrow0$.
+
+For \eqref{eq:lorentz-bernstein}, use $U=|g|$ and the weak $L^{p_1}$ bound to obtain $\|g\|_\infty\les R^{n/p_1}\|g\|_{L^{p_1,\infty}}$. For finite $p_2$, bound $g^*(t)$ by the minimum of this supremum estimate and $t^{-1/p_1}\|g\|_{L^{p_1,\infty}}$. Splitting the Lorentz integral or supremum at $t=R^{-n}$ gives the stated exponent. Lorentz inclusion gives the second inequality.
+\end{proof}
+
+\begin{lem}[High-frequency tail decay]\label{lem:hf-decay}
+Let $J \in \mathbb{N}$ and $0 < q, q_1, r, r_1 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose $0 < p_1 < p < \infty$ and $\varepsilon := (s_1 - \frac{n}{p_1}) - (s - \frac{n}{p}) > 0$. Define the high-frequency square function $g_{\ge J}(x) := \|\{2^{js}\Delta_j^\vp f(x)\}_{j \ge J}\|_{\ell^r}$. Then
+\begin{equation}\label{eq:hf-f}
+\|g_{\ge J}\|_{L^{p,q}} \les 2^{-J\varepsilon} \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}
+\quad\text{and}\quad
+\big\|\{2^{js}\|\Delta_j^\vp f\|_{L^{p,q}}\}_{j \ge J}\big\|_{\ell^r} \les 2^{-J\varepsilon} \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}.
+\end{equation}
+The second estimate in \eqref{eq:hf-f} also holds when $p = \infty$ (with $q = \infty$).
+\item Suppose $0 < p_1 = p \le \infty$, $s_1 > s$, and $q_1 \le q$. Then with $\varepsilon := s_1 - s > 0$,
+\begin{equation}\label{eq:hf-samep}
+\big\|\{2^{js}\|\Delta_j^\vp f\|_{L^{p,q}}\}_{j \ge J}\big\|_{\ell^r} \les 2^{-J\varepsilon} \|f\|_{\ihsb{s_1}{p}{q_1}{r_1}}.
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:lorentz-bernstein} applied to $\Delta_j^\vp f$ (whose Fourier support lies in $\{|\xi| \le 2^{j+1}\}$), for every $j \ge J$,
+\begin{equation}\label{eq:hf-block}
+2^{js}\|\Delta_j^\vp f\|_{L^{p,q}} \les 2^{j(s + \frac{n}{p_1} - \frac{n}{p})} \|\Delta_j^\vp f\|_{L^{p_1, \infty}} = 2^{-j\varepsilon} \cdot 2^{js_1}\|\Delta_j^\vp f\|_{L^{p_1, \infty}}.
+\end{equation}
+Since $2^{js_1}\|\Delta_j^\vp f\|_{L^{p_1, \infty}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}$ and also $2^{js_1}\|\Delta_j^\vp f\|_{L^{p_1, \infty}} \le \|f\|_{\ihsf{s_1}{p_1}{\infty}{\infty}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}$, taking the $\ell^r(j \ge J)$ quasi-norm of \eqref{eq:hf-block} immediately gives the second estimate in \eqref{eq:hf-f} (for all $p \le \infty$). For the first estimate ($p < \infty$), set $\sigma := \frac{1}{2}\min(1, p, q, r)$. Since $\sigma \le r$, we have $g_{\ge J}(x)^{\sigma} \le \sum_{j \ge J} (2^{js}|\Delta_j^\vp f(x)|)^{\sigma}$ pointwise. Applying \eqref{eq:sigma-tri} and \eqref{eq:hf-block} yields
+\[
+\|g_{\ge J}\|_{L^{p,q}}^{\sigma}
+\les \sum_{j \ge J} \big(2^{js}\|\Delta_j^\vp f\|_{L^{p,q}}\big)^{\sigma}
+\les \sum_{j \ge J} 2^{-j\varepsilon \sigma} \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{\sigma}
+\les 2^{-J\varepsilon \sigma} \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{\sigma},
+\]
+and taking the $1/\sigma$-th root proves the first estimate in \eqref{eq:hf-f}.
+
+(b) Since $q_1\le q$, Lorentz monotonicity gives
+\[
+ 2^{js}\|\Delta_j^\vp f\|_{L^{p,q}}
+ \les 2^{-j\varepsilon}\,2^{js_1}\|\Delta_j^\vp f\|_{L^{p,q_1}}
+ \le 2^{-j\varepsilon}\|f\|_{\ihsb{s_1}{p}{q_1}{r_1}}.
+\]
+Taking the $\ell^r$ quasi-norm over $j\ge J$ gives \eqref{eq:hf-samep}.
+\end{proof}
+
+\begin{lem}[Critical diagonal multiplicative bounds and endpoint embedding]\label{lem:diag-tools}
+Let $0 < \theta < 1$, $s_* = s$, $p_* = p$, and $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $0 < p, p_1, p_2 < \infty$ and $s_1 \neq s_2$, then
+\begin{equation}\label{eq:f-qstar}
+\|f\|_{\ihsf{s}{p}{q_*}{r}} \les \|f\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsf{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\end{equation}
+\item If $0 < p, p_1, p_2 \le \infty$ and $p_1 \neq p_2$, then
+\begin{equation}\label{eq:b-rstar-diffp}
+\|f\|_{\ihsb{s}{p}{q}{r_*}} \les \|f\|_{\ihsb{s_1}{p_1}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p_2}{q_2}{r_2}}^{\theta}.
+\end{equation}
+If $0 < p = p_1 = p_2 \le \infty$, then
+\begin{equation}\label{eq:b-rstar-samep}
+\|f\|_{\ihsb{s}{p}{q_*}{r_*}} \les \|f\|_{\ihsb{s_1}{p}{q_1}{r_1}}^{1-\theta} \|f\|_{\ihsb{s_2}{p}{q_2}{r_2}}^{\theta}.
+\end{equation}
+\item For every $0 < p_2 < \infty$ and $0 < q_2, r_2 \le \infty$, we have the critical embedding
+\begin{equation}\label{eq:st-endpoint}
+\ihsf{n/p_2}{p_2}{q_2}{r_2} \hookrightarrow \ihsb{0}{\infty}{\infty}{q_2}.
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For (a), put $U_i(x)=\sup_{j\ge0}2^{js_i}|\Delta_j^\psi f(x)|$. Each weighted target block is bounded by the smaller of $U_1(x)2^{-j\theta(s_1-s_2)}$ and $U_2(x)2^{j(1-\theta)(s_1-s_2)}$. If both $U_i(x)$ are positive and finite, split the sequence at the real index where the bounds agree. The geometric sums on either side give an $\ell^r$ bound of $C U_1(x)^{1-\theta}U_2(x)^\theta$. The same argument uses a supremum for $r=\infty$. The constant is uniform when $|s_1-s_2|$ is bounded below, and a vanishing $U_i(x)$ gives a vanishing target sequence. The product rearrangement bound
+$(U_1^{1-\theta}U_2^\theta)^*(t)\le U_1^*(t/2)^{1-\theta}U_2^*(t/2)^\theta$ and H\"older in $dt/t$ prove \eqref{eq:f-qstar}, including infinite fine indices.
+
+For (b) with $p_1\ne p_2$, bound $(\Delta_j^\psi f)^*(t)$ by the minimum of the two weak Lorentz estimates, using the essential supremum when an endpoint is $L^\infty$. Splitting where the two power functions agree gives
+\[
+ \|\Delta_j^\psi f\|_{L^{p,q}}\les
+ \|\Delta_j^\psi f\|_{L^{p_1,q_1}}^{1-\theta}
+ \|\Delta_j^\psi f\|_{L^{p_2,q_2}}^\theta
+\]
+for every $q$, with the same argument using a supremum if $q=\infty$. If $p_1=p_2=p$, H\"older applied to $t^{1/p}(\Delta_j^\psi f)^*(t)$ gives the bound at index $q_*$. In either case the dyadic weights interpolate exactly and sequence H\"older yields \eqref{eq:b-rstar-diffp} or \eqref{eq:b-rstar-samep}.
+
+For (c), fix $\tilde{p} := 2 p_2 \in (p_2, \infty)$ and set $\tilde{s} := n/\tilde{p}$. Since $n/p_2 - \tilde{s} = n/p_2 - n/\tilde{p} > 0$, the sharp Jawerth--Franke Lorentz embedding of Seeger and Trebels \cite[Theorem~1.2(iii)]{ST} (extending \cite{Franke,Jaw}) gives $\ihsf{n/p_2}{p_2}{q_2}{r_2} \hookrightarrow \ihsb{\tilde{s}}{\tilde{p}}{\infty}{q_2}$. Applying Lemma~\ref{lem:lorentz-bernstein} to each block $\Delta_j^\psi f$ gives $\|\Delta_j^\psi f\|_{L^\infty} \les 2^{j n/\tilde{p}} \|\Delta_j^\psi f\|_{L^{\tilde{p}, \infty}} = 2^{j\tilde{s}}\|\Delta_j^\psi f\|_{L^{\tilde{p}, \infty}}$, and taking the $\ell^{q_2}$ quasi-norm yields \eqref{eq:st-endpoint}.
+\end{proof}
+
+Finally, we record the two-sided wave-packet estimate needed for all sharpness and impossibility proofs. Fix a nontrivial radial $\Phi \in \scc(\rn)$ with $\supp \widehat{\Phi} \subset \{|\xi| \le \frac{1}{8}\}$ and $\Phi(0) = 1$, and set $\xi_j := (2^j, 0, \dots, 0) \in \rn$ for $j \in \mathbb{N}$. For every $j \in \mathbb{N}$, $k \in \mathbb{Z}$ with $k \le j - 1$, and $x_0 \in \rn$, the Fourier support of $h(x) := e^{2\pi i \xi_j \cdot x}\Phi(2^k(x - x_0))$ lies in $\{\frac{15}{16} 2^j \le |\xi| \le \frac{17}{16} 2^j\} \subset [\frac{13}{16} 2^j, \frac{5}{4} 2^j]$. By our choice of $(\psi, \vp)$, we therefore have
+\begin{equation}\label{eq:freq-iso}
+\Delta_l^\psi h = \Delta_l^\vp h = \begin{cases} h & \text{if } l = j, \\ 0 & \text{if } l \neq j. \end{cases}
+\end{equation}
+
+\begin{lem}[Spatially separated multi-scale bumps in $L^{p,q}(\ell^r)$]\label{lem:multi-bump}
+Let $\mathcal{P} \subset (0, \infty)$ and $\mathcal{Q}, \mathcal{R} \subset (0, \infty]$ be finite sets, and let $N \in \mathbb{N}$. Suppose $\{k_m\}_{m=1}^N \subset \mathbb{Z}$ is strictly monotone (so $|k_{m+1} - k_m| \ge 1$). Then there exist centers $\{x_m\}_{m=1}^N \subset \rn$ such that, setting
+\[
+G_{N,p,r}(x) := \big\|\big\{ 2^{k_m n / p} |\Phi(2^{k_m}(x - x_m))| \big\}_{m=1}^N\big\|_{\ell^r}
+\quad\text{and}\quad
+H_{N,p}(x) := \sum_{m=1}^N 2^{k_m n / p} \Phi(2^{k_m}(x - x_m)),
+\]
+we have, uniformly in $N$ and $\{k_m\}$,
+\begin{equation}\label{eq:multi-bump-est}
+\|G_{N,p,r}\|_{L^{p,q}} \sim N^{1/q} \quad\text{and}\quad \|H_{N,p}\|_{L^{p,q}} \sim N^{1/q}
+\end{equation}
+for all $p \in \mathcal{P}$, $q \in \mathcal{Q}$, and $r \in \mathcal{R}$ (with implicit constants depending only on $n, \Phi, \mathcal{P}, \mathcal{Q}, \mathcal{R}$).
+\end{lem}
+
+\begin{proof}
+Order the scales $\{k_m\}_{m=1}^N$ increasingly, and choose $\delta_0>0$ so that $|\Phi|\ge1/2$ on $B(0,\delta_0)$. Fix $0<\sigma<\min(\{1\}\cup\mathcal P\cup\mathcal Q\cup\mathcal R)$. By Schwartz decay we may choose a radius $R_0>\delta_0$ sufficiently large for the following two conditions, simultaneously for all $p\in\mathcal P$, $q\in\mathcal Q$, and $r\in\mathcal R$. First, the sum of the $\sigma$-th powers of the $L^{p,q}$ quasi-norms of the tails of the normalized bumps is at most $1$ (dilation cancels the normalization in these quasi-norms). Second, the sum of the tails on the core of any different bump is at most one quarter of that bump's amplitude, which follows by imposing
+\[
+ \sup_{|y|\ge R_0}|\Phi(y)|\le \frac{1}{4N}
+ \min_{p\in\mathcal P,\;1\le l,m\le N}2^{(k_m-k_l)n/p}.
+\]
+Choose the centers $\{x_m\}_{m=1}^N$ so that the balls $B(x_m,R_0 2^{-k_m})$ are pairwise disjoint. Now fix $p\in\mathcal P$, $q\in\mathcal Q$, and $r\in\mathcal R$, and set $b_m=2^{k_m n/p}$; successive $b_m$ differ by a factor at least $2^{n/p}$. On $E_m=B(x_m,\delta_0 2^{-k_m})$ one has $G_{N,p,r}\ge b_m/2$ and $|H_{N,p}|\ge b_m/4$. For each function its distribution exceeds $c b_m^{-p}$ on intervals of fixed logarithmic length just below $b_m/4$. These intervals may be chosen disjoint by geometric separation. The Lorentz distribution formula gives the lower bound $N^{1/q}$, including a uniform lower bound if $q=\infty$.
+
+The tail contribution is bounded by the power triangle inequality, using $\ell^\sigma$ to dominate the inner $\ell^r$ norm when needed. For the disjoint cores, let $H=\|\Phi\|_\infty$, and let $m(z)$ be the first index for which $Hb_m\ge z$. Their distribution $\mu(z)$ satisfies
+\[
+ z^p\mu(z)\les \sum_{m:\,Hb_m\ge z}(z/b_m)^{p/2}
+ \les (z/b_{m(z)})^{p/2}.
+\]
+The first inequality follows from $|\{|\Phi|>y\}|\les y^{-p/2}$ for $0<y\le H$. The second follows from geometric separation. When there is no such index, $\mu(z)=0$. For finite $q$, each range where $m(z)=m$ contributes at most a constant to the integral of $(z^p\mu(z))^{q/p}$ against $dz/z$, since $\int_0^{Hb_m}(z/b_m)^{q/2}\,dz/z$ is independent of $m$. A supremum gives the weak bound. The resulting upper bound is $N^{1/q}$ for both core quasi-norms.
+\end{proof}
+
+
+\section{Proof of the Critical-Diagonal Crossover}\label{sec:profiles}
+
+We use the notation of Theorem~\ref{thm:profile}. For $v\in(0,\infty]$ let $\|f\|_{X(v);I}$ denote the target quasi-norm with $\tau$ replaced by $v$ and with only the blocks $j\in I\subset\mathbb N_0$ included. Thus $X=X(\tau)$. Write $A=\|f\|_{X_1}$, $B=\|f\|_{X_2}$, and $u=A/B$. In estimates for which only $A$ is needed we allow $f\in X_1$.
+
+\subsection{Uniform high-frequency estimates}
+
+\begin{lem}[High frequencies]\label{lem:tail}
+Let $J\ge0$ be an integer, $v\in(0,\infty]$, and $\varepsilon=\theta D\delta$. For $\delta>0$ write $\eta=\min\{\delta,1\}$. In either scale,
+\begin{equation}\label{eq:tail}
+ \norm{f}_{X(v);\{j\ge J\}}\lesssim
+ 2^{-\varepsilon J}\eta^{-(1/v-a_1)_+} A
+ \qquad (\delta>0).
+\end{equation}
+The constant is uniform for all $\delta>0$. For $\delta=0$, the estimate $\|f\|_{X(v);\{j\ge J\}}\les A$ holds for $1/v\le a_1$.
+\end{lem}
+
+\begin{proof}
+In the $B$ scale, \eqref{eq:lorentz-bernstein} gives
+$2^{js}\|\Delta_j^\psi f\|_{L^{p,q}}\lesssim
+2^{-\varepsilon j} 2^{js_1}\|\Delta_j^\psi f\|_{L^{p_1,q_1}}$,
+using $L^{p_1,q_1}\hookrightarrow L^{p_1,\infty}$. If $v\ge r_1$, use monotonicity of the sequence quasi-norm. If $v<r_1$, use H\"older with $1/h=1/v-1/r_1>0$. The $\ell^h$ norm of the geometric factor on the tail is $2^{-\varepsilon J}(1-2^{-\theta D\delta h})^{-1/h}\sim 2^{-\varepsilon J}\eta^{-1/h}$.
+
+For the $F$ scale, set $b=n/p_1-n/p>0$ and use
+\[
+ g_j=2^{js_1}\Delta_j^\psi f,\qquad U=\sup_{j\ge0}|g_j|,
+ \qquad t_k=c_0 2^{-kn}\quad(k\in\mathbb Z).
+\]
+Choose $c_0$ sufficiently small that \eqref{eq:band-rearrangement} gives $\|g_j\|_\infty\le 2U^*(t_j)$ for all $j\ge0$. Then $\|U\|_{L^{p_1,q_1}}\le A$, and $s_1-s=b+\varepsilon$. Define $w_k=t_k^{1/p_1}U^*(t_k)$. The geometric grid and monotonicity give
+$\|\{w_k\}\|_{\ell^{q_1}}\les\|U\|_{L^{p_1,q_1}}$, including $q_1=\infty$. Indeed, $w_k\les t^{1/p_1}U^*(t)$ on $[t_{k+1},t_k]$, and these intervals have equal logarithmic length.
+
+Let $V(x)=\|\{2^{-j(b+\varepsilon)}g_j(x)\}_{j\ge J}\|_{\ell^r}$. At a sample $t_k$, split the sequence at $j=k$. Write $m=\max(k,J)$. The part with $j\ge m$ is bounded pointwise by $C2^{-(b+\varepsilon)m}U$. For $J\le j<k$, Lemma~\ref{lem:lorentz-bernstein} bounds $|g_j|$ by $2U^*(t_j)$. The quasi-triangle inequality for this two-part split yields
+\begin{equation}\label{eq:sample}
+ t_k^{1/p}V^*(t_k)\lesssim
+ \left\|\{2^{-(k-j)n/p}2^{-\varepsilon j}w_j\}_{J\le j<k}\right\|_{\ell^r}
+ +\begin{cases}
+ 2^{-\varepsilon k} w_k, & k\ge J,\\
+ 2^{-\varepsilon J}2^{-b(J-k)}w_k, & k<J .
+ \end{cases}
+\end{equation}
+To pass from samples to the $L^{p,v}$ quasi-norm, use $V^*(t)\le V^*(t_{k+1})$ on $[t_{k+1},t_k]$. The $\ell^v$ norm of the first term in \eqref{eq:sample} is bounded by the $\ell^v$ norm of the sequence $z$, with $z_j=2^{-\varepsilon j}w_j$ for $j\ge J$ and $z_j=0$ otherwise. To see this choose $0<\sigma<\min(1,r,v)$, dominate $\ell^r$ by $\ell^\sigma$, and convolve $|z_j|^\sigma$ with the summable kernel $2^{-mn\sigma/p}\mathbf 1_{\{m>0\}}$ in $\ell^{v/\sigma}$. The remaining term for $k<J$ is bounded in $\ell^v$ by $C2^{-\varepsilon J}\norm{w}_{\ell^\infty}$. Finally $\norm{z}_{\ell^v}\le 2^{-\varepsilon J}\norm{w}_{\ell^{q_1}}$ for $v\ge q_1$. For $v<q_1$ and $\delta>0$, H\"older with $1/h=1/v-1/q_1$ gives the factor $2^{-\varepsilon J}\eta^{-1/h}$. These bounds prove the claim.
+\end{proof}
+
+\subsection{Upper bounds}
+
+For any $I\subset\mathbb N_0$, Lemma~\ref{lem:diag-tools}(a)--(b) gives
+\begin{equation}\label{eq:baseline}
+ \|f\|_{X(\tau_*);I}\les A^{1-\theta}B^\theta .
+\end{equation}
+The constant is uniform for $1/2\le\alpha\le2$, since $s_1-s_2\ge D/2$ there. Monotonicity of the fine index gives the upper bound for $\beta_0\le0$. Now assume $\beta_0>0$. We prove the upper bounds for $\delta\ge0$. We claim, for $J\ge1$,
+\begin{equation}\label{eq:head}
+ \norm{f}_{X;\{0\le j<J\}}\lesssim J^{\beta_0} A^{1-\theta}B^\theta.
+\end{equation}
+The $B$ case is finite sequence H\"older. For the $F$ case let $G$ be the restricted square function on $\{0,\ldots,J-1\}$, using $\ell^r$. Set $b_1=1/p_1-1/p>0$ and $b_2=1/p-1/p_2>0$. The endpoint pointwise square functions and geometric sums give
+\[
+ \|G\|_{L^{p_1,\infty}}\lesssim A,\qquad
+ \|G\|_{L^{p_2,\infty}}\lesssim 2^{J(s-s_2)} B .
+\]
+Write $u=A/B$. Split the integral defining $\|G\|_{L^{p,q}}$ at
+\[
+ t_1=u^{1/(1/p_1-1/p_2)},\qquad
+ t_0=t_1\,2^{-Jn(1+\delta)} .
+\]
+The integrals over $(0,t_0)$ and $(t_1,\infty)$, to the power $1/q$, are bounded respectively by constants times $2^{J(s-s_2)}Bt_0^{b_2}$ and $At_1^{-b_1}$. By $p=p_*$ and $s-s_2=(1-\theta)(1+\delta)D$, both expressions equal $A^{1-\theta}B^\theta$. On $(t_0,t_1)$ apply H\"older from $q_*$ to $q$, gaining the factor $[\log(t_1/t_0)]^{1/q-1/q_*}$. Use \eqref{eq:baseline} and $\log(t_1/t_0)=Jn(1+\delta)\log 2\sim J$, with a uniform comparison for $0\le\delta\le1$. This proves \eqref{eq:head}.
+
+For the tail we improve \eqref{eq:tail} using \eqref{eq:baseline} when $a\le a_1$. In this case $a_1-a_*=\theta d>0$. Set $\lambda=\beta_0/(\theta d)\in(0,1]$. On the tail use H\"older between fine indices $\tau_1$ and $\tau_*$, with weights $\lambda$ and $1-\lambda$, respectively. In the $F$ case this is H\"older in the Lorentz integral of the same square function. The $B$ case uses the same block norms in the sequence H\"older inequality. At $\lambda=1$ use \eqref{eq:tail} directly. This gives
+\[
+ \norm{f}_{X;\{j\ge J\}}\lesssim
+ 2^{-\lambda\varepsilon J} A^{1-\theta}B^\theta u^{\theta\lambda}.
+\]
+If $a>a_1$, take $v=1/a$ in \eqref{eq:tail}. After normalizing the resulting tail estimates, the two cases give
+\begin{equation}\label{eq:normalized-tail}
+ \frac{\norm{f}_{X;\{j\ge J\}}}{A^{1-\theta}B^\theta}
+   \les 2^{-c\delta J}\eta^{-\gamma}u^\kappa,\qquad J\ge0,\quad \delta>0,
+\end{equation}
+with $c>0$ depending only on the fixed indices. By the definitions of $\gamma$ and $\kappa$,
+\begin{equation}\label{eq:identity}
+ \beta_0=\gamma+d\kappa .
+\end{equation}
+For $x=u\eta^d\le1$, take $J=0$ in \eqref{eq:normalized-tail}. Its right side is $C\eta^{-\beta_0}x^\kappa$. For $x\ge1$, set
+$J=\lceil K\eta^{-1}(1+\log x)\rceil$ with $K>0$ large enough that $2^{-c\delta J}x^\kappa\le1$, using $\delta\ge\eta$. Combine \eqref{eq:head} and \eqref{eq:normalized-tail} to obtain the upper bound in \eqref{eq:crossover-law}. These upper bounds hold for every positive $u$. At $\delta=0$ and $a\le a_1$, the same fine-index H\"older argument using the last part of Lemma~\ref{lem:tail} gives $Q_0(f)\lesssim u^{\beta_0/d}$.
+
+For every fixed $\delta>0$, these estimates imply
+\begin{equation}\label{eq:one-sided-log}
+ Q_\delta(f)\les[\log(e+A/B)]^{\beta_0}
+ \qquad(f\ne0).
+\end{equation}
+Indeed, the upper formula is bounded for $u\le u_0$ and grows like $(1+\log u)^{\beta_0}$ as $u\to\infty$. At $\alpha>1$ the embedding $X_1\hookrightarrow X_2$ also follows from Lemma~\ref{lem:hf-decay}(a) applied to the endpoints, with Sobolev gap $\delta D$, and Lemma~\ref{lem:lorentz-bernstein} on the block $j=0$.
+
+\subsection{Wave packets and lower bounds at prescribed ratios}\label{sec:profile-packets}
+
+Let $\Phi$ and $\xi_j$ be as in \eqref{eq:freq-iso}. Choose distinct positive integers $j_m$ and an integer shift $\ell$ such that $k_m=\lfloor\alpha j_m\rfloor-\ell$ are distinct and $k_m\le j_m-2$. Set
+\[
+ f_N(x)=\sum_{m=1}^N 2^{-j_m s_1+k_m n/p_1}
+       e^{2\pi i\xi_{j_m}\cdot x}\Phi(2^{k_m}(x-x_m)).
+\]
+With $\omega_m=\alpha j_m-\lfloor\alpha j_m\rfloor\in[0,1)$, the amplitudes after inserting the smoothness weights, relative to the $L^{p_1}$-, $L^{p_2}$-, and $L^p$-normalized bumps, are $1$, $2^{-D(\ell+\omega_m)}$, and $2^{-\theta D(\ell+\omega_m)}$, respectively. In the $F$ scale choose the centers from Lemma~\ref{lem:multi-bump}, reordering the scales when necessary. In the $B$ scale apply dilation to each isolated block. Together with \eqref{eq:freq-iso}, these yield
+\begin{equation}\label{eq:packets}
+\begin{gathered}
+ A\sim N^{a_1},\qquad B\sim 2^{-D\ell}N^{a_2},\qquad
+ \|f_N\|_X\sim 2^{-\theta D\ell}N^a,\\
+ A/B\sim 2^{D\ell}N^d,\qquad Q_\delta(f_N)\sim N^{\beta_0}.
+\end{gathered}
+\end{equation}
+The constants in \eqref{eq:packets} are independent of $\alpha$, the frequencies, and the shift, subject to the stated restrictions.
+
+To increase the ratio, replace each $k_m$ by $k_m-t$ and each $x_m$ by $2^t x_m$, where $t\ge0$, leaving $\xi_{j_m}$ fixed. Real envelope scales are admissible in \eqref{eq:freq-iso} by the same Fourier-support calculation. Each weighted block in absolute value is the old one evaluated at $2^{-t}x$, times $2^{-tn/p_1}$. Lorentz dilation therefore leaves $A$ fixed, multiplies $B$ by $2^{-tD}$ and the target quasi-norm by $2^{-t\theta D}$. The quotient $Q_\delta$ is unchanged and $A/B$ increases by the exact factor $2^{tD}$.
+
+We also need to lower the ratio of a sum whose frequencies have indices at least two. Take $h$ to be a fixed packet isolated in block one, normalized by $\|h\|_{X_2}=1$. Its first endpoint quasi-norm is bounded uniformly for $1/2\le\alpha\le2$ with the remaining indices fixed. Suppose $g$ has no block one, has $\|g\|_{X_1}=1$, and has ratio greater than $u$. For all sufficiently large $u$ there is $t\in[0,K/u]$ such that
+\begin{equation}\label{eq:padding}
+ \frac{\|g+th\|_{X_1}}{\|g+th\|_{X_2}}=u,\qquad
+ Q_\delta(g+th)\ges u^\theta\|g\|_X ,
+\end{equation}
+where $K$ is a fixed constant. In fact, at $t=K/u$ the second endpoint is at least $K/u$ by blockwise monotonicity, while the first is bounded by $C(1+(K/u)\|h\|_{X_1})$. Choose $K>2C$ and then take $u$ large enough that $(K/u)\|h\|_{X_1}\le1$.
+
+The norm ratio is continuous for $t>0$ by comparison of the individual block magnitudes. At zero, for nonnegative $U,V$ in any of the finite-$p$ Lorentz spaces involved, the rearrangement inequality $(U+V)^*(z)\le U^*((1-\zeta)z)+V^*(\zeta z)$ gives
+\[
+ \|U+V\|_{L^{p,q}}\le(1+\epsilon)\|U\|_{L^{p,q}}+C_\epsilon\|V\|_{L^{p,q}}\qquad(\epsilon>0).
+\]
+To obtain the leading coefficient, first take $\zeta>0$ small and then use Minkowski for $q\ge1$ or the scalar inequality $(x^q+y^q)^{1/q}\le(1+\epsilon')x+C_{\epsilon'}y$ for $0<q<1$. A supremum gives the bound for $q=\infty$, and the $L^\infty$ case follows by the triangle inequality. The analogous scalar estimate for the inner $\ell^r$ quasi-norm gives continuity at zero in the $F$ scale. In the $B$ scale it follows directly from the disjoint blocks. Hence the intermediate value theorem sets the desired ratio. At this value of $t$, the first endpoint is bounded by a fixed constant, the second is the first divided by $u$, and the target is at least $\|g\|_X$. This proves \eqref{eq:padding}. All applications of \eqref{eq:padding} below use packets with block indices at least two.
+
+\medskip
+\noindent\emph{The bounded profile, $\beta_0\le0$.}
+Take a single packet with $j_1=1$, $k_1=-2$, and $x_1=0$ (choosing $\ell$ accordingly). Its initial ratio is uniformly bounded on $1/2\le\alpha\le2$, and $Q_\delta$ is independent of $\delta$ because the smoothness weights interpolate exactly on this block. Envelope dilation gives every $u\ge u_0$ and the lower bound in part~\textup{(a)}.
+
+\medskip
+\noindent\emph{Positive gap and $\beta_0>0$.}
+Use $j_m=m+1$ and $\ell=2+\lceil\delta(N+1)\rceil$, which yield distinct $k_m$ with $k_m\le j_m-2$. The initial ratio $u_N$ then satisfies
+\begin{equation}\label{eq:raw-ratio}
+ u_N\sim N^d\exp(b_0\delta N),\qquad b_0=D\log 2 .
+\end{equation}
+These constants are uniform for $0\le\delta\le1$, and may depend on $\delta$ for fixed $\delta>1$.
+
+First suppose $x=u\eta^d\ge1$. Put $L=1+\log x$ and $N=\max\{1,\lfloor c\eta^{-1}L\rfloor\}$, with $c>0$ fixed and small. Then $N\sim\eta^{-1}L$. When $c\eta^{-1}L<1$, the initial ratio for $N=1$ is bounded by a constant that can be absorbed in $u_0$. Otherwise $c\eta^{-1}L/2\le N\le c\eta^{-1}L$, so
+\[
+ \frac{u_N}{u}\les\max\{c^d,(c/2)^d\}\,
+ L^d e^{b_0 c\delta/\eta} x^{b_0 c\delta/\eta-1}.
+\]
+Choose $c$ so that $b_0 c\delta/\eta\le1/2$. This choice is uniform for $0<\delta\le1$ and may depend on the fixed $\delta>1$ otherwise. If $d>0$, the supremum of $L^d x^{-1/2}$ over $x\ge1$ is finite, so decreasing $c$ ensures $u_N\le u$. If $d\le0$, use $x\ge u\ge u_0$ and enlarge $u_0$. Dilation fixes the ratio at $u$ with $Q_\delta\sim N^{\beta_0}\sim\eta^{-\beta_0}L^{\beta_0}$.
+
+Now suppose $u\eta^d\le1$. Since $u\ge u_0>1$, we have $0<\delta<1$ and $d>0$. If $a\le a_1$, take $N=\max\{1,\lfloor c u^{1/d}\rfloor\}$. For a nonzero floor, $\delta N\le c$ and $N^d\le c^d u$. By \eqref{eq:raw-ratio}, taking $c$ small ensures $u_N\le u$, with the $N=1$ case again covered by $u_0$. Dilation gives the lower bound $Q_\delta\ges u^{\beta_0/d}$. If $a>a_1$, take $N=\lceil\delta^{-1}\rceil$, so $u_N\sim\delta^{-d}\ges u$. Increase the shift by a bounded amount to obtain ratio strictly greater than $u$. After normalizing the first endpoint to one, the target quasi-norm is comparable to $N^{a-a_1}$ by \eqref{eq:packets}. Applying \eqref{eq:padding} gives $Q_\delta\ges\delta^{-(a-a_1)}u^\theta$. These are the power-branch bounds in \eqref{eq:crossover-law}.
+
+\medskip
+\noindent\emph{Zero and negative gap, $\beta_0>0$.}
+At $\delta=0$ the initial ratio of the preceding packets is comparable to $N^d$. If $a\le a_1$ the choice $N\sim u^{1/d}$ with the same small factor as above proves the lower bound. If $a>a_1$ and $d>0$, let $N\to\infty$, normalize the first endpoint to one, and apply \eqref{eq:padding} at the prescribed $u$. The target quasi-norm grows at least like $N^{a-a_1}$. If $a>a_1$ and $d\le0$, the initial ratio is bounded and dilation yields the prescribed $u$ with $Q_0\sim N^{\beta_0}$.
+
+For $\delta<0$ recall that $\alpha\ne0$. Choose $\ell=\lceil-d\log_2 N/D\rceil$ and $j_m=J+Mm$, with a positive integer $M$ satisfying $|\alpha|M\ge2$. Take $J\ge2$ large enough that $\delta j_m-\ell\le-2$ for all $m$. The scales $k_m$ are distinct and satisfy $k_m\le j_m-2$. The initial ratio stays uniformly bounded by \eqref{eq:packets}. Dilation gives the prescribed ratio $u$ and $Q_\delta\sim N^{\beta_0}\to\infty$. In every infinite case this rules out any finite-valued correction depending on $A/B+B/A$.
+
+\subsection{Optimal constants and the symmetric profile}
+
+For $0<\delta\le1$ and $\beta_0>0$ denote the right side of \eqref{eq:crossover-law} by $G_\delta(u)$. It is increasing in $u>0$ and the upper bound holds for every $u>0$. For $u\ge u_0$ its lower bound is realized up to a fixed factor. For $\nu\ge0$,
+\begin{equation}\label{eq:optimize}
+ C_{\delta,\nu}\sim
+ \sup_{u\ge u_0}\frac{G_\delta(u)}{(1+\log u)^\nu}.
+\end{equation}
+Indeed, the ratios below $u_0$ give at most $C G_\delta(u_0)$, which is already controlled by this supremum since $u_0$ is fixed. For $\nu<\beta_0$, the supremum is infinite as $u$ tends to infinity.
+
+Suppose $\nu\ge\beta_0$. When $d\ge0$, put $y=\log u$ and $L=d\log(1/\delta)$. On $y\ge L$ the expression in \eqref{eq:optimize} divided by $\delta^{-\beta_0}$ is $(1+y-L)^{\beta_0}/(1+y)^\nu$. It is bounded by $(1+L)^{\beta_0-\nu}$, and a value comparable to this bound is obtained by taking $y=2L+2\log u_0+1$. On $y\le L$ the expression is $e^{-\kappa(L-y)}/(1+y)^\nu$. For $y\ge L/2$ it is bounded by $C(1+L)^{-\nu}$, and for $y<L/2$ use $e^{-\kappa L/2}\lesssim (1+L)^{-\nu}$. When $d<0$, the expression on all $y\ge\log u_0$ is
+$(1+y+|d|\log(1/\delta))^{\beta_0}/(1+y)^\nu$. It is at most $(1+|d|\log(1/\delta))^{\beta_0}$, and evaluating at $y=\log u_0$ gives the matching lower estimate. This proves \eqref{eq:best-constants}.
+
+For the linear constant $E_\delta$, put $\gamma=(a-a_1)_+$. Take $v=\tau$ and $J=0$ in \eqref{eq:tail}, which requires only $f\in X_1$. For $\gamma>0$, the packet sum with $j_m=m+1$, $\ell=2+\lceil\delta(N+1)\rceil$ and $N=\lceil\delta^{-1}\rceil$ gives $\norm{f}_X/A\gtrsim\delta^{-\gamma}$. For $\gamma=0$ use a single packet. This proves the remaining estimate of Corollary~\ref{cor:constants}.
+
+Finally, $u+u^{-1}\le T$ implies $u\le T$, whereas $u=T/2$ is admissible for $T\ge2u_0$. For the finite profiles the upper estimates are increasing in $u$, and the laws at $T/2$ and $T$ are comparable with uniform constants. For \eqref{eq:crossover-law} this follows from bounded ratios of the two branches under multiplication of their argument by any fixed positive constant, uniformly across the join at one. For infinite profiles the level $T/2$ suffices. If both endpoint quasi-norms are changed by uniform equivalence, the symmetrized level bound is changed by at most a fixed dilation of $T$ and the normalized target by fixed factors. This also preserves the orders of the logarithmic and linear constants.
+
+The fixed-slope logarithmic assertions in Theorems~\ref{thm:log-inhomf} and~\ref{thm:log-inhomb} on the unequal-endpoint diagonal follow from \eqref{eq:one-sided-log} and the logarithmic lower bound. At $\alpha=1$ the power profile rules out every sub-polynomial loss, as does divergence at a fixed ratio in the remaining cases with $\beta_0>0$. The constructions use only isolated positive-frequency blocks, a fact used below for the homogeneous rigidity statement.
+
+\section{The Remaining Logarithmic Classification}\label{sec:classification}
+
+\subsection{Triebel--Lizorkin--Lorentz spaces}\label{sec:f-remaining}
+
+Regime \emph{(I)} of Theorem~\ref{thm:log-inhomf} is the multiplicative characterization of \cite[Theorem~3.1]{Companion}. Theorem~\ref{thm:profile} proves regime \emph{(II)} and the failure of sub-polynomial corrections on the unequal-endpoint critical diagonal in regime \emph{(III)}. We prove the remaining necessary conditions.
+
+Write $X,X_1,X_2$ as in Theorem~\ref{thm:log-inhomf}, and suppose \eqref{eq:psi-fail} holds for some $\Psi\in\Gsub$.
+
+\smallskip
+\noindent\emph{Scaling necessities ($p_* \le p$ and $s_* - s \ge \frac{n}{p_*} - \frac{n}{p}$).}
+First, let $f_R(x) := e^{2\pi i \xi_1 \cdot x}\Phi(x/R) \in \scc_0(\rn)$ for $R \ge 1$. Since $\supp\widehat{\Phi} \subset \{|\xi| \le \frac{1}{8}\}$ and $R \ge 1$, we have $\supp\widehat{f_R} \subset \{|\xi - \xi_1| \le \frac{1}{8R} \le \frac{1}{8}\} \subset [\frac{13}{16}\cdot 2, \frac{5}{4}\cdot 2]$, so $\Delta_1^\psi f_R = f_R$ and $\Delta_j^\psi f_R = 0$ for all $j \neq 1$. Thus $\|f_R\|_{X} = 2^{s} R^{n/p}\|\Phi\|_{L^{p,q}} \sim R^{n/p}$, $\|f_R\|_{X_1} \sim R^{n/p_1}$, and $\|f_R\|_{X_2} \sim R^{n/p_2}$. Hence $R(f_R; X_1, X_2) \les R^{n|\frac{1}{p_1} - \frac{1}{p_2}|}$, while \eqref{eq:psi-fail} gives
+\[
+R^{n\left(\frac{1}{p} - \frac{1}{p_*}\right)} \les \Psi\!\left(C R^{n\left|\frac{1}{p_1} - \frac{1}{p_2}\right|}\right) \qquad (R \ge 1).
+\]
+By \eqref{eq:gsub-def}, if $1/p - 1/p_* > 0$, the right-hand side is $o(R^{n(\frac{1}{p} - \frac{1}{p_*})})$ as $R \to \infty$, a contradiction. Hence $p_* \le p$.
+
+Second, let $g_j(x) := e^{2\pi i \xi_j \cdot x} \Phi(2^{j-1} x)$ for $j \ge 1$. By \eqref{eq:freq-iso}, $\Delta_l^\psi g_j = g_j$ for $l = j$ and $0$ otherwise, so $\|g_j\|_{\ihsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim 2^{j(\tilde{s} - n/\tilde{p})}$. Thus $R(g_j; X_1, X_2) \les 2^{j|(s_1 - n/p_1) - (s_2 - n/p_2)|}$, while \eqref{eq:psi-fail} gives
+\[
+2^{j\left[(s - \frac{n}{p}) - (s_* - \frac{n}{p_*})\right]} \les \Psi\!\left(C 2^{j\left|(s_1 - \frac{n}{p_1}) - (s_2 - \frac{n}{p_2})\right|}\right) \qquad (j \ge 1).
+\]
+By \eqref{eq:gsub-def}, letting $j \to \infty$ forces $s - \frac{n}{p} \le s_* - \frac{n}{p_*}$, i.e., $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$.
+
+\smallskip
+\noindent\emph{Exhaustion of all failure cases in Table~\ref{tab:log-summary}.}
+In each of the remaining cases in regime (III), we exhibit a sequence $\{f_N\}_{N \ge 1} \subset \scc_0(\rn)$ satisfying
+\begin{equation}\label{eq:poly-blowup}
+\frac{\|f_N\|_{X}}{\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^{\theta}} \sim N^{\eta} \quad (\eta > 0)
+\qquad\text{and}\qquad
+R(f_N; X_1, X_2) \les N^{\gamma} \quad (\gamma \ge 0).
+\end{equation}
+Since $\Psi(C N^{\gamma}) = o(N^{\eta})$ as $N \to \infty$ for every $\Psi \in \Gsub$, \eqref{eq:poly-blowup} contradicts \eqref{eq:psi-fail}.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Collinear supercritical line ($s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0$, $s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$, $q < q_*$).}
+Let $\sigma := s - n/p = s_1 - n/p_1 = s_2 - n/p_2$. With $k_m := m - 1$ ($1 \le m \le N$), define $f_N(x) := \sum_{m=1}^N 2^{-m\sigma} e^{2\pi i \xi_m \cdot x} \Phi(2^{m-1}(x - x_m))$ via Lemma~\ref{lem:multi-bump}. By \eqref{eq:freq-iso} and Lemma~\ref{lem:multi-bump}, $\|f_N\|_{\ihsf{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{q}}$ for all three spaces, giving \eqref{eq:poly-blowup} with $\eta = \frac{1}{q} - \frac{1}{q_*} > 0$ and $\gamma = \left|\frac{1}{q_1} - \frac{1}{q_2}\right|$.
+
+\item \emph{Single-$p$ regimes ($p = p_1 = p_2$, $q < q_*$: Rows~5, 7, and 9 of Table~\ref{tab:log-summary}).}
+Set $k_m := -m$ ($1 \le m \le N$) and define $f_N(x) := e^{2\pi i \xi_1 \cdot x} \sum_{m=1}^N 2^{-mn/p} \Phi(2^{-m}(x - x_m))$ via Lemma~\ref{lem:multi-bump} (with $\mathcal{P} = \{p\}$, $\mathcal{Q} = \{q, q_1, q_2\}$, $\mathcal{R} = \{1\}$). Since $-m \le -1 \le 1 - 1$, \eqref{eq:freq-iso} gives $\Delta_l^\psi f_N = f_N$ for $l = 1$ and $0$ otherwise. Hence $\|f_N\|_{\ihsf{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} = 2^{\tilde{s}}\|f_N\|_{L^{p,\tilde{q}}} \sim N^{1/\tilde{q}}$ by Lemma~\ref{lem:multi-bump}, giving \eqref{eq:poly-blowup} with $\eta = \frac{1}{q} - \frac{1}{q_*} > 0$ and $\gamma = \left|\frac{1}{q_1} - \frac{1}{q_2}\right|$.
+
+\item \emph{Equal-smoothness regimes with $r < r_*$ ($s = s_1 = s_2$, $r < r_*$: Rows~8 and 9).}
+Define $f_N(x) := \sum_{j=1}^N 2^{-js} e^{2\pi i \xi_j \cdot x}\Phi(x)$. By \eqref{eq:freq-iso}, $\|\{2^{ls}\Delta_l^\psi f_N(x)\}\|_{\ell^{\tilde{r}}} = N^{1/\tilde{r}}|\Phi(x)|$, so $\|f_N\|_{\ihsf{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{r}}$. This gives \eqref{eq:poly-blowup} with $\eta = \frac{1}{r} - \frac{1}{r_*} > 0$ and $\gamma = \left|\frac{1}{r_1} - \frac{1}{r_2}\right|$.
+
+\item \emph{Equal-smoothness diagonal with $r = r_*$, $r_1 \neq r_2$, $p_1 \neq p_2$, $q < q_*$ (Row~8).}
+By symmetry assume $p_1 < p_2$, and set $\rho := (1/r_1 - 1/r_2)/(1/p_1 - 1/p_2) \neq 0$ and $d := \lceil 2n/|\rho| \rceil$. For $1 \le m \le N$, set $M_m := 2^{dm}$ and $k_m := \lfloor \frac{\rho}{n} dm \rfloor$. Then $\{k_m\}_{m=1}^N$ is strictly monotone and $M_m^{\rho} 2^{-k_m n} \in [1, 2^n)$. Choose $K := \max\{1, \max_{1\le m\le N} k_m + 2\}$ and pairwise disjoint subsets $I_1, \dots, I_N \subset \{j \in \mathbb{N} : j \ge K\}$ with $|I_m| = M_m$. With $c_m := M_m^{-1/r_1} 2^{k_m n/p_1}$ and centers $\{x_m\}_{m=1}^N$ from Lemma~\ref{lem:multi-bump}, set
+\[
+f_N(x) := \sum_{m=1}^N \sum_{j \in I_m} c_m 2^{-js} e^{2\pi i \xi_j \cdot x} \Phi\big(2^{k_m}(x - x_m)\big) \in \scc_0(\rn).
+\]
+As in \cite[Section~3, Necessity~5]{Companion}, since $k_m \le j - 2$ for every $j \in I_m$, \eqref{eq:freq-iso} yields $\|\{2^{ls}\Delta_l^\psi f_N(x)\}\|_{\ell^{\tilde{r}}} = \|\{c_m M_m^{1/\tilde{r}} \Phi(2^{k_m}(x - x_m))\}_{m=1}^N\|_{\ell^{\tilde{r}}}$ for $\tilde{r} \in \{r_*, r_1, r_2\}$. Because $c_m M_m^{1/r_1} = 2^{k_m n / p_1}$, $c_m M_m^{1/r_2} \sim 2^{k_m n / p_2}$, and $c_m M_m^{1/r_*} \sim 2^{k_m n / p}$ uniformly in $m$ and $N$, Lemma~\ref{lem:multi-bump} gives $\|f_N\|_{X_1} \sim N^{1/q_1}$, $\|f_N\|_{X_2} \sim N^{1/q_2}$, and $\|f_N\|_{X} \sim N^{1/q}$. Thus \eqref{eq:poly-blowup} holds with $\eta = \frac{1}{q} - \frac{1}{q_*} > 0$ and $\gamma = \left|\frac{1}{q_1} - \frac{1}{q_2}\right|$.
+\end{enumerate}
+
+This exhausts all cases of Theorem~\ref{thm:log-inhomf} and completes its proof. \qed
+
+
+\subsection{Besov--Lorentz spaces}
+
+The multiplicative regime in Theorem~\ref{thm:log-inhomb} follows from \cite[Theorem~4.1]{Companion}. Theorem~\ref{thm:profile} treats the unequal-endpoint critical diagonal. We establish the remaining logarithmic phase and the other obstructions to sub-polynomial corrections.
+
+\smallskip
+\noindent\emph{Upper bound in regime \emph{(II)(B)}.}
+Assume $s_* = s$, $p=p_1=p_2<\infty$, $q=q_*$, $r<r_*$, and by symmetry take $s_1>s_2$, $q_1<q_2$. Write $A=\|f\|_{X_1}$, $B=\|f\|_{X_2}$ and $\varepsilon=s_1-s>0$. Since $q_1<q_*<q_2$, Lemma~\ref{lem:hf-decay}(b) gives the bound $2^{-J\varepsilon}A$ for the high-frequency contribution. On $0\le j<J$ the bound $J^{1/r-1/r_*}A^{1-\theta}B^\theta$ follows by H\"older and \eqref{eq:b-rstar-samep}. Taking $J=\max\{1,\lceil(\theta/\varepsilon)\log_2(e+A/B)\rceil\}$ gives the required one-sided logarithm, since $2^{-J\varepsilon}A\le A^{1-\theta}B^\theta$. The stronger endpoint embeds into the weaker one by smoothness gain and $L^{p,q_1}\hookrightarrow L^{p,q_2}$.
+
+\smallskip
+\noindent\emph{Sharpness in regime \emph{(II)(B)}.}\label{sec:b-equal-p-packets}
+
+Set $\gamma := (s_1 - s_2)/(1/q_1 - 1/q_2) > 0$. Fix $N \ge 2$, and for $1 \le j \le N$ define
+\[
+M_j := \lceil 2^{(N - j)\gamma} \rceil \ge 1, \qquad c_j := 2^{-j s_2} M_j^{-1/q_2}.
+\]
+Then $M_j^{1/q_1 - 1/q_2} \sim 2^{(N - j)(s_1 - s_2)}$ uniformly in $j$ and $N$. For each $1 \le j \le N$, apply Lemma~\ref{lem:multi-bump} (with $M_j$ scales $k_m = -m$, $1 \le m \le M_j$, $\mathcal{P} = \{p\}$, $\mathcal{Q} = \{q_*, q_1, q_2\}$, $\mathcal{R} = \{1\}$) to obtain centers $\{x_{j,m}\}_{m=1}^{M_j}$ and set
+\[
+g_j(x) := c_j e^{2\pi i \xi_j \cdot x} \sum_{m=1}^{M_j} 2^{-mn/p} \Phi\big(2^{-m}(x - x_{j,m})\big), \qquad
+f_N(x) := \sum_{j=1}^N g_j(x) \in \scc_0(\rn).
+\]
+Since $-m \le -1 \le j - 1$, \eqref{eq:freq-iso} gives $\Delta_l^\psi f_N = g_l$ for $1 \le l \le N$ and $0$ otherwise. By Lemma~\ref{lem:multi-bump}, uniformly in $1 \le j \le N$ and $N$,
+\begin{align*}
+2^{j s_2} \|g_j\|_{L^{p, q_2}} &\sim 2^{j s_2} c_j M_j^{1/q_2} = 1, \\
+2^{j s_1} \|g_j\|_{L^{p, q_1}} &\sim 2^{j(s_1 - s_2)} M_j^{\frac{1}{q_1} - \frac{1}{q_2}} \sim 2^{N(s_1 - s_2)}, \\
+2^{j s} \|g_j\|_{L^{p, q_*}} &\sim \big(2^{j s_1}\|g_j\|_{L^{p, q_1}}\big)^{1-\theta} \big(2^{j s_2}\|g_j\|_{L^{p, q_2}}\big)^{\theta} \sim 2^{(1-\theta)N(s_1 - s_2)}.
+\end{align*}
+Hence $\|f_N\|_{X_1} \sim 2^{N(s_1 - s_2)} N^{1/r_1}$, $\|f_N\|_{X_2} \sim N^{1/r_2}$, and $\|f_N\|_{X} \sim 2^{(1-\theta)N(s_1 - s_2)} N^{1/r}$. Consequently, $\|f_N\|_X / (\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^\theta) \sim N^{\frac{1}{r} - \frac{1}{r_*}}$ while $L(f_N; X_1, X_2) \sim N(s_1 - s_2) \sim N$, forcing $\beta \ge \frac{1}{r} - \frac{1}{r_*}$.
+
+
+\smallskip
+\noindent\emph{Failure in the remaining cases of regime \emph{(III)}.}
+The two scaling tests in Section~\ref{sec:f-remaining} apply to Besov--Lorentz spaces including the infinite spatial integrability endpoint. They again force $s_* - s \ge n/p_* - n/p\ge0$. Beyond the unequal-endpoint diagonal cases covered by Theorem~\ref{thm:profile}, the following families satisfy \eqref{eq:poly-blowup}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+
+\item \emph{Diagonal with $p_1 = p_2 = p < \infty$, $s_1 \neq s_2$, $q = q_*$, $q_1 \neq q_2$, $(s_1 - s_2)(1/q_1 - 1/q_2) < 0$, $r < r_*$.} By symmetry assume $s_1 > s_2$ and $q_1 > q_2$, so $\tilde{\gamma} := (s_1 - s_2)/(1/q_2 - 1/q_1) > 0$. Repeating the preceding single-block construction with $M_j := \lceil 2^{j\tilde{\gamma}} \rceil \ge 1$ and $c_j := 2^{-j s_2} M_j^{-1/q_2}$ gives
+\[
+2^{j s_2}\|g_j\|_{L^{p, q_2}} \sim 1, \qquad
+2^{j s_1}\|g_j\|_{L^{p, q_1}} \sim 2^{j(s_1 - s_2)} M_j^{-\left(\frac{1}{q_2} - \frac{1}{q_1}\right)} \sim 1, \qquad
+2^{j s}\|g_j\|_{L^{p, q_*}} \sim 1,
+\]
+uniformly in $1\le j\le N$ and $N$. Thus $\|f_N\|_{X_1} \sim N^{1/r_1}$, $\|f_N\|_{X_2} \sim N^{1/r_2}$, and $\|f_N\|_{X} \sim N^{1/r}$, yielding \eqref{eq:poly-blowup} with $\eta = \frac{1}{r} - \frac{1}{r_*} > 0$.
+\item \emph{Collinear supercritical line ($s_* - s=n/p_*-n/p>0$, $s_2-s_1=n/p_2-n/p_1$, $r<r_*$).} With $\sigma := s - n/p$, the function
+\[
+f_N(x) := \sum_{m=1}^N 2^{-m\sigma} e^{2\pi i \xi_m\cdot x}\Phi(2^{m-1} x)
+\]
+satisfies $\|f_N\|_{\ihsb{\tilde{s}}{\tilde{p}}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{r}}$, giving \eqref{eq:poly-blowup} with $\eta = \frac{1}{r} - \frac{1}{r_*} > 0$.
+\item \emph{Single-$p$ with $q < q_*$ (Rows~5, 7, 9).} The single-frequency function $f_N$ from Section~\ref{sec:f-remaining} (which requires $p < \infty$ since $q < q_* \le \infty$) satisfies $\|f_N\|_{\ihsb{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}} \sim N^{1/\tilde{q}}$, giving \eqref{eq:poly-blowup} with $\eta = \frac{1}{q} - \frac{1}{q_*} > 0$.
+\item \emph{Equal-smoothness with $r < r_*$ (Rows~8, 9).} Take
+\[
+ f_N(x):=\sum_{j=1}^N 2^{-js} e^{2\pi i \xi_j\cdot x}\Phi(x).
+\]
+Then $\|f_N\|_{\ihsb{s}{\tilde{p}}{\tilde{q}}{\tilde{r}}}\sim N^{1/\tilde{r}}$, giving \eqref{eq:poly-blowup} with $\eta=1/r-1/r_*>0$.
+\end{enumerate}
+This completes the proof of Theorem~\ref{thm:log-inhomb}. \qed
+
+\subsection{Proof of Corollary~\ref{cor:sl-and-besov}}
+
+Part (a) follows immediately from Theorem~\ref{thm:log-inhomf} upon setting $r = r_1 = r_2 = 2$ (noting that $r_* = r = r_1 = r_2$ puts Row~8 into regime (I)). Part (b) follows from Theorem~\ref{thm:log-inhomb} upon setting $q = p$, $q_1 = p_1$, and $q_2 = p_2$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:hom-rigidity} (Rigidity of Homogeneous Spaces)}
+
+Suppose \eqref{eq:psi-fail} holds in homogeneous spaces $(\dot{X}, \dot{X}_1, \dot{X}_2)$ (defined modulo polynomials in $\tpd(\rn)/\mathcal{P}(\rn)$) for some $\Psi \in \Gsub$. For any $0 \neq f \in \dot{X}_1 \cap \dot{X}_2$ and any integer $m \in \mathbb{Z}$, define the dyadic dilation $f_{2^m}(x) := f(2^m x)$. Because $\Delta_j^\vp(f_{2^m})(x) = (\Delta_{j-m}^\vp f)(2^m x)$ for every $j \in \mathbb{Z}$, the Littlewood--Paley quasi-norms satisfy the exact scaling identities
+\[
+\|f_{2^m}\|_{\dot{X}} = 2^{m(s - n/p)}\|f\|_{\dot{X}}, \qquad
+\|f_{2^m}\|_{\dot{X}_i} = 2^{m(s_i - n/p_i)}\|f\|_{\dot{X}_i} \quad (i = 1, 2).
+\]
+Set $d := (s_1 - \frac{n}{p_1}) - (s_2 - \frac{n}{p_2})$. Testing \eqref{eq:psi-fail} on $f_{2^m}$ as $m \to +\infty$ and $m \to -\infty$ yields
+\[
+2^{m\left[(s - \frac{n}{p}) - (s_* - \frac{n}{p_*})\right]} \les \Psi\!\left(C 2^{|m|\,|d|}\right) \qquad (m \in \mathbb{Z}).
+\]
+By \eqref{eq:gsub-def}, this forces $s - \frac{n}{p} = s_* - \frac{n}{p_*}$. We now consider two cases:
+\begin{itemize}
+\item \emph{Case 1: $d = (s_1 - \frac{n}{p_1}) - (s_2 - \frac{n}{p_2}) \neq 0$.} For any $0 \neq f \in \dot{X}_1 \cap \dot{X}_2$, let $m \in \mathbb{Z}$ be a nearest integer to $-\frac{1}{d}\log_2(\|f\|_{\dot{X}_1}/\|f\|_{\dot{X}_2})$, so that $\big|m d + \log_2(\|f\|_{\dot{X}_1}/\|f\|_{\dot{X}_2})\big| \le \frac{|d|}{2}$. Then
+\[
+2^{-|d|/2} \le \frac{\|f_{2^m}\|_{\dot{X}_1}}{\|f_{2^m}\|_{\dot{X}_2}} = 2^{m d} \frac{\|f\|_{\dot{X}_1}}{\|f\|_{\dot{X}_2}} \le 2^{|d|/2},
+\]
+whence $R(f_{2^m}; \dot{X}_1, \dot{X}_2) \le 2^{1 + |d|/2}$. Since $\Psi$ is nondecreasing and $s - n/p = s_* - n/p_*$, the dyadic scaling factors on both sides of \eqref{eq:psi-fail} cancel identically, giving
+\[
+\|f\|_{\dot{X}} \les \|f\|_{\dot{X}_1}^{1-\theta}\|f\|_{\dot{X}_2}^{\theta} \, \Psi\!\big(2^{1 + |d|/2}\big) \sim \|f\|_{\dot{X}_1}^{1-\theta}\|f\|_{\dot{X}_2}^{\theta} \qquad \text{for all } f \in \dot{X}_1 \cap \dot{X}_2.
+\]
+Hence the multiplicative inequality ($\Psi \equiv 1$) already holds.
+\item \emph{Case 2: $d = 0$, i.e., $s_1 - \frac{n}{p_1} = s_2 - \frac{n}{p_2}$.} Together with $s - n/p = s_* - n/p_*$, this leaves only four possibilities: $p_* > p$, or Rows~3, 6 (with $\alpha = 1$), and 9 of Table~\ref{tab:log-summary}. To exclude $p_* > p$, test with $f_R(x) := e^{2\pi i \xi_1\cdot x}\Phi(x/R) \in \scc_0(\rn)$ ($R \ge 1$), which by \eqref{eq:freq-iso} satisfies $\|f_R\|_{\dot{X}} \sim R^{n/p}$ and $\|f_R\|_{\dot{X}_i} \sim R^{n/p_i}$, forcing $p_* \le p$ via \eqref{eq:gsub-def}. For Rows~3, 6 ($\alpha = 1$), and 9, the counterexamples in Sections~\ref{sec:profile-packets} and~\ref{sec:classification} occupy only isolated positive-frequency blocks. They satisfy $\Delta_0^\psi f_N=0$ and $\Delta_l^\vp f_N=0$ for $l\le0$, so the homogeneous and inhomogeneous quasi-norms coincide, ruling out every $\Psi \in \Gsub$ whenever the multiplicative inequality fails.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:hom-rigidity}. \qed
+
+\section{Proof of the Critical \texorpdfstring{$L^\infty$}{L-infinity} Inequalities}\label{sec:endpoint}
+
+\subsection{Proof of \textup{(a)} and \textup{(b)}}
+
+Let $f \in X_1 \cap X_2$, where either $(X_1, X_2) = (\ihsf{s_1}{p_1}{q_1}{r_1}, \ihsf{n/p_2}{p_2}{q_2}{r_2})$ ($0 < p_1, p_2 < \infty$) or $(X_1, X_2) = (\ihsb{s_1}{p_1}{q_1}{r_1}, \ihsb{n/p_2}{p_2}{q_2}{r_2})$ ($0 < p_1, p_2 \le \infty$), with $\delta := s_1 - n/p_1 > 0$. Set $A := \|f\|_{X_1}$, $B := \|f\|_{X_2}$, and define the governing critical index
+\[
+\tau := \begin{cases}
+q_2 & \text{in case (a) ($F$-scale)}, \\
+r_2 & \text{in case (b) ($B$-scale)}.
+\end{cases}
+\]
+We claim that in both scales,
+\begin{equation}\label{eq:crit-embed-unified}
+\|f\|_{\ihsb{0}{\infty}{\infty}{\tau}} \les B.
+\end{equation}
+Indeed, in case (a), \eqref{eq:crit-embed-unified} is precisely Lemma~\ref{lem:diag-tools}(c); in case (b), Lemma~\ref{lem:lorentz-bernstein} gives $\|\Delta_j^\psi f\|_{L^\infty} \les 2^{j n/p_2}\|\Delta_j^\psi f\|_{L^{p_2, q_2}}$ for every $j \in \mathbb{N}_0$ (trivial when $p_2 = \infty$), and taking the $\ell^{r_2}$ quasi-norm yields \eqref{eq:crit-embed-unified}.
+
+Similarly, in both scales, Lemma~\ref{lem:lorentz-bernstein} gives for every $j \in \mathbb{N}_0$:
+\begin{equation}\label{eq:sup-block}
+\|\Delta_j^\psi f\|_{L^\infty} \les 2^{j n/p_1}\|\Delta_j^\psi f\|_{L^{p_1, \infty}} = 2^{-j\delta} \cdot 2^{j s_1}\|\Delta_j^\psi f\|_{L^{p_1, \infty}} \les 2^{-j\delta} A.
+\end{equation}
+(In particular, $\sum_{j=0}^\infty \|\Delta_j^\psi f\|_{L^\infty} < \infty$, so $f = \sum_{j=0}^\infty \Delta_j^\psi f$ converges uniformly and $\|f\|_{L^\infty} \le \sum_{j=0}^\infty \|\Delta_j^\psi f\|_{L^\infty}$.)
+
+\begin{itemize}
+\item \emph{Case $0 < \tau \le 1$.} By monotonicity of $\ell^\tau$ and \eqref{eq:crit-embed-unified},
+\[
+\|f\|_{L^\infty} \le \sum_{j=0}^{\infty} \|\Delta_j^\psi f\|_{L^\infty} \le \|f\|_{\ihsb{0}{\infty}{\infty}{\tau}} \les B,
+\]
+which gives \eqref{eq:bgw-f}--\eqref{eq:bgw-b} with exponent $0 = \max(0, 1 - 1/\tau)$.
+\item \emph{Case $1 < \tau \le \infty$.} For any $J \in \mathbb{N}$, splitting at frequency $J$ and applying H\"older's inequality on $\{0, \dots, J-1\}$ together with \eqref{eq:crit-embed-unified} and \eqref{eq:sup-block} gives
+\begin{align*}
+\|f\|_{L^\infty}
+&\le \sum_{j=0}^{J-1} \|\Delta_j^\psi f\|_{L^\infty} + \sum_{j=J}^{\infty} \|\Delta_j^\psi f\|_{L^\infty} \\
+&\le J^{1 - \frac{1}{\tau}} \|f\|_{\ihsb{0}{\infty}{\infty}{\tau}} + C \sum_{j=J}^{\infty} 2^{-j\delta} A
+\les J^{1 - \frac{1}{\tau}} B + 2^{-J\delta} A.
+\end{align*}
+Now choose
+\[
+J := \begin{cases}
+1 & \text{if } A \le B, \\
+\left\lceil \dfrac{1}{\delta}\log_2\!\left(e + \dfrac{A}{B}\right) \right\rceil & \text{if } A > B.
+\end{cases}
+\]
+If $A \le B$, then $2^{-J\delta} A \le A \le B$ and $J = 1 \le \log(e + A/B)$. If $A > B$, then $2^{-J\delta} A \le \frac{A}{e + A/B} < B$ and $J \sim \log(e + A/B)$. In both cases,
+\[
+\|f\|_{L^\infty} \les B \left[\log\!\left(e + \frac{A}{B}\right)\right]^{1 - \frac{1}{\tau}}.
+\]
+Setting $r_1 = r_2 = 2$ in \eqref{eq:bgw-f} gives \eqref{eq:bgw-h}.
+\end{itemize}
+
+\subsection{Proof of \textup{(c)} (Sharpness)}
+
+Suppose $1 < \tau \le \infty$ (the case $\tau \le 1$ having exponent $0$, which is trivially sharp). Choose a radial Schwartz function $\Phi \in \scc(\rn)$ such that $\widehat{\Phi} \in C^\infty_c(\rn)$ is radial, nonnegative, $\supp \widehat{\Phi} \subset \{\frac{15}{16} \le |\xi| \le \frac{17}{16}\}$, and $\int_{\rn} \widehat{\Phi}(\xi)\,d\xi = 1$ (hence $\Phi(0) = 1$). For $N \in \mathbb{N}$ ($N \ge 2$), define
+\[
+f_N(x) := \sum_{j=1}^{N} \Phi(2^j x) \in \scc_0(\rn).
+\]
+Since $\supp\widehat{\Phi(2^j\cdot)} \subset \{\frac{15}{16} 2^j \le |\xi| \le \frac{17}{16} 2^j\} \subset [\frac{13}{16} 2^j, \frac{5}{4} 2^j]$, we have $\Delta_l^\psi f_N = \Phi(2^l\cdot)$ for $1 \le l \le N$ and $0$ otherwise. We compute each norm:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{$L^\infty$ lower bound:} $\|f_N\|_{L^\infty} \ge |f_N(0)| = \sum_{j=1}^N \Phi(0) = N$.
+\item \emph{Supercritical $X_1$ upper bound ($\delta = s_1 - n/p_1 > 0$):} For each $1 \le j \le N$, we have $2^{j s_1}\|\Phi(2^j\cdot)\|_{L^{p_1, q_1}} = 2^{j\delta}\|\Phi\|_{L^{p_1, q_1}}$, so $\|f_N\|_{\ihsb{s_1}{p_1}{q_1}{r_1}} \sim 2^{N\delta}$. In the $F$-scale ($p_1 < \infty$), taking $\sigma := \frac{1}{2}\min(1, p_1, q_1, r_1)$ and applying \eqref{eq:sigma-tri} gives
+\[
+\|f_N\|_{\ihsf{s_1}{p_1}{q_1}{r_1}}^{\sigma} \les \sum_{j=1}^N \big(2^{j\delta}\|\Phi\|_{L^{p_1, q_1}}\big)^{\sigma} \les 2^{N\delta\sigma},
+\]
+so $\|f_N\|_{\ihsf{s_1}{p_1}{q_1}{r_1}} \les 2^{N\delta}$.
+\item \emph{Critical Besov--Lorentz norm:} For every $1 \le j \le N$, $2^{j n/p_2}\|\Phi(2^j\cdot)\|_{L^{p_2, q_2}} = \|\Phi\|_{L^{p_2, q_2}} \sim 1$, so $\|f_N\|_{\ihsb{n/p_2}{p_2}{q_2}{r_2}} \sim N^{1/r_2}$.
+\item \emph{Critical Triebel--Lizorkin--Lorentz norm ($p_2 < \infty$):} The first dyadic block and Lorentz dilation give $\|f_N\|_{\ihsf{n/p_2}{p_2}{q_2}{r_2}} \ge 2^{n/p_2}\|\Phi(2\cdot)\|_{L^{p_2,q_2}} = \|\Phi\|_{L^{p_2,q_2}} \sim 1$. For the upper bound, set $g(x) := \|\{2^{j n/p_2} \Phi(2^j x)\}_{j=1}^N\|_{\ell^{r_2}}$ and choose $M > n/p_2 + 1$. Since $|\Phi(y)| \les (1 + |y|)^{-M}$, we estimate $g(x)$ on three regions:
+\begin{itemize}
+\item For $|x| \le 2^{-N}$: $g(x) \les \left(\sum_{j=1}^N 2^{j r_2 n/p_2}\right)^{1/r_2} \les 2^{N n/p_2}$.
+\item For $2^{-k} < |x| \le 2^{-k+1}$ ($1 \le k \le N$): splitting the sum into $1 \le j \le k$ and $k < j \le N$ gives
+\[
+g(x) \les \left(\sum_{j=1}^k 2^{j r_2 n/p_2}\right)^{1/r_2} + \left(\sum_{j=k+1}^N \big(2^{j n/p_2} 2^{-(j-k)M}\big)^{r_2}\right)^{1/r_2} \les 2^{k n/p_2} \sim |x|^{-n/p_2},
+\]
+with the obvious modification when $r_2 = \infty$.
+\item For $|x| > 1$: $g(x) \les |x|^{-M} \left(\sum_{j=1}^N 2^{-j(M - n/p_2)r_2}\right)^{1/r_2} \les |x|^{-M}$.
+\end{itemize}
+Consequently, the decreasing rearrangement satisfies $g^*(t) \les 2^{N n/p_2}$ for $0 < t \le 2^{-Nn}$, $g^*(t) \les t^{-1/p_2}$ for $2^{-Nn} < t \le 1$, and $g^*(t) \les t^{-M/n}$ for $t > 1$. When $q_2 = \infty$, this immediately yields $\|g\|_{L^{p_2, \infty}} = \sup_{t > 0} t^{1/p_2} g^*(t) \les 1$. When $1 < q_2 < \infty$,
+\[
+\|g\|_{L^{p_2, q_2}}^{q_2} \les \int_0^{2^{-Nn}} \big(t 2^{Nn}\big)^{q_2/p_2} \frac{dt}{t} + \int_{2^{-Nn}}^{1} \frac{dt}{t} + \int_1^{\infty} t^{\left(\frac{1}{p_2} - \frac{M}{n}\right)q_2} \frac{dt}{t} \les 1 + N,
+\]
+so $\|f_N\|_{\ihsf{n/p_2}{p_2}{q_2}{r_2}} \les N^{1/q_2}$.
+\end{enumerate}
+
+Combining (1)--(4), in both scales we have $\|f_N\|_{L^\infty} \ge N$, $1 \les \|f_N\|_{X_2} \les N^{1/\tau}$, and $\|f_N\|_{X_1} \les 2^{N\delta}$, whence $\log(e + \|f_N\|_{X_1}/\|f_N\|_{X_2}) \les N$. If \eqref{eq:bgw-f}, \eqref{eq:bgw-h}, or \eqref{eq:bgw-b} held with exponent $\beta \ge 0$, we would obtain $N \les N^{1/\tau} N^{\beta}$ for all $N \ge 2$, forcing $\beta \ge 1 - 1/\tau$. \qed
+
+\section{Application to the Incompressible Euler Equations}\label{sec:euler}
+
+Let $u \in C([0, T); H^s(\rn))$ ($s > \frac{n}{2} + 1$) be a smooth solution of \eqref{eq:euler}, and denote by $X_2$ either $\ihs{n/p_2}{p_2}{q_2}$ (in part (a), with $\tau := q_2$) or $\ihsb{n/p_2}{p_2}{q_2}{r_2}$ (in part (b), with $\tau := r_2$). Set $\beta := \max(0, 1 - 1/\tau) \in [0, 1]$.
+
+\smallskip
+\noindent\emph{Step 1: $H^s$ energy estimate.}
+If $u_0 = 0$, then $L^2$ energy conservation yields $u \equiv 0$ and \eqref{eq:euler-bounds} is trivial; assume henceforth $u_0 \neq 0$. We equip $H^s(\rn)$ with the standard Bessel potential norm $\|f\|_{H^s} := \|J^s f\|_{L^2}$, where $J^s := (1 - \Delta)^{s/2}$, so that $Y(t) := \|J^s u(t)\|_{L^2} \ge \|u(t)\|_{L^2} = \|u_0\|_{L^2} > 0$ on $[0, T)$ and $\|\nabla u(t)\|_{H^{s-1}} = \|J^{s-1}\nabla u(t)\|_{L^2} \le \|J^s u(t)\|_{L^2} = Y(t)$ with constant~$1$. Applying $J^s$ to \eqref{eq:euler}, taking the $L^2$ inner product with $J^s u$, and noting $\langle J^s \nabla \pi, J^s u \rangle = 0$ and $\langle (u \cdot \nabla) J^s u, J^s u \rangle = 0$ (since $\mathrm{div}\, u = 0$), the Kato--Ponce commutator estimate \cite{KP} (see also \cite[eq.~(1.1)]{Li}) gives
+\[
+\frac{1}{2}\frac{d}{dt} Y(t)^2 = -\big\langle [J^s, u \cdot \nabla] u, J^s u \big\rangle \le C_1 \|\nabla u(t)\|_{L^\infty} Y(t)^2,
+\]
+whence
+\begin{equation}\label{eq:euler-energy}
+\frac{d}{dt} Y(t) \le C_1 \|\nabla u(t)\|_{L^\infty} Y(t) \qquad (0 \le t < T).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2: Biot--Savart bound in $X_2$ and application of Theorem~\ref{thm:bgw-kt}.}
+Since $\mathrm{div}\, u = 0$, the vorticity tensor $\Omega_{ij} = \partial_i u_j - \partial_j u_i$ satisfies $\Delta u_j = \sum_{i=1}^n \partial_i \Omega_{ij}$, and therefore
+\[
+\partial_k u_j = -\sum_{i=1}^n R_k R_i \Omega_{ij} \qquad (1 \le j, k \le n),
+\]
+where $R_k = \partial_k (-\Delta)^{-1/2}$ are the Riesz transforms. Because $1 < p_2 < \infty$, the Calder\'on--Zygmund operators $R_k R_i$ are bounded on $L^p(\rn)$ for all $1 < p < \infty$, hence by Marcinkiewicz interpolation (real interpolation $(L^{p_-}, L^{p_+})_{\eta, q_2} = L^{p_2, q_2}$) they are bounded on $L^{p_2, q_2}(\rn)$ for every $0 < q_2 \le \infty$. Since $R_k R_i$ commute with $(1 - \Delta)^{n/(2p_2)}$ and with $\Delta_j^\psi$, it follows that
+\[
+\|\nabla u(t)\|_{X_2} \le C_2 \|\Omega(t)\|_{X_2}.
+\]
+Applying Theorem~\ref{thm:bgw-kt} to $f = \nabla u(t)$ with $X_1 = H^{s-1}(\rn)$ (noting $s - 1 > n/2$ and $\|\nabla u(t)\|_{H^{s-1}} \le Y(t)$) yields
+\begin{equation}\label{eq:euler-bgw}
+\|\nabla u(t)\|_{L^\infty} \le C_3 \|\Omega(t)\|_{X_2} \left[\log\!\left(e + \frac{Y(t)}{\|\Omega(t)\|_{X_2}}\right)\right]^{\beta}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3: Three-regime ODE integration.}
+If $0 < \tau \le 1$, then $\beta = 0$, so \eqref{eq:euler-energy} and \eqref{eq:euler-bgw} immediately give $Y'(t) \le C_1 C_3 \|\Omega(t)\|_{X_2} Y(t)$, which integrates to $Y(t) \le Y(0) \exp(C M_T)$.
+
+Suppose now $1 < \tau \le \infty$ (so $0 < \beta \le 1$). We use the elementary inequality
+\begin{equation}\label{eq:elem-log}
+b \left[\log\!\left(e + \frac{a}{b}\right)\right]^{\beta} \le (1 + b) \big[\log(e + a)\big]^{\beta} \qquad \text{for all } a \ge 0,\ b > 0,\ \beta \in (0, 1].
+\end{equation}
+Indeed, if $b \ge 1$, then $e + a/b \le e + a$; if $0 < b < 1$, then $e + a/b \le (e + a)/b$, so subadditivity of $x \mapsto x^\beta$ and $\sup_{0 < b < 1} b(\log(1/b))^\beta = (\beta/e)^\beta \le 1 \le [\log(e + a)]^\beta$ yield \eqref{eq:elem-log}. (When $b = 0$, both sides vanish or remain valid trivially.)
+
+Substituting \eqref{eq:euler-energy} directly into $Z'(t)$ for $Z(t) := \log(e + Y(t)) \ge 1$, and then applying \eqref{eq:euler-bgw} and \eqref{eq:elem-log}, we obtain (regardless of the sign of $Y'(t)$)
+\[
+\frac{dZ}{dt} = \frac{Y'(t)}{e + Y(t)} \le C_1 \|\nabla u(t)\|_{L^\infty} \frac{Y(t)}{e + Y(t)} \le C_1 \|\nabla u(t)\|_{L^\infty} \le C \big(1 + \|\Omega(t)\|_{X_2}\big) Z(t)^{\beta}.
+\]
+\begin{itemize}
+\item If $1 < \tau < \infty$, then $1 - \beta = 1/\tau \in (0, 1)$, so $\frac{d}{dt}(Z(t)^{1/\tau}) = \frac{1}{\tau} Z(t)^{-\beta} Z'(t) \le \frac{C}{\tau}(1 + \|\Omega(t)\|_{X_2})$. Integrating on $[0, t]$ yields
+\[
+Z(t)^{1/\tau} \le Z_0^{1/\tau} + \frac{C}{\tau}(t + M_T),
+\]
+which gives the second bound in \eqref{eq:euler-bounds}.
+\item If $\tau = \infty$, then $\beta = 1$, so $\frac{d}{dt}(\log Z(t)) \le C(1 + \|\Omega(t)\|_{X_2})$, which integrates to $Z(t) \le Z_0 \exp(C(t + M_T))$ and gives the third bound in \eqref{eq:euler-bounds}.
+\end{itemize}
+In all three cases, $\sup_{0 \le t < T} \|u(t)\|_{H^s} < \infty$, so by the standard local well-posedness theory for \eqref{eq:euler} in $H^s(\rn)$ ($s > n/2 + 1$), $u$ extends smoothly beyond $T$. \qed
+
+\begin{rmk}
+At $\tau = \infty$ (e.g., $\ihs{n/p_2}{p_2}{\infty}$ or $\ihsb{n/p_2}{p_2}{q_2}{\infty}$), Theorem~\ref{thm:euler} recovers the double-exponential growth rate characteristic of the Beale--Kato--Majda \cite{BKM} and Kozono--Taniuchi \cite{KT} criteria. For any finite Lorentz index $1 < q_2 < \infty$ (or finite Besov microscopic index $1 < r_2 < \infty$), the sharper exponent $1 - 1/\tau < 1$ from Theorem~\ref{thm:bgw-kt} strictly improves the double-exponential bound to the sub-double-exponential bound $\exp((Z_0^{1/\tau} + C(t + M_T))^{\tau})$, continuously interpolating down to the single-exponential bound at $\tau \le 1$.
+\end{rmk}
+
+\begin{thebibliography}{99}
+
+\bibitem{BKM}
+J.~T.~Beale, T.~Kato, and A.~Majda,
+\emph{Remarks on the breakdown of smooth solutions for the 3-D Euler equations},
+Comm. Math. Phys. \textbf{94} (1984), no.~1, 61--66.
+
+\bibitem{BG}
+H.~Brezis and T.~Gallou\"et,
+\emph{Nonlinear Schr\"odinger evolution equations},
+Nonlinear Anal. \textbf{4} (1980), no.~4, 677--681.
+
+\bibitem{BreMir}
+H.~Brezis and P.~Mironescu,
+\emph{Gagliardo--Nirenberg inequalities and non-inequalities: The full story},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35} (2018), no.~5, 1355--1376.
+
+\bibitem{BW}
+H.~Brezis and S.~Wainger,
+\emph{A note on limiting cases of Sobolev embeddings and convolution inequalities},
+Comm. Partial Differential Equations \textbf{5} (1980), no.~7, 773--789.
+
+\bibitem{BKO}
+J.~Byeon, H.~Kim, and J.~Oh,
+\emph{Interpolation inequalities in function spaces of Sobolev--Lorentz type},
+J. Math. Anal. Appl. \textbf{516} (2022), no.~2, 126519.
+
+\bibitem{Companion}
+\emph{A complete characterization of interpolation inequalities in quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz spaces},
+companion manuscript (2026).
+
+\bibitem{DT}
+O.~Dom\'inguez and S.~Tikhonov,
+\emph{Sobolev embeddings, extrapolations, and related inequalities},
+\href{https://arxiv.org/abs/1909.12818}{arXiv:1909.12818}.
+
+\bibitem{Franke}
+J.~Franke,
+\emph{On the spaces $F^{s}_{p,q}$ of Triebel--Lizorkin type: Pointwise multipliers and spaces on domains},
+Math. Nachr. \textbf{125} (1986), 29--68.
+
+\bibitem{Gra1}
+L.~Grafakos,
+\emph{Classical Fourier Analysis}, 3rd ed.,
+Graduate Texts in Mathematics, vol.~249, Springer, New York, 2014.
+
+\bibitem{Hunt}
+R.~A.~Hunt,
+\emph{On $L(p,q)$ spaces},
+Enseign. Math. (2) \textbf{12} (1966), 249--276.
+
+\bibitem{Jaw}
+B.~Jawerth,
+\emph{Some observations on Besov and Lizorkin--Triebel spaces},
+Math. Scand. \textbf{40} (1977), no.~1, 94--104.
+
+\bibitem{KP}
+T.~Kato and G.~Ponce,
+\emph{Commutator estimates and the Euler and Navier--Stokes equations},
+Comm. Pure Appl. Math. \textbf{41} (1988), no.~7, 891--907.
+
+\bibitem{KOT}
+H.~Kozono, T.~Ogawa, and Y.~Taniuchi,
+\emph{The critical Sobolev inequalities in Besov spaces and regularity criterion to some semi-linear evolution equations},
+Math. Z. \textbf{242} (2002), no.~2, 251--278.
+
+\bibitem{KT}
+H.~Kozono and Y.~Taniuchi,
+\emph{Limiting case of the Sobolev inequality in BMO, with application to the Euler equations},
+Comm. Math. Phys. \textbf{214} (2000), no.~1, 191--200.
+
+\bibitem{Li}
+D.~Li,
+\emph{On Kato--Ponce and fractional Leibniz},
+Rev. Mat. Iberoam. \textbf{35} (2019), no.~1, 23--100.
+
+\bibitem{MSSW}
+K.~Morii, T.~Sato, Y.~Sawano, and H.~Wadade,
+\emph{Sharp constants of Br\'ezis--Gallou\"et--Wainger type inequalities with a double logarithmic term on bounded domains in Besov and Triebel--Lizorkin spaces},
+Bound. Value Probl. \textbf{2010} (2010), Art.~ID 584521, 38~pp.
+
+\bibitem{OT}
+T.~Ogawa and Y.~Taniuchi,
+\emph{The limiting uniqueness criterion by vorticity for Navier--Stokes equations in Besov spaces},
+Tohoku Math. J. \textbf{56} (2004), no.~1, 65--77.
+
+\bibitem{Ozawa}
+T.~Ozawa,
+\emph{On critical cases of Sobolev's inequalities},
+J. Funct. Anal. \textbf{127} (1995), no.~2, 259--269.
+
+\bibitem{ST}
+A.~Seeger and W.~Trebels,
+\emph{Embeddings for spaces of Lorentz--Sobolev type},
+Math. Ann. \textbf{373} (2019), no.~3--4, 1017--1056.
+
+\bibitem{Stein}
+E.~M.~Stein,
+\emph{Editor's note: The differentiability of functions in $\mathbb{R}^n$},
+Ann. of Math. (2) \textbf{113} (1981), no.~2, 383--385.
+
+\bibitem{Triebel}
+H.~Triebel,
+\emph{Theory of Function Spaces},
+Monographs in Mathematics, vol.~78, Birkh\"auser, Basel, 1983.
+
+\end{thebibliography}
+
+\end{document}
