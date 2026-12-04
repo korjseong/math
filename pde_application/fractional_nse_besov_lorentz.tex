@@ -1,0 +1,384 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsthm}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\journal{Journal of Mathematical Analysis and Applications}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+
+\newcommand{\rn}{\mathbb{R}^n}
+\newcommand{\rthree}{\mathbb{R}^3}
+\newcommand{\scc}{\mathscr{S}}
+\newcommand{\les}{\lesssim}
+\newcommand{\ges}{\gtrsim}
+\newcommand{\hs}[3]{\dot{H}^{#1}_{#2,#3}}
+\newcommand{\hsb}[4]{\dot{B}^{#1,#4}_{#2,#3}}
+\newcommand{\hsf}[4]{\dot{F}^{#1,#4}_{#2,#3}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Energy Equality and Critical Regularity Criteria for the $n$-Dimensional Fractional Navier--Stokes Equations in Negative-Regularity Besov--Lorentz Spaces}
+
+\author[aff1]{Author Name\corref{cor1}}
+\ead{author@university.edu}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[aff1]{organization={Department of Mathematics, University Name},
+            city={Seoul},
+            country={Republic of Korea}}
+
+\begin{abstract}
+We apply the sharp cross-scale Sobolev--Besov--Lorentz Gagliardo--Nirenberg inequalities established in our companion work to obtain new energy equality criteria for the $n$-dimensional incompressible fractional Navier--Stokes equations ($n \ge 3$, $\alpha \in (1/2, 1]$) in Besov--Lorentz spaces $\dot{B}^{s_1,r_1}_{p_1,\infty}(\mathbb{R}^n)$. First, we prove that every Leray--Hopf weak solution $u \in C_w([0,T];L^2_\sigma(\mathbb{R}^n)) \cap L^2(0,T;\dot{H}^\alpha(\mathbb{R}^n))$ belonging to the scaling-critical space $L^\infty(0,T;\dot{B}^{n/p_1 - (2\alpha - 1),\infty}_{p_1,\infty}(\mathbb{R}^n))$ for any $0 < p_1 < \infty$ (allowing negative smoothness $s_1 < 0$ when $p_1 > n/(2\alpha - 1)$) satisfies the exact energy equality on $[0,T]$ without any smallness assumption. Second, we extend this criterion to the space-time family $L^r(0,T;\dot{B}^{s_1,r_1}_{p_1,\infty}(\mathbb{R}^n))$ ($4 < r \le \infty$) with $\frac{n}{p_1} - s_1 = (2\alpha - 1) + \frac{n + 2 - 6\alpha}{r}$ (which is scaling-critical at $r = \infty$ and interpolates toward the Lions--Shinbrot class as $r \downarrow 4$), where $r_1 = \infty$ is allowed for all $\alpha \neq \frac{n+2}{6}$ (and at $r = \infty$ even for $\alpha = \frac{n+2}{6}$), while $r_1 = r$ suffices at the collinear threshold $\alpha = \frac{n+2}{6}$ ($r < \infty$). As a secondary illustration for the 3D Navier--Stokes equations ($\alpha = 1$, $n = 3$), we also record an elementary Gronwall-free polynomial $\dot{H}^1$ a priori bound and recover a Besov--Lorentz smallness regularity criterion consistent with the $\dot{B}^{-1}_{\infty,\infty}$ criterion of Cheskidov and Shvydkoy.
+\end{abstract}
+
+\begin{keyword}
+Fractional Navier--Stokes equations \sep
+Energy equality \sep
+Regularity criterion \sep
+Besov--Lorentz spaces \sep
+Gagliardo--Nirenberg inequalities \sep
+Kato--Ponce inequality
+\MSC[2020] 35Q30 \sep 76D05 \sep 46E35 \sep 35A23
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction and Main Results}
+
+We consider the Cauchy problem for the $n$-dimensional incompressible fractional Navier--Stokes equations ($n \ge 3$, $\alpha > 0$, $\nu > 0$):
+\begin{equation}\label{eq:fnse}
+\begin{cases}
+\partial_t u + (u \cdot \nabla) u + \nu (-\Delta)^\alpha u + \nabla \pi = 0 & \text{in } \rn \times (0, T), \\
+\operatorname{div} u = 0 & \text{in } \rn \times (0, T), \\
+u(\cdot, 0) = u_0 & \text{in } \rn,
+\end{cases}
+\end{equation}
+where $u = (u_1, \dots, u_n) : \rn \times (0, T) \to \rn$ is the velocity field, $\pi : \rn \times (0, T) \to \mathbb{R}$ is the scalar pressure, $\Lambda^s := (-\Delta)^{s/2}$ denotes the fractional Laplacian of order $s \in \mathbb{R}$, and $u_0 \in L^2_\sigma(\rn) := \{v \in L^2(\rn)^n : \operatorname{div} v = 0\}$. System \eqref{eq:fnse} is invariant under the scaling
+\[
+u_\lambda(x, t) = \lambda^{2\alpha - 1} u(\lambda x, \lambda^{2\alpha} t), \qquad \pi_\lambda(x, t) = \lambda^{4\alpha - 2} \pi(\lambda x, \lambda^{2\alpha} t) \qquad (\lambda > 0).
+\]
+Consequently, a space-time Besov--Lorentz class $L^r(0, T; \hsb{s_1}{p_1}{q_1}{r_1}(\rn))$ is scaling-critical for \eqref{eq:fnse} if and only if
+\[
+\frac{2\alpha}{r} + \frac{n}{p_1} - s_1 = 2\alpha - 1.
+\]
+
+A Leray--Hopf weak solution of \eqref{eq:fnse} on $(0, T)$ is a divergence-free vector field
+\[
+u \in C_w([0, T]; L^2_\sigma(\rn)) \cap L^2(0, T; \dot{H}^\alpha(\rn))
+\]
+satisfying \eqref{eq:fnse} in the sense of distributions together with the global energy inequality
+\[
+\|u(t)\|_{L^2(\rn)}^2 + 2\nu \int_0^t \|\Lambda^\alpha u(\tau)\|_{L^2(\rn)}^2 \, d\tau \le \|u_0\|_{L^2(\rn)}^2 \qquad \text{for all } t \in [0, T].
+\]
+When $\alpha \ge \frac{n+2}{4}$, Lions \cite{Lions} showed that every Leray--Hopf weak solution satisfies the exact \emph{energy equality}
+\begin{equation}\label{eq:energy-eq}
+\|u(t)\|_{L^2(\rn)}^2 + 2\nu \int_0^t \|\Lambda^\alpha u(\tau)\|_{L^2(\rn)}^2 \, d\tau = \|u_0\|_{L^2(\rn)}^2 \qquad \text{for all } t \in [0, T].
+\end{equation}
+In the supercritical range $\alpha < \frac{n+2}{4}$ (including the classical 3D Navier--Stokes equations $\alpha = 1$, $n = 3$, as well as the hypodissipative regime $\frac{1}{2} < \alpha < 1$), whether \eqref{eq:energy-eq} holds for general Leray--Hopf weak solutions remains open. Since the pioneering Lions--Shinbrot criterion $u \in L^4(0,T;L^4(\rthree))$ \cite{Shinbrot}, extensive work has been devoted to refining energy equality criteria in Besov and Lorentz-type spaces; see e.g.\ \cite{CL,Eguchi,WWY}.
+
+The purpose of this paper is to demonstrate how the \emph{sharp cross-scale Sobolev--Besov--Lorentz Gagliardo--Nirenberg inequalities} established in our companion work \cite{Comp} yield a unified, sharp, and elementary framework for both energy equality of \eqref{eq:fnse} across all dimensions $n \ge 3$ and hypodissipative orders $\alpha \in (\frac{1}{2}, 1]$, and critical regularity criteria for the 3D Navier--Stokes equations. Crucially, the cross-scale inequality \cite[Corollary 6.3]{Comp} upgrades the weakest Besov--Lorentz norm $\hsb{s_1}{p_1}{\infty}{\infty}$ (even with $0 < p_1 \le 1$ or negative smoothness $s_1 < 0$) directly into the strong Lorentz norm $L^{p,1} \hookrightarrow L^p$, allowing direct pairing with the Kato--Ponce fractional Leibniz rule \cite{GO}.
+
+Our first main result establishes the energy equality \eqref{eq:energy-eq} in the scaling-critical Besov--Lorentz space for every $n \ge 3$, $\alpha \in (\frac{1}{2}, 1]$, and $0 < p_1 < \infty$.
+
+\begin{thm}[Scaling-Critical Energy Equality for $n$D Fractional Navier--Stokes]\label{thm:energy-crit}
+Let $n \ge 3$, $\alpha \in (\frac{1}{2}, 1]$, and $0 < p_1 < \infty$. Let $u \in C_w([0,T];L^2_\sigma(\rn)) \cap L^2(0,T;\dot{H}^\alpha(\rn))$ be a Leray--Hopf weak solution of \eqref{eq:fnse} on $(0, T)$. If
+\begin{equation}\label{eq:crit-cond}
+u \in L^\infty\!\left(0, T;\, \hsb{\frac{n}{p_1} - (2\alpha - 1)}{p_1}{\infty}{\infty}(\rn)\right),
+\end{equation}
+then $u \otimes u \in L^2(0, T; \dot{H}^{1-\alpha}(\rn))$ and $u$ satisfies the energy equality \eqref{eq:energy-eq} for all $t \in [0, T]$.
+\end{thm}
+
+\begin{rmk}
+When $p_1 > \frac{n}{2\alpha - 1}$, the smoothness index $s_1 := \frac{n}{p_1} - (2\alpha - 1)$ in \eqref{eq:crit-cond} is strictly \emph{negative} ($-(2\alpha - 1) < s_1 < 0$), and $\hsb{s_1}{p_1}{\infty}{\infty}(\rn)$ is strictly larger than the critical weak-Lebesgue space $L^{\frac{n}{2\alpha - 1}, \infty}(\rn)$ (which embeds into $\hsb{0}{n/(2\alpha - 1)}{\infty}{\infty}(\rn)$). Moreover, Theorem~\ref{thm:energy-crit} holds without any smallness assumption on the norm \eqref{eq:crit-cond}, and covers even the collinear threshold $\alpha = \frac{n+2}{6}$ (i.e., $n = 3, \alpha = 5/6$ and $n = 4, \alpha = 1$). In the classical 3D case ($n = 3, \alpha = 1$), the proof yields $u \in L^4(0,T;L^4(\rthree))$ and thus recovers the Lions--Shinbrot criterion \cite{Shinbrot} (consistent with \cite{CL,WWY}); the principal new scope of Theorem~\ref{thm:energy-crit} lies in the general $n$-dimensional hypodissipative regime ($n \ge 3$, $\alpha \in (\frac{1}{2}, 1)$) and higher dimensions ($n \ge 4$, $\alpha = 1$) across the full quasi-Banach range $0 < p_1 < \infty$.
+\end{rmk}
+
+Our second main result extends Theorem~\ref{thm:energy-crit} to the space-time family $L^r(0,T;\hsb{s_1}{p_1}{\infty}{r_1}(\rn))$ for $4 < r \le \infty$ (note that this family is scaling-critical for \eqref{eq:fnse} only at the endpoint $r = \infty$, and interpolates toward the Lions--Shinbrot energy-equality class as $r \downarrow 4$).
+
+\begin{thm}[Space-Time Besov--Lorentz Energy Equality Criterion]\label{thm:energy-general}
+Let $n \ge 3$, $\alpha \in (\frac{1}{2}, 1]$, $0 < p_1 < \infty$, and $4 < r \le \infty$. Set $\Theta := \frac{r - 4}{r - 2} \in (0, 1]$, and let $s_1 \in \mathbb{R}$ satisfy
+\begin{equation}\label{eq:spacetime-scaling}
+\frac{n}{p_1} - s_1 = (2\alpha - 1) + \frac{n + 2 - 6\alpha}{r}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Non-collinear case $\alpha \neq \frac{n+2}{6}$, or $r = \infty$)} Set $r_1 := \infty$, and assume there exists $\theta_1 \in (0, \Theta)$ (with $\theta_2 := \Theta - \theta_1$) satisfying the open-interval conditions \eqref{eq:theta1-open} below. (This holds automatically for all $0 < p_1 < \infty$ whenever $r = \infty$, or whenever $\alpha = 1$ and $s_1 \ge 0$.)
+\item \textup{(Collinear case $\alpha = \frac{n+2}{6}$ and $4 < r < \infty$)} Set $r_1 := r$ (requiring $r > \frac{9}{2}$ when $(n,\alpha) = (3, 5/6)$), and assume that the \emph{specific} weight
+\[
+\theta_1 := \frac{\frac{\alpha}{n} - \frac{1}{r}}{\frac{1}{2} - \frac{1}{r}} \in (0, \Theta)
+\qquad\text{(with } \theta_2 := \Theta - \theta_1 = \frac{\frac{1}{2} - \frac{\alpha}{n} - \frac{1}{r}}{\frac{1}{2} - \frac{1}{r}} \in (0, \Theta)\text{)}
+\]
+satisfies $(1-\theta_1)s_1 + \theta_1\alpha > 1-\alpha$ and $(1-\theta_2)s_1 + \theta_2\alpha > 0$.
+\end{enumerate}
+If a Leray--Hopf weak solution $u$ of \eqref{eq:fnse} satisfies $u \in L^r(0, T; \hsb{s_1}{p_1}{\infty}{r_1}(\rn))$, then $u \otimes u \in L^2(0, T; \dot{H}^{1-\alpha}(\rn))$ and $u$ satisfies the energy equality \eqref{eq:energy-eq} for all $t \in [0, T]$.
+\end{thm}
+
+Finally, as a secondary illustration for the classical 3D Navier--Stokes equations ($\alpha = 1$, $n = 3$), we record a short Gronwall-free polynomial $\dot{H}^1$ a priori bound obtained directly from \cite[Corollary 6.3]{Comp}. We note that the sub-endpoint assumption $\frac{3}{r} + \frac{3}{p_1} - s_1 = 1$ is stronger in time than the Prodi--Serrin relation $\frac{2}{r} + \frac{3}{p_1} - s_1 = 1$ (trading a stronger time exponent for an explicit non-exponential bound), while the endpoint smallness criterion in part~(b) follows from the $\dot{B}^{-1,\infty}_{\infty}$ regularity criterion of Cheskidov and Shvydkoy \cite{CS} via the embedding $\hsb{3/p_1 - 1}{p_1}{\infty}{\infty}(\rthree) \hookrightarrow \dot{B}^{-1,\infty}_\infty(\rthree)$.
+
+\begin{thm}[Polynomial Bound and Critical Regularity Criterion for 3D Navier--Stokes]\label{thm:3d-reg}
+Let $u$ be a smooth solution of the 3D incompressible Navier--Stokes equations ($\alpha = 1$, $n = 3$ in \eqref{eq:fnse}) on $[0, T)$ with initial data $u_0 \in H^1_\sigma(\rthree)$. Let $0 < p_1 < \infty$ and $s_1 \in \mathbb{R}$ satisfy
+\begin{equation}\label{eq:reg-range}
+\frac{3}{p_1} - 1 \le s_1 < \min\!\left(\frac{3}{p_1},\, \frac{6}{p_1} - 1\right),
+\end{equation}
+and set $\theta := \frac{6(1/p_1 - s_1/3)}{1 + 6(1/p_1 - s_1/3)} \in (0, 2/3]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Sub-endpoint polynomial bound)} If $s_1 > \frac{3}{p_1} - 1$ (so $0 < \theta < \frac{2}{3}$) and $r := \frac{3}{1 + s_1 - 3/p_1} \in (3, \infty)$ (equivalently, $\frac{3}{r} + \frac{3}{p_1} - s_1 = 1$), then
+\begin{equation}\label{eq:poly-bound}
+\sup_{0 \le t < T} \left(\|\nabla u(t)\|_{L^2(\rthree)}^2 + \nu \int_0^t \|\Delta u(\tau)\|_{L^2(\rthree)}^2 \, d\tau\right)
+\le \|\nabla u_0\|_{L^2(\rthree)}^2 + C \nu^{-\frac{3\theta}{2 - 3\theta}} \int_0^T \|u(\tau)\|_{\hsb{s_1}{p_1}{\infty}{\infty}(\rthree)}^{r} \, d\tau,
+\end{equation}
+where $C = C(p_1, s_1) > 0$ is independent of $u$, $T$, and $\nu$. In particular, if $u \in L^r(0, T; \hsb{s_1}{p_1}{\infty}{\infty}(\rthree))$, then $u$ extends smoothly past $t = T$.
+\item \textup{(Scaling-critical endpoint)} If $s_1 = \frac{3}{p_1} - 1$ (so $\theta = \frac{2}{3}$ and $r = \infty$), then there exists a constant $\varepsilon_0 = \varepsilon_0(p_1) > 0$ such that if
+\[
+\sup_{0 < t < T} \|u(t)\|_{\hsb{3/p_1 - 1}{p_1}{\infty}{\infty}(\rthree)} \le \varepsilon_0 \nu,
+\]
+then $\sup_{0 \le t < T} \big(\|\nabla u(t)\|_{L^2(\rthree)}^2 + \nu \int_0^t \|\Delta u(\tau)\|_{L^2(\rthree)}^2 \, d\tau\big) \le \|\nabla u_0\|_{L^2(\rthree)}^2$ and $u$ extends smoothly past $t = T$.
+\end{enumerate}
+\end{thm}
+
+\section{Cross-Scale Interpolation and Critical Bilinear Estimates}
+
+We recall the sharp cross-scale Sobolev--Besov--Lorentz Gagliardo--Nirenberg inequality from \cite[Corollary 6.3]{Comp} (see also \cite{BKO} for the Banach range) and the Kato--Ponce fractional Leibniz inequality \cite{GO}.
+
+\begin{lem}[{\cite[Corollary 6.3]{Comp}}]\label{lem:cross-gn}
+Let $s, s_1, s_2 \in \mathbb{R}$, $1 < p, p_2 < \infty$, $0 < p_1 < \infty$, $0 < q, q_1, q_2, r_1 \le \infty$, and $0 < \theta < 1$ satisfy
+\[
+s_* - s = \frac{n}{p_*} - \frac{n}{p} > 0,
+\]
+where $s_* = (1-\theta)s_1 + \theta s_2$ and $1/p_* = (1-\theta)/p_1 + \theta/p_2$. Then the inequality
+\[
+\|\Lambda^s f\|_{L^{p,q}(\rn)} \les \|f\|_{\hsb{s_1}{p_1}{q_1}{r_1}(\rn)}^{1-\theta} \|\Lambda^{s_2} f\|_{L^{p_2, q_2}(\rn)}^{\theta}
+\]
+holds for all $f \in \hsb{s_1}{p_1}{q_1}{r_1}(\rn) \cap \hs{s_2}{p_2}{q_2}(\rn)$ if and only if either
+\[
+s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1},
+\qquad\text{or}\qquad
+\left( s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1} \quad\text{and}\quad \frac{1}{q} \le \frac{1-\theta}{r_1} + \frac{\theta}{q_2} \right).
+\]
+\end{lem}
+
+\begin{lem}[{\cite[Theorem 1]{GO}}]\label{lem:kato-ponce}
+Let $s > 0$ and $1 < p, q < \infty$ satisfy $\frac{1}{p} + \frac{1}{q} = \frac{1}{2}$. Then for all $f, g \in \dot{H}^s_p(\rn) \cap L^q(\rn)$, we have $fg \in \dot{H}^s(\rn)$ and
+\[
+\|\Lambda^s(fg)\|_{L^2(\rn)} \les \|\Lambda^s f\|_{L^p(\rn)} \|g\|_{L^q(\rn)} + \|f\|_{L^q(\rn)} \|\Lambda^s g\|_{L^p(\rn)}.
+\]
+The same estimate holds trivially for $s = 0$ by H\"older's inequality.
+\end{lem}
+
+\begin{proof}
+The estimate for $f, g \in \scc(\rn)$ is \cite[Theorem 1]{GO}. For general $f, g \in \dot{H}^s_p(\rn) \cap L^q(\rn)$, since $1 < p, q < \infty$, the Schwartz class $\scc(\rn)$ is dense in $\dot{H}^s_p(\rn) \cap L^q(\rn)$: choosing sequences $\{f_k\}, \{g_k\} \subset \scc(\rn)$ converging to $f, g$ in $\dot{H}^s_p(\rn) \cap L^q(\rn)$, we have $f_k g_k \to fg$ in $L^{q/2}(\rn)$ (hence in $\scc'(\rn)$), while applying the inequality to $f_k g_k - f_m g_m = (f_k - f_m) g_k + f_m (g_k - g_m)$ shows that $\{\Lambda^s(f_k g_k)\}$ is Cauchy in $L^2(\rn)$. Passing to the limit $k \to \infty$ yields $fg \in \dot{H}^s(\rn)$ and the stated bound.
+\end{proof}
+
+The core analytic engine for Theorems~\ref{thm:energy-crit} and \ref{thm:energy-general} is the following bilinear estimate in $\dot{H}^{1-\alpha}(\rn)$.
+
+\begin{prop}[Critical Bilinear Estimate in $\dot{H}^{1-\alpha}(\rn)$]\label{prop:bilinear}
+Let $n \ge 3$, $\alpha \in (\frac{1}{2}, 1]$, $0 < p_1 < \infty$, and $\Theta \in (0, 1]$. Let $s_1 \in \mathbb{R}$ satisfy
+\begin{equation}\label{eq:prop-scaling}
+(2 - \Theta)\left(\frac{1}{p_1} - \frac{s_1}{n}\right) + \Theta\left(\frac{1}{2} - \frac{\alpha}{n}\right) = \frac{1}{2} - \frac{1 - \alpha}{n}.
+\end{equation}
+Set $r_1 := \infty$ if $\alpha \neq \frac{n+2}{6}$ or $\Theta = 1$, and $r_1 := \frac{2(2-\Theta)}{1-\Theta}$ if $\alpha = \frac{n+2}{6}$ and $0 < \Theta < 1$. Assume that there exists $\theta_1 \in (0, \Theta)$ (with $\theta_2 := \Theta - \theta_1 \in (0, 1)$) such that
+\begin{equation}\label{eq:theta1-open}
+(1-\theta_1)s_1 + \theta_1\alpha > 1 - \alpha, \qquad (1-\theta_2)s_1 + \theta_2\alpha > 0, \qquad 0 < \frac{1}{q} < \frac{1}{2},
+\end{equation}
+where
+\begin{equation}\label{eq:pq-def}
+\frac{1}{q} := (1-\theta_2)\left(\frac{1}{p_1} - \frac{s_1}{n}\right) + \theta_2\left(\frac{1}{2} - \frac{\alpha}{n}\right),
+\qquad
+\frac{1}{p} := \frac{1}{2} - \frac{1}{q}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item When $\Theta = 1$ (so $s_1 = \frac{n}{p_1} - (2\alpha - 1)$), such a $\theta_1 \in (0, 1)$ \emph{always exists} for every $n \ge 3$, $\alpha \in (\frac{1}{2}, 1]$, and $0 < p_1 < \infty$.
+\item Whenever \eqref{eq:theta1-open} holds (and in the collinear case $\alpha = \frac{n+2}{6}$, choosing $\theta_1$ as in the proof below), we have $p, q \in (2, \infty)$ with $\frac{1}{p} + \frac{1}{q} = \frac{1}{2}$, and for all $f \in \hsb{s_1}{p_1}{\infty}{r_1}(\rn) \cap \dot{H}^\alpha(\rn)$,
+\begin{align}
+\|\Lambda^{1-\alpha} f\|_{L^p(\rn)} &\les \|f\|_{\hsb{s_1}{p_1}{\infty}{r_1}(\rn)}^{1-\theta_1} \|\Lambda^\alpha f\|_{L^2(\rn)}^{\theta_1}, \label{eq:bilin-1}\\
+\|f\|_{L^q(\rn)} &\les \|f\|_{\hsb{s_1}{p_1}{\infty}{r_1}(\rn)}^{1-\theta_2} \|\Lambda^\alpha f\|_{L^2(\rn)}^{\theta_2}, \label{eq:bilin-2}
+\end{align}
+and consequently
+\begin{equation}\label{eq:bilin-prod}
+\|\Lambda^{1-\alpha}(f \otimes f)\|_{L^2(\rn)} \les \|f\|_{\hsb{s_1}{p_1}{\infty}{r_1}(\rn)}^{2 - \Theta} \|\Lambda^\alpha f\|_{L^2(\rn)}^{\Theta}.
+\end{equation}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Set $\gamma := \frac{1}{p_1} - \frac{s_1}{n}$. By \eqref{eq:prop-scaling} and \eqref{eq:pq-def}, we have
+\[
+\frac{1}{p} - \frac{1-\alpha}{n} = \frac{1}{2} - \frac{1-\alpha}{n} - \frac{1}{q} = (1-\theta_1)\gamma + \theta_1\left(\frac{1}{2} - \frac{\alpha}{n}\right),
+\]
+so the scaling identities $s_{*,1} - (1-\alpha) = n/p_{*,1} - n/p$ and $s_{*,2} - 0 = n/p_{*,2} - n/q$ hold identically for \eqref{eq:bilin-1} and \eqref{eq:bilin-2}. Moreover, $s_{*,1} > 1-\alpha$ and $s_{*,2} > 0$ are precisely the first two inequalities in \eqref{eq:theta1-open}, while $0 < 1/q < 1/2$ guarantees $p, q \in (2, \infty)$ with $1/p + 1/q = 1/2$.
+
+\smallskip
+\noindent\emph{Step 1: Proof of (a) ($\Theta = 1$, $s_1 = \frac{n}{p_1} - (2\alpha - 1)$, $\gamma = \frac{2\alpha - 1}{n}$).}
+Here $\theta_2 = 1 - \theta_1$, and direct computation gives
+\begin{align*}
+s_{*,1} - (1-\alpha) &= (1-\theta_1)\frac{n}{p_1} + (3\theta_1 - 1)\alpha - \theta_1 = \frac{n}{p_1} - \alpha + \theta_1 c_0, \\
+s_{*,2} &= \theta_1\frac{n}{p_1} + (1 - 3\theta_1)\alpha + \theta_1 = \alpha - \theta_1 c_0,
+\end{align*}
+where $c_0 := 3\alpha - 1 - \frac{n}{p_1}$, and
+\[
+\frac{1}{q} = \theta_1 \frac{2\alpha - 1}{n} + (1-\theta_1)\left(\frac{1}{2} - \frac{\alpha}{n}\right) = \frac{1 - \theta_1}{2} + \frac{\theta_1(3\alpha - 1) - \alpha}{n}.
+\]
+Note that for every $\theta_1 \in (0, 1)$, $\frac{1}{q}$ is a strict convex combination of $\frac{2\alpha - 1}{n} \in (0, \frac{1}{n}] \subset (0, \frac{1}{2})$ and $\frac{1}{2} - \frac{\alpha}{n} \in [\frac{1}{2} - \frac{1}{n}, \frac{1}{2}) \subset (0, \frac{1}{2})$, so $0 < \frac{1}{q} < \frac{1}{2}$ holds \emph{automatically} for all $\theta_1 \in (0, 1)$! It therefore suffices to find $\theta_1 \in (0, 1)$ with $s_{*,1} > 1-\alpha$ and $s_{*,2} > 0$:
+\begin{itemize}
+\item If $c_0 \le 0$ (i.e., $\frac{n}{p_1} \ge 3\alpha - 1$): since $\alpha > \frac{1}{2}$, we have $s_{*,2} = \alpha - \theta_1 c_0 \ge \alpha > 0$ and $s_{*,1} - (1-\alpha) = (1-\theta_1)\frac{n}{p_1} + (3\theta_1 - 1)\alpha - \theta_1 \ge (1-\theta_1)(3\alpha - 1) + (3\theta_1 - 1)\alpha - \theta_1 = (2\alpha - 1) > 0$ for \emph{every} $\theta_1 \in (0, 1)$.
+\item If $c_0 > 0$ (i.e., $\frac{n}{p_1} < 3\alpha - 1$): the conditions $s_{*,1} > 1-\alpha$ and $s_{*,2} > 0$ are equivalent to
+\[
+\frac{\alpha - n/p_1}{c_0} < \theta_1 < \frac{\alpha}{c_0}.
+\]
+Since $\alpha - n/p_1 < \alpha$, $\frac{\alpha}{c_0} > 0$, and $\frac{\alpha - n/p_1}{c_0} < 1 \iff 2\alpha - 1 > 0$, the open interval $\big(\max(0, \frac{\alpha - n/p_1}{c_0}),\, \min(1, \frac{\alpha}{c_0})\big) \subset (0, 1)$ is nonempty.
+\end{itemize}
+In particular, when $\alpha = \frac{n+2}{6}$ (the collinear case $\gamma = \frac{1}{2} - \frac{\alpha}{n}$, which occurs only for $(n,\alpha) \in \{(3, 5/6), (4, 1)\}$), we have $\frac{1}{q} = \frac{2\alpha - 1}{n} = \frac{n - 1}{3n}$ and $\frac{1}{p} = \frac{1}{2} - \frac{1}{q} = \frac{n + 2}{6n}$, and we check explicitly that $\theta_1^* := \frac{2}{p} = \frac{n+2}{3n} \in (0, 1)$ (so $\theta_2^* = 1 - \theta_1^* = \frac{2}{q}$) lies in the valid interval: indeed, $s_{*,1} - (1-\alpha) = (1 - \theta_1^*)\frac{n}{p_1} + (3\theta_1^* - 1)\alpha - \theta_1^* = (1-\theta_1^*)\frac{n}{p_1} + \frac{2}{n}\cdot\frac{n+2}{6} - \frac{n+2}{3n} = (1-\theta_1^*)\frac{n}{p_1} > 0$, and $s_{*,2} = \theta_1^*\frac{n}{p_1} + (1 - 3\theta_1^*)\alpha + \theta_1^* = \theta_1^*\frac{n}{p_1} + \frac{n+2}{3n} - \frac{2}{n}\cdot\frac{n+2}{6} = \theta_1^*\frac{n}{p_1} > 0$!
+
+\smallskip
+\noindent\emph{Step 2: Proof of (b).}
+First note that the collinearity condition $\alpha - s_1 = \frac{n}{2} - \frac{n}{p_1}$ is equivalent to $\gamma = \frac{1}{2} - \frac{\alpha}{n}$, which by \eqref{eq:prop-scaling} holds if and only if $2(\frac{1}{2} - \frac{\alpha}{n}) = \frac{1}{2} - \frac{1-\alpha}{n}$, i.e., $\alpha = \frac{n+2}{6}$.
+\begin{itemize}
+\item If $\alpha \neq \frac{n+2}{6}$: then $\alpha - s_1 \neq \frac{n}{2} - \frac{n}{p_1}$, so Lemma~\ref{lem:cross-gn} (with $r_1 = \infty$, $q_1 = \infty$, $q_2 = 2$, and target Lorentz exponents $p$ and $q$, respectively) directly yields \eqref{eq:bilin-1} and \eqref{eq:bilin-2}.
+\item If $\alpha = \frac{n+2}{6}$: then $\gamma = \frac{1}{2} - \frac{\alpha}{n}$, so $\frac{1}{q} = \frac{1}{2} - \frac{\alpha}{n}$ and $\frac{1}{p} = \frac{\alpha}{n}$ are independent of $\theta_1$. When $\Theta = 1$, taking $\theta_1 = \theta_1^* = \frac{2}{p}$ and $\theta_2 = \frac{2}{q}$ satisfies $\frac{1}{p} = \frac{\theta_1}{2}$ and $\frac{1}{q} = \frac{\theta_2}{2}$, so the collinear condition of Lemma~\ref{lem:cross-gn} holds with $r_1 = \infty$. When $0 < \Theta < 1$ and $r_1 = \frac{2(2-\Theta)}{1-\Theta}$ (with $\Theta > \frac{1}{5}$ when $(n,\alpha) = (3, 5/6)$ so that $\frac{1}{r_1} = \frac{1-\Theta}{2(2-\Theta)} < \min(\frac{1}{p}, \frac{1}{q})$), we have $\frac{1-\theta_1}{r_1} + \frac{\theta_1}{2} = \frac{1}{p}$ and $\frac{1-\theta_2}{r_1} + \frac{\theta_2}{2} = \frac{1}{q}$ for the unique choice $\theta_1 := \frac{1/p - 1/r_1}{1/2 - 1/r_1} \in (0, \Theta)$ (note $\theta_2 = \Theta - \theta_1 = \frac{1/q - 1/r_1}{1/2 - 1/r_1} > 0$), so Lemma~\ref{lem:cross-gn} again yields \eqref{eq:bilin-1} and \eqref{eq:bilin-2}.
+\end{itemize}
+Finally, applying Lemma~\ref{lem:kato-ponce} with $s = 1 - \alpha \ge 0$ and combining with \eqref{eq:bilin-1}--\eqref{eq:bilin-2} gives \eqref{eq:bilin-prod}.
+\end{proof}
+
+\section{Proof of Energy Equality (Theorems~\ref{thm:energy-crit} and \ref{thm:energy-general})}
+
+\begin{proof}[Proof of Theorems~\ref{thm:energy-crit} and \ref{thm:energy-general}]
+Theorem~\ref{thm:energy-crit} is the special case $\Theta = 1$ ($r = \infty$) of Theorem~\ref{thm:energy-general} (where Proposition~\ref{prop:bilinear}(a) guarantees \eqref{eq:theta1-open} automatically for all $0 < p_1 < \infty$). It therefore suffices to prove Theorem~\ref{thm:energy-general} under the hypotheses of Proposition~\ref{prop:bilinear}.
+
+Let $\theta_1, \theta_2 \in (0, 1)$ with $\theta_1 + \theta_2 = \Theta$ and $p, q \in (2, \infty)$ with $\frac{1}{p} + \frac{1}{q} = \frac{1}{2}$ be as in Proposition~\ref{prop:bilinear}. Define the time integrability exponents
+\[
+\frac{1}{a_1} := \frac{1-\theta_1}{r} + \frac{\theta_1}{2}, \qquad \frac{1}{a_2} := \frac{1-\theta_2}{r} + \frac{\theta_2}{2}.
+\]
+Since $\theta_1, \theta_2 \in (0, 1)$ and $r \in (4, \infty]$, we have $a_1, a_2 \in (2, \infty)$ (both strictly finite!) and
+\[
+\frac{1}{a_1} + \frac{1}{a_2} = \frac{2 - \Theta}{r} + \frac{\Theta}{2} = \frac{1}{2}.
+\]
+By \eqref{eq:bilin-1}--\eqref{eq:bilin-2} and H\"older's inequality in time,
+\begin{align}
+\|\Lambda^{1-\alpha} u\|_{L^{a_1}(0,T;L^p(\rn))} &\les \|u\|_{L^r(0,T;\hsb{s_1}{p_1}{\infty}{r_1}(\rn))}^{1-\theta_1} \|\Lambda^\alpha u\|_{L^2(0,T;L^2(\rn))}^{\theta_1} < \infty, \label{eq:u-time-1}\\
+\|u\|_{L^{a_2}(0,T;L^q(\rn))} &\les \|u\|_{L^r(0,T;\hsb{s_1}{p_1}{\infty}{r_1}(\rn))}^{1-\theta_2} \|\Lambda^\alpha u\|_{L^2(0,T;L^2(\rn))}^{\theta_2} < \infty. \label{eq:u-time-2}
+\end{align}
+Consequently, by Lemma~\ref{lem:kato-ponce} and H\"older's inequality in time,
+\[
+\|\Lambda^{1-\alpha}(u \otimes u)\|_{L^2(0,T;L^2(\rn))} \les \|\Lambda^{1-\alpha} u\|_{L^{a_1}(0,T;L^p(\rn))} \|u\|_{L^{a_2}(0,T;L^q(\rn))} < \infty,
+\]
+which proves $u \otimes u \in L^2(0, T; \dot{H}^{1-\alpha}(\rn))$.
+
+Now let $\eta \in C_c^\infty(\rn)$ be a radial standard mollifier ($\eta \ge 0$, $\int_{\rn} \eta = 1$) and set $\eta_\varepsilon(x) := \varepsilon^{-n}\eta(x/\varepsilon)$ and $u_\varepsilon(x, t) := (\eta_\varepsilon * u(\cdot, t))(x)$ for $\varepsilon > 0$. For any fixed $\varepsilon > 0$ and any divergence-free test function $\psi \in C_c^\infty(\rn \times (0, T))^n$, the convolution $\eta_\varepsilon * \psi$ is again an admissible divergence-free test function in $C_c^\infty(\rn \times (0, T))^n$; hence $u_\varepsilon$ satisfies
+\[
+\partial_t u_\varepsilon + \mathbb{P}\operatorname{div}(u \otimes u)_\varepsilon + \nu (-\Delta)^\alpha u_\varepsilon = 0
+\]
+in the sense of distributions on $\rn \times (0, T)$, where $\mathbb{P}$ is the Leray projection onto divergence-free vector fields (bounded on $L^2(\rn)$). Since $u \in L^\infty(0, T; L^2(\rn))$ implies $u \otimes u \in L^\infty(0, T; L^1(\rn))$, Young's convolution inequality yields
+\[
+(-\Delta)^\alpha u_\varepsilon = (\Lambda^{2\alpha}\eta_\varepsilon) * u \in L^\infty(0, T; L^2(\rn)),
+\qquad
+\operatorname{div}(u \otimes u)_\varepsilon = (\nabla\eta_\varepsilon) * (u \otimes u) \in L^\infty(0, T; L^2(\rn)),
+\]
+because $\Lambda^{2\alpha}\eta_\varepsilon \in L^1(\rn)$ and $\nabla\eta_\varepsilon \in L^2(\rn)$. Therefore $\partial_t u_\varepsilon \in L^\infty(0, T; L^2(\rn)) \subset L^2(0, T; L^2(\rn))$ while $u_\varepsilon \in L^\infty(0, T; H^m(\rn))$ for every $m \ge 0$. In particular, $u_\varepsilon \in H^1(0, T; L^2(\rn)) \hookrightarrow C([0, T]; L^2(\rn))$ and $\frac{1}{2}\frac{d}{dt}\|u_\varepsilon(t)\|_{L^2}^2 = \langle \partial_t u_\varepsilon(t), u_\varepsilon(t) \rangle_{L^2}$ for a.e.\ $t \in (0, T)$. Taking the $L^2(\rn)$ inner product with $u_\varepsilon$ (using $\operatorname{div} u_\varepsilon = 0$ and integrating by parts in space, which is justified since $(u \otimes u)_\varepsilon \in L^\infty_t H^\infty_x$ and $u_\varepsilon \in L^\infty_t H^\infty_x$) and integrating over $[0, t]$ yields, for every $t \in [0, T]$, the mollified energy identity
+\begin{equation}\label{eq:moll-energy}
+\frac{1}{2}\|u_\varepsilon(t)\|_{L^2(\rn)}^2 + \nu \int_0^t \|\Lambda^\alpha u_\varepsilon(\tau)\|_{L^2(\rn)}^2 \, d\tau = \frac{1}{2}\|u_\varepsilon(0)\|_{L^2(\rn)}^2 + \int_0^t \int_{\rn} (u \otimes u)_\varepsilon : \nabla u_\varepsilon \, dx \, d\tau.
+\end{equation}
+Since $u \in C_w([0,T];L^2_\sigma(\rn)) \cap L^2(0,T;\dot{H}^\alpha(\rn))$, as $\varepsilon \downarrow 0$ we have $\|u_\varepsilon(t)\|_{L^2}^2 \to \|u(t)\|_{L^2}^2$, $\|u_\varepsilon(0)\|_{L^2}^2 \to \|u_0\|_{L^2}^2$, and $\int_0^t \|\Lambda^\alpha u_\varepsilon\|_{L^2}^2 d\tau \to \int_0^t \|\Lambda^\alpha u\|_{L^2}^2 d\tau$.
+
+It remains to show that the trilinear integral on the right-hand side of \eqref{eq:moll-energy} vanishes as $\varepsilon \downarrow 0$. Since $u_\varepsilon \in L^2(0, T; H^\infty(\rn))$ and $\operatorname{div} u_\varepsilon = 0$, integration by parts gives $\int_{\rn} (u_\varepsilon \otimes u_\varepsilon) : \nabla u_\varepsilon \, dx = 0$ for a.e.\ $\tau \in (0, T)$. Using Plancherel's theorem and the fact that $\|\Lambda^{\alpha - 1}\nabla v\|_{L^2} = \|\Lambda^\alpha v\|_{L^2}$, we write
+\begin{align*}
+\left| \int_0^t \int_{\rn} (u \otimes u)_\varepsilon : \nabla u_\varepsilon \, dx \, d\tau \right|
+&= \left| \int_0^t \int_{\rn} \big((u \otimes u)_\varepsilon - u_\varepsilon \otimes u_\varepsilon\big) : \nabla u_\varepsilon \, dx \, d\tau \right| \\
+&= \left| \int_0^t \int_{\rn} \Lambda^{1-\alpha}\big((u \otimes u)_\varepsilon - u_\varepsilon \otimes u_\varepsilon\big) : \Lambda^{\alpha - 1}\nabla u_\varepsilon \, dx \, d\tau \right| \\
+&\le \left( \|\Lambda^{1-\alpha}(u \otimes u)_\varepsilon - \Lambda^{1-\alpha}(u \otimes u)\|_{L^2_t L^2_x} \right. \\
+&\qquad \left. + \|\Lambda^{1-\alpha}(u \otimes u - u_\varepsilon \otimes u_\varepsilon)\|_{L^2_t L^2_x} \right) \|\Lambda^\alpha u_\varepsilon\|_{L^2_t L^2_x}.
+\end{align*}
+The first term tends to $0$ as $\varepsilon \downarrow 0$ because $\Lambda^{1-\alpha}(u \otimes u) \in L^2(0,T;L^2(\rn))$ and spatial mollification commutes with $\Lambda^{1-\alpha}$. For the second term, writing $u \otimes u - u_\varepsilon \otimes u_\varepsilon = (u - u_\varepsilon) \otimes u + u_\varepsilon \otimes (u - u_\varepsilon)$ and applying Lemma~\ref{lem:kato-ponce} together with H\"older's inequality in time yields
+\begin{align*}
+\|\Lambda^{1-\alpha}(u \otimes u - u_\varepsilon \otimes u_\varepsilon)\|_{L^2_t L^2_x}
+&\les \|\Lambda^{1-\alpha}(u - u_\varepsilon)\|_{L^{a_1}_t L^p_x} \big(\|u\|_{L^{a_2}_t L^q_x} + \|u_\varepsilon\|_{L^{a_2}_t L^q_x}\big) \\
+&\quad + \|u - u_\varepsilon\|_{L^{a_2}_t L^q_x} \big(\|\Lambda^{1-\alpha} u\|_{L^{a_1}_t L^p_x} + \|\Lambda^{1-\alpha} u_\varepsilon\|_{L^{a_1}_t L^p_x}\big).
+\end{align*}
+Since $a_1, a_2, p, q \in (2, \infty)$ are all finite, \eqref{eq:u-time-1}--\eqref{eq:u-time-2} and the dominated convergence theorem ensure that $\|\Lambda^{1-\alpha}(u - u_\varepsilon)\|_{L^{a_1}_t L^p_x} \to 0$ and $\|u - u_\varepsilon\|_{L^{a_2}_t L^q_x} \to 0$ as $\varepsilon \downarrow 0$, while $\|\Lambda^\alpha u_\varepsilon\|_{L^2_t L^2_x} \le \|\Lambda^\alpha u\|_{L^2_t L^2_x}$. Letting $\varepsilon \downarrow 0$ in \eqref{eq:moll-energy} yields the energy equality \eqref{eq:energy-eq}.
+\end{proof}
+
+\section{Proof of the 3D Navier--Stokes Regularity Criterion (Theorem~\ref{thm:3d-reg})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3d-reg}]
+Taking the $L^2(\rthree)$ inner product of the 3D Navier--Stokes equation with $-\Delta u$ and integrating by parts using $\operatorname{div} u = 0$, we obtain for all $t \in [0, T)$,
+\begin{equation}\label{eq:h1-energy}
+\frac{1}{2}\frac{d}{dt}\|\nabla u(t)\|_{L^2(\rthree)}^2 + \nu \|\Delta u(t)\|_{L^2(\rthree)}^2
+= -\sum_{k=1}^3 \int_{\rthree} (\partial_k u \cdot \nabla) u \cdot \partial_k u \, dx
+\le \|\nabla u(t)\|_{L^3(\rthree)}^3.
+\end{equation}
+We now apply Lemma~\ref{lem:cross-gn} with $n = 3$, $s = 1$, $p = q = 3$, $s_2 = 2$, $p_2 = q_2 = 2$, and $r_1 = q_1 = \infty$. Set $\gamma := \frac{1}{p_1} - \frac{s_1}{3}$. By \eqref{eq:reg-range}, we have $0 < \gamma \le \frac{1}{3}$, so $\theta = \frac{6\gamma}{1 + 6\gamma} \in (0, \frac{2}{3}]$ satisfies
+\[
+(1-\theta)\gamma + \theta\left(\frac{1}{2} - \frac{2}{3}\right) = (1-\theta)\gamma - \frac{\theta}{6} = 0 = \frac{1}{3} - \frac{1}{3},
+\]
+which is the scaling identity $s_* - 1 = \frac{3}{p_*} - \frac{3}{3}$. Moreover,
+\[
+s_* - 1 = (1-\theta)s_1 + 2\theta - 1 = \frac{s_1 + 6\gamma - 1}{1 + 6\gamma} = \frac{6/p_1 - s_1 - 1}{1 + 6\gamma} > 0
+\]
+by the second upper bound in \eqref{eq:reg-range}, and non-collinearity $2 - s_1 \neq \frac{3}{2} - \frac{3}{p_1}$ holds because $\gamma > 0 > -\frac{1}{6}$. Therefore Lemma~\ref{lem:cross-gn} yields
+\[
+\|\nabla u\|_{L^3(\rthree)} \le C_1 \|u\|_{\hsb{s_1}{p_1}{\infty}{\infty}(\rthree)}^{1-\theta} \|\Delta u\|_{L^2(\rthree)}^{\theta}
+\]
+for a constant $C_1 = C_1(p_1, s_1) > 0$. Cubing both sides and inserting into \eqref{eq:h1-energy} gives
+\begin{equation}\label{eq:h1-step2}
+\frac{1}{2}\frac{d}{dt}\|\nabla u(t)\|_{L^2(\rthree)}^2 + \nu \|\Delta u(t)\|_{L^2(\rthree)}^2
+\le C_1^3 \|u(t)\|_{\hsb{s_1}{p_1}{\infty}{\infty}(\rthree)}^{3(1-\theta)} \|\Delta u(t)\|_{L^2(\rthree)}^{3\theta}.
+\end{equation}
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $s_1 > \frac{3}{p_1} - 1$, then $0 < \theta < \frac{2}{3}$, so $3\theta < 2$. Applying Young's inequality with conjugate exponents $\frac{2}{3\theta}$ and $\frac{2}{2 - 3\theta}$ to the right-hand side of \eqref{eq:h1-step2} gives
+\[
+\frac{1}{2}\frac{d}{dt}\|\nabla u(t)\|_{L^2(\rthree)}^2 + \frac{\nu}{2}\|\Delta u(t)\|_{L^2(\rthree)}^2
+\le C \nu^{-\frac{3\theta}{2 - 3\theta}} \|u(t)\|_{\hsb{s_1}{p_1}{\infty}{\infty}(\rthree)}^{\frac{6(1-\theta)}{2 - 3\theta}}.
+\]
+A direct calculation shows $\frac{6(1-\theta)}{2 - 3\theta} = \frac{3}{1 - 3\gamma} = \frac{3}{1 + s_1 - 3/p_1} = r$. Integrating over $[0, t]$ for any $t \in (0, T)$ yields \eqref{eq:poly-bound}. In particular, if $u \in L^r(0,T;\hsb{s_1}{p_1}{\infty}{\infty}(\rthree))$, then $\sup_{0 \le t < T} \|\nabla u(t)\|_{L^2(\rthree)} < \infty$, so $u$ extends smoothly past $t = T$ by standard local well-posedness in $H^1_\sigma(\rthree)$.
+
+\item If $s_1 = \frac{3}{p_1} - 1$, then $\gamma = \frac{1}{3}$ and $\theta = \frac{2}{3}$, so \eqref{eq:h1-step2} becomes
+\[
+\frac{1}{2}\frac{d}{dt}\|\nabla u(t)\|_{L^2(\rthree)}^2 + \left(\nu - C_1^3 \|u(t)\|_{\hsb{3/p_1 - 1}{p_1}{\infty}{\infty}(\rthree)}\right) \|\Delta u(t)\|_{L^2(\rthree)}^2 \le 0.
+\]
+Setting $\varepsilon_0 := \frac{1}{2 C_1^3}$, the assumption $\sup_{0 < t < T} \|u(t)\|_{\hsb{3/p_1 - 1}{p_1}{\infty}{\infty}(\rthree)} \le \varepsilon_0 \nu$ implies $\frac{d}{dt}\|\nabla u(t)\|_{L^2}^2 + \nu \|\Delta u(t)\|_{L^2}^2 \le 0$ on $(0, T)$, whence $\sup_{0 \le t < T} \big(\|\nabla u(t)\|_{L^2}^2 + \nu \int_0^t \|\Delta u(\tau)\|_{L^2}^2 d\tau\big) \le \|\nabla u_0\|_{L^2}^2$ and $u$ extends smoothly past $t = T$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BKO}
+J.~Byeon, H.~Kim, and J.~Oh, Interpolation inequalities in function spaces of Sobolev--Lorentz type, \emph{J. Math. Anal. Appl.} \textbf{516} (2022), no.~2, 126519.
+
+\bibitem{CL}
+A.~Cheskidov and X.~Luo, Energy equality for the Navier--Stokes equations in weak-in-time Onsager spaces, \emph{Nonlinearity} \textbf{33} (2020), 1388--1403.
+
+\bibitem{CS}
+A.~Cheskidov and R.~Shvydkoy, The regularity of weak solutions of the 3D Navier--Stokes equations in $B^{-1}_{\infty,\infty}$, \emph{Arch. Ration. Mech. Anal.} \textbf{195} (2010), 159--169.
+
+\bibitem{Comp}
+Author, A complete characterization of interpolation inequalities in quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz spaces, companion manuscript (2026).
+
+\bibitem{Eguchi}
+T.~Eguchi, Energy equality and inviscid limit of the fractional Navier--Stokes equations, \emph{Math. Ann.} \textbf{391} (2025), 5539--5584.
+
+\bibitem{GO}
+L.~Grafakos and S.~Oh, The Kato--Ponce inequality, \emph{Comm. Partial Differential Equations} \textbf{39} (2014), 1128--1157.
+
+\bibitem{Lions}
+J.-L.~Lions, \emph{Quelques M\'ethodes de R\'esolution des Probl\`emes aux Limites Non Lin\'eaires}, Dunod, Paris, 1969.
+
+\bibitem{Shinbrot}
+M.~Shinbrot, The energy equation for the Navier--Stokes system, \emph{SIAM J. Math. Anal.} \textbf{5} (1974), 948--954.
+
+\bibitem{WWY}
+Y.~Wang, W.~Wei, and Y.~Ye, Gagliardo--Nirenberg inequalities in Lorentz type spaces, \emph{J. Fourier Anal. Appl.} \textbf{29} (2023), no.~3, Paper No.~35.
+
+\end{thebibliography}
+
+\end{document}
