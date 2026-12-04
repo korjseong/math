@@ -1,0 +1,381 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Sharp Crossover Laws for Critical Lorentz-Space Interpolation}
+
+\begin{abstract}
+We determine the optimal loss in critical multiplicative interpolation as the difference of the endpoint Sobolev indices tends to zero. The two independent parameters are the Sobolev gap and the prescribed ratio of the endpoint quasi-norms. For inhomogeneous Besov--Lorentz and Triebel--Lizorkin--Lorentz spaces, we find a common formula valid throughout the quasi-Banach range. The ordering of the endpoint fine indices sets the crossover scale between power and logarithmic growth. In one ordering the best logarithmic constant has an additional, unavoidable logarithm of the inverse gap. The lower bounds hold at each sufficiently large prescribed ratio and are realized, up to uniform constants, by Schwartz functions with compact Fourier support away from the origin. A band-limited rearrangement argument controls the high frequencies uniformly, and independent dilation of the packet envelopes sets the endpoint ratio exactly.
+\end{abstract}
+
+\begin{keyword}
+Critical interpolation \sep Quantitative Sobolev embedding \sep
+Besov--Lorentz spaces \sep Triebel--Lizorkin--Lorentz spaces
+\MSC[2020] 46E35 \sep 46B70 \sep 42B35
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Main results}
+
+A multiplicative interpolation inequality can fail when the target has a stronger fine index than that supplied by the endpoints. The classical logarithmic inequalities of Br\'ezis and Wainger \cite{BW} illustrate how an additional regularity norm can compensate for a critical loss. For Lorentz refinements of Besov and Triebel--Lizorkin spaces, Seeger and Trebels \cite{ST} determined the linear embedding conditions, and Byeon, Kim, and Oh \cite{BKO} studied multiplicative interpolation and the resulting Gagliardo--Nirenberg inequalities. Dom\'inguez and Tikhonov \cite{DT} developed extrapolation methods for limiting Sobolev embeddings. We consider a two-parameter question: how large can the loss in a multiplicative inequality be when both the gap in Sobolev regularity and the ratio of the endpoint quasi-norms are specified?
+
+The fixed-slope profiles in \cite{Profiles} give a logarithmic order above the critical slope and a power law or failure at the critical slope. The uniform Besov result there assumes equal endpoint sequence indices. Here the gap and norm ratio vary independently, and the endpoint fine indices may be different. We use a band-limited estimate for the decreasing rearrangement of the high-frequency square function to track the gap uniformly. For sharpness, dilating the envelopes of frequency-isolated packets sets the endpoint ratio exactly, and adding a low-frequency block supplies the lower bound when the target fine index is stronger than that of the first endpoint.
+
+Fix $n\ge1$, $0<\theta<1$, $0<p_1<p_2\le\infty$, and
+$0<q,q_1,q_2,r,r_1,r_2\le\infty$. Use $1/\infty=0$. In the Triebel--Lizorkin case assume $p_2<\infty$, and in the Besov case take $q_2=\infty$ if $p_2=\infty$. Fix $s_2\in\R$ and set
+\begin{equation}\label{eq:indices}
+ \begin{gathered}
+ \frac1p=\frac{1-\theta}{p_1}+\frac{\theta}{p_2},\qquad D=\frac n{p_1}-\frac n{p_2},\\
+ s_1=s_2+(1+\delta)D,\qquad s=(1-\theta)s_1+\theta s_2 .
+ \end{gathered}
+\end{equation}
+We allow $-1/2\le\delta\le1$. Thus $\delta D$ is the difference of the endpoint Sobolev indices, and the slope $(s_1-s_2)/D$ equals $1+\delta$. Write
+\[
+ (X,X_1,X_2)=
+ \begin{cases}
+ (F^s_{p,q;r},F^{s_1}_{p_1,q_1;r_1},F^{s_2}_{p_2,q_2;r_2}) & \text{in the $F$ scale},\\
+ (B^s_{p,q;r},B^{s_1}_{p_1,q_1;r_1},B^{s_2}_{p_2,q_2;r_2}) & \text{in the $B$ scale}.
+ \end{cases}
+\]
+Here $q$ is the Lorentz fine index and $r$ is the dyadic sequence index, with quasi-norms as in Section~\ref{sec:norms}. These are inhomogeneous spaces on $\R^n$. Define
+\[
+ (a,a_1,a_2)=
+ \begin{cases}
+ (1/q,1/q_1,1/q_2) & \text{in the $F$ scale},\\
+ (1/r,1/r_1,1/r_2) & \text{in the $B$ scale},
+ \end{cases}
+\]
+and put
+\[
+ d=a_1-a_2,\qquad a_*=(1-\theta)a_1+\theta a_2,\qquad \beta=a-a_* .
+\]
+For a nonzero element of $X_1\cap X_2$ let $A=\norm{f}_{X_1}$, $B=\norm{f}_{X_2}$ and $Q_\delta(f)=\norm{f}_X/(A^{1-\theta}B^\theta)$. The target quasi-norm can be infinite. For $u>0$ define the profile at the ratio $u$ by
+\begin{equation}\label{eq:profile}
+ P_\delta(u)=\sup\{Q_\delta(f):\,0\ne f\in X_1\cap X_2,\ A/B=u\}.
+\end{equation}
+For a dyadic resolution with a region on which only one multiplier is active, as specified below, sufficiently large levels in \eqref{eq:profile} are all nonempty. We write $U\asymp V$ for two inequalities with positive comparison constants.
+
+\begin{theorem}[Sharp profiles at an exact ratio]\label{thm:main}
+There is $u_0\ge2$, depending only on the fixed parameters and the resolution, with the following properties for $u\ge u_0$.
+\begin{enumerate}
+\item If $\beta\le0$, then $P_\delta(u)\asymp1$ for $-1/2\le\delta\le1$.
+\item If $\beta>0$, put
+\begin{equation}\label{eq:exponents}
+ \gamma=(a-a_1)_+,\qquad
+ \kappa=
+ \begin{cases}
+ \beta/d & a\le a_1,\\
+ \theta & a>a_1 .
+ \end{cases}
+\end{equation}
+In the first branch $d>0$. For $0<\delta\le1$, one has
+\begin{equation}\label{eq:law}
+ P_\delta(u)\asymp\delta^{-\beta}
+ \begin{cases}
+ (u\delta^d)^\kappa, & u\delta^d\le1,\\
+ [1+\log(u\delta^d)]^\beta, & u\delta^d\ge1 .
+ \end{cases}
+\end{equation}
+\item If $\beta>0$ and $\delta=0$, the profile is comparable to $u^{\beta/d}$ when $a\le a_1$, and is infinite when $a>a_1$. If $\beta>0$ and $-1/2\le\delta<0$, the profile is infinite.
+\end{enumerate}
+The comparison constants are independent of $\delta$ and $u$. All the lower estimates hold with the supremum restricted to Schwartz functions whose Fourier transforms have compact support away from zero.
+\end{theorem}
+
+When $d>0$, the crossover occurs at $u=\delta^{-d}$. Below this ratio the right side of \eqref{eq:law} is $u^{\beta/d}$ if $a\le a_1$, and $\delta^{-(a-a_1)}u^\theta$ if $a>a_1$. When $d=0$, the law on large ratios is $\delta^{-\beta}(1+\log u)^\beta$. When $d<0$, all large ratios are on the logarithmic branch, where the logarithm has argument $u\delta^{-|d|}$. In particular, at any fixed $u\ge u_0$, the loss as $\delta\downarrow0$ is comparable to
+\begin{equation}\label{eq:fixed}
+ \begin{cases}
+ u^{\beta/d}, & a\le a_1,\\
+ \delta^{-(a-a_1)}u^\theta, & a>a_1,\ d>0,\\
+ \delta^{-\beta}(1+\log u)^\beta, & d=0,\\
+ \delta^{-\beta}(1+|\log\delta|)^\beta, & d<0 .
+ \end{cases}
+\end{equation}
+The comparisons in the last line of \eqref{eq:fixed} are for fixed $u$, with constants allowed to depend on it.
+
+\begin{corollary}[Best logarithmic and linear constants]\label{cor:constants}
+Suppose $\beta>0$ and $0<\delta\le1$. For $\nu\ge0$, let $C_{\delta,\nu}$ be the best constant in
+\[
+ \norm{f}_X\le C_{\delta,\nu} A^{1-\theta}B^\theta
+   [\log(e+A/B+B/A)]^\nu .
+\]
+Then $C_{\delta,\nu}=\infty$ for $\nu<\beta$. For $\nu\ge\beta$, as a uniform estimate on $0<\delta\le1$,
+\begin{equation}\label{eq:best}
+ C_{\delta,\nu}\asymp\delta^{-\beta}
+ \begin{cases}
+ (1+|\log\delta|)^{\beta-\nu}, & d>0,\\
+ 1, & d=0,\\
+ (1+|\log\delta|)^\beta, & d<0 .
+ \end{cases}
+\end{equation}
+The best constant in $\norm{f}_X\le E_\delta\norm{f}_{X_1}$ satisfies $E_\delta\asymp\delta^{-\gamma}$. This comparison also holds for $\beta\le0$, with $\gamma=(a-a_1)_+$.
+\end{corollary}
+
+The symmetrized profile $\mathcal M_\delta(T)=
+\sup_{A/B+B/A\le T}Q_\delta(f)$ has the same uniform law as
+$P_\delta(T)$ for $T\ge2u_0$. Replacing the quasi-norms by uniformly equivalent ones preserves this comparison for $\mathcal M_\delta$ above a fixed threshold and the orders in Corollary~\ref{cor:constants}. Exact levels in \eqref{eq:profile} refer to the chosen quasi-norms.
+
+\section{Dyadic quasi-norms and a uniform high-frequency estimate}
+\label{sec:norms}
+
+For finite $p>0$ use $\norm{g}_{p,q}=\norm{t^{1/p}g^*(t)}_{L^q(dt/t)}$, where $g^*$ is the decreasing rearrangement of $|g|$. Put $\norm{g}_{\infty,\infty}=\norm{g}_{L^\infty}$. Choose a smooth radial cutoff $\chi$ equal to one for $|\xi|\le5/4$ and zero for $|\xi|\ge13/8$, with $0\le\chi\le1$. Let $\Delta_0$ have multiplier $\chi$, and for $j\ge1$ let $\Delta_j$ have multiplier $\chi(2^{-j}\cdot)-\chi(2^{1-j}\cdot)$. On the annulus
+\begin{equation}\label{eq:plateau}
+ (13/16)2^j\le|\xi|\le(5/4)2^j
+\end{equation}
+the $j$th multiplier is one and all other multipliers are zero. Define
+\[
+ \norm{f}_{F^s_{p,q;r}}=\Big\|\big\|\{2^{js}\Delta_jf\}_j\big\|_{\ell^r}\Big\|_{p,q},
+ \qquad
+ \norm{f}_{B^s_{p,q;r}}=\Big\|\{2^{js}\norm{\Delta_jf}_{p,q}\}_j\Big\|_{\ell^r}.
+\]
+The ambient space is $\Sch'(\R^n)$, and infinite fine indices mean suprema. For $v\in(0,\infty]$ let $\norm{f}_{X(v);I}$ denote the target quasi-norm with only $j\in I\subset\N_0$, with $q$ replaced by $v$ in the $F$ scale and $r$ replaced by $v$ in the $B$ scale. In particular $X=X(1/a)$. A restricted quasi-norm is computed directly on the stated blocks. We use the power triangle inequality in Lorentz spaces in the form
+\[
+ \Big\|\sum_j g_j\Big\|_{p,q}
+ \lesssim \Big(\sum_j\norm{g_j}_{p,q}^{\sigma}\Big)^{1/\sigma},
+ \qquad 0<\sigma<\min(1,p,q),
+\]
+for finite sums of nonnegative functions. It follows by raising to the power $\sigma$ and using the equivalent norm on $L^{p/\sigma,q/\sigma}$ \cite[\S2.4]{ST}.
+
+\begin{lemma}[Band-limited rearrangement estimate]\label{lem:band}
+Fix $C_0>0$. Let $\supp\widehat g\subset\{|\xi|\le C_0 2^j\}$ with $g\in\Sch'$ and $j\ge0$. If $|g|\le U$ and $U$ has a finite weak $L^b$ quasi-norm for some $0<b<\infty$, then there is $c_0>0$, depending only on $C_0$ and $n$, such that
+\[
+ \norm{g}_{L^\infty}\le 2U^*(c_0 2^{-jn}).
+\]
+Consequently, for $0<b<c\le\infty$ and any admissible $v$,
+\begin{equation}\label{eq:bernstein}
+ \norm{g}_{c,v}\lesssim 2^{jn(1/b-1/c)}\norm{g}_{b,\infty},
+\end{equation}
+where $v=\infty$ if $c=\infty$.
+\end{lemma}
+
+\begin{proof}
+First take $g\in\Sch$. Convolution with a smooth reproducing kernel gives $\norm{\nabla g}_\infty\le C2^j\norm{g}_\infty$. A ball of radius $c\,2^{-j}$ around a point where $|g|$ is maximal therefore lies inside $\{|g|>\norm{g}_\infty/2\}$. Choose $c_0$ less than the normalized volume of that ball. For general $g$, choose $\eta\in\Sch$ with compact Fourier support, $\eta(0)=1$ and $|\eta|\le1$, and apply the Schwartz argument to $g(x)\eta(\epsilon x)$ for $0<\epsilon\le1$. Compact Fourier support makes $g$ smooth with polynomially bounded derivatives. The bandwidth of the product is bounded by a fixed multiple of $2^j$, and its pointwise majorant is still $U$. Letting $\epsilon$ tend to zero proves the first bound. For \eqref{eq:bernstein} use $U=|g|$, bound $g^*(t)$ by the minimum of its supremum and $\norm{g}_{b,\infty}t^{-1/b}$, and split the $L^{c,v}$ quasi-norm at $t=2^{-jn}$.
+\end{proof}
+
+\begin{lemma}[High frequencies]\label{lem:tail}
+Let $J\ge0$ be an integer, $v\in(0,\infty]$, and $\varepsilon=\theta D\delta$. In either scale,
+\begin{equation}\label{eq:tail}
+ \norm{f}_{X(v);\{j\ge J\}}\lesssim
+ 2^{-\varepsilon J}\delta^{-(1/v-a_1)_+} A
+ \qquad (0<\delta\le1).
+\end{equation}
+For $\delta=0$, the estimate $\norm{f}_{X(v);\{j\ge J\}}\lesssim A$ holds for $1/v\le a_1$.
+\end{lemma}
+
+\begin{proof}
+In the $B$ scale, \eqref{eq:bernstein} gives
+$2^{js}\norm{\Delta_j f}_{p,q}\lesssim
+2^{-\varepsilon j} 2^{js_1}\norm{\Delta_j f}_{p_1,q_1}$,
+using $L^{p_1,q_1}\hookrightarrow L^{p_1,\infty}$. If $v\ge r_1$, use monotonicity of the sequence quasi-norm. If $v<r_1$, use H\"older with $1/h=1/v-1/r_1>0$. The $\ell^h$ norm of the geometric factor on the tail is comparable to $2^{-\varepsilon J}\delta^{-1/h}$.
+
+For the $F$ scale, set $b=n/p_1-n/p>0$ and use
+\[
+ g_j=2^{js_1}\Delta_j f,\qquad U=\sup_{j\ge0}|g_j|,
+ \qquad t_k=c_0 2^{-kn}\quad(k\in\Z).
+\]
+Then $\norm{U}_{p_1,q_1}\le A$, and $s_1-s=b+\varepsilon$. Define $w_k=t_k^{1/p_1}U^*(t_k)$. The geometric grid and monotonicity give
+$\norm{\{w_k\}}_{\ell^{q_1}}\lesssim\norm{U}_{p_1,q_1}$, including $q_1=\infty$. Indeed, each sample is bounded on the interval $[t_{k+1},t_k]$ by a constant times the corresponding Lorentz quasi-norm on that interval.
+
+Let $V(x)=\|\{2^{-j(b+\varepsilon)}g_j(x)\}_{j\ge J}\|_{\ell^r}$. At a sample $t_k$, split the sequence at $j=k$. Write $m=\max(k,J)$. The part with $j\ge m$ is bounded pointwise by $C2^{-(b+\varepsilon)m}U$. For $J\le j<k$, Lemma~\ref{lem:band} bounds $|g_j|$ by $2U^*(t_j)$. The quasi-triangle inequality for this two-part split yields
+\begin{equation}\label{eq:sample}
+ t_k^{1/p}V^*(t_k)\lesssim
+ \left\|\{2^{-(k-j)n/p}2^{-\varepsilon j}w_j\}_{J\le j<k}\right\|_{\ell^r}
+ +\begin{cases}
+ 2^{-\varepsilon k} w_k, & k\ge J,\\
+ 2^{-\varepsilon J}2^{-b(J-k)}w_k, & k<J .
+ \end{cases}
+\end{equation}
+To pass from samples to the $L^{p,v}$ quasi-norm, use $V^*(t)\le V^*(t_{k+1})$ on $[t_{k+1},t_k]$. The $\ell^v$ norm of the first term in \eqref{eq:sample} is bounded by the $\ell^v$ norm of the sequence $z$, with $z_j=2^{-\varepsilon j}w_j$ for $j\ge J$ and $z_j=0$ otherwise. To see this choose $0<\sigma<\min(1,r,v)$, dominate $\ell^r$ by $\ell^\sigma$, and convolve $|z_j|^\sigma$ with the summable kernel $2^{-mn\sigma/p}\mathbf 1_{\{m>0\}}$ in $\ell^{v/\sigma}$. The remaining term for $k<J$ is bounded in $\ell^v$ by $C2^{-\varepsilon J}\norm{w}_{\ell^\infty}$. Finally $\norm{z}_{\ell^v}\le 2^{-\varepsilon J}\norm{w}_{\ell^{q_1}}$ for $v\ge q_1$. For $v<q_1$ and $\delta>0$, H\"older with $1/h=1/v-1/q_1$ gives the factor $2^{-\varepsilon J}\delta^{-1/h}$. These bounds prove the claim.
+\end{proof}
+
+\section{Upper bounds}
+
+We first record the estimates using both endpoint quasi-norms. Let $v_*=1/a_*$. Uniformly for $-1/2\le\delta\le1$,
+\begin{equation}\label{eq:baseline}
+ \norm{f}_{X(v_*);I}\lesssim A^{1-\theta}B^\theta .
+\end{equation}
+In the $F$ scale, write $U_i=\sup_{j\ge0}2^{js_i}|\Delta_j f|$. If $U_1,U_2>0$, each weighted target block is bounded by the minimum of
+$U_1\,2^{-j\theta(s_1-s_2)}$ and $U_2\,2^{j(1-\theta)(s_1-s_2)}$.
+Split the $\ell^r$ quasi-norm at the real index where the two bounds agree, summing a geometric series on either side. This gives the pointwise bound $C U_1^{1-\theta}U_2^\theta$, with uniform $C$ because $s_1-s_2\ge D/2$. The same bound holds if one $U_i$ vanishes. The rearrangement inequality for a product at $t$ with both factors evaluated at $t/2$, followed by H\"older in $dt/t$, gives \eqref{eq:baseline}. In the $B$ scale, each block satisfies
+\[
+ \norm{\Delta_j f}_{p,q}\lesssim
+ \norm{\Delta_j f}_{p_1,q_1}^{1-\theta}
+ \norm{\Delta_j f}_{p_2,q_2}^{\theta}.
+\]
+Indeed, bound its rearrangement by the smaller of the two weak endpoint bounds and integrate, splitting where the two power functions meet. This argument includes the constant bound when $p_2=\infty$. The dyadic weights interpolate exactly, so sequence H\"older gives \eqref{eq:baseline}. The $\beta\le0$ upper estimate follows by monotonicity, using Lorentz inclusion at fixed $p$ for the $F$ norm.
+
+Assume henceforth $\beta>0$. We claim, for $J\ge1$,
+\begin{equation}\label{eq:head}
+ \norm{f}_{X;\{0\le j<J\}}\lesssim J^\beta A^{1-\theta}B^\theta.
+\end{equation}
+The $B$ case is finite sequence H\"older. For the $F$ case let $G$ be the restricted square function on $\{0,\ldots,J-1\}$, using $\ell^r$. Set $b_1=1/p_1-1/p>0$ and $b_2=1/p-1/p_2>0$. The endpoint pointwise square functions and geometric sums give
+\[
+ \norm{G}_{p_1,\infty}\lesssim A,\qquad
+ \norm{G}_{p_2,\infty}\lesssim 2^{J(s-s_2)} B .
+\]
+Write $u=A/B$. Split the integral defining $\norm{G}_{p,q}$ at
+\[
+ t_1=u^{1/(1/p_1-1/p_2)},\qquad
+ t_0=t_1\,2^{-Jn(1+\delta)} .
+\]
+The integrals over $(0,t_0)$ and $(t_1,\infty)$, to the power $1/q$, are bounded respectively by constants times $2^{J(s-s_2)}Bt_0^{b_2}$ and $At_1^{-b_1}$. Both expressions equal $A^{1-\theta}B^\theta$ by \eqref{eq:indices}. On $(t_0,t_1)$ apply H\"older from $q_*=v_*$ down to $q$, gaining the factor $[\log(t_1/t_0)]^{1/q-1/q_*}$. Use \eqref{eq:baseline} and $\log(t_1/t_0)\asymp J$. This proves \eqref{eq:head}.
+
+For the tail we improve \eqref{eq:tail} using \eqref{eq:baseline} when $a\le a_1$. In this case $a_1-a_*=\theta d>0$. Set $\lambda=\beta/(\theta d)\in(0,1]$. On the tail use H\"older between fine indices $1/a_1$ and $v_*$, with weights $\lambda$ and $1-\lambda$, respectively. In the $F$ case this is H\"older in the Lorentz integral of the same square function. The $B$ case uses the same block norms in the sequence H\"older inequality. In both cases,
+\[
+ \norm{f}_{X;\{j\ge J\}}\lesssim
+ 2^{-\lambda\varepsilon J} A^{1-\theta}B^\theta u^{\theta\lambda}.
+\]
+If $a>a_1$, take $v=1/a$ in \eqref{eq:tail}. After normalizing the resulting tail estimates, the two cases give
+\begin{equation}\label{eq:normalized-tail}
+ \frac{\norm{f}_{X;\{j\ge J\}}}{A^{1-\theta}B^\theta}
+   \lesssim 2^{-c\delta J}\delta^{-\gamma}u^\kappa,\qquad J\ge0,\quad 0<\delta\le1,
+\end{equation}
+with $c>0$ depending only on the fixed indices. By \eqref{eq:exponents},
+\begin{equation}\label{eq:identity}
+ \beta=\gamma+d\kappa .
+\end{equation}
+For $x=u\delta^d\le1$, take $J=0$ in \eqref{eq:normalized-tail}; its right side is $C\delta^{-\beta}x^\kappa$. For $x\ge1$, set
+$J=\lceil K\delta^{-1}(1+\log x)\rceil$ with $K>0$ large enough that $2^{-c\delta J}x^\kappa\le1$. Combine \eqref{eq:head} and \eqref{eq:normalized-tail} to obtain the upper bound in \eqref{eq:law}. These upper bounds hold for every positive $u$. At $\delta=0$ and $a\le a_1$, the same fine-index H\"older argument using the last part of Lemma~\ref{lem:tail} gives $Q_0(f)\lesssim u^{\beta/d}$.
+
+\section{Lower bounds at prescribed ratios}
+
+\subsection{Packets and dilation}
+
+Fix $\Phi\in\Sch$ with $\Phi(0)=1$ and $\supp\widehat\Phi\subset\{|\xi|\le1/8\}$. We use packets
+\[
+ f(x)=\sum_{m=1}^N 2^{-j_m s_1+k_m n/p_1}
+       e^{2\pi i\,2^{j_m}x_1}\Phi(2^{k_m}(x-y_m)),
+ \qquad k_m=\lfloor(1+\delta)j_m\rfloor-\ell ,
+\]
+where $\ell$ is real, the integers $j_m\ge1$ are distinct,
+$k_m\le j_m-2$, and consecutive values in the increasing list of $k_m$ differ by at least one. By \eqref{eq:plateau} each packet is isolated in its $j_m$ block. For a point $x\in\R^n$, $x_1$ denotes its first coordinate. Put $\omega_m=(1+\delta)j_m-\lfloor(1+\delta)j_m\rfloor\in[0,1)$. Relative to the bump normalized in $L^{p_i,q_i}$, the weighted amplitude in the first and second endpoint is respectively $1$ and $2^{-D(\ell+\omega_m)}$. At the target, the corresponding factor is $2^{-\theta D(\ell+\omega_m)}$. These identities follow by substituting \eqref{eq:indices} in the dyadic weights.
+
+In the $B$ scale dilation gives the block norms exactly up to constants depending only on $\Phi$ and the spatial indices. In the $F$ scale we use, for each of the three relevant triples $(b,v,w)$, the estimate
+\begin{equation}\label{eq:bumps}
+ \left\|\left\|\left\{2^{k_m n/b}
+       |\Phi(2^{k_m}(\cdot-y_m))|\right\}_{m=1}^N\right\|_{\ell^w}\right\|_{b,v}
+       \asymp N^{1/v}.
+\end{equation}
+For clarity, the centers can be chosen simultaneously as follows. Truncate each bump to $B(y_m,M2^{-k_m})$, where $M$ is first chosen so that the discarded tails, after normalization, have sum of $\sigma$th powers of their $L^{b,v}$ quasi-norms at most one for each triple. Here $0<\sigma<\min(1,b,v,w)$ for all triples. Such an $M$ exists by Schwartz decay and exact dilation. Take the larger balls disjoint. The tails are bounded by the power triangle inequality. On each small core the normalized bump is at least $b_m/2$, where $b_m=2^{k_m n/b}$, on a set of measure comparable to $b_m^{-b}$. A fixed logarithmic interval below each level $b_m/2$ thus contributes a constant to the Lorentz integral in its distribution-function form. The intervals can be chosen disjoint because $b_{m+1}/b_m\ge2^{n/b}$.
+
+For the upper bound on the disjoint truncated bumps set $H=\norm{\Phi}_\infty$. The distribution $\mu(z)$ of their sum satisfies
+\[
+ z^b\mu(z)\lesssim\sum_{m:Hb_m\ge z}(z/b_m)^{b/2}.
+\]
+This follows from $|\{|\Phi|>h\}|\lesssim h^{-b/2}$ for $0<h\le H$. If the sum is nonempty, the increasing geometric separation bounds it by $C(z/b_{m_0})^{b/2}$, where $m_0$ is the first index with $Hb_{m_0}\ge z$. For $v<\infty$, integrate its $v/b$ power against $dz/z$ separately on each range with $m_0$ constant. The integral over each range is bounded by the integral of $(z/b_{m_0})^{v/2}$ from $0$ to $Hb_{m_0}$. This gives the bound $C N$ for the $v$th power. Supremum gives the estimate for $v=\infty$. At every point only one truncated bump is present, proving \eqref{eq:bumps}.
+
+In both scales we conclude, with constants uniform for all allowed $\delta$, $\ell$ and packets,
+\begin{equation}\label{eq:packets}
+ \begin{gathered}
+ A\asymp N^{a_1},\qquad B\asymp 2^{-D\ell}N^{a_2},\qquad
+ \norm{f}_X\asymp 2^{-\theta D\ell}N^a,\\
+ A/B\asymp 2^{D\ell}N^d,\qquad Q_\delta(f)\asymp N^\beta .
+ \end{gathered}
+\end{equation}
+Increasing $\ell$ by $t\ge0$ is implemented by replacing $k_m$ by $k_m-t$ and $y_m$ by $2^t y_m$ in the packet construction. The modulation frequencies remain fixed. Each weighted amplitude as a function of $x$ is then the old weighted amplitude evaluated at $2^{-t}x$, times $2^{-tn/p_1}$. Thus $A$ is unchanged, $B$ is multiplied by $2^{-tD}$, and $\norm{f}_X$ by $2^{-t\theta D}$. In particular, $Q_\delta(f)$ stays fixed and the ratio $A/B$ is multiplied exactly by $2^{tD}$. This permits every increase of the ratio, without requiring the packet radii to be integral dyadic powers.
+
+\subsection{Adding a low-frequency block}
+
+We also need to decrease a ratio while retaining a large target quasi-norm. Let $h$ be a fixed nonzero Schwartz function supported in Fourier space in the single-block region for $j=0$, away from the origin. Normalize $\norm{h}_{X_2}=1$. Its first endpoint quasi-norm is independent of $\delta$ because it occupies block zero.
+
+Suppose $g$ has no block zero, is normalized by $\norm{g}_{X_1}=1$, and has ratio $A/B>u$. There is a fixed $K>0$ such that, for all sufficiently large $u$, some $t\in[0,K/u]$ gives
+\begin{equation}\label{eq:padding}
+ \frac{\norm{g+th}_{X_1}}{\norm{g+th}_{X_2}}=u,\qquad
+ Q_\delta(g+th)\gtrsim u^\theta \norm{g}_X .
+\end{equation}
+In fact $\norm{g+(K/u)h}_{X_2}\ge K/u$ by monotonicity on disjoint blocks. The first endpoint is bounded by $C(1+(K/u)\norm{h}_{X_1})$. Take $K>2C$ and then $u$ large enough that $(K/u)\norm{h}_{X_1}\le1$.
+
+The ratio is continuous in $t>0$ by blockwise monotonicity and scalar homogeneity, comparing $t$ with a nearby $t'$. For continuity at zero use the inequality
+$\norm{U+V}_{p,q}\le(1+\eta)\norm{U}_{p,q}+C_\eta\norm{V}_{p,q}$ for nonnegative functions. It follows from $(U+V)^*(z)\le U^*((1-\xi)z)+V^*(\xi z)$ with sufficiently small $\xi>0$, together with the scalar two-term inequality in $L^q$ with coefficient arbitrarily close to one on its first term. The scalar inequality follows for $q<1$ by $(x+y)^q\le x^q+y^q$ and by splitting into $y\le c x$ and $y>cx$ after taking the $q$th root. For $q\ge1$ use Minkowski. The analogous scalar inequality for the inner sequence quasi-norm, applied first in the $F$ scale, proves continuity from above as $t\downarrow0$. Monotonicity gives continuity from below. In the $B$ scale continuity follows directly on the disjoint blocks. The intermediate value theorem now gives the required $t$. At this $t$ the first endpoint stays bounded, the second equals the first divided by $u$, and the target is at least $\norm{g}_X$. This proves \eqref{eq:padding}.
+
+\subsection{Optimizing the number of packets}
+
+For $\delta\ge0$ use $j_m=m$ and $\ell=2+\lceil\delta N\rceil$. Then $k_m\le j_m-2$ and the $k_m$ are separated by at least one. The initial packet ratio $u_N$ in \eqref{eq:packets} satisfies
+\begin{equation}\label{eq:raw-ratio}
+ u_N\asymp N^d\exp(b_0\delta N),\qquad b_0=D\log 2 .
+\end{equation}
+When $\beta\le0$, take an isolated packet with $j_1=1$, $k_1=-2$, and $y_1=0$. Its initial ratio is uniformly bounded for $-1/2\le\delta\le1$. Its $Q_\delta$ is independent of $\delta$ because the smoothness weights interpolate exactly on that block. Envelope dilation realizes each $u\ge u_0$ while preserving $Q_\delta$, which proves the lower bound in Theorem~\ref{thm:main}(1).
+
+\medskip
+\noindent\emph{The logarithmic branch, $x=u\delta^d\ge1$ and $\delta>0$.}
+Set $L=1+\log x$ and $N=\max(1,\lfloor c\delta^{-1}L\rfloor)$, with fixed $c>0$ sufficiently small. Then $N\asymp\delta^{-1}L$. If $c\delta^{-1}L<1$, the initial ratio for $N=1$ is uniformly bounded. Otherwise $c\delta^{-1}L/2\le N\le c\delta^{-1}L$, so \eqref{eq:raw-ratio} gives
+\[
+ \frac{u_N}{u}\lesssim \max(c^d,(c/2)^d)\,
+       L^d e^{b_0 c} x^{b_0 c-1}.
+\]
+Choose $b_0c\le1/2$. If $d>0$, the supremum of $L^d x^{-1/2}$ over $x\ge1$ is finite, and decreasing $c$ ensures $u_N\le u$. If $d\le0$, keep $c$ fixed and use $x\ge u\ge u_0$, increasing $u_0$ to ensure $u_N\le u$. Envelope dilation gives equality of the ratio to $u$ and $Q_\delta\asymp N^\beta\asymp\delta^{-\beta}L^\beta$.
+
+\medskip
+\noindent\emph{The power branch, $u\delta^d\le1$ and $\delta>0$.}
+Since $u\ge u_0$, here $d>0$. If $a\le a_1$, take
+$N=\max(1,\lfloor c\,u^{1/d}\rfloor)$ with $c>0$ small. For a nonzero floor, $\delta N\le c$ and $N^d\le c^d u$, which make $u_N\le u$ by \eqref{eq:raw-ratio}. The $N=1$ case is covered by $u_0$. Dilation realizes the ratio with $Q_\delta\asymp u^{\beta/d}$. If $a>a_1$, take $N=\lceil\delta^{-1}\rceil$. Then $u_N\asymp\delta^{-d}\ge c_1 u$ for a fixed $c_1>0$. A bounded increase of the shift $\ell$ gives a packet sum of ratio strictly greater than $u$. After normalizing its first endpoint to one, its target norm is comparable to $N^{a-a_1}$. Use \eqref{eq:padding} to obtain $Q_\delta\gtrsim\delta^{-(a-a_1)}u^\theta$. The two lower bounds agree with \eqref{eq:law} by \eqref{eq:identity}.
+
+\medskip
+\noindent\emph{Zero and negative gaps.}
+At $\delta=0$, the initial ratio is comparable to $N^d$. If $a\le a_1$, the preceding construction with $N\asymp u^{1/d}$ applies directly. If $a>a_1$ and $d>0$, take $N$ arbitrarily large and use \eqref{eq:padding} after first-endpoint normalization. The target then grows at least like $N^{a-a_1}$. If $a>a_1$ and $d\le0$, the initial ratio is uniformly bounded and the dilation gives the fixed level $u$ with $Q_0\asymp N^\beta$.
+
+For $-1/2\le\delta<0$, choose
+$\ell=\lceil-d\log_2 N/D\rceil$ and $j_m=J+2m$, taking $J$ large enough that $\delta j_m-\ell\le-2$ for all $m$. These choices satisfy the size constraint and the separation of the $k_m$, because $2(1+\delta)\ge1$. The ratio in \eqref{eq:packets} is bounded above by an absolute constant for the fixed indices. Increasing $\ell$ realizes $u$ exactly, while $Q_\delta\asymp N^\beta$ tends to infinity. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Optimal constants and the symmetric profile}
+
+For $\delta>0$ and $\beta>0$ denote the right side of \eqref{eq:law} by $G_\delta(u)$. It is increasing in $u>0$ and the upper bound holds for every $u>0$. For $u\ge u_0$ its lower bound is realized up to a fixed factor. For $\nu\ge0$,
+\begin{equation}\label{eq:optimize}
+ C_{\delta,\nu}\asymp
+ \sup_{u\ge u_0}\frac{G_\delta(u)}{(1+\log u)^\nu}.
+\end{equation}
+Indeed, the ratios below $u_0$ give at most $C G_\delta(u_0)$, which is already controlled by this supremum since $u_0$ is fixed. For $\nu<\beta$, the supremum is infinite as $u$ tends to infinity.
+
+Suppose $\nu\ge\beta$. When $d\ge0$, put $y=\log u$ and $L=d\log(1/\delta)$. On $y\ge L$ the expression divided by $\delta^{-\beta}$ is $(1+y-L)^\beta/(1+y)^\nu$. It is bounded by $(1+L)^{\beta-\nu}$, and a value comparable to this bound is obtained by taking $y=2L+2\log u_0+1$. On $y\le L$ the expression is $e^{-\kappa(L-y)}/(1+y)^\nu$. For $y\ge L/2$ it is bounded by $C(1+L)^{-\nu}$, and for $y<L/2$ use $e^{-\kappa L/2}\lesssim (1+L)^{-\nu}$. When $d<0$, the expression on all $y\ge\log u_0$ is
+$(1+y+|d|\log(1/\delta))^\beta/(1+y)^\nu$. It is at most $(1+|d|\log(1/\delta))^\beta$, and evaluating at $y=\log u_0$ gives the matching lower estimate. This proves \eqref{eq:best}.
+
+For the linear constant $E_\delta$, take $v=1/a$ and $J=0$ in \eqref{eq:tail}, which requires only $f\in X_1$. For $\gamma>0$, the packet sum with $\ell=2+\lceil\delta N\rceil$ and $N=\lceil\delta^{-1}\rceil$ gives $\norm{f}_X/A\gtrsim\delta^{-\gamma}$. For $\gamma=0$ use a single packet. This completes Corollary~\ref{cor:constants}.
+
+Finally, $u+u^{-1}\le T$ implies $u\le T$, whereas $u=T/2$ is admissible for $T\ge2u_0$. For the finite profiles the upper estimates are increasing in $u$, and the laws at $T/2$ and $T$ are comparable with uniform constants. For \eqref{eq:law} this follows from bounded ratios of the two branches under multiplication of their argument by any fixed positive constant, uniformly across the join at one. For infinite profiles the level $T/2$ suffices. If both endpoint quasi-norms are changed by uniform equivalence, the symmetrized level bound is changed by at most a fixed dilation of $T$ and the normalized target by fixed factors. This also preserves the orders of the logarithmic and linear constants.
+
+\begin{thebibliography}{9}
+
+\bibitem{BW}
+H.~Br\'ezis and S.~Wainger,
+\emph{A note on limiting cases of Sobolev embeddings and convolution inequalities},
+Comm. Partial Differential Equations \textbf{5} (1980), 773--789.
+
+\bibitem{BKO}
+J.~Byeon, H.~Kim, and J.~Oh,
+\emph{Interpolation inequalities in function spaces of Sobolev--Lorentz type},
+J. Math. Anal. Appl. \textbf{516} (2022), no.~2, Paper No.~126519.
+
+\bibitem{DT}
+O.~Dom\'inguez and S.~Tikhonov,
+\emph{Sobolev embeddings, extrapolations, and related inequalities},
+\href{https://arxiv.org/abs/1909.12818}{arXiv:1909.12818}.
+
+\bibitem{ST}
+A.~Seeger and W.~Trebels,
+\emph{Embeddings for spaces of Lorentz--Sobolev type},
+Math. Ann. \textbf{373} (2019), 1017--1056.
+
+\bibitem{Profiles}
+\emph{Optimal loss profiles and phase transitions in critical Lorentz-space interpolation},
+companion manuscript (2026).
+
+\end{thebibliography}
+\end{document}
