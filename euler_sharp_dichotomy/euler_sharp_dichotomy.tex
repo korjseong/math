@@ -1,0 +1,1149 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsthm}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+
+\newcommand{\rn}{\mathbb{R}^n}
+\newcommand{\rt}{\mathbb{R}^2}
+\newcommand{\scc}{\mathscr{S}}
+\newcommand{\tpd}{\mathscr{S}'}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\vp}{\varphi}
+\newcommand{\les}{\lesssim}
+\newcommand{\ges}{\gtrsim}
+\newcommand{\ihs}[3]{H^{#1}_{#2,#3}}
+\newcommand{\ihsf}[4]{F^{#1,#4}_{#2,#3}}
+\newcommand{\ihsb}[4]{B^{#1,#4}_{#2,#3}}
+\newcommand{\divg}{\mathrm{div}\,}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\RR}{\mathcal{R}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Sharp Well-Posedness and Strong Ill-Posedness Dichotomy for the Incompressible Euler Equations in Critical Triebel--Lizorkin--Lorentz and Besov--Lorentz Spaces}
+
+\begin{abstract}
+We establish a sharp well-posedness and strong ill-posedness dichotomy for the two-dimensional incompressible Euler equations across the scaling-critical Triebel--Lizorkin--Lorentz scale $\ihsf{2/p+1}{p}{q}{r}(\rt)$ (including all critical Sobolev--Lorentz spaces $\ihs{2/p+1}{p}{q}(\rt)$ and all Lebesgue-based Triebel--Lizorkin spaces $F^{2/p+1}_{p,r}(\rt)$) and the Besov--Lorentz scale $\ihsb{2/p+1}{p}{q}{r}(\rt)$ ($1 < p < \infty$, $1 \le q, r \le \infty$). In the Triebel--Lizorkin--Lorentz scale, the Euler equations are globally Hadamard well-posed with explicit double-exponential growth bounds at the Lorentz endpoint $q = 1$ for $1 < r < \infty$, and are strongly ill-posed---exhibiting both arbitrarily fast norm inflation of smooth compactly-supported-vorticity data and instantaneous escape $\operatorname*{ess\,sup}_{0 < t < \delta}\|u(t)\|_X = \infty$ for every $\delta > 0$ along the unique Yudovich solution---for every $1 < q \le \infty$ and every $1 \le r \le \infty$ (in particular, throughout $1 < q < p$ strictly below Bourgain--Li's critical Sobolev spaces $W^{2/p+1,p}$, and throughout $F^{2/p+1}_{p,r}$ including $r = 1, \infty$). Symmetrically, across the full Besov--Lorentz square $1 \le q, r \le \infty$, strong global Hadamard well-posedness holds at $r = 1$ for $1 \le q < \infty$ and global weak-$*$ existence and uniqueness hold at the weak-$L^p$ endpoint $r = 1$, $q = \infty$, whereas strong ill-posedness holds for every $1 < r \le \infty$ and every $1 \le q \le \infty$ (including $q = 1$ strictly below $B^{2/p+1}_{p,r}$). In all dimensions $n \ge 2$, we prove critical local well-posedness and a Beale--Kato--Majda criterion at $q = 1$ ($F$, $1 < r < \infty$) and $r = 1$ ($B$, $1 \le q \le \infty$), strict incomparability of $(\ihsf{n/p+1}{p}{1}{r})_\sigma$ and $(B^{n/p+1}_{p,1})_\sigma$, and the exact $\tau = 1$ phase transition across divergence-free commutator bounds, Euler pressure bounds, sharp logarithmic rescues, and supercritical Lipschitz degeneration $K_\delta \sim \delta^{-(1-1/\tau)}$. The manuscript is completely self-contained.
+\end{abstract}
+
+\begin{keyword}
+Incompressible Euler equations \sep Strong ill-posedness \sep Norm inflation \sep
+Critical well-posedness \sep Triebel--Lizorkin--Lorentz spaces \sep Besov--Lorentz spaces
+\MSC[2020] 35Q31 \sep 76B03 \sep 46E35 \sep 42B35
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Consider the Cauchy problem for the $n$-dimensional incompressible Euler equations ($n \ge 2$) on $\rn$:
+\begin{equation}\label{eq:euler}
+\partial_t u + (u \cdot \nabla) u + \nabla \pi = 0, \qquad \divg u = 0, \qquad u|_{t=0} = u_0.
+\end{equation}
+The scaling-critical regularity for the velocity field $u$ in $L^p$-based function spaces is $s_c := \frac{n}{p} + 1$, where the velocity gradient $\nabla u$ sits at the critical Sobolev index $s = \frac{n}{p}$ separating continuous embedding into $L^\infty(\rn)$ from logarithmic failure. In subcritical regimes $s > \frac{n}{p} + 1$, local well-posedness was established in Sobolev spaces $H^s_p(\rn)$ by Kato and Ponce \cite{KP} and in Triebel--Lizorkin spaces $F^s_{p,r}(\rn)$ ($1 < p, r < \infty$) by Chae \cite{Chae02}.
+
+At the critical line $s_c = \frac{n}{p} + 1$, a dramatic bifurcation occurs:
+\begin{itemize}
+\item In the critical \emph{Besov} scale $B^{n/p+1}_{p,r}(\rn)$ ($1 \le p \le \infty$), Vishik \cite{Vishik99} (global in $2$D), Pak and Park \cite{PP}, and Chae \cite{Chae04} established well-posedness at $r = 1$, whereas Bourgain and Li \cite{BL15,BL21} proved strong ill-posedness (norm inflation and instantaneous escape) in $B^{n/p+1}_{p,r}(\rn)$ for $n = 2, 3$, $1 < p < \infty$, and every $1 < r \le \infty$.
+\item In the critical \emph{Sobolev} scale $W^{n/p+1,p}(\rn) = F^{n/p+1}_{p,2}(\rn)$, Bourgain and Li \cite{BL15,BL21} established strong ill-posedness for $n = 2, 3$ and $1 < p < \infty$ (see also Elgindi and Jeong \cite{EJ17} for a streamlined $2$D proof, Elgindi and Masmoudi \cite{EM} for $C^k$ and $2$D critical spaces, Jeong and Kim \cite{JK} for $H^{n/2+1}(\rn)$ in all $n \ge 3$, and Kwon \cite{Kwon21} and Cozzi--Harrison--Radke \cite{CHR25} for logarithmically refined critical spaces inside $H^2(\rt)$). Across the Lebesgue-based Triebel--Lizorkin scale $F^{n/p+1}_{p,r}(\rn)$, Takada \cite{Takada} proved the failure of closed divergence-free commutator bounds, while strong ill-posedness of \eqref{eq:euler} itself for $r \neq 2$ (notably $r = 1$ or $r = \infty$) and for refined Sobolev--Lorentz spaces $H^{n/p+1}_{p,q}(\rn)$ with $1 < q < p$ remained open.
+\end{itemize}
+In particular, within the standard Lebesgue-based Triebel--Lizorkin scale $F^{n/p+1}_{p,r}(\rn)$ ($1 < p < \infty$, $1 \le r \le \infty$), no value of $r$ restores the critical Lipschitz embedding or closed Euler estimates.
+
+Refining the underlying spatial $L^p$ integrability to the Lorentz scale $L^{p,q}$ ($1 \le q \le \infty$) exposes a striking $F \leftrightarrow B$ duality: the critical $L^\infty$ embedding $\ihsf{n/p}{p}{1}{r}(\rn) \hookrightarrow L^\infty(\rn)$ (extending Stein's endpoint Sobolev--Lorentz embedding $\ihs{n/p}{p}{1} \hookrightarrow L^\infty$ \cite{Stein} via the Jawerth--Franke Lorentz embeddings of Seeger and Trebels \cite{ST}) is governed by the \emph{Lorentz} index $q = 1$ independently of $r$, whereas $\ihsb{n/p}{p}{q}{1}(\rn) \hookrightarrow L^\infty(\rn)$ is governed by the \emph{microscopic} index $r = 1$ independently of $q$. (Compare also the sharp $L^{3,1}$ vs.\ $L^{3,q}$ axisymmetric vortex-stretching threshold of Danchin \cite{Danchin} and Bang--Cheskidov \cite{BC26}, and the $2$D SQG endpoint analysis in \cite{CHR26}.)
+
+The central achievement of this paper is to prove that this exact $F \leftrightarrow B$ duality ($q = 1$ vs.\ $r = 1$) gives a \textbf{sharp two-sided dichotomy}---global well-posedness at the endpoints versus strong ill-posedness (both smooth norm inflation and instantaneous essential-supremum escape along Yudovich solutions) everywhere outside them---for the $2$D incompressible Euler equations across the full critical Besov--Lorentz parameter square $1 \le q, r \le \infty$ and across the critical Triebel--Lizorkin--Lorentz scale for $1 < r < \infty$ (with strong ill-posedness extending to all $1 \le r \le \infty$ whenever $1 < q \le \infty$), together with sharp $n$-dimensional local well-posedness, strict incomparability with classical Besov spaces, and the exact $n$-dimensional commutator, pressure, logarithmic, and supercritical degeneration phase transitions.
+
+\subsection{Function Spaces and Notation}
+
+Fix radial functions $\psi, \vp \in \scc(\rn)$ such that $\supp \widehat{\psi} \subset \{|\xi| \le \frac{13}{8}\}$, $\widehat{\psi} \equiv 1$ on $\{|\xi| \le \frac{5}{4}\}$, $\supp \widehat{\vp} \subset \{\frac{5}{8} \le |\xi| \le \frac{13}{8}\}$, $\widehat{\vp} \equiv 1$ on $\{\frac{13}{16} \le |\xi| \le \frac{5}{4}\}$, and $\widehat{\psi}(\xi) + \sum_{j=1}^\infty \widehat{\vp}(2^{-j}\xi) = 1$ for all $\xi \in \rn$. Set $\Delta_0^\psi f := \mathcal{F}^{-1}(\widehat{\psi}\widehat{f})$, $\Delta_j^\psi f := \mathcal{F}^{-1}(\widehat{\vp}(2^{-j}\cdot)\widehat{f})$ ($j \ge 1$), and $S_m f := \sum_{l=0}^m \Delta_l^\psi f$ ($m \ge 0$), with $S_m f := 0$ for $m < 0$.
+
+For $1 < p < \infty$, $1 \le q \le \infty$, $1 \le r \le \infty$, and $s \in \mathbb{R}$, the inhomogeneous Triebel--Lizorkin--Lorentz space $\ihsf{s}{p}{q}{r}(\rn)$ and Besov--Lorentz space $\ihsb{s}{p}{q}{r}(\rn)$ are equipped with
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}} := \left\|\big\|\{2^{js}\Delta_j^\psi f\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}\right\|_{L^{p,q}},
+\qquad
+\|f\|_{\ihsb{s}{p}{q}{r}} := \big\|\{2^{js}\|\Delta_j^\psi f\|_{L^{p,q}}\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}.
+\]
+When $r = 2$, $\ihsf{s}{p}{q}{2}(\rn) = \ihs{s}{p}{q}(\rn)$ is the Bessel-potential Sobolev--Lorentz space \cite{ST,Triebel}; when $p = \infty$ in the Besov scale, we take $q = \infty$ and $\ihsb{s}{\infty}{\infty}{r}(\rn) = B^s_{\infty, r}(\rn)$ with $L^{\infty, \infty} := L^\infty$. For vector fields $u = (u_1, \dots, u_n)$, we write $\|u\|_X := \sum_{i=1}^n \|u_i\|_X$ and $X_\sigma := \{u \in X : \divg u = 0\}$. Throughout, $s_c := \frac{n}{p} + 1$, and $\pi = \pi(u)$ denotes the Euler pressure determined by $-\Delta \pi = \sum_{a,b=1}^n \partial_a u_b \, \partial_b u_a$, i.e., $\nabla \pi = \nabla(-\Delta)^{-1}\divg(u \cdot \nabla u)$.
+
+\subsection{Main Theorems}
+
+Our headline theorem establishes the sharp well-posedness versus strong ill-posedness dichotomy for the $2$D incompressible Euler equations in critical Triebel--Lizorkin--Lorentz and Besov--Lorentz spaces.
+
+\begin{thm}[Sharp critical dichotomy for $2$D incompressible Euler]\label{thm:2d-dichotomy}
+Let $n = 2$, $1 < p < \infty$, $1 \le q \le \infty$, $1 \le r \le \infty$, and $s_c := \frac{2}{p} + 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Sharp global well-posedness endpoints ($\tau = 1$).} Let $Z$ denote either $\ihsf{s_c}{p}{1}{r}(\rt)$ ($1 < r < \infty$; in particular $\ihs{s_c}{p}{1}(\rt)$ when $r = 2$) or $\ihsb{s_c}{p}{q}{1}(\rt)$ ($1 \le q \le \infty$). For every $u_0 \in Z_\sigma$, \eqref{eq:euler} admits a unique global solution on $[0, \infty)$ satisfying:
+\begin{itemize}
+\item \emph{(Strong Hadamard global well-posedness)} $u \in C([0, \infty); Z_\sigma)$ with continuous data-to-solution map when $Z = \ihsf{s_c}{p}{1}{r}$ ($1 < r < \infty$) or $Z = \ihsb{s_c}{p}{q}{1}$ ($1 \le q < \infty$);
+\item \emph{(Global existence and uniqueness in the weak-$*$ topology)} $u \in L^\infty_{\mathrm{loc}}([0, \infty); Z_\sigma) \cap C_{w^*}([0, \infty); Z_\sigma) \cap C([0, \infty); C_{\mathrm{loc}}(\rt))$ (weak-$*$ bounded and continuous with respect to the predual of Lemma~\ref{lem:predual}) when $Z = \ihsb{s_c}{p}{\infty}{1}$.
+\end{itemize}
+Moreover, setting $\omega_0 := \partial_1 u_{0,2} - \partial_2 u_{0,1}$, there exist constants $C, C_1, C_2 > 0$ depending only on $(p, q, r)$ such that
+\begin{equation}\label{eq:2d-double-exp}
+\|u(t)\|_{Z} \le C \|u_0\|_{Z} \exp\!\Big(C_1 \exp\!\big(C_2 \, t \, \|\omega_0\|_{B^0_{\infty,1} \cap L^{p,q_*}}\big)\Big) \qquad (t \ge 0),
+\end{equation}
+where $q_* := 1$ in the $F$-scale and $q_* := q$ in the $B$-scale.
+
+\item \textbf{Sharp strong ill-posedness everywhere outside the endpoints ($\tau > 1$).} Let $X$ denote either $\ihsf{s_c}{p}{q}{r}(\rt)$ with $1 < q \le \infty$ and \emph{any} $1 \le r \le \infty$ (setting $\tau := q$), or $\ihsb{s_c}{p}{q}{r}(\rt)$ with \emph{any} $1 \le q \le \infty$ and $1 < r \le \infty$ (setting $\tau := r$). Then \eqref{eq:euler} is strongly ill-posed in $X_\sigma$ in both of the following senses:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{(Arbitrarily fast norm inflation of smooth data).} For every $\varepsilon > 0$, $T > 0$, and $A > 0$, there exists a smooth divergence-free velocity field $u_0 \in \bigcap_{m \ge 0} (H^m(\rt) \cap W^{m,p}(\rt))$ whose vorticity $\omega_0 := \partial_1 u_{0,2} - \partial_2 u_{0,1}$ lies in $C^\infty_c(\rt)$ with $\|u_0\|_X \le \varepsilon$, such that the unique global smooth solution $u$ of \eqref{eq:euler} satisfies
+\begin{equation}\label{eq:norm-inflation}
+\|u(t_*)\|_{X} \ge A \qquad \text{for some } t_* \in (0, T].
+\end{equation}
+\item \emph{(Instantaneous escape from $X$ for Yudovich initial data).} For every $\varepsilon > 0$, there exists $u_0 \in X_\sigma$ with $\|u_0\|_X \le \varepsilon$ and $\omega_0 \in L^1(\rt) \cap L^\infty(\rt)$ such that the unique global Yudovich solution $u$ of \eqref{eq:euler} satisfies
+\begin{equation}\label{eq:inst-escape}
+\operatorname*{ess\,sup}_{0 < t < \delta} \|u(t)\|_{X} = +\infty \qquad \text{for every } \delta > 0,
+\end{equation}
+where $\|u(t)\|_X := +\infty$ whenever $u(t) \notin X$. In particular, the unique Yudovich solution does not belong to $L^\infty([0, \delta]; X_\sigma)$ on any positive time interval $[0, \delta]$, and the Yudovich data-to-solution map is discontinuous at $0$ in $X_\sigma$.
+\end{enumerate}
+\end{enumerate}
+\end{thm}
+
+\begin{rmk}[Exact endpoint scope]\label{rmk:endpoint-scope}
+In the Besov--Lorentz scale $\ihsb{s_c}{p}{q}{r}(\rt)$, Theorem~\ref{thm:2d-dichotomy} covers the entire parameter square $1 \le q, r \le \infty$, distinguishing strong Hadamard global well-posedness for $r = 1$, $1 \le q < \infty$ from global existence and uniqueness in the weak-$*$ topology at the non-separable weak-$L^p$ endpoint $r = 1$, $q = \infty$. In the Triebel--Lizorkin--Lorentz scale $\ihsf{s_c}{p}{q}{r}(\rt)$, strong ill-posedness holds for all $1 < q \le \infty$ and all $1 \le r \le \infty$, while our positive well-posedness theorem covers $q = 1$ across the Fefferman--Stein range $1 < r < \infty$; the two extreme endpoints $(q, r) = (1, 1)$ and $(1, \infty)$ remain outside our positive theory.
+\end{rmk}
+
+Specializing Theorem~\ref{thm:2d-dichotomy} settles three major borderline families at once:
+\begin{itemize}
+\item \emph{Critical Sobolev--Lorentz spaces $\ihs{2/p+1}{p}{q}(\rt)$ ($1 < p < \infty$, $1 \le q \le \infty$):} globally Hadamard well-posed if and only if $q = 1$, and strongly ill-posed for every $1 < q \le \infty$---including the range $1 < q < p$ strictly smaller than Bourgain--Li's critical Sobolev space $W^{2/p+1,p}(\rt)$.
+\item \emph{Lebesgue-based critical Triebel--Lizorkin spaces $F^{2/p+1}_{p,r}(\rt)$ ($1 < p < \infty$, $1 \le r \le \infty$):} strongly ill-posed for \emph{every} $1 \le r \le \infty$ (including $r = 1$ and $r = \infty$), confirming that no choice of microscopic index $r$ cures critical Sobolev ill-posedness without Lorentz refinement to $q = 1$.
+\item \emph{Critical Besov--Lorentz spaces $\ihsb{2/p+1}{p}{q}{r}(\rt)$ ($1 < p < \infty$, $1 \le q, r \le \infty$):} globally well-posed at $r = 1$ (strong Hadamard for $1 \le q < \infty$, and weak-$*$ global existence and uniqueness at the weak-$L^p$ endpoint $q = \infty$), and strongly ill-posed for every $1 < r \le \infty$ and every $1 \le q \le \infty$ (including $q = 1$ strictly smaller than $B^{2/p+1}_{p,r}(\rt)$).
+\end{itemize}
+
+To confirm that our well-posedness endpoints are genuinely distinct from the classical critical Besov space $B^{s_c}_{p,1}(\rn) = \ihsb{s_c}{p}{p}{1}(\rn)$ of \cite{Vishik99,PP,Chae04}, we record the following structural comparison directly on divergence-free fields in every dimension $n \ge 2$.
+
+\begin{prop}[Strict incomparability and strict enlargement on divergence-free fields]\label{prop:incomp}
+Let $n \ge 2$, $1 < p < \infty$, $1 < r < \infty$, and $s_c := \frac{n}{p} + 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The spaces $(\ihsf{s_c}{p}{1}{r}(\rn))_\sigma$ and $(B^{s_c}_{p,1}(\rn))_\sigma$ are strictly incomparable: neither is contained in the other.
+\item For every $p < q \le \infty$, $(B^{s_c}_{p,1}(\rn))_\sigma \subsetneq (\ihsb{s_c}{p}{q}{1}(\rn))_\sigma$ strictly.
+\end{enumerate}
+\end{prop}
+
+In arbitrary dimension $n \ge 2$, both endpoints $q = 1$ ($F$) and $r = 1$ ($B$, $1 \le q \le \infty$) enjoy sharp critical local well-posedness and a Beale--Kato--Majda continuation criterion.
+
+\begin{thm}[Sharp critical local well-posedness and BKM criterion for $n$D Euler]\label{thm:lwp}
+Let $n \ge 2$, $1 < p < \infty$, and $s_c := \frac{n}{p} + 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Triebel--Lizorkin--Lorentz endpoint ($q = 1$).} Let $1 < r < \infty$ and $X := \ihsf{s_c}{p}{1}{r}(\rn)$ (in particular $\ihs{s_c}{p}{1}(\rn)$ when $r = 2$). For every $u_0 \in X_\sigma$, there exist a time
+\begin{equation}\label{eq:lwp-time}
+T \ge \frac{c_0}{1 + \|u_0\|_{X}} \qquad \text{(in fact } T \ge \frac{c_0}{\|u_0\|_X} \text{ for } u_0 \neq 0\text{)}
+\end{equation}
+and a unique solution $u \in C([0, T]; X_\sigma)$ of \eqref{eq:euler} with $\nabla \pi \in C([0, T]; X)$ and $\partial_t u \in C([0, T]; \ihsf{s_c - 1}{p}{1}{r}(\rn))$. The data-to-solution map $u_0 \mapsto u$ is continuous from $X_\sigma$ into $C([0, T]; X_\sigma)$.
+
+\item \textbf{Besov--Lorentz endpoint ($r = 1$, $1 \le q \le \infty$).} Let $1 \le q \le \infty$ and $Y := \ihsb{s_c}{p}{q}{1}(\rn)$.
+\begin{itemize}
+\item If $1 \le q < \infty$, then \eqref{eq:euler} is locally Hadamard well-posed in $Y_\sigma$: for every $u_0 \in Y_\sigma$, there exist $T \ge c_0 / \|u_0\|_Y$ ($u_0 \neq 0$) and a unique solution $u \in C([0, T]; Y_\sigma)$ with $\nabla \pi \in C([0, T]; Y)$, depending continuously on $u_0$ in $C([0, T]; Y_\sigma)$.
+\item At the weak-$L^p$ endpoint $q = \infty$, for every $u_0 \in (\ihsb{s_c}{p}{\infty}{1})_\sigma$, there exist $T \ge c_0 / \|u_0\|_{\ihsb{s_c}{p}{\infty}{1}}$ ($u_0 \neq 0$) and a unique solution $u \in L^\infty([0, T]; (\ihsb{s_c}{p}{\infty}{1})_\sigma) \cap C_{w^*}([0, T]; \ihsb{s_c}{p}{\infty}{1}) \cap C([0, T]; C_{\mathrm{loc}}(\rn))$ with $\nabla \pi \in L^\infty([0, T]; \ihsb{s_c}{p}{\infty}{1}) \cap C_{w^*}([0, T]; \ihsb{s_c}{p}{\infty}{1})$, where $C_{w^*}$ denotes weak-$*$ continuity with respect to the predual $\mathring{B}^{-s_c,\infty}_{p',1}(\rn) := \overline{\scc(\rn)}^{\ihsb{-s_c}{p'}{1}{\infty}}$ (Lemma~\ref{lem:predual}) and $L^\infty([0, T]; X)$ at non-separable endpoints is understood in the weak-$*$ measurable bounded sense.
+\end{itemize}
+
+\item \textbf{Beale--Kato--Majda continuation criterion.} In all cases of \textup{(a)} and \textup{(b)}, if $T^* \in (0, \infty]$ denotes the maximal existence time of the solution $u$, then
+\begin{equation}\label{eq:bkm-crit}
+T^* < \infty \implies \int_0^{T^*} \|\nabla u(t)\|_{L^\infty}\,dt = \infty.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+Finally, we record the exact $n$-dimensional critical calculus phase transition and supercritical lifespan degeneration governing the threshold $\tau = 1$ in every dimension $n \ge 2$.
+
+\begin{thm}[Sharp $n$D critical Euler calculus, logarithmic rescue, and supercritical degeneration]\label{thm:calculus}
+Let $n \ge 2$, $1 < p < \infty$, $1 \le q \le \infty$, and $s > 0$. Let $X^s$ denote either $\ihsf{s}{p}{q}{r}(\rn)$ with $1 < r < \infty$ (setting $\tau := q$), or $\ihsb{s}{p}{q}{r}(\rn)$ with $1 \le r \le \infty$ (setting $\tau := r$).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Moser product, divergence-free commutator, and pressure bounds.} For all scalar functions $f, g \in X^s \cap L^\infty$ and all divergence-free vector fields $u, v \in X^s_\sigma$ with $\nabla u, \nabla v \in L^\infty$,
+\begin{align}
+\|fg\|_{X^s} &\les \|f\|_{L^\infty}\|g\|_{X^s} + \|g\|_{L^\infty}\|f\|_{X^s}, \label{eq:moser-prod}\\
+\mathcal{C}_s(u, v) &\les \|\nabla u\|_{L^\infty}\|v\|_{X^s} + \|\nabla v\|_{L^\infty}\|u\|_{X^s}, \label{eq:comm-bound}
+\end{align}
+where $\mathcal{C}_s(u,v) := \big\|\{2^{js}[\Delta_j^\psi, u \cdot \nabla] v\}_{j \ge 1}\big\|_{L^{p,q}(\ell^r)}$ in the $F$-scale and $\mathcal{C}_s(u,v) := \big\|\{2^{js}\|[\Delta_j^\psi, u \cdot \nabla] v\|_{L^{p,q}}\}_{j \ge 1}\big\|_{\ell^r}$ in the $B$-scale. Moreover, if $s > 1$, then
+\begin{equation}\label{eq:pressure-bound}
+\|\nabla \pi(u)\|_{X^s} \les \|\nabla u\|_{L^\infty}\|u\|_{X^s}.
+\end{equation}
+
+\item \textbf{Exact critical phase transition at $s = s_c := \frac{n}{p} + 1$.} For $X := X^{s_c}$, each of the closed bounds $\mathcal{C}_{s_c}(u, u) \les \|u\|_X^2$, $\|\nabla \pi(u)\|_X \les \|u\|_X^2$, and $\|fg\|_{X^{n/p}} \les \|f\|_{X^{n/p}}\|g\|_{X^{n/p}}$ holds on smooth divergence-free fields $u \in \scc(\rn)^n$ (and $f, g \in \scc(\rn)$) \textbf{if and only if} $\tau = 1$. Whenever $1 < \tau \le \infty$, there exists $\{u_N\}_{N \ge 2} \subset \scc(\rn)^n$ with $\divg u_N = 0$ satisfying
+\begin{equation}\label{eq:blowup-rate}
+\frac{\mathcal{C}_{s_c}(u_N, u_N)}{\|u_N\|_{X}^2} \ges N^{1 - \frac{1}{\tau}},
+\qquad
+\frac{\|\nabla \pi(u_N)\|_{X}}{\|u_N\|_{X}^2} \ges N^{1 - \frac{1}{\tau}},
+\qquad
+\frac{\|\nabla u_N\|_{L^\infty}}{\|u_N\|_{X}} \ges N^{1 - \frac{1}{\tau}}.
+\end{equation}
+
+\item \textbf{Sharp logarithmic rescue for $1 < \tau \le \infty$.} Let $X_1$ be any supercritical space $\ihsf{s_1}{p_1}{q_1}{r_1}(\rn)$ ($1 < p_1, r_1 < \infty$, $1 \le q_1 \le \infty$, $s_1 > \frac{n}{p_1} + 1$) or $\ihsb{s_1}{p_1}{q_1}{r_1}(\rn)$ ($1 < p_1 \le \infty$, $1 \le q_1, r_1 \le \infty$ with $q_1 = \infty$ if $p_1 = \infty$, $s_1 > \frac{n}{p_1} + 1$). Then for all $u \in X_1 \cap X_\sigma$,
+\begin{equation}\label{eq:log-comm-pressure}
+\mathcal{C}_{s_c}(u, u) + \|\nabla \pi(u)\|_{X} \les \|u\|_{X}^2 \left[\log\!\left(e + \frac{\|u\|_{X_1}}{\|u\|_{X}}\right)\right]^{1 - \frac{1}{\tau}},
+\end{equation}
+and the exponent $1 - \frac{1}{\tau}$ is sharp for both $\mathcal{C}_{s_c}(u, u)$ and $\|\nabla \pi(u)\|_{X}$.
+
+\item \textbf{Exact supercritical degeneration as $s = s_c + \delta \downarrow s_c$ ($0 < \delta \le 1$).} The optimal constant $K_\delta := \sup_{0 \neq u \in X^{s_c+\delta}_\sigma} \|\nabla u\|_{L^\infty} / \|u\|_{X^{s_c+\delta}}$ satisfies
+\begin{equation}\label{eq:K-delta}
+c \, \delta^{-\left(1 - \frac{1}{\tau}\right)} \le K_\delta \le C \, \delta^{-\left(1 - \frac{1}{\tau}\right)} \qquad (0 < \delta \le 1),
+\end{equation}
+with $c, C > 0$ independent of $\delta$. Moreover, every $u_0 \in X^{s_c+\delta}_\sigma$ ($u_0 \neq 0$) generates a unique local solution of \eqref{eq:euler} on $[0, T_\delta]$ with guaranteed lifespan
+\begin{equation}\label{eq:T-delta}
+T_\delta \ge \frac{c_1 \, \delta^{1 - \frac{1}{\tau}}}{\|u_0\|_{X^{s_c+\delta}}} \qquad (0 < \delta \le 1),
+\end{equation}
+where $c_1 > 0$ is independent of $\delta$ and $u_0$, lying in $C([0, T_\delta]; X^{s_c+\delta}_\sigma)$ when $q, r < \infty$, and in $L^\infty([0, T_\delta]; X^{s_c+\delta}_\sigma) \cap C_{w^*}([0, T_\delta]; X^{s_c+\delta}_\sigma)$ (weak-$*$ bounded and continuous via Lemma~\ref{lem:predual}) when $q = \infty$ or $r = \infty$.
+\end{enumerate}
+\end{thm}
+
+Table~\ref{tab:dichotomy} summarizes the critical phase diagram established in Theorems~\ref{thm:2d-dichotomy}--\ref{thm:calculus}. (The algebraic scaling identities, the anisotropic duality exponents of Lemma~\ref{lem:aniso-dual}, the Bona--Smith cancellation $(1 - \theta)s_c = 1$, and the blow-up exponent relations have been independently machine-checked in Lean~4.)
+
+\begin{table}[htbp]
+\centering
+\caption{Sharp critical Euler phase diagram at $s_c = \frac{n}{p} + 1$ ($1 < p < \infty$, $1 \le q, r \le \infty$).}
+\label{tab:dichotomy}
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property at $s_c = \frac{n}{p} + 1$ & $\ihsf{s_c}{p}{q}{r}(\rn)$ ($\tau = q$) & $\ihsb{s_c}{p}{q}{r}(\rn)$ ($\tau = r$) \\
+\midrule
+$2$D global well-posedness & \textbf{Strong Hadamard at $q = 1$ ($1 < r < \infty$)}, double-exp & \textbf{At $r = 1$}: Hadamard ($q < \infty$) / weak-$*$ ($q = \infty$), double-exp \\
+$2$D strong ill-posedness & \textbf{All $1 < q \le \infty$, all $1 \le r \le \infty$} (Thm.~\ref{thm:2d-dichotomy}(b)) & \textbf{All $1 < r \le \infty$, all $1 \le q \le \infty$} (Thm.~\ref{thm:2d-dichotomy}(b)) \\
+$n$D local well-posedness ($n \ge 2$) & Hadamard LWP + BKM at $q = 1$ ($1 < r < \infty$) & Hadamard ($q < \infty$) / weak-$*$ ($q = \infty$) + BKM at $r = 1$ \\
+Closed commutator \& pressure & Holds iff $q = 1$ ($1 < r < \infty$); blows up like $N^{1-1/q}$ & Holds iff $r = 1$; blows up like $N^{1-1/r}$ \\
+Sharp log rescue / $K_\delta$ ($\delta \downarrow 0$) & Exponent $1 - 1/q$, $K_\delta \sim \delta^{-(1-1/q)}$ ($1 < r < \infty$) & Exponent $1 - 1/r$, $K_\delta \sim \delta^{-(1-1/r)}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\medskip
+\noindent\emph{Overview of the strong ill-posedness proof (Section~\ref{sec:illposed}).}
+To prove Theorem~\ref{thm:2d-dichotomy}(b) uniformly across all $1 < q \le \infty$, $1 \le r \le \infty$ (for $F$) and all $1 \le q \le \infty$, $1 < r \le \infty$ (for $B$), we combine four elementary ingredients:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item An odd-odd multiscale background vorticity $\omega_0^{\mathrm{bg}}(x) = c \sum_{k=k_M}^{N+1} \eta_0(2^k x)$ with flat angular plateau $\psi_{\theta_0} \equiv 1$ on $[\theta_0, \frac{\pi}{2} - \theta_0]$, where $\theta_0 = \frac{1}{10} e^{-3M}$ is fixed \emph{before} sending $N \to \infty$. Its critical velocity norm satisfies $\|u_0^{\mathrm{bg}}\|_{X^{2/p+1}} \le C_*(\theta_0) c N^{1/\tau} = \frac{\varepsilon}{2}$ for every $1 \le r \le \infty$ ($F$) and every $1 \le q \le \infty$ ($B$), while its initial hyperbolic strain at the origin is $\Lambda_0 \sim c N \sim C_*(\theta_0)^{-1} \varepsilon N^{1 - 1/\tau} \to \infty$ precisely because $\tau > 1$.
+\item A self-contained odd-odd Biot--Savart decomposition (in the spirit of Kiselev--\v{S}ver\'ak \cite{KS14}) showing that on the short time interval $[0, t_*]$ with $t_* := M/(cN) \to 0$, backward trajectories from the core sector $\{\frac{\pi}{6} \le \theta \le \frac{\pi}{3},\ 2^{-N+4M} \le |x| \le 2^{-k_M-1-4M}\}$ stay strictly inside the flat plateau $\{\omega_0^{\mathrm{bg}} \equiv c\}$, keeping $\Lambda^{\mathrm{bg}}(s) \in [\frac{1}{10} c N, c N]$ and producing total Lagrangian stretching $\alpha(t_*) \in [\frac{1}{10} M, M]$.
+\item A localized odd-odd perturbation $\omega_0^{\mathrm{pert}}(x) = \varepsilon' \eta(x/\rho)$ at scale $\rho = 2^{-10N}$ deep inside the hyperbolic saddle. Because $\alpha(t_*) \le M$ is fixed while $N^{1 - 1/\tau} \to \infty$, a direct $1$D integrating-factor bound proves that the exact nonlinear flow $\Phi_{t_*}$ tracks the linearized saddle $(e^{\alpha_*} x_1, e^{-\alpha_*} x_2)$ to within $\frac{1}{100} e^{-4M} \rho$---a tiny fraction of the compressed thickness!
+\item An explicit anisotropic tensor-product test function $\varphi_*(y_1, y_2) = \beta_1(y_1 / (e^{\alpha_*}\rho)) \beta_2(y_2 / (e^{-\alpha_*}\rho))$ whose dual norm in every space $(X^{2/p})^*$ obeys $\sum_{j=0}^\infty 2^{-j(2/p)}\|\Delta_j^\psi \varphi_*\|_{L^{p',q'}}^* \les \rho^2 e^{-(2/p)\alpha_*}$ (using the exact exponent $2 - \frac{2}{p} - \frac{1}{p'} = \frac{1}{p'} > 0$), yielding $\|u(t_*)\|_{X^{2/p+1}} \ges \varepsilon e^{\frac{2}{p}\alpha_*} \ge A$. Finally, placing infinitely many such islands at super-exponentially separated centers $P_m$ and decoupling each island on $[0, t_m]$ via a short $L^2$ energy estimate on finite smooth truncations yields instantaneous escape \eqref{eq:inst-escape} for Yudovich initial data.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:tools} collects the self-contained Banach Lorentz, maximal, predual, critical embedding, and multi-scale bump tools. Section~\ref{sec:illposed} proves the strong ill-posedness half Theorem~\ref{thm:2d-dichotomy}(b). Section~\ref{sec:calculus} proves Theorem~\ref{thm:calculus}(a)--(c) and the supercritical bound \eqref{eq:K-delta}. Section~\ref{sec:lwp} proves Theorems~\ref{thm:lwp} and~\ref{thm:calculus}(d) and Proposition~\ref{prop:incomp}. Section~\ref{sec:2d} proves the global $2$D well-posedness half Theorem~\ref{thm:2d-dichotomy}(a).
+
+\section{Banach Lorentz Structure, Preduals, and Self-Contained Tools}\label{sec:tools}
+
+For nonnegative quantities $a, b$, we write $a \les b$ if $a \le C b$ for a constant $C > 0$ depending only on the fixed parameters $(n, p, q, r, s)$ and $(\psi, \vp)$, and $a \sim b$ if $a \les b$ and $b \les a$.
+
+\subsection{Normable Lorentz Spaces and Volume-Preserving Isometry}
+
+For a measurable function $g$ on $\rn$, let $\mu_g(\lambda) := |\{x \in \rn : |g(x)| > \lambda\}|$ ($\lambda > 0$), $g^*(t) := \inf\{\lambda > 0 : \mu_g(\lambda) \le t\}$, and $g^{**}(t) := \frac{1}{t}\int_0^t g^*(\sigma)\,d\sigma = \frac{1}{t}\sup_{|E| = t}\int_E |g(x)|\,dx$ ($t > 0$). For $1 < p < \infty$ and $1 \le q \le \infty$, define
+\[
+\|g\|_{L^{p,q}} :=
+\begin{cases}
+\left(\displaystyle\int_0^\infty \big(t^{1/p} g^*(t)\big)^q \frac{dt}{t}\right)^{1/q} & \text{if } 1 \le q < \infty, \\[10pt]
+\displaystyle\sup_{t > 0} t^{1/p} g^*(t) & \text{if } q = \infty,
+\end{cases}
+\]
+and let $\|g\|_{L^{p,q}}^*$ be defined identically with $g^*$ replaced by $g^{**}$.
+
+\begin{lem}[Banach norm, Minkowski integral inequality, and flow isometry]\label{lem:lorentz-banach}
+Let $1 < p < \infty$ and $1 \le q \le \infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Normability \cite{Hunt,Gra1}).} $\|\cdot\|_{L^{p,q}}^*$ is a complete Banach norm on $L^{p,q}(\rn)$ satisfying
+\begin{equation}\label{eq:norm-equiv}
+\|g\|_{L^{p,q}} \le \|g\|_{L^{p,q}}^* \le \frac{p}{p - 1}\|g\|_{L^{p,q}}.
+\end{equation}
+\item \textup{(Minkowski integral inequality for all $1 \le q \le \infty$).} For any measurable $H : \rn \times [0, T] \to \mathbb{C}$,
+\begin{equation}\label{eq:minkowski-lorentz}
+\left\|\int_0^T |H(\cdot, \tau)|\,d\tau\right\|_{L^{p,q}}^* \le \int_0^T \|H(\cdot, \tau)\|_{L^{p,q}}^*\,d\tau.
+\end{equation}
+\item \textup{(Exact volume-preserving isometry).} If $\Phi : \rn \to \rn$ is a measure-preserving homeomorphism, then $\|g \circ \Phi\|_{L^{p,q}}^* = \|g\|_{L^{p,q}}^*$ for all $g \in L^{p,q}(\rn)$.
+\item \textup{(Fatou property).} If $g_k \to g$ a.e.\ on $\rn$, then $\|g\|_{L^{p,q}}^* \le \liminf_{k \to \infty} \|g_k\|_{L^{p,q}}^*$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Part (a) follows from $(f + g)^{**} \le f^{**} + g^{**}$ and Hardy's inequality \cite[Theorem~1.4.19]{Gra1}. For (b), Tonelli's theorem gives $\frac{1}{t}\int_E \int_0^T |H(x, \tau)|\,d\tau\,dx \le \int_0^T H(\cdot, \tau)^{**}(t)\,d\tau$ for every $|E| = t$, whence $(\int_0^T |H|\,d\tau)^{**}(t) \le \int_0^T H(\cdot, \tau)^{**}(t)\,d\tau$, and $L^q((0, \infty), dt/t)$ Minkowski (or $\sup_{t > 0}$) yields \eqref{eq:minkowski-lorentz} without requiring separability. Part (c) follows from $(g \circ \Phi)^* = g^*$, and (d) from Fatou's lemma applied to $\mu_{g_k}$ and $g_k^*$.
+\end{proof}
+
+\subsection{Maximal, Multiplier, Band-Limited, and Predual Lemmas}
+
+Let $M$ denote the uncentered Hardy--Littlewood maximal operator on $\rn$.
+
+\begin{lem}[Fefferman--Stein maximal inequality and multipliers in Lorentz scales]\label{lem:fs-cz}
+Let $1 < p < \infty$, $1 \le q \le \infty$, and $s \in \mathbb{R}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Vector-valued and scalar maximal bounds).} For every $1 < r < \infty$,
+\begin{equation}\label{eq:fs-lorentz}
+\big\|\{M f_j\}_{j \in \mathbb{N}_0}\big\|_{L^{p,q}(\ell^r)} \les \big\|\{f_j\}_{j \in \mathbb{N}_0}\big\|_{L^{p,q}(\ell^r)},
+\qquad
+\|M f\|_{L^{p,q}} \les \|f\|_{L^{p,q}}.
+\end{equation}
+\item \textup{(Calder\'on--Zygmund operators and Leray projection).} Every homogeneous $0$-th order smooth Fourier multiplier $T_m$ is bounded on $L^{p,q}(\rn)$, on $\ihsb{s}{p}{q}{r}(\rn)$ ($1 \le r \le \infty$), and on $\ihsf{s}{p}{q}{r}(\rn)$ ($1 < r < \infty$). In particular, this applies to Riesz transforms $R_a R_b$, the pressure operator $\RR := \nabla(-\Delta)^{-1}\divg$ (symbol $-\frac{\xi \otimes \xi}{|\xi|^2}$, $\divg \RR = -\divg$), and the Leray projection $\PP := I + \RR = I + \nabla(-\Delta)^{-1}\divg$ (symbol $I - \frac{\xi \otimes \xi}{|\xi|^2}$, $\divg \PP = 0$, $\PP^2 = \PP$). Moreover, $L^{p,q}(\rn) = \ihsf{0}{p}{q}{2}(\rn)$ with equivalent norms.
+\item \textup{(Gradient and Biot--Savart bounds for all $1 \le r \le \infty$).} For $s \in \mathbb{R}$ and \emph{every} $1 \le r \le \infty$ (including $r = 1$ and $r = \infty$),
+\[
+\|\nabla f\|_{\ihsf{s-1}{p}{q}{r}} \les \|f\|_{\ihsf{s}{p}{q}{r}},
+\qquad
+\|\nabla f\|_{\ihsb{s-1}{p}{q}{r}} \les \|f\|_{\ihsb{s}{p}{q}{r}},
+\]
+with the Besov bound also holding at $p = q = \infty$ in $B^s_{\infty, r}(\rn)$. Moreover, in $n = 2$, if $u = \nabla^\perp(-\Delta)^{-1}\omega$ with $\omega \in X^{s-1}$, then for every $1 \le r \le \infty$ and both scales $X \in \{F, B\}$,
+\begin{equation}\label{eq:bs-high-allr}
+\|u\|_{X^s} \les \|u\|_{L^{p,q}} + \|\omega\|_{X^{s-1}}.
+\end{equation}
+\item \textup{(Uniform $W^{m,\infty}$ multipliers).} Let $m \in \mathbb{N}$ satisfy $m > s > 0$. Then for every $a \in W^{m,\infty}(\rn)$ and every $g$ in $X^s$ ($= \ihsf{s}{p}{q}{r}$ with $1 < r < \infty$ or $\ihsb{s}{p}{q}{r}$ with $1 \le r \le \infty$),
+\begin{equation}\label{eq:wm-mult}
+\|a g\|_{X^s} \les \|a\|_{W^{m,\infty}}\|g\|_{X^s}.
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) Choose $1 < p_0 < p < p_1 < \infty$ and $\theta \in (0, 1)$ with $1/p = (1-\theta)/p_0 + \theta/p_1$. The sublinear map $T(\{f_j\}) := \|\{M f_j\}\|_{\ell^r}$ is bounded from $L^{p_i}(\ell^r)$ to $L^{p_i}$ ($i = 0, 1$) by the classical Fefferman--Stein theorem, so Peetre's $K$-functional gives $K(t, T(f); L^{p_0}, L^{p_1}) \les K(t, f; L^{p_0}(\ell^r), L^{p_1}(\ell^r))$, and real interpolation $(L^{p_0}(\ell^r), L^{p_1}(\ell^r))_{\theta, q} = L^{p,q}(\ell^r)$ \cite{BL,ST} yields \eqref{eq:fs-lorentz}; the scalar bound is identical.
+
+(b) Boundedness of $T_m$ transfers from $L^{p_i}$ and $F^s_{p_i, r}$ \cite[Theorem~2.3.7]{Triebel} by real interpolation $(L^{p_0}, L^{p_1})_{\theta, q} = L^{p,q}$ and $(F^s_{p_0, r}, F^s_{p_1, r})_{\theta, q} = \ihsf{s}{p}{q}{r}$; likewise $L^{p,q} = (F^0_{p_0, 2}, F^0_{p_1, 2})_{\theta, q} = \ihsf{0}{p}{q}{2}$.
+
+(c) For $j \ge 1$, $\Delta_j^\psi \nabla f = 2^j K_j * \tilde{\Delta}_j f$ where $\tilde{\Delta}_j := \sum_{|l-j| \le 1}\Delta_l^\psi$ and $K_j(x) = 2^{jn} K(2^j x)$ with $K \in \scc(\rn)$; for $j = 0$, $\Delta_0^\psi \nabla f = K_0 * (\Delta_0^\psi f + \Delta_1^\psi f)$. In the $B$-scale (including $p = q = \infty$), Young's inequality $\|K_j * g\|_{L^{p,q}}^* \le \|K\|_{L^1}\|g\|_{L^{p,q}}^*$ proves the bound immediately. In the $F$-scale for \emph{all} $1 \le r \le \infty$, fix $\sigma := \frac{1}{2}$ and $a := 2n + 1 > n/\sigma = 2n$. Since $\supp\widehat{\tilde{\Delta}_j f} \subset \{|\xi| \le 4 \cdot 2^j\}$, Peetre's maximal inequality \cite[Section~1.3.1 and~1.4.1]{Triebel} yields
+\[
+2^{j(s-1)}|\Delta_j^\psi \nabla f(x)| \les \sup_{y \in \rn} \frac{2^{js}|\tilde{\Delta}_j f(x - y)|}{(1 + 2^j |y|)^a} \les \Big(M\big(|2^{js}\tilde{\Delta}_j f|^{1/2}\big)(x)\Big)^2.
+\]
+Since $2p > 2$ and $2r \ge 2$, applying (a) in $L^{2p, 2q}(\ell^{2r})$ (for $1 \le r < \infty$) or the scalar maximal bound in $L^{2p, 2q}$ (for $r = \infty$, using $\sup_j M(h_j) \le M(\sup_j h_j)$) yields $\|\nabla f\|_{\ihsf{s-1}{p}{q}{r}} \les \|f\|_{\ihsf{s}{p}{q}{r}}$. The exact same argument applies to $\Delta_j^\psi u = \Delta_j^\psi \nabla^\perp(-\Delta)^{-1}\omega = 2^{-j}\widetilde{K}_j * \tilde{\Delta}_j \omega$ for $j \ge 1$ (whose Fourier symbol $\frac{i\xi^\perp}{2\pi|\xi|^2}\widehat{\vp}(\xi)$ is $C^\infty_c$ on the annulus), while $\|\Delta_0^\psi u\|_{L^{p,q}} \les \|u\|_{L^{p,q}}$, proving \eqref{eq:bs-high-allr}.
+
+(d) Write $a g = T_a g + T_g a + R(a, g)$ via Bony's paraproduct decomposition:
+\[
+T_a g := \sum_{k \ge 3} S_{k-3} a \, \Delta_k^\psi g, \qquad
+T_g a := \sum_{k \ge 3} S_{k-3} g \, \Delta_k^\psi a, \qquad
+R(a, g) := \sum_{\substack{k,l \ge 0 \\ |k-l| \le 2}} \Delta_k^\psi a \, \Delta_l^\psi g.
+\]
+With our resolution $(\psi, \vp)$, $\Delta_j^\psi(S_{k-3} a \, \Delta_k^\psi g) = 0$ unless $|k - j| \le 2$, giving $2^{js}|\Delta_j^\psi(T_a g)| \les \|a\|_{L^\infty}\sum_{|k-j|\le 2} M(2^{ks}|\Delta_k^\psi g|)$. For $T_g a$, $\|\Delta_k^\psi a\|_{L^\infty} \les 2^{-km}\|\nabla^m a\|_{L^\infty}$ gives $2^{js}|\Delta_j^\psi(T_g a)| \les \|\nabla^m a\|_{L^\infty}\sum_{|k-j|\le 2} 2^{-k(m-s)} M(S_{k-3} g)$, which sums since $m > s$ and $\|g\|_{L^{p,q}} \les \|g\|_{X^s}$. For $R(a, g)$, frequency support forces $\max(k, l) \ge j - 3$, so $2^{js}|\Delta_j^\psi R(a, g)| \les \|a\|_{L^\infty}\sum_{k \ge j - 3} 2^{(j-k)s} M(2^{ks}|\Delta_k^\psi g|)$. Applying (a) and Young's inequality in $\ell^r$ ($s > 0$) proves \eqref{eq:wm-mult}.
+\end{proof}
+
+\begin{lem}[Predual identification and weak-$*$ continuity at infinite indices]\label{lem:predual}
+Let $1 < p < \infty$, $s \in \mathbb{R}$, and let $X$ be any space among $\ihsb{s}{p}{\infty}{r}(\rn)$ ($1 \le r < \infty$), $\ihsb{s}{p}{q}{\infty}(\rn)$ ($1 \le q \le \infty$), or $\ihsf{s}{p}{\infty}{r}(\rn)$ ($1 < r < \infty$). Define
+\[
+Y := \begin{cases}
+\ihsb{-s}{p'}{1}{r'}(\rn) & \text{if } X = \ihsb{s}{p}{\infty}{r}(\rn) \quad (1 \le r < \infty), \\
+\ihsb{-s}{p'}{q'}{1}(\rn) & \text{if } X = \ihsb{s}{p}{q}{\infty}(\rn) \quad (1 \le q \le \infty), \\
+\ihsf{-s}{p'}{1}{r'}(\rn) & \text{if } X = \ihsf{s}{p}{\infty}{r}(\rn) \quad (1 < r < \infty),
+\end{cases}
+\]
+and let $X_* := \overline{\scc(\rn)}^{Y}$ be the closure of $\scc(\rn)$ in $Y$ (with $X_* = Y$ when all indices of $Y$ are finite). Then under the $\tpd$--$\scc$ duality pairing, $X$ is canonically isomorphic to the Banach dual $(X_*)^*$ with equivalent norms: $|\langle u, \psi \rangle| \les \|u\|_X \|\psi\|_{X_*}$, and every $\Lambda \in (X_*)^*$ is represented uniquely by some $u \in X$ with $\|u\|_X \les \|\Lambda\|_{(X_*)^*}$. Consequently, if $\sup_{t \in [0, T]}\|u(t)\|_X \le M < \infty$ and $t \mapsto \langle u(t), \phi \rangle$ is continuous on $[0, T]$ for every $\phi \in \scc(\rn)$, then $t \mapsto \langle u(t), \psi \rangle$ is continuous on $[0, T]$ for every $\psi \in X_*$, denoted $u \in C_{w^*}([0, T]; X)$.
+\end{lem}
+
+\begin{proof}
+Set $\tilde{\Delta}_j := \sum_{|l-j|\le 1}\Delta_l^\psi$. For $u \in X$ and $\phi \in \scc(\rn)$, Lorentz--H\"older $L^{p,q} \times L^{p',q'} \to L^1$ \cite{Hunt} and $\ell^r$--$\ell^{r'}$ H\"older yield $|\langle u, \phi \rangle| = |\sum_{j=0}^\infty \langle \Delta_j^\psi u, \tilde{\Delta}_j \phi \rangle| \les \|u\|_X \|\phi\|_Y$, extending uniquely to $X \times X_*$ with $u \mapsto \langle u, \cdot \rangle \in (X_*)^*$ injective since $\scc(\rn) \subset X_*$.
+
+For surjectivity and the reverse norm bound, equip $Y$, $X_*$, and the ambient sequence space $E_*$ below with the equivalent complete Banach norms obtained by replacing each Lorentz quasi-norm $\|\cdot\|_{L^{p',q'}}$ with the $g^{**}$-based Banach norm $\|\cdot\|_{L^{p',q'}}^*$ of Lemma~\ref{lem:lorentz-banach}(a) (ensuring the triangle inequality even at $q' = \infty$, while preserving $X_*$ and dual norm equivalence). With these Banach norms, $I(\psi) := \{2^{-js}\Delta_j^\psi \psi\}_{j \in \mathbb{N}_0}$ is an exact isometry from $X_*$ into the Banach space $E_*$, where
+\[
+E_* := \begin{cases}
+c_0(\mathbb{N}_0; L^{p',1}(\rn)) & \text{if } X = \ihsb{s}{p}{\infty}{1}(\rn), \\
+\ell^{r'}(\mathbb{N}_0; L^{p',1}(\rn)) & \text{if } X = \ihsb{s}{p}{\infty}{r}(\rn) \quad (1 < r < \infty), \\
+\ell^1(\mathbb{N}_0; L^{p',q'}_0(\rn)) & \text{if } X = \ihsb{s}{p}{q}{\infty}(\rn) \quad (1 \le q \le \infty), \\
+L^{p',1}(\rn; \ell^{r'}) & \text{if } X = \ihsf{s}{p}{\infty}{r}(\rn) \quad (1 < r < \infty),
+\end{cases}
+\]
+with $L^{p',q'}_0 := L^{p',q'}$ ($q' < \infty$) and $L^{p',\infty}_0 := \overline{\scc(\rn)}^{(L^{p',\infty}, \|\cdot\|_{L^{p',\infty}}^*)}$ ($q' = \infty$). Given $\Lambda \in (X_*)^*$, extend $\Lambda \circ I^{-1}$ by the Hahn--Banach theorem on $E_*$ to $\widetilde{\Lambda} \in (E_*)^*$ with $\|\widetilde{\Lambda}\|_{(E_*)^*} \le \|\Lambda\|_{(X_*)^*}$.
+\begin{itemize}
+\item By the Lorentz dualities $(L^{p',1})^* = L^{p,\infty}$, $(L^{p',q'})^* = L^{p,q}$ ($1 \le q' < \infty$), and $(L^{p',\infty}_0)^* = L^{p,1}$ \cite{Hunt,Gra1}, standard Banach sequence dualities give $(c_0(L^{p',1}))^* = \ell^1(L^{p,\infty})$, $(\ell^{r'}(L^{p',1}))^* = \ell^r(L^{p,\infty})$ ($1 < r < \infty$), and $(\ell^1(L^{p',q'}_0))^* = \ell^\infty(L^{p,q})$.
+\item For $E_* = L^{p',1}(\rn; \ell^{r'})$ ($1 < r < \infty$), restricting $\widetilde{\Lambda}$ to coordinate $j$ yields $g_j \in L^{p,\infty}(\rn)$ with $\widetilde{\Lambda}(\{f_j\}) = \sum_{j=0}^N \int_{\rn} g_j f_j\,dx$ for finitely supported $\{f_j\}$. For any $N \ge 0$ and measurable $E \subset \rn$ with $|E| = t \in (0, \infty)$, put $G_N(x) := \|\{g_j(x)\}_{j=0}^N\|_{\ell^r}$ and pick measurable $\theta_j$ on $E$ with $\|\{\theta_j(x)\}_{j=0}^N\|_{\ell^{r'}} = 1$ and $\sum_{j=0}^N g_j \theta_j = G_N$. Testing $\widetilde{\Lambda}$ on $f_j := \mathbf{1}_E \theta_j$ (whose $L^{p',1}(\ell^{r'})$ norm is $\|\mathbf{1}_E\|_{L^{p',1}} \sim t^{1/p'}$) gives $\frac{1}{t}\int_E G_N\,dx \les \|\widetilde{\Lambda}\| t^{-1/p}$. Taking $\sup_{|E|=t}$ yields $\|G_N\|_{L^{p,\infty}}^* \les \|\widetilde{\Lambda}\|$ uniformly in $N$, and Lemma~\ref{lem:lorentz-banach}(d) gives $\|\{g_j\}\|_{L^{p,\infty}(\ell^r)} \les \|\widetilde{\Lambda}\|$. Dominated convergence in $L^{p',1}(\rn; \ell^{r'})$ gives $\widetilde{\Lambda}(\{f_j\}) = \sum_{j=0}^\infty \int g_j f_j\,dx$ on $E_*$.
+\end{itemize}
+Setting $u := \sum_{j=0}^\infty 2^{-js}\Delta_j^\psi g_j \in \tpd(\rn)$, we have $2^{ks}|\Delta_k^\psi u| \les \sum_{|j-k|\le 1} M g_j$, so Lemma~\ref{lem:fs-cz}(a) gives $\|u\|_X \les \|\Lambda\|_{(X_*)^*}$, while $\langle u, \phi \rangle = \widetilde{\Lambda}(I(\phi)) = \Lambda(\phi)$ for all $\phi \in \scc(\rn)$ and hence on $X_*$ by density. The final $C_{w^*}$ statement follows immediately from density of $\scc(\rn)$ in $X_*$ and uniform boundedness of $\|u(t)\|_X$.
+\end{proof}
+
+\subsection{Self-Contained Critical Embeddings, BGW--KT, and Multi-Scale Bumps}
+
+To keep the paper completely self-contained, we include short proofs of the Lorentz--Bernstein, critical embedding, BGW--KT, Bona--Smith interpolation, and multi-scale bump lemmas.
+
+\begin{lem}[Lorentz--Bernstein, critical $L^\infty$ embeddings, BGW--KT, and interpolation]\label{lem:crit-embed}
+Let $1 < p < \infty$, $1 \le q \le \infty$, and $s_c := \frac{n}{p} + 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Lorentz--Bernstein).} For $1 < p_1 < p_2 \le \infty$, $1 \le q_1, q_2 \le \infty$ ($q_2 = \infty$ if $p_2 = \infty$), $R > 0$, and $f \in \tpd(\rn)$ with $\supp\widehat{f} \subset \{|\xi| \le R\}$,
+\begin{equation}\label{eq:lorentz-bern}
+\|f\|_{L^{p_2, q_2}} \les R^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\|f\|_{L^{p_1, \infty}} \les R^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\|f\|_{L^{p_1, q_1}}.
+\end{equation}
+\item \textup{(Critical embeddings into $B^0_{\infty,\tau}$ and $L^\infty$).} For every $1 < r < \infty$,
+\begin{equation}\label{eq:st-b0}
+\ihsf{n/p}{p}{q}{r}(\rn) \hookrightarrow \ihsb{0}{\infty}{\infty}{q}(\rn)
+\quad\text{and}\quad
+\ihsb{n/p}{p}{q}{r}(\rn) \hookrightarrow \ihsb{0}{\infty}{\infty}{r}(\rn)
+\end{equation}
+(with the second valid for all $1 \le r \le \infty$). In particular, $\ihsf{n/p}{p}{1}{r}(\rn) \hookrightarrow L^\infty(\rn)$ ($1 < r < \infty$) and $\ihsb{n/p}{p}{q}{1}(\rn) \hookrightarrow L^\infty(\rn)$ ($1 \le q \le \infty$).
+\item \textup{(Critical BGW--KT inequality).} Let $X_2$ be $\ihsf{n/p}{p}{q}{r}(\rn)$ ($\tau := q$, $1 < r < \infty$) or $\ihsb{n/p}{p}{q}{r}(\rn)$ ($\tau := r$, $1 \le r \le \infty$), and let $X_1$ be any supercritical space $\ihsf{s_1}{p_1}{q_1}{r_1}(\rn)$ ($1 < p_1, r_1 < \infty$, $1 \le q_1 \le \infty$) or $\ihsb{s_1}{p_1}{q_1}{r_1}(\rn)$ ($1 < p_1 \le \infty$, $1 \le q_1, r_1 \le \infty$ with $q_1 = \infty$ if $p_1 = \infty$) with $s_1 > \frac{n}{p_1}$. Then for all $f \in X_1 \cap X_2$,
+\begin{equation}\label{eq:bgw-crit}
+\|f\|_{L^\infty} \les \|f\|_{X_2} \left[\log\!\left(e + \frac{\|f\|_{X_1}}{\|f\|_{X_2}}\right)\right]^{1 - \frac{1}{\tau}}.
+\end{equation}
+\item \textup{(Bona--Smith critical interpolation).} Set $\theta := \frac{n/p}{s_c} \in (0, 1)$, so $1 - \theta = \frac{1}{s_c}$. For every $w \in \ihsf{s_c}{p}{1}{r}(\rn)$ ($1 < r < \infty$) and every $w \in \ihsb{s_c}{p}{q}{1}(\rn)$ ($1 \le q \le \infty$), respectively,
+\begin{align}
+\|w\|_{L^\infty} &\les \|w\|_{\ihsf{n/p}{p}{1}{r}} \les \|w\|_{L^{p,1}}^{1/s_c} \|w\|_{\ihsf{s_c}{p}{1}{r}}^{1 - 1/s_c}, \label{eq:bs-interp-f}\\
+\|w\|_{L^\infty} &\les \|w\|_{\ihsb{n/p}{p}{q}{1}} \les \|w\|_{L^{p,q}}^{1/s_c} \|w\|_{\ihsb{s_c}{p}{q}{1}}^{1 - 1/s_c}. \label{eq:bs-interp-b}
+\end{align}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) By scaling $x \mapsto R^{-1} x$, assume $R = 1$. Writing $f = K * f$ with $\widehat{K} \in C^\infty_c(\rn)$ equal to $1$ on $\{|\xi| \le 1\}$, Lorentz--H\"older gives $\|f\|_{L^\infty} \les \|K\|_{L^{p_1', 1}}\|f\|_{L^{p_1, \infty}} \les \|f\|_{L^{p_1, \infty}}$. For finite $p_2$, splitting the Lorentz integral of $t^{1/p_2} f^*(t)$ at $t = 1$ using $f^*(t) \le \min(\|f\|_{L^\infty}, t^{-1/p_1}\|f\|_{L^{p_1,\infty}})$ gives \eqref{eq:lorentz-bern}.
+
+(b) In the $B$-scale, \eqref{eq:lorentz-bern} gives $\|\Delta_j^\psi f\|_{L^\infty} \les 2^{jn/p}\|\Delta_j^\psi f\|_{L^{p,q}}$, and taking $\ell^r$ gives the second embedding in \eqref{eq:st-b0}. In the $F$-scale, fix $\tilde{p} := 2p$ and $\tilde{s} := n/\tilde{p}$; the sharp Jawerth--Franke Lorentz embedding of Seeger and Trebels \cite[Theorem~1.2(iii)]{ST} gives $\ihsf{n/p}{p}{q}{r} \hookrightarrow \ihsb{\tilde{s}}{\tilde{p}}{\infty}{q}$, and \eqref{eq:lorentz-bern} blockwise yields the first embedding in \eqref{eq:st-b0}.
+
+(c) Put $A := \|f\|_{X_1}$, $B := \|f\|_{X_2}$, and $\delta_1 := s_1 - n/p_1 > 0$. By (b), $\|f\|_{\ihsb{0}{\infty}{\infty}{\tau}} \les B$, and by (a), $\|\Delta_j^\psi f\|_{L^\infty} \les 2^{-j\delta_1} A$ for all $j \ge 0$ (including $p_1 = q_1 = \infty$). For any integer $J \ge 1$, splitting $\sum_{j=0}^\infty \|\Delta_j^\psi f\|_{L^\infty}$ at $J$ and applying H\"older on $0 \le j < J$ gives $\|f\|_{L^\infty} \les J^{1 - 1/\tau} B + 2^{-J\delta_1} A$; taking $J := 1$ if $A \le B$ and $J := \lceil \delta_1^{-1}\log_2(e + A/B) \rceil$ if $A > B$ proves \eqref{eq:bgw-crit}.
+
+(d) For any sequence $\{a_j\}_{j \ge 0}$ with $M_0 := \sup_j |a_j|$ and $M_1 := \sup_j 2^{j s_c}|a_j|$ positive, splitting $\sum_{j \ge 0} (2^{j n/p}|a_j|)^r$ at the real index $J_*$ where $M_0 2^{J_* n/p} = M_1 2^{-J_*/1}$ (i.e., $2^{J_* s_c} = M_1/M_0$) and summing geometric series on both sides yields $\|\{2^{j n/p} a_j\}\|_{\ell^r} \les M_0^{1 - \theta} M_1^\theta$ ($1 - \theta = 1/s_c$). Applying this pointwise to $a_j = |\Delta_j^\psi w(x)|$ (noting $\sup_j |\Delta_j^\psi w| \les M w$ and using Lorentz--H\"older in $L^{p,1}$ plus Lemma~\ref{lem:fs-cz}(a)) gives \eqref{eq:bs-interp-f}; applying it to $a_j = \|\Delta_j^\psi w\|_{L^{p,q}}$ gives \eqref{eq:bs-interp-b}.
+\end{proof}
+
+\begin{lem}[Spatially separated multi-scale bumps in $L^{p,q}$]\label{lem:multi-bump}
+Fix radial $\Phi \in \scc(\rn)$ with $\Phi(0) = 1$, a finite set $\mathcal{Q} \subset [1, \infty]$, $1 < p < \infty$, and $N \in \mathbb{N}$. For any strictly decreasing integer sequence $\{k_m\}_{m=1}^N \subset \mathbb{Z}$, there exist centers $\{x_m\}_{m=1}^N \subset \rn$ such that $g_N(x) := \sum_{m=1}^N 2^{k_m n/p}\Phi(2^{k_m}(x - x_m))$ satisfies $\|g_N\|_{L^{p, \tilde{q}}}^* \sim N^{1/\tilde{q}}$ for all $\tilde{q} \in \mathcal{Q}$, with constants independent of $N$ and $\{k_m\}$.
+\end{lem}
+
+\begin{proof}
+Fix $\delta_0 > 0$ so that $|\Phi| \ge \frac{1}{2}$ on $B(0, \delta_0)$. By Schwartz decay, choose $R_0 > \delta_0$ large enough that $N \|\Phi \mathbf{1}_{|\cdot| \ge R_0}\|_{L^{p,\tilde{q}}}^* \le 1$ and $\sup_{|y| \ge R_0}|\Phi(y)| \le \frac{1}{4N}\min_{l,m} 2^{(k_m - k_l)n/p}$ for all $\tilde{q} \in \mathcal{Q}$. Pick $\{x_m\}$ so the balls $B(x_m, R_0 2^{-k_m})$ are pairwise disjoint, and put $b_m := 2^{k_m n/p}$ (reordered increasingly, so $b_{m+1}/b_m \ge 2^{n/p}$). On $E_m := B(x_m, \delta_0 2^{-k_m})$, $|g_N| \ge b_m/4$, giving $\mu_{g_N}(z) \ge c b_m^{-p}$ on pairwise disjoint logarithmic intervals just below $b_m/4$, whence $\|g_N\|_{L^{p,\tilde{q}}}^* \ges N^{1/\tilde{q}}$. For the upper bound, the tails have total $\|\cdot\|_{L^{p,\tilde{q}}}^*$ norm $\le 1$ by the Banach triangle inequality. On the disjoint cores, letting $H := \|\Phi\|_{L^\infty}$ and $m(z)$ be the smallest index with $H b_m \ge z$, Chebyshev's bound $|\{|\Phi| > y\}| \les y^{-p/2}$ gives $z^p \mu_{\mathrm{core}}(z) \les \sum_{m : H b_m \ge z}(z/b_m)^{p/2} \les (z/b_{m(z)})^{p/2}$. Integrating its $\tilde{q}/p$ power against $dz/z$ on each range $\{m(z) = m\}$ (or taking $\sup_z$ when $\tilde{q} = \infty$) yields $\|g_N^{\mathrm{core}}\|_{L^{p,\tilde{q}}} \les N^{1/\tilde{q}}$.
+\end{proof}
+
+\section{Strong Ill-Posedness of $2$D Euler for All $q > 1$ ($F$) and $r > 1$ ($B$)}\label{sec:illposed}
+
+In this section we prove Theorem~\ref{thm:2d-dichotomy}(b). Throughout this section $n = 2$, $1 < p < \infty$, $s_c := \frac{2}{p} + 1$, and $X$ denotes either $\ihsf{s_c}{p}{q}{r}(\rt)$ ($1 < q \le \infty$, $1 \le r \le \infty$, $\tau := q$) or $\ihsb{s_c}{p}{q}{r}(\rt)$ ($1 \le q \le \infty$, $1 < r \le \infty$, $\tau := r$), with corresponding vorticity space $X^{2/p}$ ($\ihsf{2/p}{p}{q}{r}(\rt)$ or $\ihsb{2/p}{p}{q}{r}(\rt)$). We denote the open first quadrant by $Q_1 := \{x = (x_1, x_2) \in \rt : x_1 > 0,\ x_2 > 0\}$, and call a scalar function $\omega$ on $\rt$ \emph{odd-odd} if $\omega(-x_1, x_2) = -\omega(x_1, x_2) = \omega(x_1, -x_2)$ for all $x \in \rt$.
+
+\subsection{Odd-Odd Biot--Savart Key Lemma}
+
+\begin{lem}[Odd-odd Biot--Savart decomposition on $\rt$]\label{lem:ks-biot-savart}
+Let $\omega \in C^\infty_c(\rt)$ be odd-odd, and let $u = \nabla^\perp(-\Delta)^{-1}\omega$ be the associated divergence-free velocity field:
+\[
+u_1(x) = -\frac{1}{2\pi}\int_{\rt} \frac{x_2 - y_2}{|x - y|^2}\omega(y)\,dy,
+\qquad
+u_2(x) = \frac{1}{2\pi}\int_{\rt} \frac{x_1 - y_1}{|x - y|^2}\omega(y)\,dy.
+\]
+For $r \ge 0$, define
+\[
+\Omega(r) := \frac{4}{\pi}\int_{Q_1 \cap \{|y| \ge r\}} \frac{y_1 y_2}{|y|^4}\,\omega(y)\,dy,
+\qquad
+\Lambda := \Omega(0) = \frac{4}{\pi}\int_{Q_1} \frac{y_1 y_2}{|y|^4}\,\omega(y)\,dy.
+\]
+Then there exists a universal constant $C_0 > 0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Main hyperbolic representation on $Q_1$, cf.\ \cite{KS14}).} For every $x = (x_1, x_2) \in Q_1$,
+\begin{equation}\label{eq:ks-rep}
+u_1(x) = +x_1 \Omega(2|x|) + B_1(x), \qquad u_2(x) = -x_2 \Omega(2|x|) + B_2(x),
+\end{equation}
+where the remainders satisfy
+\begin{equation}\label{eq:ks-rem}
+|B_1(x)| \le C_0 \|\omega\|_{L^\infty}\, x_1\!\left(1 + \log\frac{|x|}{x_1}\right),
+\qquad
+|B_2(x)| \le C_0 \|\omega\|_{L^\infty}\, x_2\!\left(1 + \log\frac{|x|}{x_2}\right).
+\end{equation}
+\item \textup{(Near-origin linear saddle approximation).} If $\supp\omega \subset \{r_0 \le |y| \le R_0\}$ with $0 < r_0 < R_0$, then for every $x \in \rt$ with $|x| \le \frac{1}{2} r_0$,
+\begin{equation}\label{eq:ks-near}
+\big|u(x) - (\Lambda x_1, -\Lambda x_2)\big| \le C_0 \|\omega\|_{L^\infty}\, r_0^{-1} |x|^2.
+\end{equation}
+\item \textup{(Far-field quadrupole decay).} If $\supp\omega \subset B(0, r_1)$, then for every $x \in Q_1$ with $|x| \ge 2 r_1$,
+\begin{equation}\label{eq:ks-far}
+|u_i(x)| \le C_0 \frac{x_i}{|x|^4}\int_{Q_1 \cap B(0, r_1)} y_1 y_2 |\omega(y)|\,dy \le C_0 \|\omega\|_{L^\infty}\, \frac{r_1^4}{|x|^4}\, x_i \qquad (i = 1, 2).
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For $y \in Q_1$, put $\tilde{y} := (-y_1, y_2)$ and $\bar{y} := (y_1, -y_2)$. Folding the Biot--Savart integral for $u_1(x)$ onto $Q_1$ by odd-odd symmetry gives $u_1(x) = -\frac{1}{2\pi}\int_{Q_1} K_1(x, y)\omega(y)\,dy$, where
+\begin{equation}\label{eq:K1-folded}
+K_1(x, y)
+= \left(\frac{x_2 - y_2}{|x - y|^2} - \frac{x_2 - y_2}{|x - \tilde{y}|^2}\right)
+- \left(\frac{x_2 + y_2}{|x - \bar{y}|^2} - \frac{x_2 + y_2}{|x + y|^2}\right)
+= \frac{4 x_1 y_1 (x_2 - y_2)}{|x - y|^2 |x - \tilde{y}|^2}
+- \frac{4 x_1 y_1 (x_2 + y_2)}{|x - \bar{y}|^2 |x + y|^2}.
+\end{equation}
+(a) Split $Q_1$ into $\{|y| \ge 2|x|\}$ and $\{|y| < 2|x|\}$. On $\{|y| \ge 2|x|\}$, each squared distance in \eqref{eq:K1-folded} equals $|y|^2(1 + O(|x|/|y|))$ and is comparable to $|y|^2$, so
+\[
+K_1(x, y) = -\frac{8 x_1 y_1 y_2}{|y|^4} + O\!\left(\frac{x_1 |x|}{|y|^3}\right).
+\]
+Integrating the leading term gives $+x_1 \Omega(2|x|)$, while the remainder contributes at most $C x_1 |x|\|\omega\|_{L^\infty}\int_{2|x|}^\infty r^{-2}\,dr = C \|\omega\|_{L^\infty} x_1$. On $\{|y| < 2|x|\}$, for the first fraction in \eqref{eq:K1-folded} we have $\frac{4 x_1 y_1 |x_2 - y_2|}{|x - y|^2 |x - \tilde{y}|^2} \le \frac{4 x_1 y_1}{|x - y|\,|x - \tilde{y}|^2}$. Splitting into $|x - y| \le \frac{x_1}{2}$ (where $y_1 \le \frac{3}{2}x_1$ and $|x - \tilde{y}| \ge x_1$, giving $\le 6/|x - y|$ with integral $\le 12\pi x_1$) and $\frac{x_1}{2} < |x - y| < 3|x|$ (where $|x - \tilde{y}| \ge |x - y|$ and $y_1 \le |x - \tilde{y}|$, giving $\le 4 x_1/|x - y|^2$ with integral $\le 8\pi x_1 \log(6|x|/x_1)$) yields the bound $C\|\omega\|_{L^\infty} x_1(1 + \log(|x|/x_1))$. The second fraction in \eqref{eq:K1-folded} satisfies $\frac{4 x_1 y_1(x_2 + y_2)}{|x - \bar{y}|^2 |x + y|^2} \le \frac{4 x_1 y_1}{|x - \bar{y}|\,|x + y|^2}$ and is bounded identically by splitting at $|x - \bar{y}| = \frac{x_1}{2}$ (using $|x + y| \ge |x - \bar{y}|$ and $y_1 \le |x + y|$). The estimate for $u_2$ follows by interchanging coordinates $(x_1, y_1) \leftrightarrow (x_2, y_2)$ and reversing the sign.
+
+(b) When $\supp\omega \subset \{r_0 \le |y| \le R_0\}$ and $x \in Q_1$ satisfies $|x| \le \frac{1}{2} r_0$, we have $|y| \ge r_0 \ge 2|x|$ on $\supp\omega$, so $\Omega(2|x|) = \Lambda$, the near region $\{|y| < 2|x|\}$ is empty, and the far remainder satisfies $|u_1(x) - \Lambda x_1| \le C x_1 |x|\|\omega\|_{L^\infty}\int_{r_0}^\infty r^{-2}\,dr \le C\|\omega\|_{L^\infty} r_0^{-1} |x|^2$ (and similarly for $u_2$). Odd-odd symmetry extends \eqref{eq:ks-near} to all four quadrants and the axes.
+
+(c) For $x \in Q_1$ with $|x| \ge 2 r_1$ and $y \in Q_1 \cap B(0, r_1)$, put $A := |x|^2 + |y|^2$. Since $|x - \bar{y}|^2 |x + y|^2 - |x - y|^2 |x - \tilde{y}|^2 = ((A + 2 x_2 y_2)^2 - 4 x_1^2 y_1^2) - ((A - 2 x_2 y_2)^2 - 4 x_1^2 y_1^2) = 8 A x_2 y_2$ and all four squared distances are comparable to $|x|^2$, rewriting \eqref{eq:K1-folded} as
+\[
+K_1(x, y) = 4 x_1 y_1 x_2 \frac{8 A x_2 y_2}{|x-y|^2|x-\tilde{y}|^2|x-\bar{y}|^2|x+y|^2} - 4 x_1 y_1 y_2\left(\frac{1}{|x-y|^2|x-\tilde{y}|^2} + \frac{1}{|x-\bar{y}|^2|x+y|^2}\right)
+\]
+gives $|K_1(x, y)| \le C \frac{x_1 y_1 y_2}{|x|^4}$, which integrates to \eqref{eq:ks-far} (and symmetrically for $u_2$).
+\end{proof}
+
+\subsection{Multiscale Background Norm and Anisotropic Duality Estimate}
+
+Fix a smooth radial partition of unity $\zeta \in C^\infty_c((\frac{1}{2}, 2))$ with $0 \le \zeta \le 1$ and $\sum_{k \in \mathbb{Z}} \zeta(2^k r) = 1$ for all $r > 0$. For any $\theta_0 \in (0, \frac{\pi}{12})$, fix a smooth odd-odd $2\pi$-periodic angular cutoff $\psi_{\theta_0} \in C^\infty(\mathbb{R}/2\pi\mathbb{Z})$ such that $0 \le \psi_{\theta_0} \le 1$ on $[0, \frac{\pi}{2}]$ and $\psi_{\theta_0}(\theta) \equiv 1$ on $[\theta_0, \frac{\pi}{2} - \theta_0]$. Define the single-scale odd-odd profile
+\[
+\eta_0(x) := \zeta(|x|)\,\psi_{\theta_0}(\theta) \in C^\infty_c\!\big(\{\tfrac{1}{2} \le |x| \le 2\}\big),
+\]
+and for integers $1 \le k_0 < N$ and amplitude $c > 0$, define the multiscale background vorticity
+\begin{equation}\label{eq:bg-vort-def}
+\omega_0^{\mathrm{bg}}(x) := c \sum_{k=k_0}^{N+1} \eta_0(2^k x) \in C^\infty_c\!\big(\{2^{-N-2} \le |x| \le 2^{-k_0+1}\}\big),
+\qquad u_0^{\mathrm{bg}} := \nabla^\perp(-\Delta)^{-1}\omega_0^{\mathrm{bg}}.
+\end{equation}
+By construction, $0 \le \omega_0^{\mathrm{bg}} \le c$ on $Q_1$, and $\omega_0^{\mathrm{bg}}(x) \equiv c$ on $\{2^{-N} \le |x| \le 2^{-k_0-1},\ \theta_0 \le \theta(x) \le \frac{\pi}{2} - \theta_0\}$.
+
+\begin{lem}[Critical norm of the multiscale background]\label{lem:bg-norm}
+There exists a constant $C_*(\theta_0) > 0$, depending on $(p, q, r, \theta_0)$ and $(\psi, \vp, \zeta)$ but independent of $k_0 \ge 1$, $N > k_0$, and $c > 0$, such that
+\begin{equation}\label{eq:bg-norm-est}
+\|u_0^{\mathrm{bg}}\|_{X} \le C_*(\theta_0)\, c \, N^{1/\tau}
+\end{equation}
+in both scales $X = \ihsf{s_c}{p}{q}{r}(\rt)$ ($1 < q \le \infty$, $1 \le r \le \infty$, $\tau = q$) and $X = \ihsb{s_c}{p}{q}{r}(\rt)$ ($1 \le q \le \infty$, $1 < r \le \infty$, $\tau = r$).
+\end{lem}
+
+\begin{proof}
+Since $\omega_0^{\mathrm{bg}}$ is odd-odd and supported in $B(0, 1)$ with $\|\omega_0^{\mathrm{bg}}\|_{L^\infty} \le c$, Lemma~\ref{lem:ks-biot-savart}(c) gives $|u_0^{\mathrm{bg}}(x)| \les c |x|^{-3}$ for $|x| \ge 2$, while $|u_0^{\mathrm{bg}}(x)| \les c$ for $|x| < 2$; hence $\|u_0^{\mathrm{bg}}\|_{L^{p,q}} \les c \le c N^{1/\tau}$. By Lemma~\ref{lem:fs-cz}(c) (specifically \eqref{eq:bs-high-allr}, valid for all $1 \le r \le \infty$), it suffices to prove $\|\omega_0^{\mathrm{bg}}\|_{X^{2/p}} \le C(\theta_0) c N^{1/\tau}$.
+
+Fix an integer $m > \frac{2}{p} + 1$. For each $l \ge 0$ and $k \in \{k_0, \dots, N+1\}$, put $h_{l,k}(x) := 2^{l(2/p)}|\Delta_l^\psi(\eta_0(2^k \cdot))(x)|$. We establish pointwise decay of $h_{l,k}$ in both frequency regimes:
+\begin{itemize}
+\item \emph{High frequencies $l \ge k$ (hence $l \ge 1$).} Since $\Delta_l^\psi$ has vanishing moments of all orders and $\eta_0 \in C^\infty_c(B(0, 2))$, writing $\Delta_l^\psi(\eta_0(2^k\cdot))(x) = (\Delta_{l-k}^\vp \eta_0)(2^k x)$ and integrating by parts $m$ times gives $|(\Delta_{l-k}^\vp \eta_0)(y)| \le C(\theta_0) 2^{-(l-k)m}(1 + |y|)^{-10}$, hence
+\begin{equation}\label{eq:hlk-high}
+h_{l,k}(x) \le C(\theta_0)\, 2^{-(l-k)(m - 2/p)} \, 2^{k(2/p)}(1 + 2^k |x|)^{-10}.
+\end{equation}
+\item \emph{Low frequencies $0 \le l < k$.} Put $\mu := k - l \ge 1$ and let $\check{\Phi}_l$ be the convolution kernel of $\Delta_l^\psi$ ($\check{\Phi}_l(z) = 2^{2l}\check{\vp}(2^l z)$ for $l \ge 1$ and $\check{\psi}(z)$ for $l = 0$). Because $\eta_0$ is odd-odd, $\int_{\rt} \eta_0(y)\,dy = 0$ and $\int_{\rt} y_i \eta_0(y)\,dy = 0$ ($i = 1, 2$). Taylor-expanding $\check{\Phi}_l(x - 2^{-k} z)$ around $z = 0$ to second order gives
+\[
+\Delta_l^\psi(\eta_0(2^k\cdot))(x) = 2^{-2k}\int_{\rt}\!\big[\check{\Phi}_l(x - 2^{-k}z) - \check{\Phi}_l(x) + 2^{-k} z \cdot \nabla \check{\Phi}_l(x)\big]\eta_0(z)\,dz.
+\]
+Since $|2^{-k} z| \le 2 \cdot 2^{-k} \le 2^{-l}$ on $\supp\eta_0$ and $|\nabla^2 \check{\Phi}_l(w)| \les 2^{4l}(1 + 2^l |w|)^{-10}$, we obtain $|\Delta_l^\psi(\eta_0(2^k\cdot))(x)| \le C(\theta_0) 2^{-4k} 2^{4l}(1 + 2^l |x|)^{-10} = C(\theta_0) 2^{-4(k-l)}(1 + 2^l |x|)^{-10}$, hence
+\begin{equation}\label{eq:hlk-low}
+h_{l,k}(x) \le C(\theta_0)\, 2^{-4(k-l)} \, 2^{l(2/p)}(1 + 2^l |x|)^{-10}.
+\end{equation}
+\end{itemize}
+In the $B$-scale, taking $\|\cdot\|_{L^{p,q}}^*$ of \eqref{eq:hlk-high}--\eqref{eq:hlk-low} (noting $\|2^{j(2/p)}(1 + 2^j |\cdot|)^{-10}\|_{L^{p,q}}^* \sim 1$ uniformly in $j$) gives $2^{l(2/p)}\|\Delta_l^\psi \omega_0^{\mathrm{bg}}\|_{L^{p,q}}^* \le C(\theta_0) c \sum_{k=k_0}^{N+1} 2^{-|l-k|}$, and Young's convolution inequality in $\ell^r$ yields $\|\omega_0^{\mathrm{bg}}\|_{\ihsb{2/p}{p}{q}{r}} \le C'(\theta_0) c N^{1/r}$.
+
+In the $F$-scale, dominating $\ell^r$ by $\ell^1$ (valid for \emph{all} $1 \le r \le \infty$) and summing \eqref{eq:hlk-high}--\eqref{eq:hlk-low} over $l \ge 0$ and $k \in \{k_0, \dots, N+1\}$ yields the pointwise bound
+\[
+\big\|\{2^{l(2/p)}\Delta_l^\psi \omega_0^{\mathrm{bg}}(x)\}_{l \ge 0}\big\|_{\ell^r}
+\le c \sum_{l=0}^\infty \sum_{k=k_0}^{N+1} h_{l,k}(x)
+\le C'(\theta_0)\, c \sum_{j=0}^{N+1} 2^{j(2/p)}(1 + 2^j |x|)^{-10} =: C'(\theta_0)\, c\, G_N(x).
+\]
+Estimating $G_N(x)$ on the three regions $|x| \le 2^{-N}$ ($G_N \les 2^{2N/p}$), $2^{-k} < |x| \le 2^{-k+1}$ for $0 \le k \le N$ ($G_N \les 2^{2k/p} \sim |x|^{-2/p}$), and $|x| > 1$ ($G_N \les |x|^{-10}$) shows that $G_N^*(t) \les 2^{2N/p}$ for $t \le 2^{-2N}$, $G_N^*(t) \les t^{-1/p}$ for $2^{-2N} < t \le 1$, and $G_N^*(t) \les t^{-5}$ for $t > 1$. Integrating $(t^{1/p} G_N^*(t))^q\,dt/t$ (or taking $\sup_t$ for $q = \infty$) gives $\|G_N\|_{L^{p,q}} \les N^{1/q}$, completing the proof of \eqref{eq:bg-norm-est}.
+\end{proof}
+
+Next, we record the exact anisotropic duality estimate that converts hyperbolic stretching into critical norm inflation uniformly across all $(p, q, r)$. Fix $\beta_1 \in C^\infty_c((\frac{3}{8}, \frac{5}{8}))$ with $\beta_1 \ge 0$ and $\int_{\mathbb{R}} \beta_1(s)\,ds = 1$, and fix an even bump $\gamma_2 \in C^\infty_c((-\frac{5}{8}, \frac{5}{8}))$ with $0 \le \gamma_2 \le 1$, $\gamma_2 \equiv 1$ on $[-\frac{3}{8}, \frac{3}{8}]$, and $\gamma_2'(s) \le 0$ on $[\frac{3}{8}, \frac{5}{8}]$. Put $\beta_2(s) := -\gamma_2'(s)$, so that $\beta_2$ is odd, $\supp\beta_2 \subset [-\frac{5}{8}, -\frac{3}{8}] \cup [\frac{3}{8}, \frac{5}{8}]$, $\beta_2 \ge 0$ on $[\frac{3}{8}, \frac{5}{8}]$, and $\int_{3/8}^{5/8}\beta_2(s)\,ds = \gamma_2(\frac{3}{8}) - \gamma_2(\frac{5}{8}) = 1$. For any $\rho \in (0, 1)$ and $\alpha > 0$, set $L_1 := e^{\alpha}\rho$ and $L_2 := e^{-\alpha}\rho$ (so $L_1 L_2 = \rho^2$) and define the anisotropic test function
+\begin{equation}\label{eq:aniso-test}
+\varphi_{\rho, \alpha}(y_1, y_2) := \beta_1\!\left(\frac{y_1}{L_1}\right)\beta_2\!\left(\frac{y_2}{L_2}\right) \in C^\infty_c(\rt).
+\end{equation}
+
+\begin{lem}[Anisotropic duality lower bound]\label{lem:aniso-dual}
+For all $1 < p < \infty$, $1 \le q, r \le \infty$, $\rho \in (0, 1)$, $\alpha > 0$, and every $\omega \in X^{2/p}$,
+\begin{equation}\label{eq:aniso-dual-bound}
+|\langle \omega, \varphi_{\rho, \alpha} \rangle| \le C_1 \, \rho^2 e^{-\frac{2}{p}\alpha}\,\|\omega\|_{X^{2/p}},
+\end{equation}
+where $C_1 > 0$ depends only on $(p, q, r, \beta_1, \gamma_2)$ and $(\psi, \vp)$, and is independent of $\rho$ and $\alpha$.
+\end{lem}
+
+\begin{proof}
+Write $\tilde{\Delta}_j := \sum_{|l-j|\le 1}\Delta_l^\psi$. By Lorentz--H\"older $L^{p,q} \times L^{p',q'} \to L^1$, $\ell^r$--$\ell^{r'}$ H\"older, and the Banach triangle inequality for $\|\cdot\|_{L^{p',q'}}^*$ (dominating $\ell^{r'}$ by $\ell^1$), we have in both the $F$-scale (all $1 \le r \le \infty$) and the $B$-scale (all $1 \le q, r \le \infty$)
+\[
+|\langle \omega, \varphi_{\rho,\alpha} \rangle|
+= \left|\sum_{j=0}^\infty \langle \Delta_j^\psi \omega, \tilde{\Delta}_j \varphi_{\rho,\alpha} \rangle\right|
+\les \|\omega\|_{X^{2/p}} \sum_{j=0}^\infty 2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^*.
+\]
+It therefore suffices to prove $\sum_{j=0}^\infty 2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^* \les \rho^2 e^{-(2/p)\alpha}$.
+
+Since $\beta_2 = -\gamma_2'$, we have $\varphi_{\rho,\alpha}(y_1, y_2) = -L_2 \partial_{y_2}[\beta_1(y_1/L_1)\gamma_2(y_2/L_2)]$. Letting $\check{\Phi}_j$ denote the convolution kernel of $\Delta_j^\psi$, integration by parts gives
+\[
+|\Delta_j^\psi \varphi_{\rho,\alpha}(y_1, y_2)|
+= L_2 \left|\int_{\rt} (\partial_2 \check{\Phi}_j)(y_1 - z_1, y_2 - z_2)\,\beta_1(z_1/L_1)\gamma_2(z_2/L_2)\,dz_1\,dz_2\right|.
+\]
+Using $|\partial_2 \check{\Phi}_j(w)| \les 2^{3j}(1 + 2^j |w_1|)^{-10}(1 + 2^j |w_2|)^{-10}$, the integral factors into a tensor product:
+\[
+|\Delta_j^\psi \varphi_{\rho,\alpha}(y_1, y_2)| \les L_2 2^{3j} I_1(y_1) I_2(y_2),
+\]
+where $I_1(y_1) := \int_{\mathbb{R}} (1 + 2^j|y_1 - z_1|)^{-10}|\beta_1(z_1/L_1)|\,dz_1$ and $I_2(y_2) := \int_{\mathbb{R}} (1 + 2^j|y_2 - z_2|)^{-10}|\gamma_2(z_2/L_2)|\,dz_2$. Directly checking the two cases $2^j L_i \ge 1$ and $2^j L_i < 1$ gives
+\[
+I_i(y_i) \les \begin{cases}
+2^{-j}(1 + |y_i|/L_i)^{-10} & \text{if } 2^j L_i \ge 1, \\
+L_i(1 + 2^j |y_i|)^{-10} & \text{if } 2^j L_i < 1.
+\end{cases}
+\]
+By exact anisotropic scaling of decreasing rearrangements, $\|(1 + |y_1|/A_1)^{-10}(1 + |y_2|/A_2)^{-10}\|_{L^{p',q'}}^* \sim (A_1 A_2)^{1/p'}$ for all $A_1, A_2 > 0$. We split the sum over $j \ge 0$ into three frequency ranges:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Very low frequencies $2^j < L_1^{-1}$ ($A_1 = A_2 = 2^{-j}$):} Here $2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^* \les 2^{-j(2/p)} L_2 2^{3j} L_1 L_2 (2^{-2j})^{1/p'} = L_1 L_2^2\, 2^{j(3 - 2/p - 2/p')} = L_1 L_2^2\, 2^j$. Summing over $2^j < L_1^{-1}$ gives $\les L_2^2 = \rho^2 e^{-2\alpha} \le \rho^2 e^{-(2/p)\alpha}$.
+\item \emph{Intermediate frequencies $L_1^{-1} \le 2^j \le L_2^{-1}$ ($A_1 = L_1$, $A_2 = 2^{-j}$):} Here
+\[
+2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^*
+\les 2^{-j(2/p)} L_2 2^{3j} \cdot 2^{-j} \cdot L_2 \cdot (L_1 2^{-j})^{1/p'}
+= L_2^2 L_1^{1/p'} 2^{j(2 - 2/p - 1/p')}
+= L_2^2 L_1^{1/p'} 2^{j/p'}.
+\]
+Because $1/p' > 0$, summing the geometric series over $2^j \le L_2^{-1}$ yields
+\[
+\sum_{L_1^{-1} \le 2^j \le L_2^{-1}} 2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^*
+\les L_2^2 L_1^{1/p'} L_2^{-1/p'}
+= L_2^{1 + 1/p} L_1^{1 - 1/p}
+= (L_1 L_2)\left(\frac{L_2}{L_1}\right)^{1/p}
+= \rho^2 e^{-\frac{2}{p}\alpha}.
+\]
+\item \emph{High frequencies $2^j > L_2^{-1}$:} Fix an integer $m > \frac{2}{p} + 1$. Since $|\nabla^m \varphi_{\rho,\alpha}| \les L_2^{-m}\mathbf{1}_{\{|y_1| \le L_1,\ |y_2| \le L_2\}}$, vanishing moments of $\Delta_j^\psi$ give $\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^* \les (2^j L_2)^{-m}(L_1 L_2)^{1/p'}$, so
+\[
+2^{-j(2/p)}\|\Delta_j^\psi \varphi_{\rho,\alpha}\|_{L^{p',q'}}^*
+\les (2^j L_2)^{-(m + 2/p)} L_2^{2/p} \rho^{2/p'}
+= (2^j L_2)^{-(m + 2/p)} \rho^2 e^{-\frac{2}{p}\alpha}.
+\]
+Summing over $2^j > L_2^{-1}$ gives $\les \rho^2 e^{-(2/p)\alpha}$.
+\end{enumerate}
+Combining (1)--(3) proves \eqref{eq:aniso-dual-bound}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:2d-dichotomy}(b)(i): Smooth Norm Inflation}
+
+Fix $\varepsilon \in (0, 1)$, $T > 0$, and $A > 1$. Choose a fixed smooth odd-odd perturbation profile $\eta \in C^\infty_c(B(0, 1))$ such that $0 \le \eta \le 1$ on $Q_1$ and $\eta(y) \equiv 1$ on the square $R_+ := [\frac{1}{4}, \frac{2}{3}] \times [\frac{1}{4}, \frac{2}{3}]$ (note $\max_{y \in R_+} |y| = \frac{2\sqrt{2}}{3} < 1$, so $R_+ \subset B(0, 1)$ strictly; by odd-odd symmetry, $\eta(y) \equiv -1$ on $R_- := [\frac{1}{4}, \frac{2}{3}] \times [-\frac{2}{3}, -\frac{1}{4}] \subset B(0, 1)$). For any $\rho \in (0, \frac{1}{4})$ and $\varepsilon' > 0$, set
+\[
+\omega_0^{\mathrm{pert}}(x) := \varepsilon' \eta(x/\rho) \in C^\infty_c(B(0, \rho)),
+\qquad u_0^{\mathrm{pert}} := \nabla^\perp(-\Delta)^{-1}\omega_0^{\mathrm{pert}}.
+\]
+By the exact same single-term estimate as Lemma~\ref{lem:bg-norm} applied to the odd-odd profile $\eta(2^k x)$ with $2^{-k} = \rho$ (together with $\|u_0^{\mathrm{pert}}\|_{L^{p,q}} = \varepsilon' \rho^{1 + 2/p}\|\nabla^\perp(-\Delta)^{-1}\eta\|_{L^{p,q}} \les \varepsilon'$), there is $C_2 \ge 1$ such that $\|u_0^{\mathrm{pert}}\|_X^* \le C_2 \varepsilon'$ uniformly for all dyadic $\rho \in (0, \frac{1}{4})$. Fix $\varepsilon' := \varepsilon / (2 C_2)$, so that $\|u_0^{\mathrm{pert}}\|_X^* \le \frac{\varepsilon}{2}$ and $\|\omega_0^{\mathrm{pert}}\|_{L^\infty} \le \varepsilon' \le \frac{\varepsilon}{2}$ independently of $\rho$.
+
+We now select the remaining parameters in strict linear order (without circularity):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Let $C_3 > 0$ be the constant in $\|\omega\|_{X^{2/p}} \le C_3 \|u\|_X$ (Lemma~\ref{lem:fs-cz}(c)) and $C_1 > 0$ be the constant in Lemma~\ref{lem:aniso-dual}. Choose $M \ge 10$ sufficiently large that
+\[
+\frac{2 \varepsilon'}{C_1 C_3} e^{\frac{1}{5p} M} \ge A.
+\]
+\item Set $k_0 := \lceil 5 M \rceil \ge 50$ and $\theta_0 := \frac{1}{10} e^{-3 M} \in (0, \frac{\pi}{12})$. Let $C_*(\theta_0) \ge 1$ be the constant from Lemma~\ref{lem:bg-norm} for the equivalent Banach norm $\|\cdot\|_X^*$ (absorbing the factor $\frac{p}{p-1}$ from \eqref{eq:norm-equiv}).
+\item Choose an integer $N \ge 100 M + 100 \log(2/\theta_0)$ sufficiently large (specified below), and define
+\[
+c := \frac{\varepsilon}{2 C_*(\theta_0) N^{1/\tau}}, \qquad
+\rho := 2^{-10 N}, \qquad
+t_* := \frac{M}{c N} = \frac{2 M C_*(\theta_0)}{\varepsilon \, N^{1 - 1/\tau}}.
+\]
+\end{enumerate}
+Crucially, because $\tau > 1$ (so $1 - 1/\tau > 0$) while $M, \theta_0, C_*(\theta_0)$ are fixed, choosing $N$ sufficiently large simultaneously ensures:
+\begin{equation}\label{eq:N-large}
+\begin{gathered}
+t_* \le T, \qquad 2 e^{4M} \rho \le 2^{-5N}, \qquad C_0 c\left(1 + \log\frac{2}{\theta_0}\right) \le \frac{1}{10} c N, \\
+C_0 \varepsilon'\, 2^{-12 N} \le \frac{1}{10} c, \qquad
+\big(2 C_0 c\, 2^{-3N} + 4 \varepsilon' e^{4M}\big) e^M t_* \le \frac{1}{200} e^{-4M}.
+\end{gathered}
+\end{equation}
+Define the total odd-odd initial vorticity and velocity
+\[
+\omega_0 := \omega_0^{\mathrm{bg}} + \omega_0^{\mathrm{pert}} \in C^\infty_c(B(0, 1)),
+\qquad u_0 := \nabla^\perp(-\Delta)^{-1}\omega_0.
+\]
+By the Banach triangle inequality for $\|\cdot\|_X^*$, $\|u_0\|_X \le \|u_0\|_X^* \le \|u_0^{\mathrm{bg}}\|_X^* + \|u_0^{\mathrm{pert}}\|_X^* \le \varepsilon$, and $\|\omega_0\|_{L^\infty} \le c + \varepsilon' \le \varepsilon$ (hence $\|\omega_0\|_{L^1} + \|\omega_0\|_{L^\infty} \le (\pi + 1)\varepsilon$). Because $\omega_0 \in C^\infty_c(\rt)$ is odd-odd (so $|u_0(x)| = O(|x|^{-3})$ at infinity), $u_0 \in \bigcap_{m \ge 0}(H^m(\rt) \cap W^{m,p}(\rt))$ generates a unique global smooth odd-odd solution $(u, \omega)$ of \eqref{eq:euler} with flow map $\Phi_t$ preserving $Q_1$ and Lebesgue measure.
+
+Decompose the transported vorticity and velocity as
+\[
+\omega(x, t) = \omega^{\mathrm{bg}}(x, t) + \omega^{\mathrm{pert}}(x, t), \qquad
+\omega^{\mathrm{bg}}(\cdot, t) := \omega_0^{\mathrm{bg}} \circ \Phi_t^{-1}, \qquad
+\omega^{\mathrm{pert}}(\cdot, t) := \omega_0^{\mathrm{pert}} \circ \Phi_t^{-1},
+\]
+and $u = u^{\mathrm{bg}} + u^{\mathrm{pert}}$ via Biot--Savart. For $t \ge 0$, define
+\[
+\Lambda^{\mathrm{bg}}(t) := \frac{4}{\pi}\int_{Q_1} \frac{y_1 y_2}{|y|^4}\,\omega^{\mathrm{bg}}(y, t)\,dy \ge 0,
+\qquad \alpha(t) := \int_0^t \Lambda^{\mathrm{bg}}(s)\,ds,
+\qquad \widetilde{\Phi}_t(x) := \big(e^{\alpha(t)} x_1,\, e^{-\alpha(t)} x_2\big).
+\]
+
+\smallskip
+\noindent\emph{Step 1: Simultaneous Lagrangian bootstrap on $[0, t_*]$.}
+Consider the closed bootstrap hypotheses for $t \in [0, t_*]$:
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+\item $\supp \omega^{\mathrm{bg}}(t) \subset \{2^{-2N} \le |x| \le 1\}$;
+\item $\supp \omega^{\mathrm{pert}}(t) \subset B(0, 2 e^{4M} \rho)$;
+\item $\sup_{x \in B(0, \rho)} \big|\Phi_t(x) - \widetilde{\Phi}_t(x)\big| \le \frac{1}{100} e^{-4M} \rho$.
+\end{enumerate}
+At $t = 0$, $\supp\omega_0^{\mathrm{bg}} \subset \{2^{-N-2} \le |x| \le 2^{-k_0+1}\} \subset (2^{-2N}, 1)$, $\supp\omega_0^{\mathrm{pert}} \subset B(0, \rho)$, and $\Phi_0 = \widetilde{\Phi}_0$, so (B1)--(B3) hold strictly. Suppose (B1)--(B3) hold on $[0, t_1]$ for some $t_1 \in (0, t_*]$; we show each bound improves strictly on $[0, t_1]$.
+
+First, by (B1) and $0 \le \omega^{\mathrm{bg}} \le c$ on $Q_1$, for every $s \in [0, t_1]$ and $r \ge 0$,
+\begin{equation}\label{eq:Lambda-upper}
+\Omega^{\mathrm{bg}}(r, s) \le \Lambda^{\mathrm{bg}}(s)
+\le \frac{4}{\pi} c \left(\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta\right)\int_{2^{-2N}}^1 \frac{dr'}{r'}
+= \frac{4\log 2}{\pi} c N \le c N,
+\end{equation}
+using $\frac{4\log 2}{\pi} < 0.89 < 1$. Hence $0 \le \alpha(s) \le c N t_* = M$ for all $s \in [0, t_1]$.
+
+Second, for any $x = (x_1, x_2) \in Q_1$ with $2^{-2N} \le |x| \le 1$ and $s \in [0, t_1]$, Lemma~\ref{lem:ks-biot-savart}(a) applied to $\omega^{\mathrm{bg}}(s)$ and Lemma~\ref{lem:ks-biot-savart}(c) applied to $\omega^{\mathrm{pert}}(s)$ (using (B2) and $2 e^{4M}\rho \le 2^{-5N} \le \frac{1}{2}\cdot 2^{-2N}$) give
+\[
+\frac{u_1(x, s)}{x_1} = \Omega^{\mathrm{bg}}(2|x|, s) + \frac{B_1^{\mathrm{bg}}(x, s)}{x_1} + \frac{u_1^{\mathrm{pert}}(x, s)}{x_1},
+\qquad
+\frac{u_2(x, s)}{x_2} = -\Omega^{\mathrm{bg}}(2|x|, s) + \frac{B_2^{\mathrm{bg}}(x, s)}{x_2} + \frac{u_2^{\mathrm{pert}}(x, s)}{x_2},
+\]
+with $|u_i^{\mathrm{pert}}(x, s)/x_i| \le C_0 \varepsilon' (2^{-5N}/2^{-2N})^4 = C_0 \varepsilon' 2^{-12N} \le \frac{1}{10} c$ by \eqref{eq:N-large}. For the radial velocity, noting $\sup_{\xi \in (0, 1]} \xi^2(1 + \log(1/\xi)) \le 2$, we have uniformly for all $x \in \overline{Q_1} \cap \{2^{-2N} \le |x| \le 1\}$ (extending by continuity to the axes):
+\begin{equation}\label{eq:rad-ode}
+\left|\frac{x \cdot u(x, s)}{|x|^2}\right|
+\le \Omega^{\mathrm{bg}}(2|x|, s) + 4 C_0 c + \frac{1}{5} c \le 2 c N.
+\end{equation}
+Consequently, every trajectory $y(s) = \Phi_s(y_0)$ starting from $y_0 \in \supp\omega_0^{\mathrm{bg}} \subset \{2^{-N-2} \le |y| \le 2^{-k_0+1}\}$ satisfies $e^{-2M}|y_0| \le |y(s)| \le e^{2M}|y_0|$ on $[0, t_1]$. Since $k_0 = \lceil 5M \rceil$ ($5\log 2 > 3$) and $N \ge 100 M$, we have $e^{2M} 2^{-k_0+1} \le 2 e^{-M} < \frac{1}{2}$ and $e^{-2M} 2^{-N-2} > 2 \cdot 2^{-2N}$, strictly improving (B1).
+
+Third, for any $x \in B(0, \rho)$ and $s \in [0, t_1]$, (B3) and $\alpha(s) \le M$ give $|\Phi_s(x)| \le (e^M + \frac{1}{100})\rho < \frac{3}{2} e^M \rho < 2 e^{4M} \rho$, strictly improving (B2). Furthermore, since $\supp\omega^{\mathrm{bg}}(s) \subset \{2^{-2N} \le |y| \le 1\}$ and $|\Phi_s(x)| \le 2^{-5N}$, Lemma~\ref{lem:ks-biot-savart}(b) (with $r_0 = 2^{-2N}$) gives
+\[
+\big|u^{\mathrm{bg}}(\Phi_s(x), s) - \big(\Lambda^{\mathrm{bg}}(s)\Phi_{s,1}(x),\, -\Lambda^{\mathrm{bg}}(s)\Phi_{s,2}(x)\big)\big|
+\le C_0 c\, 2^{2N} (2 e^{4M} \rho)^2 \le C_0 c\, 2^{-3N} \rho,
+\]
+while by (B2) and $\|\omega^{\mathrm{pert}}(s)\|_{L^\infty} \le \varepsilon'$, the $2$D Biot--Savart integral and radial rearrangement give
+\[
+\big|u^{\mathrm{pert}}(\Phi_s(x), s)\big| \le \frac{\varepsilon'}{2\pi}\int_{B(0, 2 e^{4M}\rho)} \frac{dy}{|\Phi_s(x) - y|} \le 2 \varepsilon' e^{4M} \rho.
+\]
+Setting $z(s) := \Phi_s(x) - \widetilde{\Phi}_s(x)$, we have $\dot{z}_1 = +\Lambda^{\mathrm{bg}}(s) z_1 + R_1(s)$ and $\dot{z}_2 = -\Lambda^{\mathrm{bg}}(s) z_2 + R_2(s)$ with $z(0) = 0$ and $|R_i(s)| \le (C_0 c\, 2^{-3N} + 2 \varepsilon' e^{4M})\rho$ ($i = 1, 2$). Integrating with factors $e^{\mp\alpha(s)}$ and using $0 \le \alpha(\sigma) \le \alpha(s) \le M$ yields
+\[
+|z_1(s)| \le e^{\alpha(s)}\int_0^s |R_1(\sigma)|\,d\sigma, \qquad
+|z_2(s)| \le e^{-\alpha(s)}\int_0^s e^{\alpha(\sigma)}|R_2(\sigma)|\,d\sigma \le \int_0^s |R_2(\sigma)|\,d\sigma,
+\]
+so by \eqref{eq:N-large}, $|z(s)| \le |z_1(s)| + |z_2(s)| \le (2 C_0 c\, 2^{-3N} + 4 \varepsilon' e^{4M}) e^M t_* \rho \le \frac{1}{200} e^{-4M}\rho$, strictly improving (B3). By continuity, (B1)--(B3) hold on the entire interval $[0, t_*]$.
+
+\smallskip
+\noindent\emph{Step 2: Lower bound on $\alpha_* := \alpha(t_*)$.}
+Fix any $s \in [0, t_*]$ and any $x \in Q_1$ in the core sector
+\[
+\mathcal{K} := \big\{x \in Q_1 : 2^{-N+4M} \le |x| \le 2^{-k_0 - 1 - 4M},\ \tfrac{\pi}{6} \le \theta(x) \le \tfrac{\pi}{3}\big\}.
+\]
+Let $\gamma(\sigma) := \Phi_\sigma(\Phi_s^{-1}(x)) \in Q_1$ ($0 \le \sigma \le s$) be the backward trajectory from $x$. As long as $|\gamma(\sigma)| \in [2^{-2N}, 1]$ and $\theta(\gamma(\sigma)) \in [\frac{1}{2}\theta_0, \frac{\pi}{2} - \frac{1}{2}\theta_0]$, \eqref{eq:ks-rem}, \eqref{eq:N-large}, and \eqref{eq:Lambda-upper} give
+\[
+\left|\frac{d}{d\sigma}\log\tan\theta(\gamma(\sigma))\right|
+= \left|\frac{u_2}{x_2} - \frac{u_1}{x_1}\right|
+\le 2 c N + 2 C_0 c\left(1 + \log\frac{2}{\theta_0}\right) + \frac{1}{5} c \le 3 c N,
+\]
+alongside $|\frac{d}{d\sigma}\log|\gamma(\sigma)|| \le 2 c N$ from \eqref{eq:rad-ode}. Integrating backwards from $s$ to $\sigma \in [0, s]$ (using $s \le t_* = M/(cN)$) yields
+\[
+|\gamma(\sigma)| \in \big[e^{-2M} 2^{-N+4M},\, e^{2M} 2^{-k_0-1-4M}\big] \subset \big[2^{-N},\, 2^{-k_0-1}\big] \subset (2^{-2N}, 1)
+\]
+(since $4\log 2 > 2$), and
+\[
+\tan\theta(\gamma(\sigma)) \in \left[\frac{1}{\sqrt{3}} e^{-3M},\, \sqrt{3} e^{3M}\right] \subset \big(\tan\theta_0,\, \tan(\tfrac{\pi}{2} - \theta_0)\big)
+\]
+(since $\theta_0 = \frac{1}{10} e^{-3M}$ satisfies $\tan\theta_0 < \frac{1}{\sqrt{3}} e^{-3M}$ and $\cot\theta_0 > \sqrt{3} e^{3M}$). By continuity, $\gamma(0) = \Phi_s^{-1}(x)$ lies in the plateau $\{2^{-N} \le |y| \le 2^{-k_0-1},\ \theta_0 \le \theta(y) \le \frac{\pi}{2} - \theta_0\}$ where $\omega_0^{\mathrm{bg}} \equiv c$. Thus $\omega^{\mathrm{bg}}(x, s) = c$ for every $x \in \mathcal{K}$ and $s \in [0, t_*]$, whence
+\[
+\Lambda^{\mathrm{bg}}(s) \ge \frac{4}{\pi} c \left(\int_{\pi/6}^{\pi/3}\sin\theta\cos\theta\,d\theta\right)\int_{2^{-N+4M}}^{2^{-k_0-1-4M}} \frac{dr}{r}
+= \frac{\log 2}{\pi} c (N - k_0 - 1 - 8M) \ge \frac{1}{10} c N,
+\]
+using $\int_{\pi/6}^{\pi/3}\sin\theta\cos\theta\,d\theta = \frac{1}{4}$ and $N \ge 100 M$. Integrating over $[0, t_*]$ gives
+\begin{equation}\label{eq:alpha-star}
+\frac{1}{10} M \le \alpha_* := \alpha(t_*) \le M.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3: Norm inflation at $t = t_*$.}
+Put $L_1 := e^{\alpha_*}\rho$, $L_2 := e^{-\alpha_*}\rho$, and define the stretched rectangles
+\[
+S_+ := \big[\tfrac{3}{8} L_1,\, \tfrac{5}{8} L_1\big] \times \big[\tfrac{3}{8} L_2,\, \tfrac{5}{8} L_2\big],
+\qquad
+S_- := \big[\tfrac{3}{8} L_1,\, \tfrac{5}{8} L_1\big] \times \big[-\tfrac{5}{8} L_2,\, -\tfrac{3}{8} L_2\big].
+\]
+By (B3) and \eqref{eq:alpha-star}, for every $x \in \partial(\rho R_+)$, $|\Phi_{t_*}(x) - (e^{\alpha_*} x_1, e^{-\alpha_*} x_2)| \le \frac{1}{100} e^{-4M}\rho \le \frac{1}{100} L_2$, whereas $\widetilde{\Phi}_{t_*}(\rho R_+) = [\frac{1}{4} L_1, \frac{2}{3} L_1] \times [\frac{1}{4} L_2, \frac{2}{3} L_2]$ satisfies $\operatorname{dist}(\partial\widetilde{\Phi}_{t_*}(\rho R_+), S_+) = (\frac{2}{3} - \frac{5}{8}) L_2 = \frac{1}{24} L_2 > \frac{1}{100} L_2$ (since $L_1 \ge L_2$). Thus on each edge of $\partial(\rho R_+)$ the straight-line homotopy $(1 - \lambda)\widetilde{\Phi}_{t_*}(x) + \lambda \Phi_{t_*}(x)$ ($\lambda \in [0, 1]$) never meets $S_+$. By homotopy invariance of topological degree, $\deg(\Phi_{t_*}, \operatorname{int}(\rho R_+), y) = \deg(\widetilde{\Phi}_{t_*}, \operatorname{int}(\rho R_+), y) = 1$ for every $y \in S_+$, whence $\Phi_{t_*}^{-1}(y) \in \rho R_+$ (and symmetrically $\Phi_{t_*}^{-1}(y) \in \rho R_-$ for every $y \in S_-$). Since $\omega_0 \equiv +\varepsilon'$ on $\rho R_+$ and $\omega_0 \equiv -\varepsilon'$ on $\rho R_-$, it follows that $\omega(y, t_*) \ge +\varepsilon'$ on $S_+$ and $\omega(y, t_*) \le -\varepsilon'$ on $S_-$.
+
+Testing $\omega(\cdot, t_*)$ against the anisotropic test function $\varphi_{\rho, \alpha_*}$ from \eqref{eq:aniso-test} (supported in $S_+ \cup S_-$, with $\varphi_{\rho,\alpha_*} \ge 0$ on $S_+$ and $\varphi_{\rho,\alpha_*} \le 0$ on $S_-$) yields
+\begin{equation}\label{eq:pairing-lower}
+\langle \omega(\cdot, t_*),\, \varphi_{\rho,\alpha_*} \rangle
+\ge \varepsilon' \int_{S_+} \varphi_{\rho,\alpha_*}(y)\,dy + \varepsilon'\int_{S_-} |\varphi_{\rho,\alpha_*}(y)|\,dy
+= 2 \varepsilon' L_1 L_2 = 2 \varepsilon' \rho^2.
+\end{equation}
+Combining \eqref{eq:pairing-lower}, Lemma~\ref{lem:aniso-dual}, Lemma~\ref{lem:fs-cz}(c), \eqref{eq:alpha-star}, and our choice of $M$ gives
+\[
+\|u(t_*)\|_X \ge C_3^{-1}\|\omega(t_*)\|_{X^{2/p}}
+\ge \frac{2 \varepsilon'}{C_1 C_3} e^{\frac{2}{p}\alpha_*}
+\ge \frac{2 \varepsilon'}{C_1 C_3} e^{\frac{1}{5p} M} \ge A,
+\]
+with $t_* \in (0, T]$. This proves \eqref{eq:norm-inflation}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:2d-dichotomy}(b)(ii): Instantaneous Escape}
+
+Fix $\varepsilon > 0$; replacing $\varepsilon$ by a smaller positive number if necessary, assume $\varepsilon \le \frac{1}{500 C_Y}$, where $C_Y > 0$ is the universal constant in $\|u\|_{L^\infty} \le C_Y (\|\omega\|_{L^1} + \|\omega\|_{L^\infty})$. For each integer $m \ge 1$, apply the construction of Theorem~\ref{thm:2d-dichotomy}(b)(i) with parameters $\varepsilon_m := 2^{-m}\varepsilon$, $T_m := 2^{-m}$, and $A_m := 2^{2m+1}$ to obtain an odd-odd vorticity $\omega_0^{(m)} \in C^\infty_c(B(0, 1))$ with $\|u_0^{(m)}\|_X^* \le 2^{-m}\varepsilon$ and $\|\omega_0^{(m)}\|_{L^1} + \|\omega_0^{(m)}\|_{L^\infty} \le 5 \cdot 2^{-m}\varepsilon$, whose standalone smooth Euler solution $\omega^{(m)}$ satisfies, at time $t_m \in (0, 2^{-m}]$ and with anisotropic test function $\varphi_*^{(m)} := \varphi_{\rho_m, \alpha_{*,m}} \in C^\infty_c(B(0, 1))$,
+\begin{equation}\label{eq:island-standalone}
+\frac{\langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle}{C_1 C_3 \, \rho_m^2 e^{-\frac{2}{p}\alpha_{*,m}}} \ge 2^{2m+1}.
+\end{equation}
+Put $K_m := \sup_{t \in [0, t_m]} \|\nabla \omega^{(m)}(t)\|_{L^\infty} < \infty$ (finite since $\omega^{(m)}$ is smooth). Notice that $\omega_0^{(m)}$, $t_m$, $\rho_m$, $\alpha_{*,m}$, $\varphi_*^{(m)}$, and $K_m$ depend only on $m$ and are fixed before we choose spatial translations.
+
+Set $D_0 := 50$ and inductively select centers $P_m = (D_m, 0) \in \rt$ ($m \ge 1$) such that
+\begin{equation}\label{eq:Dm-sep}
+D_m \ge 2 D_{m-1} + 10^4 (m + 1)\big(1 + K_m t_m e^{C_4 K_m t_m}\big) \left(\frac{\|\varphi_*^{(m)}\|_{L^2}}{\langle \omega^{(m)}(t_m), \varphi_*^{(m)} \rangle} + 1\right),
+\end{equation}
+where $C_4 > 0$ is the universal constant in the $L^2$-Biot--Savart bound $\|K * e\|_{L^2(B(0, 2))} \le C_4 \|e\|_{L^2(\rt)}$ for $\supp e \subset B(0, 2)$ (by Young's inequality with $\mathbf{1}_{|z| \le 4} |z|^{-1} \in L^1(\rt)$). Define
+\[
+\omega_0(x) := \sum_{m=1}^\infty \omega_0^{(m)}(x - P_m), \qquad
+\omega_0^{[L]}(x) := \sum_{l=1}^L \omega_0^{(l)}(x - P_l) \in C^\infty_c(\rt) \quad (L \ge 1).
+\]
+By completeness and translation invariance of the Banach norm $\|\cdot\|_X^*$, the series $u_0 := \sum_{m=1}^\infty u_0^{(m)}(\cdot - P_m)$ converges in $X_\sigma$ with $\|u_0\|_X \le \|u_0\|_X^* \le \sum_{m=1}^\infty 2^{-m}\varepsilon = \varepsilon$, satisfies $\partial_1 u_{0,2} - \partial_2 u_{0,1} = \omega_0$ and $\divg u_0 = 0$, and obeys $\|\omega_0\|_{L^1} + \|\omega_0\|_{L^\infty} \le 5\varepsilon$. By Yudovich's theorem \cite{Yudovich,MB}, $\omega_0$ generates a unique global bounded-vorticity solution $\omega \in L^\infty([0, \infty); L^1(\rt) \cap L^\infty(\rt))$, and each finite truncation $\omega_0^{[L]}$ generates a unique global smooth solution $\omega^{[L]}$ with flow $\Phi_t^{[L]}$.
+
+Since $\|u^{[L]}(t)\|_{L^\infty} \le C_Y (\|\omega_0\|_{L^1} + \|\omega_0\|_{L^\infty}) \le \frac{1}{100}$ uniformly in $L$ and $t \ge 0$, each advected island $\tilde{\omega}^{[L], (l)}(x, t) := \omega_0^{(l)}((\Phi_t^{[L]})^{-1}(x) - P_l)$ remains supported in $B(P_l, 2)$ for all $t \in [0, 1]$. Fix $m \ge 1$ and $L \ge m$, and shift the $m$-th island back to the origin: $\hat{\omega}^{[L], (m)}(x, t) := \tilde{\omega}^{[L], (m)}(x + P_m, t)$. Then $\hat{\omega}^{[L], (m)}$ solves
+\[
+\partial_t \hat{\omega}^{[L], (m)} + \big(\hat{u}^{[L], (m)} + \hat{u}_{\mathrm{ext}}^{[L], (m)}\big)\cdot\nabla \hat{\omega}^{[L], (m)} = 0,
+\qquad \hat{\omega}^{[L], (m)}|_{t=0} = \omega_0^{(m)},
+\]
+where $\hat{u}_{\mathrm{ext}}^{[L], (m)}(x, t) := \sum_{l \neq m,\, l \le L} \tilde{u}^{[L], (l)}(x + P_m, t)$. Because $D_k \ge 2 D_{k-1}$ and $D_1 \ge 100$, we have $|P_m - P_l| - 4 \ge \frac{1}{4} D_m$ for $l < m$ and $|P_l - P_m| - 4 \ge \frac{1}{4} D_l \ge \frac{1}{4}\cdot 2^{l - m} D_m$ for $l > m$; since $\|\omega_0^{(l)}\|_{L^1} \le 1$, it follows uniformly in $L \ge m$ and $t \in [0, 1]$ that
+\[
+\|\hat{u}_{\mathrm{ext}}^{[L], (m)}(t)\|_{L^\infty(B(0, 2))}
+\le \sum_{l \neq m} \frac{\|\omega_0^{(l)}\|_{L^1}}{2\pi(|P_m - P_l| - 4)}
+\le \sum_{l < m} \frac{2}{\pi D_m} + \sum_{l > m} \frac{2}{\pi\, 2^{l-m} D_m}
+\le \frac{2(m + 1)}{\pi D_m} =: \eta_m.
+\]
+Now subtract the standalone equation $\partial_t \omega^{(m)} + u^{(m)} \cdot \nabla \omega^{(m)} = 0$ on $[0, t_m]$: putting $e := \hat{\omega}^{[L], (m)} - \omega^{(m)}$ and $v := \nabla^\perp(-\Delta)^{-1} e$, we have $\supp e(t) \subset B(0, 2)$, $e(0) = 0$, and
+\[
+\partial_t e + \big(\hat{u}^{[L], (m)} + \hat{u}_{\mathrm{ext}}^{[L], (m)}\big)\cdot\nabla e = -\big(v + \hat{u}_{\mathrm{ext}}^{[L], (m)}\big)\cdot\nabla \omega^{(m)}.
+\]
+Taking the $L^2(\rt)$ inner product with $e$ (using incompressibility, $\supp\nabla\omega^{(m)} \subset B(0, 2)$, and $\|v\|_{L^2(B(0, 2))} \le C_4 \|e\|_{L^2}$) yields
+\[
+\frac{1}{2}\frac{d}{dt}\|e(t)\|_{L^2}^2 \le K_m C_4 \|e(t)\|_{L^2}^2 + 2\sqrt{\pi} K_m \eta_m \|e(t)\|_{L^2} \qquad (0 \le t \le t_m).
+\]
+Applying Gronwall's inequality to $(\|e(t)\|_{L^2}^2 + \delta^2)^{1/2}$ and letting $\delta \downarrow 0$ gives $\|e(t_m)\|_{L^2} \le 2\sqrt{\pi} K_m t_m e^{C_4 K_m t_m} \eta_m$ uniformly for all $L \ge m$. By \eqref{eq:Dm-sep}, $\|e(t_m)\|_{L^2}\|\varphi_*^{(m)}\|_{L^2} \le \frac{4}{\sqrt{\pi}\, 10^4}\langle \omega^{(m)}(t_m), \varphi_*^{(m)} \rangle < \frac{1}{2}\langle \omega^{(m)}(t_m), \varphi_*^{(m)} \rangle$. Since $\supp\varphi_*^{(m)}(\cdot - P_m) \subset B(P_m, 1)$ is disjoint from $B(P_l, 2)$ for all $l \neq m$, we obtain for every $L \ge m$:
+\begin{align*}
+\langle \omega^{[L]}(t_m),\, \varphi_*^{(m)}(\cdot - P_m) \rangle
+&= \langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle + \langle e(t_m),\, \varphi_*^{(m)} \rangle \\
+&\ge \langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle - \|e(t_m)\|_{L^2}\|\varphi_*^{(m)}\|_{L^2}
+\ge \frac{1}{2}\langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle.
+\end{align*}
+Finally, because $\|\omega^{[L]}(t)\|_{L^1} + \|\omega^{[L]}(t)\|_{L^\infty} \le 5\varepsilon$ and $\|\partial_t \omega^{[L]}(t)\|_{W^{-1,\infty}} \les 1$ uniformly in $L$, standard Yudovich weak-$*$ compactness and uniqueness \cite{Yudovich,MB} imply $\omega^{[L]}(t_m) \rightharpoonup^* \omega(t_m)$ in $L^\infty(\rt)$ as $L \to \infty$. Passing to the limit $L \to \infty$ gives $\langle \omega(t_m),\, \varphi_*^{(m)}(\cdot - P_m) \rangle \ge \frac{1}{2}\langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle$. Moreover, because $\omega$ solves $\partial_t \omega = -\divg(u \omega)$ in the sense of distributions with $u, \omega \in L^\infty([0, \infty) \times \rt)$ and $\omega \in L^\infty([0, \infty); L^1(\rt))$, for every test function $\phi \in C^\infty_c(\rt)$ the map $t \mapsto \langle \omega(t), \phi \rangle$ is Lipschitz continuous on $[0, \infty)$ (with $|\frac{d}{dt}\langle \omega(t), \phi \rangle| = |\langle u(t)\omega(t), \nabla\phi \rangle| \le \|u\|_{L^\infty}\|\omega\|_{L^1}\|\nabla\phi\|_{L^\infty}$). Applying this to $\phi = \varphi_*^{(m)}(\cdot - P_m)$, we obtain for each $m \ge 1$ a nonempty open interval $I_m \subset (0, 2 t_m)$ of positive Lebesgue measure on which
+\[
+\langle \omega(t),\, \varphi_*^{(m)}(\cdot - P_m) \rangle \ge \frac{1}{4}\langle \omega^{(m)}(t_m),\, \varphi_*^{(m)} \rangle \qquad (t \in I_m).
+\]
+By Lemma~\ref{lem:aniso-dual}, Lemma~\ref{lem:fs-cz}(c), translation invariance, and \eqref{eq:island-standalone}, it follows that $\|u(t)\|_X \ge 2^{2m-1}$ for every $t \in I_m$ (including the case $u(t) \notin X$, where $\|u(t)\|_X = +\infty$). Note also that the extended norm $t \mapsto \|u(t)\|_X \in [0, \infty]$ is lower semicontinuous, hence Borel measurable: since $u \in C([0, \infty); C_{\mathrm{loc}}(\rt)) \cap L^\infty([0, \infty) \times \rt)$ (by Yudovich theory \cite{Yudovich,MB}), dominated convergence against the Schwartz kernels of $\Delta_j^\psi$ yields pointwise convergence $\Delta_j^\psi u(t_k, x) \to \Delta_j^\psi u(t, x)$ whenever $t_k \to t$, so Fatou's property for the Lorentz quasi-norm (as in Lemma~\ref{lem:lorentz-banach}(d)) makes every finite Littlewood--Paley truncation ($0 \le j \le J$) lower semicontinuous in $t$, and taking the monotone supremum over $J \in \mathbb{N}_0$ preserves lower semicontinuity. Given any $\delta > 0$, choosing $m$ large enough that $2 t_m \le 2^{1-m} < \delta$ gives $I_m \subset (0, \delta)$ with $|I_m| > 0$, so the Borel set $\{t \in (0, \delta) : \|u(t)\|_X \ge 2^{2m-1}\}$ has positive Lebesgue measure. Letting $m \to \infty$, we conclude $\operatorname*{ess\,sup}_{0 < t < \delta}\|u(t)\|_X = +\infty$ for every $\delta > 0$. In particular, the unique Yudovich solution fails to lie in $L^\infty([0, \delta]; X_\sigma)$ on any $[0, \delta]$, and the Yudovich data-to-solution map is discontinuous at $0$ in $X_\sigma$. This completes the proof of Theorem~\ref{thm:2d-dichotomy}(b). \qed
+
+\section{Sharp $n$D Critical Calculus and Supercritical Degeneration}\label{sec:calculus}
+
+In this section we prove Theorem~\ref{thm:calculus}(a)--(c) and the supercritical constant \eqref{eq:K-delta} in all dimensions $n \ge 2$ (deferring the supercritical existence proof \eqref{eq:T-delta} to Section~\ref{sec:lwp}, where the transport and Bona--Smith machinery is established).
+
+\subsection{Proof of \textup{(a)}: Moser Product, Commutator, and Pressure Bounds}
+
+\noindent\emph{Step 1: Moser product \eqref{eq:moser-prod}.}
+Decompose $fg = T_f g + T_g f + R(f, g)$ as in Lemma~\ref{lem:fs-cz}(d). Since $\Delta_j^\psi(S_{k-3} f\,\Delta_k^\psi g) = 0$ unless $|k - j| \le 2$ and $\|S_{k-3} f\|_{L^\infty} \les \|f\|_{L^\infty}$, we have $2^{js}|\Delta_j^\psi(T_f g)| \les \|f\|_{L^\infty}\sum_{|k-j|\le 2} M(2^{ks}|\Delta_k^\psi g|)$, giving $\|T_f g\|_{X^s} \les \|f\|_{L^\infty}\|g\|_{X^s}$ by Lemma~\ref{lem:fs-cz}(a), and symmetrically $\|T_g f\|_{X^s} \les \|g\|_{L^\infty}\|f\|_{X^s}$. For $R(f, g)$, $\max(k, l) \ge j - 3$ gives $2^{js}|\Delta_j^\psi R(f, g)| \les \|f\|_{L^\infty}\sum_{k \ge j - 3} 2^{(j-k)s} M(2^{ks}|\Delta_k^\psi g|)$, so Young's inequality in $\ell^r$ ($s > 0$) and Lemma~\ref{lem:fs-cz}(a) yield \eqref{eq:moser-prod}.
+
+\smallskip
+\noindent\emph{Step 2: Divergence-free commutator \eqref{eq:comm-bound}.}
+For $1 \le j \le 5$, $2^{js}\|[\Delta_j^\psi, u \cdot \nabla] v\|_{L^{p,q}} \les \|\nabla v\|_{L^\infty}\|u\|_{L^{p,q}} \les \|\nabla v\|_{L^\infty}\|u\|_{X^s}$. For $j \ge 6$, split $u \cdot \nabla v = T_u \cdot \nabla v + T_{\nabla v} \cdot u + R(u, \nabla v)$ and $u = S_{j-3} u + (u - S_{j-3} u)$ to write $[\Delta_j^\psi, u \cdot \nabla] v = A_j + B_j + C_j - D_j$, where $A_j := \Delta_j^\psi(T_u \cdot \nabla v) - S_{j-3} u \cdot \nabla \Delta_j^\psi v$, $B_j := \Delta_j^\psi(T_{\nabla v} \cdot u)$, $C_j := \Delta_j^\psi R(u, \nabla v)$, and $D_j := (u - S_{j-3} u) \cdot \nabla \Delta_j^\psi v$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Since $\Delta_j^\psi(\sum_{|k-j|\le 2}\Delta_k^\psi v) = \Delta_j^\psi v$, $A_j = \sum_{|k-j|\le 2} \Delta_j^\psi((S_{k-3} u - S_{j-3} u)\cdot \nabla\Delta_k^\psi v) + \sum_{|k-j|\le 2}[\Delta_j^\psi, S_{j-3} u \cdot \nabla]\Delta_k^\psi v =: A_{j,1} + A_{j,2}$. In $A_{j,1}$, $S_{k-3} u - S_{j-3} u$ involves only blocks $1 \le l \le j - 1$ with $\|\Delta_l^\psi u\|_{L^\infty} \les 2^{-j}\|\nabla u\|_{L^\infty}$, canceling $|\nabla \Delta_k^\psi v| \les 2^j M(\Delta_k^\psi v)$ and giving $2^{js}|A_{j,1}| \les \|\nabla u\|_{L^\infty}\sum_{|k-j|\le 2} M(M(2^{ks}|\Delta_k^\psi v|))$. In $A_{j,2}$, integrating by parts using $\divg S_{j-3} u = 0$ gives
+\[
+\big([\Delta_j^\psi, S_{j-3} u \cdot \nabla]\Delta_k^\psi v\big)(x) = -\int_{\rn} \nabla_y \check{\vp}_j(x - y)\cdot\big(S_{j-3} u(y) - S_{j-3} u(x)\big)\Delta_k^\psi v(y)\,dy,
+\]
+whence $2^{js}|A_{j,2}| \les \|\nabla u\|_{L^\infty}\sum_{|k-j|\le 2} M(2^{ks}|\Delta_k^\psi v|)$.
+\item Only $|k - j| \le 2$ contributes to $B_j$, giving $2^{js}|B_j| \les \|\nabla v\|_{L^\infty}\sum_{|k-j|\le 2} M(2^{ks}|\Delta_k^\psi u|)$.
+\item Only $\max(k, l) \ge j - 3$ contributes to $C_j$, giving $2^{js}|C_j| \les \|\nabla v\|_{L^\infty}\sum_{k \ge j - 3} 2^{(j-k)s} M(2^{ks}|\Delta_k^\psi u|)$.
+\item For $D_j$, $2^{js}|D_j| \les \|\nabla v\|_{L^\infty}\sum_{k \ge j - 2} 2^{(j-k)s}(2^{ks}|\Delta_k^\psi u|)$.
+\end{enumerate}
+Applying Lemma~\ref{lem:fs-cz}(a) and Young's inequality in $\ell^r$ ($s > 0$) proves \eqref{eq:comm-bound}.
+
+\smallskip
+\noindent\emph{Step 3: Pressure bound \eqref{eq:pressure-bound}.}
+For $s > 1$ and $\divg u = 0$, Lemma~\ref{lem:fs-cz}(b) gives $\|\Delta_0^\psi \nabla \pi(u)\|_{L^{p,q}} \les \|u \cdot \nabla u\|_{L^{p,q}} \les \|\nabla u\|_{L^\infty}\|u\|_{X^s}$. For $j \ge 1$, $-\Delta \pi(u) = \sum_{a,b=1}^n \partial_a u_b\,\partial_b u_a$ yields $2^{js}|\Delta_j^\psi \nabla\pi(u)| \les \sum_{a,b} 2^{j(s-1)} M(\tilde{\Delta}_j(\partial_a u_b\,\partial_b u_a))$, and applying Lemma~\ref{lem:fs-cz}(a),(c) and Step~1 at smoothness $s - 1 > 0$ proves \eqref{eq:pressure-bound}.
+
+\subsection{Proof of \textup{(b)}, \textup{(c)}, and \eqref{eq:K-delta}: Hyperbolic-Strain Blow-Up and Degeneration}
+
+\noindent\emph{Sufficiency in \textup{(b)} and upper bound in \textup{(c)}.}
+When $\tau = 1$, Lemma~\ref{lem:crit-embed}(b) and Lemma~\ref{lem:fs-cz}(c) give $\|\nabla u\|_{L^\infty} \les \|u\|_{X^{s_c}}$, proving sufficiency in (b). When $1 < \tau \le \infty$, Lemma~\ref{lem:crit-embed}(c) applied to $\nabla u$ with supercritical space $\widetilde{X}_1$ of smoothness $s_1 - 1 > \frac{n}{p_1}$ and Lemma~\ref{lem:fs-cz}(c) (including $B^{s_1}_{\infty, r_1}$ when $p_1 = q_1 = \infty$) give
+\[
+\|\nabla u\|_{L^\infty} \les \|u\|_{X}\left[\log\!\left(e + \frac{\|u\|_{X_1}}{\|u\|_{X}}\right)\right]^{1 - \frac{1}{\tau}},
+\]
+which combined with \eqref{eq:comm-bound}--\eqref{eq:pressure-bound} proves \eqref{eq:log-comm-pressure}.
+
+\smallskip
+\noindent\emph{Necessity in \textup{(b)} and sharpness in \textup{(c)}.}
+Assume $1 < \tau \le \infty$. Fix radial $\Phi \in \scc(\rn)$ with $\widehat{\Phi} \in C^\infty_c(\{\frac{15}{16} \le |\xi| \le \frac{17}{16}\})$ nonnegative and $\int_{\rn}\widehat{\Phi} = 1$. Define $\Phi_1 \in \scc(\rn)$ by $\widehat{\Phi_1}(\xi) := -\xi_1 \xi_2 \widehat{\Phi}(\xi)$, so $\partial_a \Phi_1(0) = 0$, $\partial_a \partial_b \Phi_1(0) = 0$ for $\{a, b\} \neq \{1, 2\}$, and $c_0 := \partial_1 \partial_2 \Phi_1(0) = 4\pi^2 \int \xi_1^2 \xi_2^2 \widehat{\Phi}(\xi)\,d\xi > 0$. For $N \ge 2$, set
+\begin{equation}\label{eq:vN-def}
+\Psi_j(x) := 2^{-2j}\Phi_1(2^j x), \qquad
+v_N(x) := \sum_{j=1}^N \big(-\partial_2 \Psi_j(x),\, \partial_1 \Psi_j(x),\, 0, \dots, 0\big) \in \scc(\rn)^n.
+\end{equation}
+Then $\divg v_N = 0$ and $\Delta_j^\psi v_N = (-\partial_2 \Psi_j, \partial_1 \Psi_j, 0, \dots, 0)$ for $1 \le j \le N$ ($0$ otherwise). Dilation in $B$ and the three-region rearrangement bound in $F$ (as in Lemma~\ref{lem:bg-norm}) give
+\begin{equation}\label{eq:vN-norm}
+\|v_N\|_X \les N^{1/\tau},
+\end{equation}
+while on a ball $\{|x| \le \delta_0 2^{-N}\}$ ($\delta_0 > 0$ small), Taylor expansion of $\nabla^2 \Phi_1$ at $0$ gives
+\begin{equation}\label{eq:grad-vN-ball}
+\partial_1 v_{N,1}(x) = -c_0 N + O(1), \qquad \partial_2 v_{N,2}(x) = +c_0 N + O(1), \qquad \partial_a v_{N,b}(x) = O(1) \quad (a \neq b).
+\end{equation}
+In particular, $\|\nabla v_N\|_{L^\infty} \ge c_0 N$, yielding the third bound in \eqref{eq:blowup-rate}.
+
+Now fix a radial $\chi \in \scc(\rn)$ with $\chi(0) = 1$, $\supp\widehat{\chi} \subset \{|\xi| \le \frac{1}{16}\}$, choose $k := N + \lceil \log_2(1/\delta_0) \rceil + 4$, $K_N := \max(10, \lceil \frac{2p}{n}\log_2 N \rceil)$, $M := k + K_N$, and $\xi_M := \frac{2^M}{\sqrt{2}}(e_1 + e_2)$. Define the localized high-frequency divergence-free packet
+\[
+\eta_N(x) := 2^{-M(s_c + 1) + k n/p}\cos(2\pi \xi_M \cdot x)\,\chi(2^k x),
+\qquad
+w_N(x) := (-\partial_2 \eta_N, \partial_1 \eta_N, 0, \dots, 0) \in \scc(\rn)^n,
+\]
+and set $u_N := v_N + \lambda_N w_N$ with $\lambda_N := N^{1/\tau}$. Then $\Delta_M^\psi w_N = w_N$, $\|w_N\|_X \sim 1$, $\|u_N\|_X \sim N^{1/\tau}$, $\|w_N\|_{L^\infty} \les 2^{-M s_c + k n/p}$, and $2^{M s_c}\|\nabla w_N\|_{L^{p,q}} \sim 2^M$.
+\begin{itemize}
+\item \emph{Commutator lower bound:} Frequency supports give $\Delta_M^\psi(v_N \cdot \nabla v_N) = 0$, $[\Delta_M^\psi, v_N \cdot \nabla]w_N = 0$, $[\Delta_M^\psi, w_N \cdot \nabla]v_N = w_N \cdot \nabla v_N$, and $2^{M s_c}\|\lambda_N^2[\Delta_M^\psi, w_N \cdot \nabla]w_N\|_{L^{p,q}} \les N^{2/\tau} 2^{-(M-k)n/p} \le 1$. On $B_N := \{|x| \le c_1 2^{-k}\} \subset \{|x| \le \delta_0 2^{-N}\}$, \eqref{eq:grad-vN-ball} gives $(w_N \cdot \nabla v_N)(x) = -\sqrt{2}\pi c_0 N\, 2^{-M s_c + k n/p}\sin(2\pi \xi_M \cdot x)\chi(2^k x)(e_1 + e_2) + O(2^{-M s_c + k n/p}(N 2^{k-M} + 1))$, whence $\mathcal{C}_{s_c}(u_N, u_N) \ge 2^{M s_c}\|[\Delta_M^\psi, u_N \cdot \nabla]u_N\|_{L^{p,q}} \ges N \lambda_N = N^{1 + 1/\tau}$.
+\item \emph{Pressure lower bound:} Similarly $-\Delta\Delta_M^\psi \pi(u_N) = 2\lambda_N\sum_{a,b}\partial_a v_{N,b}\partial_b w_{N,a} = 4\lambda_N c_0 N\,\partial_1\partial_2\eta_N + O(\lambda_N|\nabla w_N|)$ on $B_N$, giving $\|\nabla\pi(u_N)\|_X \ge 2^{M s_c}\|\Delta_M^\psi \nabla\pi(u_N)\|_{L^{p,q}} \ges 2^{M n/p}\|\Delta\Delta_M^\psi\pi(u_N)\|_{L^{p,q}} \ges N^{1 + 1/\tau}$.
+\item \emph{Critical algebra failure:} Taking $f_N := \sum_{j=1}^N \Phi(2^j x)$ ($\|f_N\|_{X^{n/p}} \sim N^{1/\tau}$, $f_N(0) = N$) and $g_N(x) := 2^{-M n/p + k n/p}\cos(2\pi \xi_M \cdot x)\chi(2^k x)$ ($\|g_N\|_{X^{n/p}} \sim 1$) gives $\|f_N g_N\|_{X^{n/p}} \ges N$.
+\item \emph{Sharpness in \textup{(c)}:} For any supercritical $X_1$ with $\delta_1 := s_1 - n/p_1 - 1 > 0$, since $M = N + O(\log N)$ and $k = N + O(1)$, we have $\log(e + \|u_N\|_{X_1}/\|u_N\|_X) \les N$, forcing $\beta \ge 1 - \frac{1}{\tau}$ in \eqref{eq:log-comm-pressure}.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Proof of the supercritical constant \eqref{eq:K-delta}.}
+Let $0 < \delta \le 1$ and $u \in X^{s_c+\delta}_\sigma$. In the $B$-scale, \eqref{eq:lorentz-bern} and H\"older with $\tau' = r'$ give $\|\nabla u\|_{L^\infty} \le C_1 \sum_{j=0}^\infty 2^{-j\delta}(2^{j(n/p+\delta)}\|\Delta_j^\psi \nabla u\|_{L^{p,q}}) \les \delta^{-(1 - 1/r)}\|u\|_{\ihsb{s_c+\delta}{p}{q}{r}}$. In the $F$-scale, set $g := (1 - \Delta)^{\delta/2}\nabla u$; uniform $C^{n+2}$ bounds on the rescaled annulus symbols give $\|\Delta_j^\psi \nabla u\|_{L^\infty} \le C_2 2^{-j\delta}\|\tilde{\Delta}_j g\|_{L^\infty}$ and $\|g\|_{\ihsf{n/p}{p}{q}{r}} \le C_4\|u\|_{\ihsf{s_c+\delta}{p}{q}{r}}$ uniformly in $\delta \in (0, 1]$, so H\"older in $j$ and Lemma~\ref{lem:crit-embed}(b) yield $\|\nabla u\|_{L^\infty} \les \delta^{-(1 - 1/q)}\|u\|_{\ihsf{s_c+\delta}{p}{q}{r}}$. For the matching lower bound, take $v_N$ from \eqref{eq:vN-def} with $N := \lceil \delta^{-1} \rceil$: then $2^{j\delta} \le 4$ for $1 \le j \le N$, so $\|v_N\|_{X^{s_c+\delta}} \le 4\|v_N\|_{X^{s_c}} \les \delta^{-1/\tau}$ while $\|\nabla v_N\|_{L^\infty} \ge c_0 \delta^{-1}$, proving \eqref{eq:K-delta}. \qed
+
+\section{Critical Local Well-Posedness, BKM, and Incomparability ($n \ge 2$)}\label{sec:lwp}
+
+In this section we prove Theorem~\ref{thm:lwp}, Proposition~\ref{prop:incomp}, and Theorem~\ref{thm:calculus}(d) (estimate \eqref{eq:T-delta}). Throughout, $n \ge 2$, $1 < p < \infty$, $s_c := \frac{n}{p} + 1$, and $Z$ denotes either $\ihsf{s_c}{p}{1}{r}(\rn)$ ($1 < r < \infty$, $q_* := 1$) or $\ihsb{s_c}{p}{q}{1}(\rn)$ ($1 \le q \le \infty$, $q_* := q$). We write $\|\cdot\|_{X^s}^*$ for the equivalent Banach norm obtained by replacing $\|\cdot\|_{L^{p,q}}$ with $\|\cdot\|_{L^{p,q}}^*$.
+
+\subsection{Transport Estimates, Uniqueness, Approximation, and Smooth Persistence}
+
+\begin{lem}[A priori transport estimate in $X^s$]\label{lem:transport}
+Let $T > 0$, $s > 0$, $1 < p < \infty$, $1 \le q \le \infty$, and let $X^s$ be $\ihsf{s}{p}{q}{r}(\rn)$ ($1 < r < \infty$) or $\ihsb{s}{p}{q}{r}(\rn)$ ($1 \le r \le \infty$). Let $u, v \in C([0, T]; \bigcap_{m \ge 0} H^m(\rn) \cap X^s)$ solve $\partial_t v + (u \cdot \nabla) v = F$, $\divg u = 0$, $v|_{t=0} = v_0$. Then for every $t \in [0, T]$,
+\begin{align}
+\|v(t)\|_{L^{p,q}}^* &\le \|v_0\|_{L^{p,q}}^* + \int_0^t \|F(\tau)\|_{L^{p,q}}^*\,d\tau, \label{eq:trans-lpq}\\
+\|v(t)\|_{X^s}^* &\le C_0 \|v_0\|_{X^s}^* + C_0 \int_0^t \Big(\|\nabla u(\tau)\|_{L^\infty}\|v(\tau)\|_{X^s}^* + \|\nabla v(\tau)\|_{L^\infty}\|u(\tau)\|_{X^s}^* + \|F(\tau)\|_{X^s}^*\Big)\,d\tau, \label{eq:trans-Zs}
+\end{align}
+where $C_0$ stays uniformly bounded for $s$ in any compact subset of $(0, \infty)$.
+\end{lem}
+
+\begin{proof}
+Integrating $v$ and each dyadic block $\Delta_j^\psi v$ ($j \ge 1$) along the volume-preserving flow $\Phi_t$ of $u$ gives $v(\Phi_t(x), t) = v_0(x) + \int_0^t F(\Phi_\tau(x), \tau)\,d\tau$ and $(\Delta_j^\psi v)(\Phi_t(x), t) = \Delta_j^\psi v_0(x) + \int_0^t G_j(\Phi_\tau(x), \tau)\,d\tau$ with $G_j := \Delta_j^\psi F - [\Delta_j^\psi, u \cdot \nabla] v$. Applying Lemma~\ref{lem:lorentz-banach}(a)--(c), Minkowski's inequality in $\ell^r$, $\|\Delta_0^\psi v\|_{L^{p,q}}^* \les \|v\|_{L^{p,q}}^*$, and \eqref{eq:comm-bound} yields \eqref{eq:trans-lpq}--\eqref{eq:trans-Zs}.
+\end{proof}
+
+Applying Lemma~\ref{lem:transport} to a smooth Euler solution $v = u$ with $F = -\nabla\pi(u)$ and \eqref{eq:pressure-bound} gives, for $s \ge s_c$,
+\begin{equation}\label{eq:apriori-gronwall}
+\begin{aligned}
+\|u(t)\|_{Z^s}^* &\le C_1 \|u_0\|_{Z^s}^* + C_1 \int_0^t \|\nabla u(\tau)\|_{L^\infty}\|u(\tau)\|_{Z^s}^*\,d\tau \\
+&\implies \|u(t)\|_{Z^s}^* \le C_1 \|u_0\|_{Z^s}^* \exp\!\left(C_1 \int_0^t \|\nabla u(\tau)\|_{L^\infty}\,d\tau\right).
+\end{aligned}
+\end{equation}
+At $s = s_c$, $\|\nabla u\|_{L^\infty} \le C_2 \|u\|_Z^*$ closes the Riccati inequality on $[0, T]$ with $T := (2 C_1^2 C_2 \|u_0\|_Z^*)^{-1}$, giving $\|u(t)\|_Z^* \le 2 C_1 \|u_0\|_Z^*$.
+
+\begin{prop}[$L^{p,q_*}$ stability and uniqueness]\label{prop:uniq}
+Let $1 < p < \infty$ and $1 \le q_* \le \infty$. Let $u, v \in L^\infty([0, T]; (W^{1,\infty}(\rn) \cap L^{p,q_*}(\rn))_\sigma)$ be two distributional solutions of \eqref{eq:euler} with $\partial_t u, \partial_t v \in L^\infty([0, T]; L^{p,q_*}(\rn))$ and initial data $u_0, v_0$. Then $w := u - v$ satisfies
+\begin{equation}\label{eq:lpq-stab}
+\|w(t)\|_{L^{p,q_*}}^* \le \|u_0 - v_0\|_{L^{p,q_*}}^* \exp\!\left(C \int_0^t \big(\|\nabla u(\tau)\|_{L^\infty} + \|\nabla v(\tau)\|_{L^\infty}\big)\,d\tau\right) \qquad (0 \le t \le T).
+\end{equation}
+In particular, such solutions are unique.
+\end{prop}
+
+\begin{proof}
+Let $\Phi_t$ be the bi-Lipschitz volume-preserving flow of $u$. The difference $w = u - v$ satisfies $\partial_t w + (u \cdot \nabla) w = F$, where $F := -(w \cdot \nabla) v - \nabla \pi_w$, $\nabla \pi_w = \RR((w \cdot \nabla) u + (w \cdot \nabla) v)$, and $\|F\|_{L^{p,q_*}}^* \les (\|\nabla u\|_{L^\infty} + \|\nabla v\|_{L^\infty})\|w\|_{L^{p,q_*}}^*$ by Lemma~\ref{lem:fs-cz}(b).
+
+To justify the Lagrangian identity without using norm convergence in $L^{p,\infty}$, let $J_\varepsilon$ ($\varepsilon > 0$) be a spatial Friedrichs mollifier with kernel $\rho_\varepsilon(x) = \varepsilon^{-n}\rho(x/\varepsilon)$ ($\rho \in C^\infty_c(B(0, 1))$), and put $w_\varepsilon := J_\varepsilon w \in W^{1,\infty}([0, T]; C^\infty_b(\rn))$. Then $\partial_t w_\varepsilon + (u \cdot \nabla) w_\varepsilon = J_\varepsilon F - [J_\varepsilon, u \cdot \nabla] w$. Integrating along $\Phi_t$ (via $1$D time mollification as in Theorem~\ref{thm:lwp}(c) below) gives
+\[
+w_\varepsilon(\Phi_t(x), t) = w_\varepsilon(x, 0) + \int_0^t (J_\varepsilon F)(\Phi_\tau(x), \tau)\,d\tau - \int_0^t ([J_\varepsilon, u \cdot \nabla] w)(\Phi_\tau(x), \tau)\,d\tau.
+\]
+For the commutator error, $|u(y) - u(x)| \le \varepsilon\|\nabla u\|_{L^\infty}$ on $|x - y| \le \varepsilon$ yields
+\[
+\|[J_\varepsilon, u \cdot \nabla] w(\tau)\|_{L^\infty} \le \int_{\rn} |\rho_\varepsilon(x - y)|\,|u(y) - u(x)|\,|\nabla w(y)|\,dy \les \varepsilon\|\nabla u(\tau)\|_{L^\infty}\|\nabla w(\tau)\|_{L^\infty} \longrightarrow 0
+\]
+uniformly as $\varepsilon \downarrow 0$. On any ball $B_R \subset \rn$, $\Phi_\tau$ is volume-preserving and maps $B_R$ into a fixed ball $B_{R'}$ for $\tau \in [0, T]$, so the remaining terms converge in $L^1(B_R)$ as $\varepsilon \downarrow 0$ by $L^1_{\mathrm{loc}}$ convergence of mollification and dominated convergence in $\tau$. Thus $w(\Phi_t(x), t) = w(x, 0) + \int_0^t F(\Phi_\tau(x), \tau)\,d\tau$ for a.e.\ $x \in \rn$. Taking $\|\cdot\|_{L^{p,q_*}}^*$ via Lemma~\ref{lem:lorentz-banach}(b)--(c) and applying Gronwall's inequality gives \eqref{eq:lpq-stab}.
+\end{proof}
+
+Fix a radial cutoff $\chi \in C^\infty_c(\rn)$ with $\chi \equiv 1$ on $B(0, 1)$, and set $\chi_R(x) := \chi(x/R)$ ($R \ge 1$).
+
+\begin{lem}[Smooth divergence-free approximation]\label{lem:approx}
+Let $u_0 \in Z_\sigma$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Strong density ($Z = \ihsf{s_c}{p}{1}{r}$ or $Z = \ihsb{s_c}{p}{q}{1}$, $q < \infty$).} For every $N \in \mathbb{N}$, there exists $R_N \ge 1$ such that $u_0^{(N)} := \PP(\chi_{R_N} S_N u_0) \in \bigcap_{m \ge 0} H^m(\rn) \cap \bigcap_{\sigma \ge 0} Z^\sigma$ is divergence-free and satisfies
+\begin{equation}\label{eq:approx-all}
+\begin{gathered}
+\|u_0^{(N)} - S_N u_0\|_{Z} \le 2^{-N(s_c + 1)}, \qquad \|u_0^{(N)} - S_N u_0\|_{Z^{s_c + 1}} \le 1, \\
+\|u_0^{(N)}\|_{Z} \les \|u_0\|_{Z}, \qquad \lim_{N \to \infty}\|u_0^{(N)} - u_0\|_{Z} = 0, \qquad \lim_{N \to \infty} 2^{-N}\|u_0^{(N)}\|_{Z^{s_c+1}} = 0.
+\end{gathered}
+\end{equation}
+Moreover, if $K \subset Z_\sigma$ is compact, then $\sup_{g \in K}\|g - S_N g\|_Z \to 0$, $\sup_{g \in K} 2^{-N}\|S_N g\|_{Z^{s_c+1}} \to 0$, and for each \emph{fixed} $N \in \mathbb{N}$ there exists $R_N = R_N(K) \ge 1$ such that $g^{(N)} := \PP(\chi_{R_N} S_N g)$ satisfies the first line of \eqref{eq:approx-all} uniformly for all $g \in K$.
+\item \emph{Weak-$L^p$ case ($Z = \ihsb{s_c}{p}{\infty}{1}$).} Putting $u_0^{(N)} := \PP(\chi_N S_N u_0)$, we have $u_0^{(N)} \in \bigcap_{m \ge 0} H^m(\rn) \cap Z^{s_c+1}_\sigma$, $\|u_0^{(N)}\|_Z \les \|u_0\|_Z$ uniformly in $N$, and $u_0^{(N)} \to u_0$ in $\tpd(\rn)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) Since all indices of $Z$ are finite, dominated convergence gives $\|u_0 - S_N u_0\|_Z \to 0$ and $2^{-N}\|S_N u_0\|_{Z^{s_c+1}} \les 2^{K-N}\|u_0\|_Z + \|u_0 - S_K u_0\|_Z \to 0$. For fixed $N$, $g := S_N u_0$ belongs to $W^{m,p,q_*}$ for $m > s_c + 2$, and dominated convergence in $L^{p,q_*}$ ($q_* < \infty$) gives $\|(1 - \chi_R)g\|_{W^{m,p,q_*}} \to 0$ as $R \to \infty$, whence $\|\PP(\chi_R g) - g\|_{Z^{s_c+1}} \to 0$ by $W^{m,p,q_*} \hookrightarrow Z^{s_c+1}$ and Lemma~\ref{lem:fs-cz}(b). On a compact $K \subset Z_\sigma$, strong convergence of uniformly bounded operators yields uniform convergence on $K$ (first for $I - S_N$ and $2^{-N} S_N$, then for fixed $N$ on the compact set $S_N(K) \subset W^{m,p,q_*}$ as $R \to \infty$). Part (b) follows from Lemma~\ref{lem:fs-cz}(b),(d) and self-adjointness of $\PP$ on $L^{p,\infty} \times L^{p',1}$.
+\end{proof}
+
+\begin{lem}[Persistence of $X^s$ regularity for smooth $H^m$ Euler solutions]\label{lem:smooth-persist}
+Let $1 < p < \infty$, $1 \le q \le \infty$, $s > 0$, and let $X^s$ be $\ihsf{s}{p}{q}{r}(\rn)$ ($1 < r < \infty$) or $\ihsb{s}{p}{q}{r}(\rn)$ ($1 \le r \le \infty$). If $v_0 \in \bigcap_{m \ge 0} H^m(\rn) \cap X^s_\sigma$ generates the smooth Euler solution $u \in C([0, T^*_H); \bigcap_{m \ge 0} H^m(\rn))$, then for every $[0, T_0] \subset [0, T^*_H)$, $u \in C^1([0, T_0]; L^2(\rn) \cap X^s)$ (even when $q = \infty$ or $r = \infty$).
+\end{lem}
+
+\begin{proof}
+Fix $[0, T_0] \subset [0, T^*_H)$ and $m > s + 1$, so $\nabla u \in C([0, T_0]; W^{m,\infty}(\rn))$. On the Banach space $E := L^2(\rn)^n \cap (X^s)^n$ with $\|w\|_E := \|w\|_{L^2} + \|w\|_{X^s}^*$, define $A(t) w := -\PP((w \cdot \nabla) u(t))$. By Lemma~\ref{lem:fs-cz}(b),(d), $\|A(t) w\|_E \le C\|\nabla u(t)\|_{W^{m,\infty}}\|w\|_E$ and $\|(A(t) - A(t')) w\|_E \le C\|\nabla u(t) - \nabla u(t')\|_{W^{m,\infty}}\|w\|_E$, so $t \mapsto A(t)$ is norm-continuous in $\mathcal{L}(E, E)$. By Picard--Lindel\"of (Riemann integration in $E$, requiring no separability), $\frac{dv}{dt} = A(t) v$, $v(0) = v_0$ has a unique solution $v \in C^1([0, T_0]; E)$. Since $u \in C^1([0, T_0]; L^2(\rn)^n)$ satisfies the same ODE $\partial_t u = A(t) u$ with $u(0) = v_0$, Gronwall's inequality on $\|u - v\|_{L^2}^2$ gives $u \equiv v \in C^1([0, T_0]; L^2 \cap X^s)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lwp} and Theorem~\ref{thm:calculus}(d) (\eqref{eq:T-delta})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lwp}]
+Let $u_0 \in Z_\sigma$ ($u_0 \neq 0$) and let $u_0^{(N)}$ be given by Lemma~\ref{lem:approx}. Each $u_0^{(N)}$ generates a smooth $H^\infty$ solution $u^N$ on $[0, T_N^*)$, which lies in $C([0, T_N^*); \bigcap_{m \ge 0} H^m \cap Z^{s_c+1})$ by Lemma~\ref{lem:smooth-persist}. Hence Lemma~\ref{lem:transport} and \eqref{eq:apriori-gronwall} yield a common lifespan $T := (2 C_1^2 C_2 C_3 \|u_0\|_Z^*)^{-1}$ with $\sup_{t \in [0, T]} \|u^N(t)\|_Z^* \le M := 2 C_1 C_3 \|u_0\|_Z^*$ and $\sup_{t \in [0, T]} \|u^N(t)\|_{Z^{s_c+1}}^* \le C_4 \|u_0^{(N)}\|_{Z^{s_c+1}}^*$.
+
+\smallskip
+\noindent\emph{Case 1: Strong density ($Z = \ihsf{s_c}{p}{1}{r}$ or $\ihsb{s_c}{p}{q}{1}$, $q < \infty$).}
+For $M_1 \ge N$, put $w := u^N - u^{M_1}$. By \eqref{eq:approx-all} and Proposition~\ref{prop:uniq}, $\sup_{t \in [0, T]} \|w(t)\|_{L^{p,q_*}}^* \les 2^{-N s_c}(\varepsilon_N + 2^{-N})$ with $\varepsilon_N := \|u_0 - S_N u_0\|_Z^* \to 0$. Applying Lemma~\ref{lem:transport} to $\partial_t w + (u^{M_1} \cdot \nabla) w = -(w \cdot \nabla) u^N - \nabla \pi_w$, \eqref{eq:moser-prod} gives $\|(w \cdot \nabla) u^N\|_Z^* \les \|w\|_{L^\infty}\|u^N\|_{Z^{s_c+1}}^* + M \|w\|_Z^*$ and $\|\nabla \pi_w\|_Z^* \les M \|w\|_Z^*$. Substituting the Bona--Smith bound \eqref{eq:bs-interp-f}--\eqref{eq:bs-interp-b}, the factors $2^{-N s_c (1/s_c)} = 2^{-N}$ and $2^{+N}$ cancel identically:
+\[
+\|w(t)\|_{L^\infty}\|u^N(t)\|_{Z^{s_c+1}}^* \les M^{1 - 1/s_c}(\varepsilon_N + 2^{-N})^{1/s_c}\big(2^{-N}\|u_0^{(N)}\|_{Z^{s_c+1}}^*\big) =: \gamma_N \longrightarrow 0.
+\]
+Gronwall's inequality shows that $\{u^N\}$ is Cauchy in $C([0, T]; Z_\sigma)$ and converges to a unique solution $u \in C([0, T]; Z_\sigma)$ with $\nabla \pi \in C([0, T]; Z)$ and $\partial_t u \in C([0, T]; Z^{s_c-1})$. For continuous dependence, if $u_0^{[k]} \to u_0$ in $Z_\sigma$, let $K := \{u_0\} \cup \{u_0^{[k]}\}$ and pick $R_N = R_N(K)$ per fixed $N$ via Lemma~\ref{lem:approx}(a). Then $\gamma_N \to 0$ uniformly on $K$; fixing $N$ so that $\|u^{[k]} - u^{[k],N}\|_{C([0,T_1]; Z)} < \eta/3$ uniformly in $k$ and $\|u - u^N\|_{C([0,T_1]; Z)} < \eta/3$, boundedness of $\PP \circ \chi_{R_N} \circ S_N : Z \to Z^{s_c+1}$ gives $\|u^{[k], N} - u^N\|_{C([0,T_1]; Z)} < \eta/3$ for large $k$, proving $u^{[k]} \to u$ in $C([0, T_1]; Z_\sigma)$.
+
+\smallskip
+\noindent\emph{Case 2: Weak-$L^p$ endpoint ($Z = \ihsb{s_c}{p}{\infty}{1}$).}
+The uniform bound $\sup_{t \in [0, T]}\|u^N(t)\|_{\ihsb{s_c}{p}{\infty}{1}}^* \le M$ implies that $\{u^N\}$ is uniformly bounded in $L^\infty([0, T]; W^{1,\infty} \cap L^{p,\infty})$ and $\{\partial_t u^N\}$ in $L^\infty([0, T]; L^\infty \cap L^{p,\infty})$. By Arzel\`a--Ascoli, a subsequence $u^{N_k}$ converges in $C([0, T]; C_{\mathrm{loc}}(\rn))$ to $u \in C([0, T]; C_{\mathrm{loc}}(\rn)) \cap L^\infty([0, T]; W^{1,\infty})$. Dominated convergence gives $\Delta_j^\psi u^{N_k} \to \Delta_j^\psi u$ pointwise, and Lemma~\ref{lem:lorentz-banach}(d) with Fatou's lemma in $\ell^1$ gives $\sup_{t \in [0, T]}\|u(t)\|_{\ihsb{s_c}{p}{\infty}{1}}^* \le M$.
+
+To pass to the limit in the projected equation $\partial_t u^{N_k} = -\PP(u^{N_k} \cdot \nabla u^{N_k})$, test against any $\phi \in C^\infty_c([0, T) \times \rn)^n$:
+\[
+\int_0^T \langle u^{N_k}(t), \partial_t \phi(t) \rangle\,dt + \int_0^T \langle u^{N_k}(t) \otimes u^{N_k}(t), \nabla \PP \phi(t) \rangle\,dt = -\langle u_0^{(N_k)}, \phi(0) \rangle.
+\]
+Here $\Psi := \nabla \PP \phi = \PP(\nabla \phi) \in C([0, T]; L^{p',1}(\rn))$ by Lemma~\ref{lem:fs-cz}(b), while $\|u^{N_k} \otimes u^{N_k}\|_{L^{p,\infty}} \les M^2$ uniformly. Approximating $\Psi$ uniformly on $[0, T]$ in $L^{p',1}(\rn)$ by $\Psi_\epsilon \in C([0, T]; C^\infty_c(\rn))$ and using $u^{N_k} \to u$ in $C([0, T]; C_{\mathrm{loc}}(\rn))$ passes to the limit in all three terms. Passing to the limit in $\langle u^{N_k}, \nabla \eta \rangle = 0$ gives $\divg u = 0$, and spatial integration by parts yields $-\langle u \otimes u, \nabla \PP \phi \rangle = \langle u \cdot \nabla u + \nabla \pi(u), \phi \rangle$ with $\nabla \pi(u) := \RR(u \cdot \nabla u)$. Thus $\partial_t u = -u \cdot \nabla u - \nabla \pi(u)$ in $\mathcal{D}'((0, T) \times \rn)$ with $u|_{t=0} = u_0$, $\sup_{t \in [0, T]} \|\nabla \pi(u)(t)\|_{\ihsb{s_c}{p}{\infty}{1}} \les M^2$, and $\sup_{t \in [0, T]} \|\partial_t u(t)\|_{L^{p,\infty} \cap L^\infty} \les M^2$. The same $L^{p',1}$-approximation applied to $\langle u(t), \phi \rangle$, $\langle \nabla \pi(u)(t), \phi \rangle = -\langle u(t) \otimes u(t), \nabla \RR \phi \rangle$, and $\langle \partial_t u(t), \phi \rangle = \langle u(t) \otimes u(t), \nabla \PP \phi \rangle$ ($\phi \in \scc(\rn)^n$) gives continuity in $t$, so Lemma~\ref{lem:predual} yields $u, \nabla \pi(u) \in C_{w^*}([0, T]; \ihsb{s_c}{p}{\infty}{1})$ and $\partial_t u \in C_{w^*}([0, T]; L^{p,\infty})$. Uniqueness follows from Proposition~\ref{prop:uniq}.
+
+\smallskip
+\noindent\emph{Proof of \textup{(c)} (BKM criterion).}
+Suppose $T^* < \infty$ and $\Lambda := \int_0^{T^*} \|\nabla u(t)\|_{L^\infty}\,dt < \infty$. Fix any $T_0 \in (0, T^*)$. On $[0, T_0]$, $u \in L^\infty([0, T_0]; Z_\sigma) \cap C([0, T_0]; C_{\mathrm{loc}}(\rn)) \hookrightarrow L^\infty([0, T_0]; W^{1,\infty})$ and $\partial_t u \in L^\infty([0, T_0]; L^{p,q_*} \cap L^\infty)$, so the flow $\Phi_t$ of $u$ is bi-Lipschitz, volume-preserving, and $C^1$ in $t$. For each $j \in \mathbb{N}_0$, $v_j := \Delta_j^\psi u \in W^{1,\infty}([0, T_0]; C^\infty_b(\rn))$ obeys $\partial_t v_j + (u \cdot \nabla) v_j = G_j := -\Delta_j^\psi \nabla \pi(u) - [\Delta_j^\psi, u \cdot \nabla] u$. Mollifying $v_j$ in time by $\rho_\eta$ on $[a, b] \subset (0, T_0)$ gives $v_{j,\eta}(\Phi_b(x), b) - v_{j,\eta}(\Phi_a(x), a) = \int_a^b [(\partial_t v_{j,\eta})(\Phi_\tau(x), \tau) + u(\Phi_\tau(x), \tau)\cdot (\nabla v_{j,\eta})(\Phi_\tau(x), \tau)]\,d\tau$; using $|\partial_t v_j(\Phi_\tau(x), \sigma) - \partial_t v_j(\Phi_\sigma(x), \sigma)| \le \|\nabla \partial_t v_j\|_{L^\infty}|\Phi_\tau(x) - \Phi_\sigma(x)| \les \eta$ for $|\tau - \sigma| \le \eta$ and letting $\eta \downarrow 0$, $a \downarrow 0$, $b \uparrow t$ yields
+\[
+(\Delta_j^\psi u)(\Phi_t(x), t) = \Delta_j^\psi u_0(x) + \int_0^t G_j(\Phi_\tau(x), \tau)\,d\tau \qquad (j \in \mathbb{N}_0,\ x \in \rn,\ t \in [0, T_0]).
+\]
+For $j = 0$, integrating by parts via $\divg u = 0$ gives $([\Delta_0^\psi, u \cdot \nabla] u)_k(x) = \int \nabla \psi(x - y)\cdot (u(y) - u(x)) u_k(y)\,dy$, so $\|G_0(\tau)\|_{L^{p,q_*}}^* \les \|\nabla u(\tau)\|_{L^\infty}\|u(\tau)\|_Z^*$. Combining $j = 0$ and $j \ge 1$ via Lemma~\ref{lem:lorentz-banach}(b)--(c) and \eqref{eq:comm-bound}--\eqref{eq:pressure-bound} proves \eqref{eq:apriori-gronwall} directly for the limit solution $u$ on $[0, T_0]$, giving $\sup_{0 \le t < T^*} \|u(t)\|_Z^* \le C_1 \|u_0\|_Z^* e^{C_1 \Lambda} < \infty$. Restarting from $t_0 := \max(0, T^* - c_0 / (2 C_1 \|u_0\|_Z^* e^{C_1 \Lambda}))$ contradicts maximality of $T^*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:calculus}(d) (\eqref{eq:T-delta})]
+Let $0 < \delta \le 1$, $s := s_c + \delta$, and $u_0 \in X^s_\sigma$ ($u_0 \neq 0$). Construct smooth approximations $u_0^{(N)}$ as in Lemma~\ref{lem:approx}. By Lemma~\ref{lem:smooth-persist}, Lemma~\ref{lem:transport} (with constants uniform in $\delta \in (0, 1]$), and \eqref{eq:K-delta}, the smooth solutions $u^N$ satisfy $\sup_{t \in [0, T_\delta]}\|u^N(t)\|_{X^s}^* \le M_\delta \sim \|u_0\|_{X^s}^*$ and $\sup_{t \in [0, T_\delta]}\|u^N(t)\|_{X^{s+1}}^* \les_\delta \|u_0^{(N)}\|_{X^{s+1}}^*$ on $[0, T_\delta]$ with $T_\delta := c_1 \delta^{1 - 1/\tau}/\|u_0\|_{X^s}$.
+
+When $q < \infty$ and $r < \infty$, splitting $w = \sum_{j=0}^K \Delta_j^\psi w + \sum_{j > K} \Delta_j^\psi w$ with \eqref{eq:lorentz-bern} and optimizing $K := \max\{0, \lfloor \frac{1}{s}\log_2(\|w\|_{X^s}/\|w\|_{L^{p,q}}) \rfloor\}$ gives the supercritical interpolation bound $\|w\|_{L^\infty} \les \|w\|_{L^{p,q}}^{1 - n/(ps)}\|w\|_{X^s}^{n/(ps)}$. For $w := u^N - u^{M_1}$ ($M_1 \ge N$), Proposition~\ref{prop:uniq} gives $\|w\|_{L^{p,q}}^* \les_\delta 2^{-Ns}(\varepsilon_N + 2^{-N})$, so (as $1 - \frac{n}{ps} = \frac{1 + \delta}{s}$)
+\[
+\|w(t)\|_{L^\infty}\|u^N(t)\|_{X^{s+1}}^* \les_\delta M_\delta^{\frac{n}{ps}}(\varepsilon_N + 2^{-N})^{\frac{1+\delta}{s}}\, 2^{-N\delta}\big(2^{-N}\|u_0^{(N)}\|_{X^{s+1}}^*\big) \longrightarrow 0,
+\]
+and Gronwall's inequality gives strong convergence in $C([0, T_\delta]; X^s_\sigma)$. When $q = \infty$ or $r = \infty$, Arzel\`a--Ascoli, Lemma~\ref{lem:lorentz-banach}(d), the identical projected-equation limit passage from Case~2 of Theorem~\ref{thm:lwp} (using $\|u^{N_k} \otimes u^{N_k}\|_{L^{p,\infty}} \les_\delta M_\delta^2$), Lemma~\ref{lem:predual}, and Proposition~\ref{prop:uniq} yield the unique solution in $L^\infty([0, T_\delta]; X^s_\sigma) \cap C_{w^*}([0, T_\delta]; X^s_\sigma)$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:incomp}}
+
+Fix radial $\Phi \in \scc(\rn)$ with $\supp\widehat{\Phi} \subset \{|\xi| \le \frac{1}{8}\}$ and $\Phi(0) = 1$, set $\xi_j := 2^j e_1$, and define $\mathcal{D}(f) := (-\partial_2 f, \partial_1 f, 0, \dots, 0)$ (so $\divg \mathcal{D}(f) = 0$).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $N \ge 2$, $u_N(x) := \sum_{j=1}^N 2^{-j(s_c+1)}\mathcal{D}(e^{2\pi i \xi_j \cdot x}\Phi(x)) \in \scc(\rn)^n$ satisfies $\|u_N\|_{\ihsf{s_c}{p}{1}{r}} \sim N^{1/r}$ and $\|u_N\|_{B^{s_c}_{p,1}} \sim N$; since $r > 1$, $(\ihsf{s_c}{p}{1}{r})_\sigma \not\subset (B^{s_c}_{p,1})_\sigma$.
+\item Applying Lemma~\ref{lem:multi-bump} with $\mathcal{Q} = \{1, p, q\}$ ($p < q \le \infty$) and $k_m := -m - k_0$ ($k_0$ large enough that $2^{-k_0}\|\nabla\Phi\|_{L^{p,\tilde{q}}}^* \le \pi c_*$), the single-block field $v_N(x) := \mathcal{D}(e^{2\pi i \xi_1 \cdot x} g_N(x)) \in \scc(\rn)^n$ satisfies $\|v_N\|_{\ihsf{s_c}{p}{1}{r}} \sim N$, $\|v_N\|_{B^{s_c}_{p,1}} \sim N^{1/p}$, and $\|v_N\|_{\ihsb{s_c}{p}{q}{1}} \sim N^{1/q}$. Since $1 < p < q \le \infty$, both ratios $N^{1 - 1/p}$ and $N^{1/p - 1/q}$ diverge, proving (a) and (b). \qed
+\end{enumerate}
+
+\section{Global-in-Time Well-Posedness in Two Dimensions}\label{sec:2d}
+
+We conclude by proving Theorem~\ref{thm:2d-dichotomy}(a). Let $n = 2$, $1 < p < \infty$, $1 < r < \infty$, $1 \le q \le \infty$, and let $u$ be the maximal solution on $[0, T^*)$ given by Theorem~\ref{thm:lwp} with $u_0 \in Z_\sigma$ ($q_* := 1$ for $Z = \ihsf{2/p+1}{p}{1}{r}(\rt)$, $q_* := q$ for $Z = \ihsb{2/p+1}{p}{q}{1}(\rt)$).
+
+The scalar vorticity $\omega := \partial_1 u_2 - \partial_2 u_1$ satisfies $\partial_t \omega + (u \cdot \nabla)\omega = 0$ with $\omega_0 \in B^0_{\infty,1}(\rt) \cap L^{p,q_*}(\rt)$ by Lemma~\ref{lem:fs-cz}(c) and Lemma~\ref{lem:crit-embed}(b). Fix $T \in (0, T^*)$. On $[0, T]$, $\omega(t) = \omega_0 \circ \Phi_t^{-1}$ along the volume-preserving bi-Lipschitz flow $\Phi_t$ of $u$, yielding:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Lorentz conservation:} $\|\omega(t)\|_{L^{p,q_*}}^* = \|\omega_0\|_{L^{p,q_*}}^*$ by Lemma~\ref{lem:lorentz-banach}(c).
+\item \emph{Vishik's transport bound \cite{Vishik99,HK,BCD}:} $\|\omega(t)\|_{B^0_{\infty,1}} \le C_V \|\omega_0\|_{B^0_{\infty,1}}\big(1 + \int_0^t \|\nabla u(\tau)\|_{L^\infty}\,d\tau\big)$.
+\item \emph{$2$D Biot--Savart in $L^\infty$ up to $q_* = \infty$:} Writing $\nabla u = \mathcal{K}\omega$ (a matrix of $0$-th order Riesz transforms), Lemma~\ref{lem:crit-embed}(a) and Lemma~\ref{lem:fs-cz}(b) give $\|\Delta_0^\psi \nabla u(t)\|_{L^\infty} \les \|\Delta_0^\psi \mathcal{K}\omega(t)\|_{L^{p,q_*}} \les \|\omega_0\|_{L^{p,q_*}}$, while for $j \ge 1$ the smooth annulus symbol of $\mathcal{K}$ gives $\sum_{j=1}^\infty \|\Delta_j^\psi \nabla u(t)\|_{L^\infty} \les \|\omega(t)\|_{B^0_{\infty,1}}$.
+\end{enumerate}
+Combining (1)--(3) yields $\|\nabla u(t)\|_{L^\infty} \le C_2 \|\omega_0\|_{B^0_{\infty,1} \cap L^{p,q_*}}\big(1 + \int_0^t \|\nabla u(\tau)\|_{L^\infty}\,d\tau\big)$ for $t \in [0, T]$. Gronwall's inequality gives
+\[
+\int_0^t \|\nabla u(\tau)\|_{L^\infty}\,d\tau \le \exp\!\Big(C_2\, t\, \|\omega_0\|_{B^0_{\infty,1} \cap L^{p,q_*}}\Big) - 1 \qquad (0 \le t < T^*).
+\]
+By the BKM criterion \eqref{eq:bkm-crit} of Theorem~\ref{thm:lwp}(c), $T^* = \infty$, and substituting into \eqref{eq:apriori-gronwall} (proved directly for $u$ in Theorem~\ref{thm:lwp}(c)) yields \eqref{eq:2d-double-exp}. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{BCD}
+H.~Bahouri, J.-Y.~Chemin, and R.~Danchin,
+\emph{Fourier Analysis and Nonlinear Partial Differential Equations},
+Grundlehren der mathematischen Wissenschaften, vol.~343, Springer, Heidelberg, 2011.
+
+\bibitem{BC26}
+J.~Bang and A.~Cheskidov,
+\emph{Sharp ill-posedness of the Euler equations in Lorentz spaces},
+preprint, arXiv:2605.16502 (2026).
+
+\bibitem{BL}
+J.~Bergh and J.~L\"ofstr\"om,
+\emph{Interpolation Spaces. An Introduction},
+Grundlehren der mathematischen Wissenschaften, vol.~223, Springer, Berlin, 1976.
+
+\bibitem{BL15}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the incompressible Euler equation in borderline Sobolev spaces},
+Invent. Math. \textbf{201} (2015), no.~1, 97--157.
+
+\bibitem{BL21}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the 3D incompressible Euler equation in borderline spaces},
+Int. Math. Res. Not. IMRN (2021), no.~16, 12155--12264.
+
+\bibitem{Chae02}
+D.~Chae,
+\emph{On the well-posedness of the Euler equations in the Triebel--Lizorkin spaces},
+Comm. Pure Appl. Math. \textbf{55} (2002), no.~5, 654--678.
+
+\bibitem{Chae04}
+D.~Chae,
+\emph{Local existence and blow-up criterion for the Euler equations in the Besov spaces},
+Asymptot. Anal. \textbf{38} (2004), no.~3--4, 339--358.
+
+\bibitem{CHR25}
+E.~Cozzi, N.~Harrison, and Z.~Radke,
+\emph{Ill-posedness of the 2D Euler equations in a logarithmically refined critical Sobolev space},
+preprint, arXiv:2510.20773 (2025).
+
+\bibitem{CHR26}
+E.~Cozzi, N.~Harrison, and Z.~Radke,
+\emph{Strong ill-posedness of the surface quasi-geostrophic equations in $W^{k,1}(\mathbb{R}^2)$},
+preprint, arXiv:2611.34893 (2026).
+
+\bibitem{Danchin}
+R.~Danchin,
+\emph{Axisymmetric incompressible flows with bounded vorticity},
+Russian Math. Surveys \textbf{62} (2007), no.~3, 475--496.
+
+\bibitem{EJ17}
+T.~M.~Elgindi and I.-J.~Jeong,
+\emph{Ill-posedness for the incompressible Euler equations in critical Sobolev spaces},
+Ann. PDE \textbf{3} (2017), no.~1, Paper No.~7, 19~pp.
+
+\bibitem{EM}
+T.~M.~Elgindi and N.~Masmoudi,
+\emph{$L^\infty$ ill-posedness for a class of equations arising in hydrodynamics},
+Arch. Ration. Mech. Anal. \textbf{235} (2020), no.~3, 1979--2025.
+
+\bibitem{Gra1}
+L.~Grafakos,
+\emph{Classical Fourier Analysis}, 3rd ed.,
+Graduate Texts in Mathematics, vol.~249, Springer, New York, 2014.
+
+\bibitem{HK}
+T.~Hmidi and S.~Keraani,
+\emph{Incompressible viscous flows in borderline Besov spaces},
+Arch. Ration. Mech. Anal. \textbf{189} (2008), no.~2, 283--300.
+
+\bibitem{Hunt}
+R.~A.~Hunt,
+\emph{On $L(p,q)$ spaces},
+Enseign. Math. (2) \textbf{12} (1966), 249--276.
+
+\bibitem{JK}
+I.-J.~Jeong and J.~Kim,
+\emph{A simple proof of ill-posedness for incompressible Euler equations in critical Sobolev spaces},
+J. Funct. Anal. \textbf{283} (2022), no.~10, 109673.
+
+\bibitem{KP}
+T.~Kato and G.~Ponce,
+\emph{Commutator estimates and the Euler and Navier--Stokes equations},
+Comm. Pure Appl. Math. \textbf{41} (1988), no.~7, 891--907.
+
+\bibitem{KS14}
+A.~Kiselev and V.~\v{S}ver\'ak,
+\emph{Small scale creation for solutions of the incompressible two-dimensional Euler equation},
+Ann. of Math. (2) \textbf{180} (2014), no.~3, 1205--1220.
+
+\bibitem{Kwon21}
+H.~Kwon,
+\emph{Strong ill-posedness of logarithmically regularized 2D Euler equations in the borderline Sobolev space},
+J. Funct. Anal. \textbf{280} (2021), no.~7, 108822.
+
+\bibitem{MB}
+A.~J.~Majda and A.~L.~Bertozzi,
+\emph{Vorticity and Incompressible Flow},
+Cambridge Texts in Applied Mathematics, vol.~27, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{PP}
+H.~C.~Pak and Y.~J.~Park,
+\emph{Existence of solution for the Euler equations in a critical Besov space $B^1_{\infty,1}(\mathbb{R}^n)$},
+Comm. Partial Differential Equations \textbf{29} (2004), no.~7--8, 1149--1166.
+
+\bibitem{ST}
+A.~Seeger and W.~Trebels,
+\emph{Embeddings for spaces of Lorentz--Sobolev type},
+Math. Ann. \textbf{373} (2019), no.~3--4, 1017--1056.
+
+\bibitem{Stein}
+E.~M.~Stein,
+\emph{Editor's note: The differentiability of functions in $\mathbb{R}^n$},
+Ann. of Math. (2) \textbf{113} (1981), no.~2, 383--385.
+
+\bibitem{Takada}
+R.~Takada,
+\emph{Counterexamples of commutator estimates in the Besov and the Triebel--Lizorkin spaces related to the Euler equations},
+SIAM J. Math. Anal. \textbf{42} (2010), no.~6, 2473--2483.
+
+\bibitem{Triebel}
+H.~Triebel,
+\emph{Theory of Function Spaces},
+Monographs in Mathematics, vol.~78, Birkh\"auser, Basel, 1983.
+
+\bibitem{Vishik99}
+M.~Vishik,
+\emph{Incompressible flows of an ideal fluid with vorticity in borderline spaces of Besov type},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{32} (1999), no.~6, 769--812.
+
+\bibitem{Yudovich}
+V.~I.~Yudovich,
+\emph{Non-stationary flow of an ideal incompressible liquid},
+Zh. Vychisl. Mat. Mat. Fiz. \textbf{3} (1963), 1032--1066.
+
+\end{thebibliography}
+
+\end{document}
