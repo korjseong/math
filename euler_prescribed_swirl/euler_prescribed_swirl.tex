@@ -1,0 +1,1361 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\Qj}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{frontmatter}
+\title{Persistent Loss of Euler Regularity and the Singular Set for Prescribed Swirl}
+\begin{abstract}
+We identify where the three-dimensional Euler flow loses endpoint
+Sobolev regularity. In axisymmetry, fix a meridional initial velocity
+with vorticity in \(W^{3,1}\), and add a smooth rapidly decreasing
+swirl. For a residual set of meridional data in the vorticity topology,
+the following law holds simultaneously for every such swirl. At each
+positive time of existence the singular set of the third derivatives
+of vorticity is exactly the transported support of the gradient of
+initial angular momentum. Off this set the derivatives are locally
+integrable. On it they fail to form a locally finite measure in any
+neighborhood. The same set describes the fourth derivatives of the
+initially smooth angular momentum. Any rotation-invariant closure
+of an open set can be prescribed in material coordinates by
+arbitrarily small swirl. Without symmetry, generic data
+in either \(W^{4,1}\) velocity or \(W^{3,1}\) vorticity exhibit loss
+everywhere. We prove corresponding loss for particle maps between
+distinct times and extend the results to higher integer orders.
+The proof combines angular variations of the stretching matrix,
+convex separation over families of flows and concentration on
+points or circular orbits.
+\end{abstract}
+\begin{keyword}
+Euler equations \sep vorticity stretching \sep Lagrangian flow \sep Sobolev regularity \sep axisymmetry \sep angular momentum
+\MSC[2020] 35Q31 \sep 35B30 \sep 76B03 \sep 42B15
+\end{keyword}
+\end{frontmatter}
+
+\section{Endpoint regularity and the geometry of its loss}
+
+Consider the unforced incompressible Euler equations on \(\R^3\),
+\[
+ \partial_t u+u\cdot\nabla u=-\nabla p,\qquad
+ \diver u=0,\qquad \omega=\curl u .
+\]
+Write \(\Phi_{t,s}(x)\) for the position at time \(t\) of the particle at
+\(x\) at time \(s\). We use the finite-energy solution with velocity
+continuous in the inhomogeneous Besov space \(B^1_{\infty,1}\), and denote
+its maximal forward existence interval in this class by \([0,T_+)\).
+On compact subintervals the velocity is uniformly Lipschitz and the
+particle maps are volume-preserving \(C^1\) diffeomorphisms.
+
+Danchin and Jeong \cite[Section~1.5]{DJ} ask about two endpoints in
+three dimensions, \(W^{3,1}\) for vorticity and \(W^{4,1}\) for velocity.
+They prove global propagation of the former under axisymmetry without
+swirl. In two dimensions their global propagation of \(W^{2,1}\)
+vorticity coexists with strong ill-posedness in \(W^{3,1}\) velocity
+\cite{BGZ}. The inverse curl involves singular integrals at the
+derivative level. Thus instability starting with small vorticity
+in the endpoint norm need not give instability starting with small
+velocity in its endpoint norm.
+
+We show that in three dimensions even the stronger initial control on
+velocity permits persistent local loss of the weaker vorticity regularity.
+This happens during classical transport by a Lipschitz field. Moreover,
+restarting the particle map at a positive time cannot restore the endpoint
+regularity of the map over any subsequent interval.
+
+Under axisymmetry we obtain a more precise law. There is a single
+residual set of meridional data for which adding \emph{any} smooth
+rapidly decreasing swirl prescribes the singular set through the
+initial angular momentum. In particular, one may switch from global
+vorticity regularity to immediate loss everywhere by changing only
+the amplitude of a fixed smooth profile from zero to an arbitrarily
+small nonzero value.
+
+For an integer \(k\ge4\) let
+\[
+ X_k=\{v\in W^{k,1}(\R^3;\R^3):\diver v=0\},\quad
+ Y_k=\{f\in W^{k-1,1}(\R^3;\R^3):\diver f=0\}.
+\]
+In \(X_k\) the datum is \(u_0\), in \(Y_k\) it is \(\omega_0\) with
+\(u_0=\K\omega_0=\curl(-\Delta)^{-1}\omega_0\).
+Both spaces use their full Sobolev norms. For an open set \(O\) and
+a scalar or vector distribution \(f\), let
+\[
+ \V_j(f;O)=\sum_{i,|\alpha|=j}
+ \sup_{\phi\in C_c^\infty(O),\,\|\phi\|_\infty\le1}
+ |\langle \partial^\alpha f_i,\phi\rangle|.
+\]
+Finiteness means that the indicated derivatives are finite measures on
+\(O\). Write \(|f|_j=\V_j(f;\R^3)\). For smooth fields these functionals
+integrate absolute values of the derivatives.
+
+\begin{theorem}\label{main}
+In each of \(X_k\) and \(Y_k\) there is a residual set of data such that,
+for every nonempty open \(O\subset\R^3\),
+\begin{align}
+ \V_{k-1}(\omega(t);O)=\V_k(u(t);O)&=\infty
+      &&(0<t<T_+),\label{om}\\
+ \V_k(\Phi_{t,s};O)&=\infty
+      &&(0\le s,t<T_+,\ s\ne t).\label{fl}
+\end{align}
+The same data can be taken to satisfy the analogous conclusions on
+the backward lifespan, with both times nonpositive.
+\end{theorem}
+
+In particular on no open set is the corresponding full derivative
+tensor a locally finite Radon measure. Indeed one can test on a smaller
+ball compactly contained in that set. Residual means containing a countable
+intersection of open dense sets. The exceptional set of data is independent
+of the spatial region and of the two times. The lifespan in the statement
+may depend on the datum.
+
+\subsection*{The singular set for prescribed swirl}
+
+Write \(r=(x_1^2+x_2^2)^{1/2}\), \(z=x_3\) and
+\(Jx=(-x_2,x_1,0)=r e_\theta\). Axisymmetry of a vector field
+means equivariance under rotations about the vertical axis.
+For axisymmetric Euler the angular momentum
+\(\Gamma=Jx\cdot u=r u^\theta\) is transported. Fix any
+axisymmetric Schwartz velocity \(a\) that is purely azimuthal.
+In particular \(a\) may be arbitrarily small. Set
+\[
+ \mathcal A_k(a)=\curl a+
+ \{f\in Y_k:\ f\text{ is axisymmetric and purely azimuthal}\},
+ \qquad \Gamma_0=Jx\cdot a .
+\]
+This closed affine space, with the vorticity norm, fixes the
+\emph{entire} initial swirl velocity. Indeed inverse curl takes
+azimuthal vorticity to meridional velocity by reflection symmetry.
+Define the closed material set
+\[
+ C_0=\operatorname{supp}\nabla\Gamma_0,\qquad
+ C_t=\Phi_{t,0}(C_0).
+\]
+For a scalar or vector distribution \(f\) let \(\Sigma_j(f)\) be
+the complement of the largest open set where the full order-\(j\)
+derivative tensor is a locally finite Radon measure.
+
+\begin{theorem}[Exact singular set]\label{axis}
+For each \(k\ge4\) and each prescribed \(a\) as above, all data in
+\(\mathcal A_k(a)\) satisfy
+\[
+ \omega(t)\in W^{k-1,1}_{\rm loc}(\R^3\setminus C_t),\qquad
+ \Gamma(t)\ \text{locally constant on }\R^3\setminus C_t .
+\]
+There is a residual set \(\mathcal R_k\subset\mathcal A_k(0)\)
+independent of \(a\). For every \(f\in\mathcal R_k\) and every
+axisymmetric purely azimuthal Schwartz profile \(a\), the solution
+from \(\omega_0=f+\curl a\) satisfies at every
+\(0<t<T_+\)
+\begin{equation}\label{set}
+ \Sigma_{k-1}(\omega(t))=\Sigma_k(\Gamma(t))=C_t .
+\end{equation}
+Here the flow and its lifespan depend on \(f,a\). For these data,
+\[
+ C_s\subset\Sigma_k(\Phi_{t,s})\qquad
+ (0\le s,t<T_+,\ s\ne t).
+\]
+All conclusions also hold on the backward lifespan with time signs
+reversed. The set equalities include points of the symmetry axis.
+\end{theorem}
+
+The same meridional velocity \(\K f\) works for all profiles.
+The equalities distinguish regions of local constancy from isolated
+critical points of \(\Gamma_0\). Even at the boundary of a plateau,
+every neighborhood meeting the active region exhibits loss.
+For a nonzero \(a\), \(C_0\ne\varnothing\) since \(\Gamma_0\)
+vanishes on the axis. Multiplying \(a\) by any nonzero constant
+leaves \(C_0\) unchanged. Thus the initial material region subject
+to generic loss is independent of the amplitude of the imposed swirl.
+For example \(a=\ep e^{-|x|^2}Jx\), \(\ep>0\), gives \(C_0=\R^3\).
+With a smooth cutoff one may instead confine \(C_0\) to a bounded
+region. The transported scalar starts smooth in every case.
+For \(a=0\) the preservation statement is consistent with the
+global theorem of \cite{DJ}. Barker and Hu \cite[Theorem~1.2]{BH}
+prove norm inflation for the swirl velocity vector in
+\(\dot H^3(\R^3)\). Theorem~\ref{axis} describes the local
+regularity of angular momentum and vorticity with a prescribed
+initial swirl and meridional data in the \(L^1\)-based topology.
+
+\begin{corollary}[Prescribing the material singular set]\label{prescribe}
+Fix \(f\in\mathcal R_k\). As \(a\) ranges through any Schwartz
+neighborhood of zero in the azimuthal class, the possible sets
+\[
+ \Phi_{0,t}\big(\Sigma_{k-1}(\omega(t))\big)
+   =\Phi_{0,t}\big(\Sigma_k(\Gamma(t))\big)
+\]
+are precisely the rotation-invariant closed sets \(C\) equal to
+the closure of their interiors. Each prescription holds throughout
+the positive lifespan of the resulting solution.
+\end{corollary}
+\begin{proof}
+The support of a continuous gradient is the closure of its nonzero
+set. Conversely, use the closed Fr\'echet subspace of azimuthal
+axisymmetric Schwartz velocities supported in \(C\). At each rational
+point \(q\) off the axis in the interior of \(C\), the condition
+\(\nabla(Jx\cdot a)(q)\ne0\) is open and dense. Indeed one can add
+a small multiple of \(Jx\) times an invariant cutoff supported
+in the interior and equal to one near the orbit of \(q\).
+The gradient there changes by a multiple of \(\nabla r^2(q)\ne0\).
+Baire's theorem and density of the labels give a profile of
+arbitrarily small size with \(\operatorname{supp}\nabla(Jx\cdot a)=C\).
+For the empty set take zero. Apply Theorem~\ref{axis}.
+\end{proof}
+
+\subsection*{Smooth amplification}
+
+The smooth perturbation result behind Theorem~\ref{main} is as follows.
+Call a background \(U\) smooth on \([0,T]\) if it solves Euler and
+belongs to \(C([0,T];H^m)\) for every nonnegative integer \(m\).
+Use bars for its vorticity and particle maps, and write
+\(X_q(t)=\bar\Phi_{t,0}(q)\).
+
+\begin{theorem}\label{smooth}
+Let \(U\) be a smooth background on \([0,T]\). Suppose \(\bar\omega(0,q)\ne0\), \(0<h<T\), and \(r,\ep,M>0\).
+There is a smooth solution \(u\) on \([0,T]\) with
+\(u_0-U_0\in C_c^\infty(B_r(q))\) and
+\[
+ \|u_0-U_0\|_{W^{k,1}}+
+ \sup_{[0,T]}\|u-U\|_{W^{1,\infty}}<\ep .
+\]
+Writing \(O_s=B_r(X_q(s))\), one has simultaneously
+\begin{align*}
+ \V_{k-1}(\omega(t)-\bar\omega(t);O_t)&>M &&(h\le t\le T),\\
+ \V_k(\Phi_{t,s}-\bar\Phi_{t,s};O_s)&>M
+     &&(0\le s,t\le T,\ |t-s|\ge h).
+\end{align*}
+\end{theorem}
+
+For instance, scaling a fixed nonzero smooth compactly supported
+solenoidal velocity by a small constant rescales the time of its smooth
+flow and gives a small background on \([0,1]\). Taking \(h\downarrow0\)
+in Theorem~\ref{smooth}, with \(M\uparrow\infty\) and \(\ep\downarrow0\),
+gives inflation at zero for initial velocities tending to zero in \(X_k\).
+The background derivatives are uniformly bounded on bounded sets,
+and the velocities tend to zero uniformly in \(W^{1,\infty}\).
+The construction can be placed inside any prescribed initial ball.
+
+\subsection*{Relation to earlier constructions}
+
+Large deformation drives critical Sobolev instability in
+Bourgain and Li \cite{BL2,BL3}. Here small endpoint data already give
+small Lipschitz velocities on a common interval. Related uses of
+\(L^1\) multiplier obstructions include the rotating Euler problem
+\cite{LY}, the planar velocity problem \cite{BGZ}, and SQG
+\cite{CHR}. In particular \cite{CHR} uses many copies of a concentrated
+profile to suppress nonlinear errors. Here we localize along several
+trajectories and control both the velocity and the particle maps
+uniformly in the observation times.
+
+Pointwise unboundedness of a family of operators is insufficient for
+a uniform lower bound on a time interval. A profile with very large gain
+may work only on a very short interval. We prove unboundedness against
+\emph{every probability measure} on the observation parameters. Positive
+averages of a two-time angular trace have strictly signed curvature at
+the vorticity equator. Planar restriction converts this curvature into
+a scalar nonmultiplier even when the input is measured in the velocity
+norm. Convex separation now gives profiles with total cost one and
+arbitrarily large aggregate gain everywhere on the parameter set.
+Spatially separated copies realize the convex combination in Euler.
+
+Sections~2--5 give the unrestricted result. For axisymmetry,
+Section~\ref{plateau} proves preservation even across the axis on
+plateaus of angular momentum. Section~\ref{meridian} replaces the
+trace test with a first variation in a single meridian plane.
+Section~\ref{ring} uses rotational symmetry to recover a planar
+limit from the nonlocal three-dimensional pressure.
+The last section makes the amplification uniform over compact
+families of backgrounds, allowing a residual set chosen before
+the swirl profile.
+
+\section{The angular trace along a trajectory}
+
+Fix a smooth background and suppress the label \(q\). Set
+\(A(t)=\nabla U(t,X_q(t))\), \(F' = A F,\ F(0)=I\),
+\(G=F^TF\), and \(b=\bar\omega(0,q)\).
+Then \(\det F=1\) and \(\bar\omega(t,X_q(t))=F(t)b\).
+Write \(\Qj=\nabla\Delta^{-1}\diver,\ \Pj=I-\Qj\).
+The affine linearized velocity \(V(t)=S_q(t)v\) solves
+\begin{equation}\label{aff}
+ \partial_t V+(Ay)\cdot\nabla V+AV=2\Qj(AV),\qquad V(0)=v.
+\end{equation}
+Indeed the two linear terms have identical divergence for solenoidal
+\(V\). Taking curl gives, with \(\eta=\curl V\),
+\[
+ (\partial_t+(Ay)\cdot\nabla)\eta=A\eta+(Fb\cdot\nabla)V .
+\]
+In material coordinates put \(Z(t,z)=F(t)^{-1}\eta(t,F(t)z)\) and
+\(W(t,z)=F(t)^{-1}V(t,F(t)z)\). Then
+\begin{equation}\label{link}
+ \partial_t Z=(b\cdot\nabla_z) W,\qquad
+ Z(t)=E(t,D)\curl v,\qquad
+ E'=-(b\cdot\xi)H(t,\xi)E,\quad E(0,\xi)=I,
+\end{equation}
+where
+\[
+ H(t,\xi)a=\frac{\xi\times G(t)a}{\xi^TG(t)^{-1}\xi}.
+\]
+To verify the formula, use \(V=\K\eta\) with physical frequency
+\(F^{-T}\xi\) and
+\(F^{-1}[(F^{-T}\xi)\times (Fa)]=\xi\times G a\).
+We use the Fourier convention with derivative \(i\xi\).
+The evolution \(E\) preserves \(\xi^\perp\), is real and even,
+smooth away from the origin, and homogeneous of degree zero.
+
+The evolution of the frequency \(F^{-T}\xi\) and the projected
+velocity amplitude is the bicharacteristic system used in geometric
+optics for Euler (see \cite{VV}). Our argument uses the dependence
+of the full polarization matrix on frequency direction.
+
+These formulas also construct the affine evolution on each solenoidal
+\(H^m\). The inverse curl at \(F^{-T}\xi\) cancels the order of the
+initial curl at \(\xi\), and the two frequencies are uniformly comparable.
+The equation follows by divergence and curl first for annular Schwartz
+data (the discrepancy is harmonic and Schwartz), then by density.
+Restarting at any time gives a two-parameter propagator bounded in
+\(H^m\) uniformly on \([0,T]^2\) and in the label \(q\), since \(A\)
+is uniformly bounded. Strong continuity in times and label follows
+first on annular data by the ODE and then by density.
+
+\begin{lemma}\label{sign}
+Assume \(b\ne0\). For a unit vector \(e\perp b\) set
+\(\xi_\theta=e\cos\theta+(b/|b|)\sin\theta\).
+There is a strictly increasing function \(d\) on \([0,T]\),
+\(d(0)=0\), such that uniformly in \(t\)
+\[
+ \tr_{\xi_\theta^\perp} E(t,\xi_\theta)
+   =2-|b|^2\theta^2 d(t)+O(|\theta|^3).
+\]
+\end{lemma}
+\begin{proof}
+In an oriented orthonormal frame of the tangent plane, varying smoothly
+near \(e\), the restriction of \(H\) for unit \(\xi\) is \(J_2 B\), where
+\(J_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)
+and \(B\) is the positive definite compression of
+\(G/(\xi^TG^{-1}\xi)\) to the plane. Thus \(\tr H=0\) on the
+plane and \(\det E=1\) there. In this frame
+\[
+ E(t,\xi_\theta)-I=-|b|\theta J_2\int_0^t B(a,e)\,da+O(\theta^2)
+\]
+by differentiating the ODE at the equator. For a two by two matrix
+of determinant one, \(2-\tr E=\det(E-I)\). Take
+\(d(t)=\det\int_0^t B(a,e)\,da\). The integral increases strictly in
+positive definite order, hence its determinant increases strictly
+(starting from zero). Smooth angular dependence gives uniform remainders.
+\end{proof}
+
+The linearized displacement from time \(s\) to \(t\), evaluated at
+the starting coordinate \(y\), is
+\begin{equation}\label{disp}
+ D_q(t,s)v(y)=F(t)\int_s^t W(a,F(s)^{-1}y)\,da .
+\end{equation}
+Indeed variation of the affine trajectory with fixed starting point
+solves the inhomogeneous ODE with coefficient \(A\) and forcing \(V\)
+on that trajectory. By \eqref{link},
+\begin{equation}\label{diff}
+ (b\cdot\nabla_z)[F(t)^{-1}D_q(t,s)v(F(s)z)]
+       =(E(t,D)-E(s,D))\curl v .
+\end{equation}
+In particular the displacement detects a difference of the stretching
+operators even when neither time is zero.
+
+\section{Amplification uniform in the observation parameters}
+
+\begin{lemma}\label{rigid}
+Let \(M(\xi)\) be smooth off zero, homogeneous of degree zero,
+real and even, and preserve \(\xi^\perp\). Suppose it equals
+\(cI\) on that plane whenever \(\xi\perp b\), for a fixed \(b\ne0\).
+If
+\[
+ |M(D)\curl v|_{k-1}\le C|v|_k
+\]
+for every real solenoidal Schwartz field with Fourier support in an
+annulus (with the same constant for all annuli), then
+\(\tr_{\xi^\perp}M(\xi)=2c\) everywhere off zero.
+\end{lemma}
+\begin{proof}
+Fix any unit normal \(n\), write \(x=z+yn\) with \(z\in n^\perp\),
+and take a real planar Schwartz function \(g\) with annular Fourier
+support. Choose a real Schwartz function \(l\) of integral one with
+compact Fourier support and put \(l_\delta(y)=\delta l(\delta y)\).
+The field
+\[
+ v_\delta=n\,l_\delta g-l_\delta'\nabla_z\Delta_z^{-1}g
+\]
+is solenoidal with annular Fourier support. In rotated coordinates
+\(\limsup_{\delta\downarrow0}|v_\delta|_k
+\le C\|l\|_1 |g|_k\), where planar seminorms are defined analogously.
+Every term involving \(l_\delta^{(j)}\) for \(j>0\) has vanishing
+\(L^1\) norm. Rotation changes derivative sums by bounded factors.
+
+Integrate the output along \(y\) and project onto \(n^\perp\).
+This restricts the multiplier to planar frequencies \(\xi\perp n\).
+There the projected output has Fourier transform
+\(i(\xi\times n)m_n(\xi)\widehat g(\xi)\), with
+\[
+ m_n(\xi)=a^T M(\xi)a,\qquad a=(\xi\times n)/|\xi|.
+\]
+Indeed \(M(\xi)a\) lies in the span of \(n,a\). The two planar
+components give both first derivatives of \(m_n(D)g\) up to signs
+and a rotation. Taking all planar derivatives of order \(k-1\),
+integrating and passing to the limit gives
+\(|m_n(D)g|_k\le C'|g|_k\).
+
+The homogeneous nonmultiplier theorem of Bonami and Poornima
+\cite[Theorem~2]{BP} forces \(m_n\) to be constant. To pass from
+annular to general Schwartz tests, the low-frequency cutoff at radius
+\(\delta\) has seminorm at most \(C\delta^k\|g\|_1\), and the
+high-frequency truncation converges by smooth approximation.
+The outputs converge distributionally by boundedness of the symbol.
+The seminorm is lower semicontinuous, and the output for a Schwartz
+test is smooth by Fourier inversion. Complex tests follow by taking
+real and imaginary parts. Each plane intersects \(b^\perp\) in at
+least a line, so the constant is \(c\). Varying \(n\) at fixed
+\(\xi\) realizes every unit vector of \(\xi^\perp\) as \(a\).
+Summing over an orthonormal basis proves the assertion.
+\end{proof}
+
+Let \(K\) be the disjoint union of the interval \([h,T]\) and
+the two compact triangles of time pairs in \([0,T]^2\) with
+\(t-s\ge h\) and \(s-t\ge h\), respectively. Define
+\[
+ G_{q,R}(v;\tau)=
+ \begin{cases}
+ \V_{k-1}(\curl S_q(t)v;B_R(0)) &\tau=t,\\
+ \V_k(D_q(t,s)v;B_R(0)) &\tau=(t,s).
+ \end{cases}
+\]
+These are continuous in \((q,\tau)\) for smooth compactly supported
+profiles, by the affine formulas and local Sobolev convergence.
+
+\begin{proposition}\label{mix}
+For \(b\ne0\) and any \(P>0\), there are finitely many real
+solenoidal \(v_j\in C_c^\infty\) with \(|v_j|_k\le1\), weights
+\(p_j>0\) summing to one and a common finite \(R\) such that
+\[
+ \min_{\tau\in K}\sum_j p_jG_{q,R}(v_j;\tau)>P .
+\]
+\end{proposition}
+\begin{proof}
+First take any probability \(\mu\) supported on a single component of
+\(K\). Suppose the integrals of \(G_{q,R}\) were bounded uniformly
+over \(R\) and the indicated profiles. Homogeneity and monotone
+convergence give the full-space integrated bound by a constant times
+\(|v|_k\). It holds also for solenoidal annular Schwartz fields.
+Indeed these have a Schwartz vector potential \(\K v\), and taking
+the curl after cutting off this potential gives convergence in Schwartz
+space. Pass to the limit on each fixed ball by the affine Sobolev
+bounds and then increase the radius.
+
+On the interval take \(M=\int E(t)\,d\mu\) as a matrix symbol.
+On either triangle take \(M=\int(E(t)-E(s))\,d\mu\).
+By \eqref{link} or \eqref{diff}, bounded linear changes of variables
+of determinant one and the triangle inequality imply the hypothesis
+of Lemma~\ref{rigid}. All changes and their inverses are uniformly
+bounded on this time interval. On the equator \(c=1\) or \(c=0\),
+respectively. But the coefficient of \(-|b|^2\theta^2\) in the trace
+is \(\int d(t)\,d\mu\) or \(\int(d(t)-d(s))\,d\mu\).
+It is nonzero in all three cases by Lemma~\ref{sign}. This contradiction
+proves unboundedness. For any probability on the union, restrict to a
+component of positive mass and normalize, using nonnegativity of the gains.
+
+In the real space \(C(K)\) consider the convex hull of all the
+functions \(G_{q,R}(v;\cdot)\) with \(|v|_k\le1\) and compact
+smooth solenoidal \(v\). If it misses the open convex set of functions
+strictly above \(P\), Hahn--Banach separation gives a nonzero
+continuous functional bounded above on the hull by its infimum on
+the open set. Adding arbitrary nonnegative functions to the open
+set shows that the functional is positive. After normalization it
+is integration against a probability, contradicting unboundedness.
+A finite convex combination therefore suffices. Increase all radii
+to their maximum.
+\end{proof}
+
+\section{Realization by smooth Euler flows}
+
+We detail how to preserve the time uniformity, including for maps
+with a variable starting time. Fix finitely many distinct centers
+\(q_i\), real solenoidal compact smooth profiles \(f_i\) (including
+their amplitudes), and set
+\[
+ m=k+6,\quad H_i=\|f_i\|_{H^m},\quad H^2=\sum_i H_i^2,\qquad
+ \lambda=\rho^{k-4},\quad 0<\rho\le1.
+\]
+Use the derivative-sum Hilbert norm on \(H^m\). Perturb \(U_0\) by
+\begin{equation}\label{init}
+ \rho\lambda\sum_i f_i((x-q_i)/\rho).
+\end{equation}
+For the resulting velocity \(u_\rho\), define in moving coordinates
+\[
+ w_{\rho,i}(t,z)=\frac{(u_\rho-U)(t,X_{q_i}(t)+\rho z)}{\rho\lambda}.
+\]
+Define \(D_{\rho,i}(t,s,z)\) by evaluating
+\((\Phi^\rho_{t,s}-\bar\Phi_{t,s})/(\rho\lambda)\)
+at \(X_{q_i}(s)+\rho z\).
+
+\begin{lemma}\label{approx}
+For \(H\le c(U,T,k)\) and all sufficiently small \(\rho\), the
+solution exists smoothly on \([0,T]\) and
+\(\sup_t\|u_\rho-U\|_{W^{1,\infty}}\le C\lambda H\).
+For each fixed \(R\) and each \(i\),
+\begin{align*}
+ \limsup_{\rho\downarrow0}\sup_t
+ \|w_{\rho,i}(t)-S_{q_i}(t)f_i\|_{C^k(\bar B_R)}
+ &\le C_R H_i^2,\\
+ \limsup_{\rho\downarrow0}\sup_{s,t}
+ \|D_{\rho,i}(t,s)-D_{q_i}(t,s)f_i\|_{C^k(\bar B_R)}
+ &\le C_R H_i^2 .
+\end{align*}
+All times range over \([0,T]\). The constants depend only on the
+background, time horizon, order and indicated radius.
+\end{lemma}
+\begin{proof}
+In global coordinates \(y=x/\rho\) let \(B=U(t,\rho y)/\rho\)
+and \(w=(u_\rho-U)(t,\rho y)/(\rho\lambda)\).
+Then
+\[
+ \partial_t w+\Pj(B\cdot\nabla w+w\cdot\nabla B+
+                       \lambda w\cdot\nabla w)=0 .
+\]
+All positive spatial derivatives of \(B\) through order \(m+1\)
+are bounded independently of \(\rho\). In the \(H^m\) energy estimate
+the undifferentiated transport cancels by integration by parts, and
+\(\Pj\) is orthogonal and commutes with derivatives. Leibniz's rule
+bounds the background products by \(C_U\|w\|_{H^m}\) after this
+cancellation. In the self-advection commutators one factor has at
+most \(\lfloor(m+1)/2\rfloor\) derivatives and is controlled in
+\(L^\infty\) by Sobolev embedding. Hence
+\[
+ \frac{d}{dt}\|w\|_{H^m}\le C_U\|w\|_{H^m}+C\lambda\|w\|_{H^m}^2 .
+\]
+Initial supports are disjoint for small \(\rho\), giving norm \(H\).
+The scalar inequality gives a bound \(CH\) on \([0,T]\) for small
+\(H\). For fixed \(\rho\) this controls the physical \(H^m\) norm,
+so classical continuation and persistence \cite{Kato,KP} apply.
+Embedding gives the asserted Lipschitz bound.
+
+Now fix \(i\), abbreviate \(X=X_{q_i}\), and use \(w=w_{\rho,i}\),
+\(b_\rho=(U(t,X+\rho z)-U(t,X))/\rho\). The moving equation is
+\[
+ \partial_t w+b_\rho\cdot\nabla w+w\cdot\nabla b_\rho
+   =2\Qj(w\cdot\nabla b_\rho)-\lambda\Pj(w\cdot\nabla w).
+\]
+The pressure identity follows by taking divergence of the two
+background terms. The projected inputs are globally bounded in
+\(H^{m-1}\), while \(b_\rho\to A z\) smoothly in space on compact
+sets uniformly in time. Thus time derivatives are locally bounded in
+\(H^{m-1}\). Rellich compactness and equicontinuity give a subsequence
+converging in \(C_t H^{m-2}_{\rm loc}\) and weak-* in \(L^\infty_t H^m\)
+to a field \(w_i\). The projected inputs converge locally and weakly
+in global space-time \(L^2\) by density of compactly supported tests.
+Consequently the pressure passes to the limit by \(L^2\) boundedness.
+Other initial centers escape to infinity in these coordinates. With
+\(\lambda_*=\lim_{\rho\to0}\lambda\in\{0,1\}\), the limit solves
+\[
+ \partial_t w_i+(Az)\cdot\nabla w_i+Aw_i
+   =2\Qj(Aw_i)-\lambda_*\Pj(w_i\cdot\nabla w_i),\qquad w_i(0)=f_i .
+\]
+Uniqueness follows by testing the difference equation with the
+difference times a cutoff \(\chi(z/L)\) equal to one on \(B_L\)
+and zero outside \(B_{2L}\). The transport boundary term from
+\(Az\) is bounded by a constant times the squared difference
+integrated on the annulus, tending to zero in the time integral.
+Transport by the bounded fields has the same property.
+Gradient terms from the projections have zero pairing in the limit
+by global \(L^2\) integrability and divergence freedom.
+The remaining terms are bounded by a constant times the squared
+\(L^2\) norm using the Lipschitz bounds, so Gronwall applies.
+
+The full family therefore converges locally, and repeating the
+construction with only center \(i\) gives the same limit with
+\(\|w_i\|_{L^\infty_t H^m}\le C H_i\).
+The nonlinear forcing has \(H^{m-1}\) norm at most \(C H_i^2\).
+Variation of constants with the affine propagator gives
+\(\sup_t\|w_i-S_{q_i}(t)f_i\|_{H^{m-1}}\le C H_i^2\).
+The formula follows first for smooth annular forcing, then by
+approximation in \(L^1_t H^{m-1}\) and linear uniqueness by the
+same cutoff argument. Local convergence holds also in \(C^{k+2}\)
+by embedding, proving the first estimate.
+
+For the second estimate let \(Y_\rho\) and \(\bar Y_\rho\) be the
+flows in moving coordinates of \(b_\rho+\lambda w_{\rho,i}\) and
+\(b_\rho\), starting at \(z\) at time \(s\). Then
+\(D_{\rho,i}=(Y_\rho-\bar Y_\rho)/\lambda\). All trajectories from
+\(\bar B_R\) stay in a fixed ball for all pairs of times by linear
+growth and Gronwall. The flows converge uniformly in \((t,s)\) in
+\(C^{k+1}(\bar B_R)\) to \(Y,\bar Y\), the flows of \(Az+\lambda_*w_i\)
+and \(Az\). Indeed the integral equations give uniform convergence
+at order zero, and at each successive order the highest derivative
+satisfies a linear equation with convergent lower-order terms.
+For the divided difference, the exact equation is
+\[
+ \partial_t D_{\rho,i}=
+ \left[\int_0^1 \nabla b_\rho(t,\bar Y_\rho+
+       a(Y_\rho-\bar Y_\rho))\,da\right]D_{\rho,i}
+       +w_{\rho,i}(t,Y_\rho),\qquad D_{\rho,i}(s,s)=0 .
+\]
+Thus it converges in \(C^k\) uniformly to the solution of
+\(D'=AD+w_i(t,Y)\), even when \(\lambda_*=0\).
+The same ODE bounds give
+\(\|Y-\bar Y\|_{C^k(\bar B_R)}\le C_R H_i\) by integrating
+\(\lambda_*w_i(t,Y)\) against the affine fundamental matrix.
+Since \(\|w_i\|_{C^{k+1}}\le C H_i\), composition and the preceding
+linear approximation give
+\[
+ \|w_i(t,Y)-(S_{q_i}(t)f_i)(\bar Y)\|_{C^k(\bar B_R)}
+ \le C_R H_i^2 .
+\]
+Integration forward or backward proves the second estimate
+by \eqref{disp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smooth}]
+Choose \(0<\delta<\ep/4\), and use Proposition~\ref{mix}
+with \(P>4M/\delta\). For each \(j\) take \(N\) copies of
+\(f_{j,a}=\delta p_j v_j/N,\ 1\le a\le N\).
+By uniform continuity on \(K\), all centers can be taken distinct
+and so close to \(q\) that
+\[
+ \min_{\tau\in K}\sum_{j,a}G_{q_{j,a},R}(f_{j,a};\tau)>3M
+\]
+and their trajectories remain within \(r/2\) of \(X_q\).
+The sum of the squared \(H^m\) norms is
+\(\delta^2 N^{-1}\sum_j p_j^2\|v_j\|_{H^m}^2\).
+Take \(N\) large enough for Lemma~\ref{approx}, for \(CH<\ep/2\),
+and so that the sum of its limiting errors after conversion to
+local derivative integrals is below \(M\). This conversion costs
+at most a fixed factor depending on \(k,R\). All choices up to
+this point are independent of \(\rho\).
+
+For the now fixed finite family the observation balls of radius
+\(\rho R\) about the background trajectories are pairwise disjoint
+at each time for sufficiently small \(\rho\), by injectivity and
+compactness in time. Each is contained in the corresponding \(O_s\).
+The conversion from the scaled velocity and displacement to the
+physical order-\(k\) derivative integral has exact factor
+\(\rho\lambda\rho^{-k}\rho^3=1\). This applies also to the order
+\(k-1\) derivatives of curl. Summation over the balls and
+Lemma~\ref{approx} therefore give both strict lower bounds, uniformly
+over \(K\). In \eqref{init} the top-order cost is at most \(\delta\),
+while each lower order \(l\) costs \(O(\rho^{k-l})\) for the fixed
+family. Taking \(\rho\) sufficiently small gives the required support
+and full norm bound.
+\end{proof}
+
+\section{Generic loss throughout the lifespan}
+
+We give the topology and continuation details needed to pass from
+compact observation sets to the entire data-dependent lifespan.
+Write \(\mathcal X\) for either data space. The initial velocity is
+a continuous linear function of the datum into \(L^2\cap B^1_{\infty,1}\).
+Indeed in both cases the initial curl belongs to \(W^{3,1}\), and
+in the velocity case inverse curl recovers the solenoidal velocity
+by Fourier transformation. The \(L^2\) bound follows by fractional
+integration from \(\omega_0\in L^{6/5}\) by Sobolev embedding.
+
+For clarity, for a scalar component \(f\) of \(\omega_0\) set
+\(g=-\Delta f\). The homogeneous dyadic blocks satisfy
+\(\dot\Delta_j f=2^{-2j}K_j*g\), where
+\(\|K_j\|_1\le C,\ \|K_j\|_\infty\le C2^{3j}\) by annular localization.
+Writing \(|g|\) as the integral of level-set indicators yields
+\[
+ \sum_j\|\dot\Delta_j f\|_\infty
+ \le C\int_0^\infty |\{|g|>a\}|^{2/3}\,da
+ \le C\|\nabla g\|_1 .
+\]
+Here \(\sum_j2^{-2j}\min(1,2^{3j}v)\le C v^{2/3}\) by splitting
+at \(2^{3j}v=1\), and the last inequality follows by isoperimetry
+and coarea. Inverse curl gains a derivative on each annulus.
+The inhomogeneous lowest block of velocity is controlled by \(L^2\).
+
+Use the local existence, uniqueness and continuous dependence theorem
+in \(B^1_{\infty,1}\) of Guo, Li and Yin \cite{GLY}. Finite energy
+persists by smooth approximation and the \(L^2\) difference estimate
+with the uniform Lipschitz bound. Indeed mollification converges in
+both norms by summability of the Besov blocks and gives data in all
+\(H^m\). Smooth solutions persist wherever the Besov solution exists
+by the higher-order energy inequality and uniqueness. For fixed \(T>0\)
+the set \(\mathcal U_T=\{T_+>T\}\) is open in \(\mathcal X\) and
+the solution map on it is continuous into \(C([0,T];B^1_{\infty,1})\).
+To see this, take a slightly longer compact interval for the given
+solution and iterate the local theorem on finitely many steps with
+a common norm bound strictly larger than the solution's supremum norm.
+Continuous dependence keeps nearby data within that bound at each step.
+The particle maps depend continuously on the data locally uniformly
+in space and uniformly on \([0,T]^2\), by the integral equation and
+Gronwall. They and the vorticities are jointly continuous into
+distributions in data and times.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix rational \(T>h>0\), a rational label \(q\in\mathbb Q^3\), a
+rational radius \(r>0\) and an integer \(m\ge1\). In \(\mathcal U_T\)
+require the following inequalities for the solution, with
+\(B_s=B_r(\Phi_{s,0}(q))\).
+\[
+ \V_{k-1}(\omega(t);B_t)>m\quad(h\le t\le T),\qquad
+ \V_k(\Phi_{t,s};B_s)>m\quad(s,t\in[0,T],\ |t-s|\ge h).
+\]
+This defines a relatively open set. At each observation parameter a
+finite family of test functions witnesses the strict bound. Their
+compact supports remain inside the moving ball under small changes
+of data and times, and their pairings are continuous. A finite
+subcover in the parameter space gives a single data neighborhood.
+
+The set is also dense in \(\mathcal U_T\). Mollifying the datum in
+its own topology gives smooth backgrounds by the preceding bounds.
+One may ensure nonzero initial vorticity at \(q\) by adding an
+arbitrarily small compact smooth solenoidal velocity (its curl in
+\(Y_k\)). For example take the curl of a vector potential that agrees
+near \(q\) with a constant vector times \(|x-q|^2\). The added
+vorticity at \(q\) is a nonzero multiple of that vector.
+Openness keeps the resulting data in \(\mathcal U_T\).
+Apply Theorem~\ref{smooth} with radius \(r/2\) and \(M\) larger than
+\(m\) plus the maximum background derivative integrals on these balls
+over the compact observation set. The initial perturbation can be
+arbitrarily small in either topology. The Lipschitz comparison and
+Gronwall keep the perturbed trajectory of \(q\) within \(r/2\) of
+the background trajectory. The smaller balls are thus contained in
+\(B_s\). The reverse triangle inequality gives the strict bounds.
+
+Adjoin the exterior of \(\overline{\mathcal U_T}\) to this relatively
+open dense subset of \(\mathcal U_T\), obtaining an open dense set
+in \(\mathcal X\). Intersect over all the countable choices above.
+For any datum in the intersection, each positive time or distinct
+pair of nonnegative times in the lifespan belongs to one of these
+compact observation sets with \(T<T_+\). At the starting time of a
+map, or the observation time for curl, the images of the rational
+labels are dense by the homeomorphism property. Every nonempty open
+set therefore contains a moving ball of the indicated type. Letting
+\(m\) increase proves the curl and map assertions. The velocity
+assertion follows by taking curl in distributions. Finally the
+reflection of the residual set by negation of initial data is
+residual. Intersecting with it and using time reversal proves the
+backward statement.
+\end{proof}
+
+\subsection*{Vorticity supported in a prescribed ball}
+
+Fix an open ball \(B\) of finite positive radius. In the closed
+subspace of \(Y_k\) with initial vorticity supported in \(\bar B\),
+the conclusions of Theorem~\ref{main} hold on a residual set with
+the following spatial qualification. In \eqref{om} require
+\(O\cap\Phi_{t,0}(B)\ne\varnothing\), and in \eqref{fl} require
+\(O\cap\Phi_{s,0}(B)\ne\varnothing\). Indeed, dilations shrinking
+the support about the center of \(B\) converge strongly to the
+identity in \(W^{k-1,1}\) and preserve divergence freedom.
+Mollification at a sufficiently small scale then gives smooth
+approximants supported inside \(B\). Repeat the category argument
+in this subspace with rational labels in \(B\). Both the adjustment
+of the curl at the label and the perturbation of Theorem~\ref{smooth}
+can be supported inside \(B\) by reducing their radii. The images of
+these labels are dense in the transported open ball at each time,
+which gives the stated qualification.
+
+
+\section{Regularity on transported plateaus}\label{plateau}
+
+Throughout the axisymmetric argument put \(l=k-1\ge3\) and
+\(p=3/2\). We first collect bounds valid without symmetry on any
+compact subinterval of the lifespan containing zero. We will use
+\[
+ \omega\in L^\infty_t W^{l-1,p},\qquad
+ \nabla u\in L^\infty_t W^{l-1,p},\qquad
+ \Phi_{t,s}\in W^{l,p}_{\rm loc}.
+\]
+Here and below bounds on maps are uniform on compact sets of space
+and times. For the first two bounds, \(W^{l,1}\hookrightarrow
+W^{l-1,p}\) initially and \(\nabla u\) is an order-zero singular
+integral of \(\omega\), bounded on \(L^p\). For smooth approximants
+differentiate the vorticity equation through order \(j\le l-1\).
+After removing transport, all terms are products of derivatives of
+\(\nabla u,\omega\) of total order \(j\). For \(j>0\), interpolation
+between \(L^\infty\) and \(\dot W^{j,p}\) bounds each product in
+\(L^p\) by \(C\|\nabla u\|_\infty\|\omega\|_{W^{j,p}}\).
+This uses the Gagliardo--Nirenberg inequality with exponent \(jp/i\)
+at derivative order \(i>0\). Order zero is immediate.
+Gronwall and the uniform Lipschitz bounds of Section~5 give the claim
+by weak compactness. One can use mollified data, for which these
+estimates follow by the usual transport integral along trajectories,
+or first approximate by smooth solenoidal fields with Schwartz decay.
+
+For the map estimate, \(D\Phi\) is uniformly bounded. For
+\(2\le j\le l\) use successively the exponents
+\(p_j=p(l-1)/(j-1)\) for \(D^j\Phi\). The same bounds for \(D^j u\)
+follow by interpolation applied to \(\nabla u\). Differentiate the
+trajectory equation \(j\) times for smooth approximants. In a term
+with \(D^i u\) and map derivatives of orders \(b_1+\cdots+b_i=j\),
+the reciprocal exponents add to \(1/p_j\) since
+\(i-1+\sum(b_d-1)=j-1\). Use volume preservation for the composed
+coefficient and Gronwall for the term with \(D^j\Phi\).
+This works in both time directions. Local uniform convergence of
+the approximating maps and weak compactness give the claimed bounds.
+
+Two consequences of these exponents will be useful. Composition
+of a locally bounded \(W^{l,1}_{\rm loc}\) field with either particle
+map preserves local \(W^{l,1}\) on the corresponding preimage.
+Indeed order \(i\) derivatives of the field lie locally in \(L^{l/i}\)
+by interpolation after cutoff. In the chain rule at order \(l\)
+the sum of reciprocal exponents is at most
+\begin{equation}\label{expo}
+ \frac{i}{l}+\frac{l-i}{p(l-1)}\le1 .
+\end{equation}
+For justification, first use smooth outer functions and approximate
+the map locally by convolution, converging in \(C^1\) and
+\(W^{l,p}\), hence at the intermediate exponents by interpolation.
+Then mollify the outer field after cutoff. It converges at the
+indicated positive derivative orders by interpolation of differences
+using uniform boundedness and convergence in \(W^{l,1}\).
+Volume preservation gives convergence after composition.
+Also, products \(D^i f\,D^{l-i+1}\Phi\) are locally integrable
+for \(1\le i\le l\) and such fields \(f\), by \eqref{expo}.
+
+Axisymmetry persists by uniqueness. In cylindrical coordinates
+\(\omega^r=-\partial_z u^\theta,\ 
+\omega^z=r^{-1}\partial_r(ru^\theta)\). In Cartesian coordinates,
+\begin{equation}\label{gamma}
+ \nabla\Gamma=Jx\times\omega,\qquad
+ \Gamma(t)\circ\Phi_{t,0}=\Gamma_0 .
+\end{equation}
+The transport identity follows by axial invariance of pressure and
+skew symmetry of \(J\). Both identities and the Cauchy formula
+\(\omega(t)\circ\Phi_{t,0}=D\Phi_{t,0}\,\omega_0\)
+pass from smooth axisymmetric approximants by convergence in \(C^1\)
+of velocities and flows. Radial mollification preserves equivariance.
+The formulas immediately give local constancy of \(\Gamma(t)\)
+off \(C_t\).
+
+On the initial open set \(\R^3\setminus C_0\) write
+\(\omega_0=gJx\) off the axis, by \eqref{gamma}.
+We have \(g\in L^3_{\rm loc}\) there, including across the axis.
+Indeed \(\omega_0\in C^0\cap W^{1,3}\) by Sobolev embedding
+and the dyadic estimate of Section~5. Its horizontal part vanishes
+on the axis by equivariance. On a cylinder centered on the axis,
+writing the horizontal part as \(f\), the identity
+\[
+ f(x_h,z)/r=\int_0^1 (x_h/r)\cdot\nabla_h f(\tau x_h,z)\,d\tau
+\]
+gives an \(L^3\) bound by \(\|\nabla_h f\|_3\int_0^1\tau^{-2/3}d\tau\)
+on that cylinder. Approximation by radial convolution justifies
+the estimate. Here \(x_h=(x_1,x_2)\).
+
+Put \(\Psi=\Phi_{t,0}\). In \(D^l(D\Psi\,\omega_0)\) the only
+term beyond the preceding product bounds is
+\((\omega_0\cdot\nabla)D^l\Psi\). Equivariance gives
+\((Jx\cdot\nabla)\Psi=J\Psi\), so commuting \(l\) derivatives
+through this linear vector field bounds the term pointwise by
+\(C_l |g|\,|D^l\Psi|\), integrable by H\"older. More precisely,
+apply the product calculation to radially mollified maps, still
+equivariant, with the original \(\omega_0\). All terms converge
+locally in \(L^1\) by the preceding exponents and the commuted
+identity. Lower derivatives obey the same bounds. Hence the
+Cauchy formula gives \(W^{l,1}_{\rm loc}\) in material coordinates
+off \(C_0\). Composition with the inverse map proves preservation.
+This argument needs no regularity of the boundary of the plateau.
+
+\section{A first variation on the meridian}\label{meridian}
+
+Fix a smooth axisymmetric background, a label \(q\) off the axis
+with \(\nabla\Gamma_0(q)\ne0\), and set
+\(n=e_\theta(q)\), \(n_t=e_\theta(X_q(t))\).
+The orbit stays off the axis by equivariance and invertibility.
+Differentiating the equivariance identity in the angle gives
+\[
+ F(t)n=\frac{r(X_q(t))}{r(q)}n_t .
+\]
+All formulas of Section~2 apply to transverse profiles independent
+of the coordinate along \(n\) at time zero. These evolve into fields
+independent of the coordinate along \(n_t\) at time \(t\).
+Indeed \(F^{-T}\) maps \(n^\perp\) onto \(n_t^\perp\).
+The inverse curl on the output plane uses the same three-component
+symbol \(i\zeta\times/|\zeta|^2\) at the physical frequency
+\(\zeta=F^{-T}\xi\). Equivalently, for a transverse field its pullback
+by \(F\) is evaluated on \(n^\perp\) by the invertible planar map
+\(\pi_t F|_{n^\perp}\), where \(\pi_t\) projects orthogonally onto
+\(n_t^\perp\). This map and its inverse are uniformly bounded on
+compact time intervals. The order cancellation in Section~2 gives
+the same Sobolev estimates with planar norms. We use \(S_q,D_q\)
+for these operators on transverse profiles as well.
+
+Take initial velocities \(v=\curl(\psi n)\), where \(\psi\) is a real
+smooth compactly supported function on \(n^\perp\), extended constantly
+along \(n\). They are meridional and
+\(\curl v=n g,\ g=-\Delta_{n^\perp}\psi\).
+Their cost is \(|g|_{l,2}\), the order-\(l\) homogeneous \(L^1\)
+derivative sum in the plane. For the gain on the interval component
+of \(K\) use the order-\(l\) derivative integral on the radius-\(R\)
+disk in \(n_t^\perp\) of
+\[
+ J X_q(t)\times\curl S_q(t)v .
+\]
+On either triangle use the order-\(k\) derivative integral of
+\(D_q(t,s)v\) on the radius-\(R\) disk in \(n_s^\perp\).
+Use orthonormal radial and vertical coordinates on each plane,
+and Euclidean tensor norms for these integrals. Denote these gains
+by \(G^{\rm ax}_{q,R}(\psi;\tau)\). They are continuous in the times
+and label locally off the axis, identifying input planes by their
+radial and vertical coordinates.
+
+\begin{proposition}\label{axmix}
+The conclusion of Proposition~\ref{mix} holds with \(G^{\rm ax}\)
+and compactly supported stream functions of cost at most one.
+\end{proposition}
+\begin{proof}
+With \(b=\bar\omega(0,q)\), let \(b_\perp=\pi_0 b\ne0\), using
+\eqref{gamma}. Choose a unit \(e\in n^\perp\) orthogonal to
+\(b_\perp\), and let \(a_e=e\times n\).
+Along \(\xi_\theta=e\cos\theta+(b_\perp/|b_\perp|)\sin\theta\)
+the scalar symbol \(m(t,\xi)=a_e\cdot E(t,\xi)n\) satisfies
+\begin{equation}\label{slope}
+ m(t,e)=0,\qquad
+ \partial_\theta m(t,\xi_\theta)|_{\theta=0}
+ =-|b_\perp|\int_0^t
+          \frac{n^TG(\sigma)n}{e^TG(\sigma)^{-1}e}\,d\sigma .
+\end{equation}
+Indeed \(E(t,e)=I\), and
+\((e\times n)\cdot(e\times Gn)=n\cdot Gn\).
+The derivative is strictly decreasing in time. Only one plane and
+one input polarization are needed.
+
+To see why the observed scalar suffices, note that \(a_e\cdot
+F(t)^{-1} n_t=0\). The linear functional
+\(a_e\cdot F(t)^{-1}\) thus factors through the map
+\(v'\mapsto JX_q(t)\times v'\), with uniformly bounded factors
+since the trajectory stays off the axis. By \eqref{link}, the
+full-plane gain controls \(|m(t,D)g|_{l,2}\) up to a uniform
+constant. By \eqref{diff}, on the triangles it controls
+\(|(m(t,D)-m(s,D))g|_{l,2}\). The tangential component of
+\(b\cdot\nabla\) vanishes in the pulled-back coordinates.
+
+A uniform bound on integrated gains over all radii and unit-cost
+profiles for a probability supported on one component would now
+bound the averaged scalar multiplier in \(\dot W^{l,1}\) on the
+plane. To test with arbitrary annular Schwartz \(g\), cut off its
+Schwartz inverse Laplacian in space and pass to the limit on fixed
+disks, then increase their radii as in Proposition~\ref{mix}.
+The annular restriction is removed as in Lemma~\ref{rigid}.
+By \eqref{slope} the averaged symbol has nonzero angular derivative,
+also for the time differences on either triangle. This contradicts
+\cite[Theorem~2]{BP}. The positive-measure and convex separation
+arguments of Proposition~\ref{mix} apply unchanged.
+\end{proof}
+
+\section{Concentration on circular orbits}\label{ring}
+
+The transverse evolution must be recovered from finite-energy
+axisymmetric solutions. The rescaled three-dimensional energy of a
+normalized ring grows as its circumference grows. We use rotations
+to obtain transverse bounds from this energy, including for the
+pressure. The limiting curl equation then determines the velocity
+uniquely by planar square integrability.
+
+Use finitely many centers \(q_i\) on distinct circular orbits off
+the axis, with cylindrical coordinates \((r_i,\theta_i,z_i)\).
+Take planar compact smooth stream functions \(\psi_i\) including
+their amplitudes. For \(0<\rho<1\) put
+\[
+ \lambda=\rho^{k-3},\qquad
+ u_\rho(0)-U_0=\rho^2\lambda\,\curl
+ \sum_i \psi_i\left(\frac{r-r_i}{\rho},\frac{z-z_i}{\rho}\right)e_\theta ,
+\]
+where the curl acts on the entire vector potential. For small
+\(\rho\) this is smooth, compactly supported away from the axis,
+solenoidal and meridional. Write \(v_i=\curl(\psi_i n_i)\) in
+the transverse coordinates at \(q_i\), \(n_i=e_\theta(q_i)\),
+and \(g_i=-\Delta\psi_i\) there. Use \(w_{\rho,i},D_{\rho,i}\)
+of Section~4 with the new \(\lambda\).
+
+\begin{lemma}[Limit at a ring]\label{ringlim}
+For any such fixed family the smooth solution exists on \([0,T]\)
+for all sufficiently small \(\rho\), and \(u_\rho-U\to0\) uniformly
+in \(W^{1,\infty}\). On every fixed three-dimensional ball,
+\[
+ w_{\rho,i}(t)\longrightarrow S_{q_i}(t)v_i,\qquad
+ D_{\rho,i}(t,s)\longrightarrow D_{q_i}(t,s)v_i
+\]
+in \(C^k\), uniformly in the times. On the right the profiles are
+extended constantly along the instantaneous orbit tangent at the
+observation time for velocity and at the starting time for maps.
+\end{lemma}
+\begin{proof}
+In the global rescaled coordinates of Section~4 the initial
+\(H^m\) norm of \(w\), \(m=k+6\), is \(O(\rho^{-1/2})\).
+Indeed the support has volume \(O(\rho^{-1})\) and all derivatives
+through order \(m\) are uniformly bounded, since the rescaled
+radii are comparable to \(\rho^{-1}\). The same energy inequality
+as in Lemma~\ref{approx} applied to \(\lambda w\) gives existence
+and the bounds
+\[
+ \sup_t\|w\|_{H^m}\le C\rho^{-1/2},\qquad
+ \sup_t\|u_\rho-U\|_{W^{1,\infty}}\le C\lambda\rho^{-1/2}\to0 .
+\]
+Constants here may depend on the fixed family. The global fields
+\(w,\ \Qj(w\cdot\nabla B),\ \lambda\Pj(w\cdot\nabla w)\)
+are equivariant, since the projections commute with rotations.
+The latter two are bounded in \(H^{m-1}\) by
+\(C(\rho^{-1/2}+\lambda\rho^{-1})\le C'\rho^{-1/2}\).
+After translation to the moving center they give precisely the
+projected terms of the moving equation in Section~4.
+
+For such a global field \(f\) and \(R\ge1\), at least
+\(c/(\rho R)\) disjoint rotated copies of the ball of radius \(R\)
+about \(X_{q_i}(t)/\rho\) fit around its orbit, for sufficiently
+small \(\rho\) depending on \(R\). Here \(c>0\) is independent of
+\(R,t\), by the positive minimum physical radius. Integrals of
+squared Euclidean derivative tensors agree on the copies. Thus if
+\(\|f\|_{H^j}\le C\rho^{-1/2}\), its squared local \(H^j\) norm
+is at most \(C'R\), with \(C'\) independent of \(R,t\).
+This gives local bounds on the velocity and projected terms.
+The moving equation gives time equicontinuity in local \(H^{m-1}\),
+as the translated background difference is bounded on each ball.
+
+As before we extract convergence in \(C_t H^{m-2}_{\rm loc}\).
+For the limit \(V\), the squared \(H^m(B_R)\) norm is at most
+\(C R\) at every time by weak lower semicontinuity. In moving
+coordinates equivariance reads
+\[
+ (JX_{q_i}(t)+\rho Jy)\cdot\nabla w_{\rho,i}
+       =\rho J w_{\rho,i}.
+\]
+Consequently \(V\) is constant along \(n_t\). A cylinder of planar
+radius \(R\) and axial length \(2R\) along \(n_t\) lies in \(B_{2R}\).
+Dividing its derivative integrals by \(2R\) and letting \(R\) grow
+gives a global planar \(H^m\) bound uniform in time.
+
+The initial limit is \(v_i\) by Taylor expansion of the radial
+coordinate and the unit azimuthal vector. Other rings are absent
+locally at time zero. Taking curl of the moving equation before
+passing to the limit eliminates the gradient projection.
+The local quadratic term tends to zero since \(\lambda\to0\).
+Thus \(\diver V=0\) and
+\[
+ (\partial_t+Ay\cdot\nabla)\curl V
+       =A\curl V+(Fb\cdot\nabla)V .
+\]
+Here all coefficients refer to \(q_i\). On each instantaneous plane,
+divergence and curl determine \(V\) uniquely in \(L^2\) by Fourier
+transformation away from zero. In particular no spatially constant
+velocity can enter from distant parts of the orbit. In coordinates
+pulled back by \(F\), the curl equation is exactly \eqref{link}
+on the fixed plane. To justify uniqueness one may localize its
+Fourier transform to any annulus, where the matrix ODE has unique
+distributional evolution by multiplication by \(E^{-1}\).
+The local initial trace and uniform planar bounds give the initial
+trace against Schwartz tests by truncation. Planar square
+integrability excludes any remaining zero-frequency discrepancy.
+Hence \(V=S_{q_i}(t)v_i\) and the entire family converges locally.
+
+For the flow argument the global bound on \(\lambda w\) and linear
+growth of the translated background keep trajectories on a fixed
+ball when started on a fixed ball. Local convergence holds through
+order \(k+2\). The divided-difference equation in
+Lemma~\ref{approx} now has limiting forcing \(V(t,\bar Y)\),
+since \(\lambda\to0\) and both moving flows tend to the affine flow.
+The same differentiated ODE argument gives uniform convergence
+through order \(k\) to \eqref{disp}.
+\end{proof}
+
+\section{A common residual set for all smooth swirl profiles}
+
+We prove uniform amplification for a compact metric family of
+backgrounds and then exhaust the Schwartz profiles by countably
+many such parameter sets in a weaker topology. Put \(m=k+6\)
+and \(M_*=m+5\). In the ring argument it suffices to have
+backgrounds continuous in \(H^{M_*}\) on the observation interval.
+Indeed the energy estimate uses bounded spatial derivatives through
+\(m+1\), the local compactness and flow estimates use at most this
+many, and \(H^{M_*}\hookrightarrow C_b^{m+2}\). Classical Sobolev
+continuation gives persistence in \(H^{M_*}\) for the perturbed
+solutions. With this hypothesis, references to smooth convergence
+in the localization argument mean convergence through the indicated
+finite orders.
+
+Let \(I\) be a nonempty compact metric space and let \(U^\beta\),
+\(\beta\in I\), be axisymmetric Euler backgrounds varying continuously
+in \(C([0,T];H^{M_*})\). Write \(X^\beta_q\) for their trajectories.
+Fix \(q\) with \(\nabla\bar\Gamma^\beta_0(q)\ne0\) for every
+\(\beta\). It lies off the axis.
+
+\begin{lemma}\label{uniform}
+For \(d,\ep,M>0\) and \(0<h<T\) there is a single smooth compact
+solenoidal meridional axisymmetric velocity \(v_0\) with
+\(\|\curl v_0\|_{W^{l,1}}<\ep\), supported in the \(d\)-neighborhood
+of the orbit of \(q\), such that the solutions from \(U^\beta_0+v_0\)
+exist in \(C_t H^{M_*}\) on \([0,T]\) and are within \(\ep\) of \(U^\beta\)
+in \(L^\infty_t W^{1,\infty}\). For every \(\beta\in I\), writing
+\(O_s=B_d(X^\beta_q(s))\), one has
+\[
+ \V_k(\Gamma^\beta(t)-\bar\Gamma^\beta(t);O_t)>M
+ \quad(h\le t\le T),
+\]
+\[
+ \V_k(\Phi^\beta_{t,s}-\bar\Phi^\beta_{t,s};O_s)>M
+ \quad(0\le s,t\le T,\ |t-s|\ge h).
+\]
+Bars denote the backgrounds.
+\end{lemma}
+\begin{proof}
+In Proposition~\ref{axmix} replace \(K\) by \(I\times K\).
+The direction of \(b_\perp\) may vary with \(\beta\).
+For each \(\beta_0\in I\), choose the planar curve
+\(\xi_\theta\) and the functional \(a_e\) of \eqref{slope}
+for that background and keep them fixed near \(\beta_0\).
+The factorization through \(JX^\beta_q(t)\times\) remains valid
+because \(a_e\perp n\), independently of \(b_\perp\).
+At \(\beta_0\) the angular derivative of the scalar symbol
+(or its time difference) has strict sign, bounded away from zero
+on each component of \(K\). This persists in a relative
+neighborhood in \(I\) by joint continuity, since the ODE
+coefficients and their angular derivatives vary continuously.
+The value at angle zero need no longer vanish.
+
+Given any probability on \(I\times K\), restrict it to a component
+and one of these neighborhoods with positive joint mass, using a
+finite subcover, and normalize. A uniform integral bound on the
+original gains would bound the restricted integrals by positivity.
+With the fixed curve and functional, the restricted average symbol
+has nonzero angular derivative. All coordinate factors are uniformly
+bounded. The same planar nonmultiplier contradiction and separation
+in \(C(I\times K)\) therefore give a common radius and profiles
+with arbitrarily large minimum weighted gain.
+
+The convergence of Lemma~\ref{ringlim} is uniform in \(\beta\) for
+a fixed family of rings. Indeed all energy constants and the lower
+bound on the physical orbit radii are uniform. For any sequence
+\(\rho\downarrow0,\ \beta\to\beta_*\in I\) the compactness proof gives
+the unique limits for \(U^{\beta_*}\), since the backgrounds and
+trajectories converge through the required spatial orders, uniformly in time.
+The affine operators have the same continuity by their ODEs.
+Compactness of \(I\) now gives uniform convergence.
+
+We detail the normalization and the use of only a short arc of each
+ring for the lower bound. Choose a small fixed neighborhood of \(q\)
+on its meridian half-plane. All trajectories of labels in it stay
+within \(d/4\) of \(X_q^\beta\), with radii bounded above and away
+from zero, uniformly in \(\beta\) and time. Shrink the neighborhood
+if needed to have this property. For fixed profiles and distinct
+centers there, the initial cost satisfies
+\begin{equation}\label{cost}
+ \limsup_{\rho\to0}\|\curl(u_\rho(0)-U_0)\|_{W^{l,1}}
+       \le C_0'\sum_i |g_i|_{l,2},
+\end{equation}
+where \(C_0'\) depends only on the neighborhood and \(k\).
+Indeed in each meridian cross-section the scaled vorticity difference
+divided by \(\lambda\) converges smoothly to \(n_i g_i\) on fixed
+scaled disks. The same holds for scaled Cartesian derivatives, by
+the formula for the initial potential, with tangential derivatives
+vanishing in the limit. Supports on the cross-section are contained
+in fixed scaled disks. Integrating around the orbit multiplies the
+planar integral by the circumference at the integration radius.
+The scale factor for order \(l\) is
+\(\lambda\rho^{-l}\rho^2=1\). Lower orders vanish with positive
+powers of \(\rho\). Euclidean tensor norms and derivative sums are
+equivalent with constants depending only on the order.
+
+For the gains, observe the disk of radius \(\rho R\) about each
+background trajectory in its instantaneous meridian plane.
+Rotate the disk about the axis over an angular interval
+\([-\alpha,\alpha]\) relative to the trajectory. Choose
+\(\alpha>0\) small enough, independently of the profiles and \(R\),
+that these sectors lie in \(O_s\) at the appropriate time for
+sufficiently small \(\rho\). Different center orbits stay distinct
+by equivariance and injectivity, with positive minimum separation
+for the fixed finite family by compactness in time and parameter.
+The sectors are therefore disjoint. Their volume element in the
+scaled disk and angular variable has density
+\(\rho^2(r(X^\beta_{q_i})+\rho y_r)\), with \(y_r\) the scaled
+radial coordinate. Derivative tensor lengths are rotation invariant.
+
+On the disks the scaled gradient of the angular momentum difference
+divided by \(\lambda\), meaning the physical gradient evaluated in
+scaled coordinates, is by \eqref{gamma}
+\[
+ (J X^\beta_{q_i}(t)+\rho Jy)\times\curl_y w_{\rho,i}(t,y).
+\]
+It converges in \(C^l\) to the field defining the interval gain.
+The scaled map difference divided by \(\rho\lambda\) converges
+in \(C^k\) by Lemma~\ref{ringlim}. For the latter the conversion
+factor is \(\rho\lambda\rho^{-k}\rho^2=1\).
+Thus each physical lower bound is at least
+\[
+ c_0\sum_i G^{\rm ax}_{q_i,R}(\psi_i;\tau)-o(1)
+\]
+at the corresponding parameter, with the background \(\beta\)
+understood and the error uniform. Here \(c_0>0\) depends only on
+\(k\), the angular width and the uniform lower radius bound.
+The full tensor dominates its restriction to the planar directions.
+
+Choose \(\delta>0\) with \(C_0'\delta<\ep\).
+Take the unit-cost profiles of the extended proposition with
+minimum gain above \(3M/(c_0\delta)\), and multiply each by
+\(\delta p_i\). Choose distinct nearby centers so that the summed
+gain exceeds \(2M/c_0\) uniformly by continuity. The perturbation
+in Section~\ref{ring} now satisfies all assertions for small \(\rho\)
+by \eqref{cost}, the sector bounds and Lemma~\ref{ringlim}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{axis}]
+Write \(\mathcal F=\mathcal A_k(0)\). The variable \(f\in\mathcal F\)
+is the initial azimuthal vorticity. The parameter \(\beta\) will now
+be an entire azimuthal velocity profile, with initial velocity
+\(\K f+\beta\) and vorticity \(f+\curl\beta\).
+
+Use the norm of \(H^{M_*}\cap W^{k,1}\) for parameters. For each
+positive integer \(N\), take the closure \(P_N\) in this norm of
+axisymmetric purely azimuthal Schwartz profiles satisfying
+\[
+ \sum_{|\alpha|\le M_*+1}
+ \|(1+|x|^2)^2\partial^\alpha\beta\|_2\le N .
+\]
+These sets are compact. Rellich gives local precompactness in
+\(H^{M_*}\), also implying local convergence in \(W^{k,1}\).
+Tails are uniformly small in both norms by the weight and
+Cauchy--Schwarz, since \((1+|x|^2)^{-2}\in L^2\).
+Every prescribed Schwartz profile belongs to some \(P_N\).
+The closure may add finite-regularity profiles, which explains
+the choice of background regularity above.
+
+In each \(P_N\) take the countable family of nonempty closed
+relative balls centered in a countable dense set with positive
+rational radii. Every relative neighborhood of any profile contains
+such a ball containing the profile. Call one such ball \(I\).
+For a rational label \(q\in\mathbb Q^3\) use only balls \(I\)
+on which \(\nabla(Jx\cdot\beta)(q)\ne0\) for every \(\beta\in I\).
+For rational \(T>h>0\) let
+\[
+ \mathcal U_{T,I}=\{f\in\mathcal F:
+                  T_+(f+\curl\beta)>T\ \text{for all }\beta\in I\}.
+\]
+It is open by joint continuity of the initial vorticity into
+\(Y_k\), openness of \(\mathcal U_T\) and compactness of \(I\).
+
+Inside \(\mathcal U_{T,I}\) impose the strict bounds of Section~5 with
+\(\V_k(\Gamma)\) in place of \(\V_{k-1}(\omega)\), uniformly for
+\(\beta\in I\), using the perturbed moving balls at the label \(q\).
+Take a positive rational radius and an integer threshold.
+Relative openness follows by the same test-function argument
+on \(I\times K\). For density, radially mollify \(f\) alone.
+This preserves its purely azimuthal character by rotational symmetry
+and odd equivariance under reflection through a meridian plane.
+The mollified datum is still in the open set for small mollification
+scale. Its inverse curl belongs to every \(H^j\) by mollification
+of the finite-energy velocity. Thus the family of backgrounds
+varies continuously in \(C_t H^{M_*}\) by Sobolev persistence
+and continuous dependence, iterated along the interval.
+Apply Lemma~\ref{uniform} at half the observation radius, absorbing
+the uniformly bounded background integrals. The added curl belongs
+to \(\mathcal F\) and is the same for every parameter.
+Closeness of trajectories and the reverse triangle inequality give
+density exactly as in Section~5.
+
+Adjoin the exterior of \(\overline{\mathcal U_{T,I}}\) and intersect
+over all the countable choices. For a resulting \(f\), take any
+prescribed profile \(a\), any rational active label \(q\) for \(a\)
+and any rational \(0<T<T_+(f+\curl a)\). In a \(P_N\) containing
+\(a\), both the lifespan and activity conditions are open in the
+profile. Thus some ball \(I\) containing \(a\) is admissible and
+\(f\in\mathcal U_{T,I}\). The bounds apply to \(a\) for every
+rational \(0<h<T\), radius and threshold.
+
+Rational active labels are dense in \(C_0\), hence their images
+are dense in \(C_t\). Every neighborhood of a point of \(C_t\)
+contains a smaller moving ball compactly inside it on which the
+order-\(k\) variation of \(\Gamma(t)\) is infinite. The same
+argument at the starting time gives the map inclusion.
+By \eqref{gamma}, locally finite order-\(l\) derivative measures
+of \(\omega\) would give locally finite order-\(k\) derivative
+measures of \(\Gamma\), since the lower derivatives of \(\omega\)
+are locally integrable by Section~\ref{plateau}.
+This proves both lower inclusions. Section~\ref{plateau} gives
+the reverse inclusions and deals also with identically zero swirl.
+Intersecting with the reflected residual set in \(\mathcal F\)
+gives the backward statement, since time reversal changes both
+\(f\) and the prescribed profile to their negatives.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BGZ}
+Y.~Ban, M.~Guo and Q.~Zhang,
+\emph{Compactly supported strong ill-posedness of the two-dimensional Euler
+flow in \(W^{3,1}(\mathbb R^2)\)}, preprint, 2026.
+\href{https://arxiv.org/abs/2610.04872}{arXiv:2610.04872}.
+
+\bibitem{BH}
+T.~Barker and R.~Hu,
+\emph{Swirl ill-posedness for incompressible fluids in (sub)critical spaces},
+preprint, 2026.
+\href{https://arxiv.org/abs/2610.33973}{arXiv:2610.33973}.
+
+\bibitem{BP}
+A.~Bonami and S.~Poornima,
+\emph{Nonmultipliers of the Sobolev spaces \(W^{k,1}(\mathbb R^n)\)},
+J. Funct. Anal. \textbf{71} (1987), no.~1, 175--181.
+
+\bibitem{BL2}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the incompressible Euler equation in
+borderline Sobolev spaces}, Invent. Math. \textbf{201} (2015), no.~1, 97--157.
+
+\bibitem{BL3}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the 3D incompressible Euler equation in
+borderline spaces}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~16,
+12155--12264.
+
+\bibitem{CHR}
+E.~Cozzi, N.~Harrison and Z.~Radke,
+\emph{Strong ill-posedness for the surface quasi-geostrophic equations in
+\(W^{k,1}(\mathbb R^2)\)}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.34893}{arXiv:2611.34893}.
+
+\bibitem{DJ}
+R.~Danchin and I.-J.~Jeong,
+\emph{Global well-posedness for the incompressible Euler equations in an
+endpoint Sobolev space}, preprint, 2026.
+\href{https://arxiv.org/abs/2607.17110}{arXiv:2607.17110}.
+
+\bibitem{GLY}
+Z.~Guo, J.~Li and Z.~Yin,
+\emph{Local well-posedness of the incompressible Euler equations in
+\(B^1_{\infty,1}\) and the inviscid limit of the Navier--Stokes
+equations}, J. Funct. Anal. \textbf{276} (2019), no.~9, 2821--2830.
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Nonstationary flows of viscous and ideal fluids in \(\mathbb R^3\)},
+J. Funct. Anal. \textbf{9} (1972), 296--305.
+
+\bibitem{KP}
+T.~Kato and G.~Ponce,
+\emph{Commutator estimates and the Euler and Navier--Stokes equations},
+Comm. Pure Appl. Math. \textbf{41} (1988), no.~7, 891--907.
+
+\bibitem{LY}
+J.~Li and Y.~Yu,
+\emph{The Coriolis effect-induced \(B^s_{\infty,r}\) and \(B^s_{1,r}\)
+ill-posedness in the 3D rotating Euler equations}, preprint, 2026.
+\href{https://arxiv.org/abs/2601.15922}{arXiv:2601.15922v3}.
+\bibitem{VV}
+A.~Vasseur and M.~Vishik,
+\emph{Blow-up solutions to 3D Euler are hydrodynamically unstable},
+Comm. Math. Phys. \textbf{378} (2020), no.~1, 557--568.
+
+\end{thebibliography}
+
+\end{document}
