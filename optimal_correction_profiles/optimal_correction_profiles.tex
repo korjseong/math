@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.10in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tau}{\tau}
+
+\title{Optimal Logarithmic and Power Corrections\\
+for Critical Lorentz-Space Interpolation}
+\author{}
+\date{}
+\hypersetup{pdftitle={Optimal Logarithmic and Power Corrections for Critical Lorentz-Space Interpolation}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the optimal loss in multiplicative interpolation on the critical diagonal of inhomogeneous Triebel--Lizorkin--Lorentz and Besov--Lorentz spaces with unequal endpoint smoothness and integrability. We measure the loss by the supremum of the normalized target quasi-norm over functions whose two endpoint quasi-norms have a prescribed bound on their ratio and its reciprocal. In the range where the multiplicative estimate fails, this supremum has logarithmic growth above the Sobolev slope one. At slope one it has exact power growth if the target summability index lies between that of the endpoint with smaller integrability exponent and the interpolated index. In the remaining cases, the supremum is infinite for a fixed bound on the endpoint ratio. A variable spatial dilation of frequency-localized packets gives the lower bounds and the bounded-ratio counterexamples. For Besov--Lorentz spaces with equal endpoint sequence indices, we also obtain a uniform two-parameter estimate for the loss as the slope approaches one.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Gagliardo--Nirenberg inequalities, Lorentz spaces, logarithmic interpolation, Besov spaces, Triebel--Lizorkin spaces.\par
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 46E35, 46B70, 42B35.
+
+\section{Introduction and main results}
+
+Multiplicative estimates between Sobolev-type quasi-norms can fail when the target summability is stronger than the summability supplied by interpolation. A natural question is whether the loss is controlled by the size of the ratio of the two endpoint quasi-norms. The classical limiting inequalities of Brezis and Wainger \cite{BW} provide one source of this question. For Lorentz refinements of the Triebel--Lizorkin and Besov scales, Byeon, Kim, and Oh \cite{BKO} studied the underlying multiplicative problem and identified delicate cases at the critical diagonal. A related manuscript \cite{Phase} gives a sharp logarithmic estimate above a threshold in the Sobolev slope and rules out all sub-polynomial corrections below or at that threshold. We study the size of the loss itself, including regimes in which the endpoint ratio stays bounded while the normalized target quasi-norm diverges.
+
+Fix \(n\ge1\), \(0<\theta<1\), \(0<p_1<p_2\le\infty\), and \(s_1\ne s_2\). Set
+\[
+s=(1-\theta)s_1+\theta s_2,\qquad
+\frac1p=\frac{1-\theta}{p_1}+\frac{\theta}{p_2},\qquad
+D=\frac{n}{p_1}-\frac{n}{p_2},\qquad
+\alpha=\frac{s_1-s_2}{D}.
+\]
+We use \(1/\infty=0\). All smoothness indices are real. The admissible fine indices lie in \((0,\infty]\). The spaces in this paper are inhomogeneous and are defined in Section~\ref{sec:spaces}. We consider either of the following triples:
+\begin{align*}
+(X,X_1,X_2)
+  &=\big(F^{s,r}_{p,q}, F^{s_1,r_1}_{p_1,q_1},F^{s_2,r_2}_{p_2,q_2}\big),
+  &p_2&<\infty, &(\Tau,\Tau_1,\Tau_2)&=(q,q_1,q_2),\\
+(X,X_1,X_2)
+  &=\big(B^{s,r}_{p,q}, B^{s_1,r_1}_{p_1,q_1},B^{s_2,r_2}_{p_2,q_2}\big),
+  && &(\Tau,\Tau_1,\Tau_2)&=(r,r_1,r_2).
+\end{align*}
+In the Besov case \(q_2=\infty\) whenever \(p_2=\infty\). Write
+\[
+a=\frac1\Tau,\qquad a_i=\frac1{\Tau_i},\qquad
+a_*=\frac1{\Tau_*}=(1-\theta)a_1+\theta a_2,\qquad
+\beta=a-a_* .
+\]
+For \(0\ne f\in X_1\cap X_2\), write \(A=\norm{f}_{X_1}\), \(B=\norm{f}_{X_2}\), and set
+\[
+R(f)=\frac AB+\frac BA,\qquad
+Q(f)=\frac{\norm{f}_X}{A^{1-\theta}B^\theta},\qquad
+\mathcal M(T)=\sup_{\substack{0\ne f\in X_1\cap X_2\\R(f)\le T}} Q(f).
+\]
+We allow \(\norm{f}_X=+\infty\). All the lower bounds below are realized, up to the stated orders, using Schwartz functions whose Fourier supports avoid the origin.
+
+\begin{theorem}[Critical-diagonal loss]\label{thm:profile}
+There exists \(T_0\ge2\) such that the following hold for \(T\ge T_0\).
+\begin{enumerate}
+\item If \(\beta\le0\), then \(\mathcal M(T)\asymp1\).
+\item If \(\beta>0\) and \(\alpha>1\), then \(\mathcal M(T)\asymp(\log T)^\beta\).
+\item If \(\beta>0\), \(\alpha=1\), and \(\Tau_1\le\Tau<\Tau_*\), then
+\[
+\mathcal M(T)\asymp T^\kappa,\qquad
+\kappa=\frac{a-a_*}{a_1-a_2}.
+\]
+Here \(a_1>a_2\), \(0<\kappa\le\theta\), and the upper bound also has the one-sided form
+\[
+\norm{f}_X\lesssim A^{1-\theta+\kappa}B^{\theta-\kappa}.
+\]
+\item In every other case with \(\beta>0\), one has \(\mathcal M(T_0)=+\infty\).
+\end{enumerate}
+The comparison constants may depend on the fixed parameters and the Littlewood--Paley resolution.
+\end{theorem}
+
+For any finite-valued nondecreasing \(\Psi\) on \([2,\infty)\), a bound \(Q(f)\lesssim\Psi(R(f))\) must dominate the finite profile in Theorem~\ref{thm:profile} for large arguments. Conversely, a positive nondecreasing function with that growth gives a bound, with a constant adjusted on the bounded range. In part~(4), no such function can control the loss.
+
+Our second result quantifies how the logarithmic estimate degenerates. Superscripts on \(\mathcal M_\alpha\) are suppressed except for the parameter that varies.
+
+\begin{theorem}[Uniform Besov loss near slope one]\label{thm:uniform}
+Consider the Besov triple with \(r_1=r_2=\rho>r\). Fix \(n,\theta,p_1,p_2,q,q_1,q_2,r,\rho,s_2\), and put \(s_1=s_2+(1+\delta)D\) with \(0<\delta\le1\). Write \(\beta=1/r-1/\rho\). There exist \(c,C>0\) and \(T_0\ge2\), independent of \(\delta\) and \(T\), such that
+\[
+c\left(\frac{\log T}{\delta}\right)^\beta
+ \le \mathcal M_{1+\delta}(T)
+ \le C\left(\frac{\log T}{\delta}\right)^\beta
+ \qquad (T\ge T_0).
+\]
+In particular, the best constant in
+\[
+\norm{f}_X\le C_{1+\delta}\,
+A^{1-\theta}B^\theta[\log(e+R(f))]^\beta
+\]
+satisfies \(C_{1+\delta}\asymp\delta^{-\beta}\).
+\end{theorem}
+
+The endpoint \(\alpha=1\) means that \(s_1-n/p_1=s_2-n/p_2\), so the direction of the critical embedding is determined by \(p_1<p_2\). It is the fine index \(\Tau_1\) of this endpoint that determines whether the power estimate exists. For example, if \(1<p_1<p_2<\infty\) and the endpoint spaces are classical Bessel potential spaces \(H^{s_i}_{p_i}\), then in the target \(H^s_{p,q}\) the power regime is \(p_1\le q<p\). Its exponent is
+\[
+\kappa=\frac{1/q-1/p}{1/p_1-1/p_2}.
+\]
+If \(q<p_1\), the target estimate fails even under a uniform bound on the endpoint ratio. This specialization uses the Littlewood--Paley description of Sobolev--Lorentz spaces \cite{BKO,SeegerTrebels}.
+
+\section{Quasi-norms and estimates}\label{sec:spaces}
+
+For \(0<u<\infty\) and \(0<v\le\infty\), let
+\[
+\norm{h}_{L^{u,v}}
+ =\norm{z^{1/u}h^*(z)}_{L^v((0,\infty),dz/z)},
+\]
+where \(h^*\) is the decreasing rearrangement of \(|h|\). We use \(L^{\infty,\infty}=L^\infty\). Let \(\chi\) be a smooth radial cutoff equal to \(1\) on \(\{|\xi|\le5/4\}\) and supported in \(\{|\xi|\le13/8\}\), with values between \(0\) and \(1\) and nonincreasing in the radius. Set \(\varphi(\xi)=\chi(\xi)-\chi(2\xi)\). On tempered distributions, define the Fourier multipliers
+\[
+\widehat{\Delta_0 f}=\chi\widehat f,\qquad
+\widehat{\Delta_j f}=\varphi(2^{-j}\,\cdot)\widehat f \quad(j\ge1).
+\]
+The quasi-norms used throughout are
+\begin{align*}
+\norm{f}_{F^{b,w}_{u,v}}
+ &=\left\lVert \norm{\{2^{jb}\Delta_j f\}_{j\ge0}}_{\ell^w}
+                  \right\rVert_{L^{u,v}},\\
+\norm{f}_{B^{b,w}_{u,v}}
+ &=\norm{\{2^{jb}\norm{\Delta_j f}_{L^{u,v}}\}_{j\ge0}}_{\ell^w}.
+\end{align*}
+Here \(u<\infty\) in the \(F\) case and \(v=\infty\) if \(u=\infty\) in the \(B\) case. We use \(\Sc_0=\{f\in\Sc(\R^n):0\notin\supp\widehat f\}\). The notation \(\lesssim\) suppresses constants independent of the tested functions and of cutoff or packet counts. Additional uniformity in the slope is stated explicitly.
+
+We use the continuous inclusion \(L^{u,v_0}\hookrightarrow L^{u,v_1}\) when \(v_0\le v_1\), and the analogous inclusion for sequence spaces. The Lorentz inclusion follows by bounding \(z^{1/u}h^*(z)\) by its \(L^{v_0}(dz/z)\) quasi-norm, using monotonicity of \(h^*\) on \([z/2,z]\), and then applying the defining integrals. If \(0<\nu<\min(1,u,v)\), the power identity for Lorentz spaces and normability of \(L^{u/\nu,v/\nu}\) give
+\[
+\norm{\textstyle\sum_m |h_m|}_{L^{u,v}}^\nu
+ \lesssim \sum_m\norm{h_m}_{L^{u,v}}^\nu.
+\]
+The same argument bounds \(\norm{(\sum_m|h_m|^\nu)^{1/\nu}}_{L^{u,v}}^\nu\) by the sum on the right. Ordinary H\"older inequalities on \(dz/z\) and on counting measure apply to the defining integrals even if the original fine indices lie below one.
+
+\begin{lemma}[Band-limited Bernstein inequality]\label{lem:bernstein}
+Let \(0<u_0<u_1\le\infty\) and \(0<v_0,v_1\le\infty\), with \(v_1=\infty\) if \(u_1=\infty\). If \(\supp\widehat h\subset\{|\xi|\le K\}\), then
+\[
+\norm{h}_{L^{u_1,v_1}}\lesssim K^{n/u_0-n/u_1}\norm{h}_{L^{u_0,v_0}} .
+\]
+The constant is independent of \(h\) and \(K\).
+\end{lemma}
+
+\begin{proof}
+By dilation we may take \(K=1\) and replace the right-hand norm by \(L^{u_0,\infty}\). For a Schwartz function \(g\) of Fourier support in a fixed ball, the Plancherel--P\'olya--Nikol'skij inequality \cite{Triebel} and a split of the rearrangement integral give
+\[
+\norm{g}_\infty\lesssim\norm{g}_{L^{2u_0}}
+ \lesssim\norm{g}_{L^{u_0,\infty}}^{1/2}\norm{g}_{\infty}^{1/2}.
+\]
+For a general band-limited tempered distribution use \(g(x)=h(x)\eta(\epsilon x)\) with \(\eta\) a band-limited Schwartz function satisfying \(\eta(0)=1\) and \(0<\epsilon\le1\). The smooth representative of \(h\) and all of its derivatives have polynomial growth, so \(g\) is Schwartz. Its Fourier support stays in a fixed ball and its weak quasi-norm is bounded uniformly by that of \(h\). Letting \(\epsilon\to0\) gives the \(L^\infty\) estimate. For finite \(u_1\), use
+\(h^*(z)\le\min(\norm{h}_\infty,z^{-1/u_0}\norm{h}_{L^{u_0,\infty}})\) in the defining integral, splitting at \(z=1\).
+\end{proof}
+
+Let \(X(v)\) denote \(X\) with its index \(\Tau\) replaced by \(v\). Thus \(X(v)=F^{s,r}_{p,v}\) or \(B^{s,v}_{p,q}\).
+
+\begin{lemma}[Two baseline estimates]\label{lem:baseline}
+For the triples in Section~1 one has
+\[
+\norm{f}_{X(\Tau_*)}\lesssim A^{1-\theta}B^\theta.
+\]
+If \(\alpha=1\), one also has \(\norm{f}_{X(\Tau_1)}\lesssim A\).
+\end{lemma}
+
+\begin{proof}
+In the \(F\) case, put \(U_i(x)=\sup_{j\ge0}2^{js_i}|\Delta_j f(x)|\). For each \(x\), \(2^{js}|\Delta_j f(x)|\) is bounded by the minimum of \(2^{j(s-s_i)}U_i(x)\) over \(i=1,2\). Since \(s\) is strictly between \(s_1\) and \(s_2\), summing the two geometric tails on either side of their crossing gives a pointwise \(\ell^r\) bound by \(C U_1^{1-\theta}U_2^\theta\), with the supremum interpretation for \(r=\infty\). The product rearrangement inequality \((uv)^*(2z)\le u^*(z)v^*(z)\) and H\"older on \(dz/z\) now give the first assertion. In the \(B\) case apply to each block the estimate
+\[
+\norm{h}_{L^{p,q}}\lesssim
+\norm{h}_{L^{p_1,\infty}}^{1-\theta}
+\norm{h}_{L^{p_2,\infty}}^\theta .
+\]
+It follows by integrating the minimum of the two weak rearrangement bounds at their crossing, since \(p_1<p<p_2\). This includes \(p_2=\infty\). H\"older on the block index gives the estimate with \(\ell^{r_*}\), where \(r_*=\Tau_*\). In particular, the Besov baseline constant is independent of the smoothness indices.
+
+At \(\alpha=1\), \(s_1-s=n/p_1-n/p\). Apply Lemma~\ref{lem:bernstein} blockwise for the \(B\) assertion. For \(F\), choose \(p_1<\widetilde p<p\), put \(\widetilde s=s_1-n/p_1+n/\widetilde p\), and use the critical embeddings of Seeger and Trebels \cite[Theorems 1.2(iii) and 1.1(iii)]{SeegerTrebels}:
+\[
+F^{s_1,r_1}_{p_1,q_1}
+ \hookrightarrow B^{\widetilde s,q_1}_{\widetilde p,\infty}
+ \hookrightarrow F^{s,r}_{p,q_1}.
+\]
+This proves the second assertion.
+\end{proof}
+
+\section{Upper bounds for the loss}
+
+If \(\beta\le0\), the first estimate of Lemma~\ref{lem:baseline} and monotonicity give \(Q(f)\lesssim1\). If \(\alpha=1\) and \(\Tau_1\le\Tau<\Tau_*\), let \(\lambda=(a-a_*)/(a_1-a_*)\). For \(0<\lambda<1\), H\"older on the defining Lorentz integral or the defining sequence norm gives
+\[
+\norm{f}_X\le
+\norm{f}_{X(\Tau_1)}^\lambda\norm{f}_{X(\Tau_*)}^{1-\lambda}.
+\]
+For \(\lambda=1\) use the first factor alone. Lemma~\ref{lem:baseline} then yields
+\(\norm{f}_X\lesssim A^{1-\theta+\theta\lambda}B^{\theta-\theta\lambda}\).
+Since \(a_1-a_*=\theta(a_1-a_2)\), one has \(\theta\lambda=\kappa\).
+
+\subsection{The logarithmic upper bound}
+
+Assume \(\alpha>1\) and \(\beta>0\). Put
+\[
+\varepsilon=(s_1-n/p_1)-(s-n/p)=\theta D(\alpha-1)>0 .
+\]
+Split at \(J\ge1\), retaining blocks with \(j<J\) and \(j\ge J\), respectively. Lemma~\ref{lem:bernstein} shows that for \(j\ge J\)
+\[
+2^{js}\norm{\Delta_j f}_{L^{p,q}}
+ \lesssim 2^{-j\varepsilon}\,2^{js_1}\norm{\Delta_j f}_{L^{p_1,q_1}}
+ \le C2^{-j\varepsilon} A .
+\]
+For \(B\) take the \(\ell^r\) quasi-norm of these estimates. For \(F\) choose \(0<\nu<\min(1,p,q,r)\) and use the power triangle inequality stated in Section~\ref{sec:spaces} on the pointwise \(\ell^\nu\) majorant. In both cases the high-frequency contribution is \(\lesssim 2^{-J\varepsilon}A\) for fixed parameters. In the \(B\) case H\"older on the first \(J\) blocks and Lemma~\ref{lem:baseline} give a low-frequency contribution \(\lesssim J^\beta A^{1-\theta}B^\theta\).
+
+In the \(F\) case, let \(G(x)=\norm{\{2^{js}\Delta_jf(x)\}_{0\le j<J}}_{\ell^r}\). Since \(s_1>s>s_2\), geometric summation gives
+\[
+G^*(z)\lesssim \min(Az^{-1/p_1},\,2^{J(s-s_2)}Bz^{-1/p_2}),
+\qquad
+\norm{G}_{L^{p,q_*}}\lesssim A^{1-\theta}B^\theta.
+\]
+Set \(d=1/p_1-1/p_2\), \(z_1=(A/B)^{1/d}\), and \(z_0=z_1\,2^{-J(s_1-s_2)/d}\). The integrals over \(0<z<z_0\) and \(z>z_1\) in the Lorentz \(L^{p,q}\) quasi-norm each have \(q\)-th root \(\lesssim A^{1-\theta}B^\theta\). Indeed,
+\[
+2^{J(s-s_2)}B z_0^{1/p-1/p_2}
+ = A z_1^{1/p-1/p_1}
+ = A^{1-\theta}B^\theta.
+\]
+On \([z_0,z_1]\), H\"older on \(dz/z\) costs \((\log(z_1/z_0))^\beta\lesssim J^\beta\). This gives the same low-frequency estimate as in the \(B\) case. Combining the two contributions using the quasi-triangle bounds and taking
+\[
+J=\max\{1,\lceil\theta\varepsilon^{-1}\log_2(e+A/B)\rceil\}
+\]
+proves the bound \(Q(f)\lesssim[\log(e+R(f))]^\beta\).
+
+\section{Frequency-localized packets and lower bounds}
+
+Take \(\Phi\in\Sc(\R^n)\) with \(\Phi(0)=1\) and \(\supp\widehat\Phi\subset\{|\xi|\le1/8\}\). Write \(\xi_j=2^j e_1\). If \(j\ge1\) and \(k\le j-2\), then
+\[
+h(x)=e^{2\pi i\xi_j\cdot x}\Phi(2^k(x-x_0))
+\quad\text{satisfies}\quad
+\Delta_j h=h,\qquad \Delta_\ell h=0\quad(\ell\ne j).
+\]
+Indeed, its Fourier support lies where the \(j\)-th multiplier equals \(1\) and the other nonnegative multipliers sum to zero.
+
+\begin{lemma}[Separated normalized bumps]\label{lem:bumps}
+Let \(k_1,\ldots,k_N\) be distinct integers. For any fixed finite list of triples \((u,v,w)\) with \(0<u<\infty\) and \(0<v,w\le\infty\), the centers \(x_m\) can be chosen so that, simultaneously for the triples in the list,
+\[
+\left\lVert
+  \norm{\{2^{k_m n/u}\Phi(2^{k_m}(\,\cdot-x_m))\}_{m=1}^{N}}_{\ell^w}
+\right\rVert_{L^{u,v}}\asymp N^{1/v}.
+\]
+The constants are uniform in \(N\) and the scale list.
+\end{lemma}
+
+\begin{proof}
+Put \(b_m=2^{k_m n/u}\). Order the scales increasingly, so successive \(b_m\) are separated by a factor at least \(2^{n/u}\). For a lower bound choose \(\eta>0\) with \(|\Phi|\ge1/2\) on \(\{|x|\le\eta\}\). The distribution function of the pointwise \(\ell^w\) quasi-norm is at least \(c b_m^{-u}\) at any level \(z<b_m/2\). Integrate the distribution formula for \(L^{u,v}\) on disjoint intervals of fixed logarithmic length just below \(b_m/2\). This gives \(\gtrsim N^{1/v}\), or a uniform lower bound when \(v=\infty\).
+
+For the upper bound, split each bump into \(|2^{k_m}(x-x_m)|\le K\) and its complement. Choose \(K\) large enough, depending on \(N\) and the list, so that the sum of the \(\nu\)-th powers of the tail Lorentz quasi-norms is bounded by \(1\). Here \(0<\nu<\min(1,u,v,w)\) can be fixed for the list. This is possible by decay of \(\Phi\), with dilation cancelling the normalization \(b_m\). The power triangle bound controls the tails. Choose the centers so the remaining cores have disjoint supports. If \(H=\norm{\Phi}_\infty\) and \(m(z)\) is the first index with \(Hb_m\ge z\), their union has distribution function \(\mu(z)\) satisfying
+\[
+z^u\mu(z)\lesssim
+ \sum_{m:\,Hb_m\ge z}(z/b_m)^{u/2}
+ \lesssim (z/b_{m(z)})^{u/2}.
+\]
+The first estimate uses the rapid decay of \(\Phi\), which gives
+\(|\{|\Phi|>y\}|\lesssim y^{-u/2}\) for \(0<y\le H\). If there is no such index the distribution vanishes. Each range of \(z\) with \(m(z)=m\) contributes at most a constant to the distribution integral for the \(v\)-th power of the quasi-norm, since \(\int_0^{Hb_m}(z/b_m)^{v/2}\,dz/z\) is constant in \(m\). Taking a supremum instead gives the uniform weak bound. These choices can be made for the entire finite list.
+\end{proof}
+
+Choose distinct positive frequencies \(j_m\) so that
+\(k_m=\lfloor\alpha j_m\rfloor-L\) are distinct and \(k_m\le j_m-2\), with \(L\in\mathbb Z\). Define
+\[
+f_N(x)=\sum_{m=1}^N
+ 2^{-j_m s_1+k_m n/p_1}\,
+ e^{2\pi i\xi_{j_m}\cdot x}\Phi(2^{k_m}(x-x_m)).
+\]
+Each such function lies in \(\Sc_0\). Its weighted amplitudes at the three spatial integrability exponents are those of normalized bumps multiplied respectively by \(1\), \(2^{-D(L+\omega_m)}\), and \(2^{-\theta D(L+\omega_m)}\), where \(\omega_m=\alpha j_m-\lfloor\alpha j_m\rfloor\in[0,1)\). Use Lemma~\ref{lem:bumps} for \(F\) and direct dilation scaling on each isolated block for \(B\). This gives the following estimates, uniform in \(N,L\), and the admissible choices of frequencies:
+\begin{equation}\label{eq:packets}
+ A\asymp N^{a_1},\qquad
+ B\asymp 2^{-DL}N^{a_2},\qquad
+ \norm{f_N}_X\asymp 2^{-\theta DL}N^a,
+ \qquad Q(f_N)\asymp N^\beta.
+\end{equation}
+
+\subsection{Finite profiles}
+
+A fixed nonzero isolated packet gives \(\mathcal M(T)\gtrsim1\) for all sufficiently large \(T\), proving the lower bound when \(\beta\le0\).
+
+For \(\alpha>1\), take \(j_m=m\) and \(L=2+\lceil(\alpha-1)N\rceil\). Then \(k_m\le j_m-2\) and the \(k_m\) are strictly increasing. Equation~\eqref{eq:packets} gives \(R(f_N)\le C e^{cN}\) for constants depending on the fixed parameters. Choosing \(N\) comparable to a sufficiently small multiple of \(\log T\) gives the lower bound in Theorem~\ref{thm:profile}(2).
+
+At \(\alpha=1\), with \(a_1>a_2\), take \(j_m=m+1\) and \(L=2\). Then \(R(f_N)\asymp N^{a_1-a_2}\). Choosing \(N\) comparable to a sufficiently small multiple of \(T^{1/(a_1-a_2)}\) proves the lower bound in Theorem~\ref{thm:profile}(3).
+
+\subsection{Divergence with bounded endpoint ratio}
+
+If \(\alpha<1\), choose
+\[
+L=2+\left\lceil \frac{(a_2-a_1)\log_2 N}{D}\right\rceil .
+\]
+The same choice works at \(\alpha=1\) when \(a_1\le a_2\). In the first case choose an integer \(M\ge1\) with \(|\alpha|M\ge2\) and take \(j_m=J+Mm\), with \(J\ge1\) large enough that \((1-\alpha)j_m+L\ge2\). This is possible since \(\alpha<1\). It ensures both distinctness and frequency isolation. At \(\alpha=1\) one has \(L\ge2\), so \(j_m=m+1\) suffices. Now \(2^{DL}N^{a_1-a_2}\asymp1\), hence \(R(f_N)\) is bounded and \(Q(f_N)\to\infty\).
+
+The remaining case is \(\alpha=1\), \(a_1>a_2\), and \(a>a_1\). Use \(j_m=m+1\) and \(L=2\) and replace \(f_N\) in \eqref{eq:packets} by \(g_N=N^{-a_1}f_N+h\), where \(h\) is a fixed nonzero packet isolated in block \(1\). The blocks of \(h\) and \(f_N\) are disjoint. Monotonicity of the quasi-norms gives lower bounds on both endpoint quasi-norms by the corresponding quasi-norms of \(h\). Quasi-triangle inequalities and \(a_2<a_1\) bound both endpoint quasi-norms above independently of \(N\). At the same time \(\norm{g_N}_X\gtrsim N^{a-a_1}\). This proves Theorem~\ref{thm:profile}(4) and completes the proof of Theorem~\ref{thm:profile}.
+
+\section{Uniform Besov estimates near slope one}
+
+We prove Theorem~\ref{thm:uniform}. In this section \(r_1=r_2=\rho>r\), \(\varepsilon=\theta D\delta\), and \(1/v=1/r-1/\rho=\beta>0\). Lemma~\ref{lem:bernstein} gives the uniform estimate
+\[
+\begin{aligned}
+\norm{\{2^{js}\norm{\Delta_j f}_{L^{p,q}}\}_{j\ge J}}_{\ell^r}
+ &\lesssim
+ \norm{\{2^{-j\varepsilon}\}_{j\ge J}}_{\ell^v}
+ \norm{\{2^{js_1}\norm{\Delta_j f}_{L^{p_1,q_1}}\}_{j\ge J}}_{\ell^\rho}\\
+ &\lesssim \delta^{-\beta}\,2^{-J\varepsilon}A .
+\end{aligned}
+\]
+Here \((1-2^{-v\theta D\delta})^{-1/v}\lesssim\delta^{-1/v}\) for \(0<\delta\le1\). The Besov baseline estimate and the finite sequence inequality give a low-frequency bound \(C J^\beta A^{1-\theta}B^\theta\) with \(C\) independent of \(\delta\). The same choice \(J=\max\{1,\lceil\theta\varepsilon^{-1}\log_2(e+A/B)\rceil\}\) yields
+\[
+Q(f)\lesssim \delta^{-\beta}[\log(e+R(f))]^\beta
+ \qquad(0<\delta\le1).
+\]
+For the lower bound, set \(j_m=m\), \(L=2+\lceil\delta N\rceil\), and apply \eqref{eq:packets}. Dilation and the bounded factors \(2^{-D\omega_m}\) show that the constants in \eqref{eq:packets} are uniform in \(\delta\) in the Besov case. Because \(a_1=a_2\), one has \(R(f_N)\le C_0\,2^{D\delta N}\) and \(Q(f_N)\gtrsim N^\beta\). For \(T\) above a fixed threshold choose \(N=\lfloor(\log_2 T)/(2D\delta)\rfloor\), so \(R(f_N)\le T\) and \(N\asymp\delta^{-1}\log T\). This proves the two-parameter lower bound. Taking \(T=T_0\) gives the claimed lower bound on the best constant.
+
+\begin{thebibliography}{99}
+
+\bibitem{BW}
+H. Brezis and S. Wainger,
+\emph{A note on limiting cases of Sobolev embeddings and convolution inequalities},
+Comm. Partial Differential Equations \textbf{5} (1980), 773--789.
+
+\bibitem{BKO}
+J. Byeon, H. Kim, and J. Oh,
+\emph{Interpolation inequalities in function spaces of Sobolev--Lorentz type},
+J. Math. Anal. Appl. \textbf{516} (2022), no.~2, Article 126519.
+
+\bibitem{SeegerTrebels}
+A. Seeger and W. Trebels,
+\emph{Embeddings for spaces of Lorentz--Sobolev type},
+Math. Ann. \textbf{373} (2019), 1017--1056.
+
+\bibitem{Triebel}
+H. Triebel,
+\emph{Theory of Function Spaces},
+Monographs in Mathematics, vol.~78, Birkh\"auser, Basel, 1983.
+
+\bibitem{Phase}
+\emph{A sharp phase transition for logarithmic interpolation inequalities in
+quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz spaces},
+accompanying manuscript, 2026.
+
+\end{thebibliography}
+\end{document}
