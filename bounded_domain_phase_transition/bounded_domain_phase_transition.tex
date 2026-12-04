@@ -1,0 +1,838 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsthm}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\journal{Journal of Functional Analysis}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+
+\newcommand{\rn}{\mathbb{R}^n}
+\newcommand{\tn}{\mathbb{T}^n}
+\newcommand{\tnL}{\mathbb{T}_L^n}
+\newcommand{\scc}{\mathscr{S}}
+\newcommand{\tpd}{\mathscr{S}'}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\vp}{\varphi}
+\newcommand{\les}{\lesssim}
+\newcommand{\ges}{\gtrsim}
+\newcommand{\ihs}[3]{H^{#1}_{#2,#3}}
+\newcommand{\ihsf}[4]{F^{#1,#4}_{#2,#3}}
+\newcommand{\ihsb}[4]{B^{#1,#4}_{#2,#3}}
+\newcommand{\Gsub}{\mathcal{G}_{\mathrm{sub}}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Domain Geometry and Interpolation Phase Transitions: Complete Multiplicative, Logarithmic, and Double-Logarithmic Classifications on Bounded Domains and Tori}
+
+\author[aff1]{Author Name\corref{cor1}}
+\ead{author@university.edu}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[aff1]{organization={Department of Mathematics, University Name},
+            city={Seoul},
+            country={Republic of Korea}}
+
+\begin{abstract}
+We establish the complete necessary and sufficient classification of multiplicative, logarithmic, and double-logarithmic interpolation inequalities in quasi-Banach Triebel--Lizorkin--Lorentz spaces $F^{s,r}_{p,q}(\Omega)$, Besov--Lorentz spaces $B^{s,r}_{p,q}(\Omega)$, and Sobolev--Lorentz / Hardy--Sobolev--Lorentz spaces $H^{s}_{p,q}(\Omega)$ ($0 < p, q, r \le \infty$, $s \in \mathbb{R}$) on tori $\mathbb{T}^n$ and bounded Lipschitz domains $\Omega \subset \mathbb{R}^n$. Contrasting sharply with the Euclidean case $\mathbb{R}^n$---where only a single phase transition at the Sobolev scaling slope $\alpha := (s_2 - s_1)/(n/p_2 - n/p_1) = 1$ occurs and $F \leftrightarrow B$ duality is broken---we prove that finite domain volume $|\Omega| < \infty$ fundamentally reorganizes both the multiplicative and logarithmic phase diagrams into a complete \textbf{four-way quadrachotomy}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Dual phase transition at $\alpha = 0$ and $\alpha = 1$.} On the critical diagonal $s_* = s$, $p_* = p$, $s_1 \neq s_2$, $p_1 \neq p_2$, sharp single-logarithmic interpolation holds for \emph{both} $\alpha > 1$ (driven by the uncertainty principle $k_m \le j_m$) and $\alpha < 0$ (driven by finite volume $k_m \ge 0$), with optimal exponents $\frac{1}{q} - \frac{1}{q_*}$ ($F$-scale) and $\frac{1}{r} - \frac{1}{r_*}$ ($B$-scale). Sub-polynomial impossibility is confined strictly to the \emph{forbidden window} $0 < \alpha \le 1$.
+\item \textbf{Emergence of a sharp double-logarithmic phase.} In Besov--Lorentz spaces with $p_1 = p_2 < \infty$, $s_* = s$, $s_1 \neq s_2$, $q = q_*$, $q_1 \neq q_2$, and $r < r_*$, the double barrier $0 \le k_m \le j_m$ caps spatial multi-scale counts linearly in frequency, producing a sharp \emph{iterated-logarithm} phase
+\[
+\|f\|_{B^{s,r}_{p,q_*}(\Omega)} \lesssim \|f\|_{B^{s_1,r_1}_{p,q_1}(\Omega)}^{1-\theta}\|f\|_{B^{s_2,r_2}_{p,q_2}(\Omega)}^{\theta} \left[\log\log\!\left(e^e + \frac{\|f\|_{B^{s_1,r_1}_{p,q_1}(\Omega)}}{\|f\|_{B^{s_2,r_2}_{p,q_2}(\Omega)}}\right)\right]^{\frac{1}{r} - \frac{1}{r_*}}
+\]
+for \emph{both} signs of $q_1 - q_2$, whereas $q < q_*$ yields a sharp single-logarithmic phase with exponent $\frac{1}{q} - \frac{1}{q_*}$ for all $r$ via an exact $\lambda$-interpolation cancellation.
+\item \textbf{Restoration of $F \leftrightarrow B$ duality and finite-volume phase jumps.} In $F$-spaces, the equal-smoothness diagonal ($s_1 = s_2$, $p_1 \neq p_2$, $r = r_*$, $r_1 \neq r_2$, $q < q_*$) acquires a sharp single-logarithmic phase iff $(p_2 - p_1)(\frac{1}{r_2} - \frac{1}{r_1}) > 0$; the regime $p_1 = p_2$, $s_* > s$ jumps from sub-polynomial impossibility on $\mathbb{R}^n$ to pure multiplicative ($\beta = 0$) on $\Omega$; and the finite-volume region $p_* > p$ ($s_* \ge s$) is completely classified.
+\item \textbf{Quantitative infinite-volume limit.} Tracking exact dependence on the period $L \ge 1$ on scaled tori $\mathbb{T}_L^n = (\mathbb{R}/L\mathbb{Z})^n$ yields sharp $(\log L)^\beta$ and $(\log\log L)^\beta$ blow-up laws showing precisely how each finite-volume phase collapses as $L \to \infty$ into the $\mathbb{R}^n$ phase diagram.
+\end{enumerate}
+\end{abstract}
+
+\begin{keyword}
+Interpolation inequalities \sep
+Logarithmic and double-logarithmic phase transitions \sep
+Bounded Lipschitz domains \sep
+Torus \sep
+Triebel--Lizorkin--Lorentz spaces \sep
+Besov--Lorentz spaces \sep
+Sobolev--Lorentz spaces \sep
+Quasi-Banach spaces
+\MSC[2020] 46E35 \sep 42B35 \sep 35A23 \sep 46B70
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction and Main Results}
+
+A fundamental discovery in the modern theory of interpolation inequalities is that the validity of Gagliardo--Nirenberg and logarithmic Brezis--Gallou\"et--Wainger estimates depends delicately not only on smoothness and integrability exponents, but also on fine Lorentz and microscopic indices as well as the underlying geometry of the domain \cite{BG,BreMir,BW,BKO,MSSW,ST}. In our two companion papers on Euclidean space $\rn$, we established:
+\begin{itemize}
+\item in \cite{Paper1}, the complete necessary and sufficient classification of multiplicative interpolation inequalities
+\begin{equation}\label{eq:mult-abs}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \qquad (0 < \theta < 1)
+\end{equation}
+across the full quasi-Banach range $0 < p, q, r \le \infty$ for Triebel--Lizorkin--Lorentz spaces $\ihsf{s}{p}{q}{r}(\rn)$, Besov--Lorentz spaces $\ihsb{s}{p}{q}{r}(\rn)$, and Sobolev--Lorentz / Hardy--Sobolev--Lorentz spaces $\ihs{s}{p}{q}(\rn)$;
+\item in \cite{Paper3}, the complete three-way trichotomy (multiplicative / sharp logarithmic / sub-polynomial impossibility) on $\rn$, uncovering an exact \textbf{phase transition at $\alpha = 1$} on the critical diagonal $s_* = s$, $p_* = p$, $s_1 \neq s_2$, $p_1 \neq p_2$, where $\alpha := (s_2 - s_1)/(n/p_2 - n/p_1)$ is the Sobolev scaling slope.
+\end{itemize}
+However, \cite[Remark~1.7]{Paper3} left open a striking structural puzzle: on $\rn$, $F \leftrightarrow B$ duality breaks down in the logarithmic classification---specifically, at $p_1 = p_2$, $s_1 \neq s_2$, $q = q_*$ in $B$-spaces a sharp logarithmic phase exists when $(s_1 - s_2)(1/q_1 - 1/q_2) > 0$, whereas in the dual $F$-space regime $s_1 = s_2$, $p_1 \neq p_2$, $r = r_*$ no logarithmic phase exists at all.
+
+The present paper resolves this phenomenon completely by passing from infinite-volume space $\rn$ to **finite-volume geometries**: the $n$-dimensional torus $\tn = (\mathbb{R}/\mathbb{Z})^n$ (and scaled tori $\tnL = (\mathbb{R}/L\mathbb{Z})^n$, $L \ge 1$) and arbitrary **bounded Lipschitz domains** $\Omega \subset \rn$. Remarkably, finite measure $|\Omega| < \infty$ does far more than restore $F \leftrightarrow B$ duality: it unlocks a new region $p_* > p$, creates a **second critical threshold at $\alpha = 0$**, promotes single-$p$ failure regimes by one or two tiers, and generates an entirely new **sharp double-logarithmic phase** $[\log\log(e^e + R)]^{\frac{1}{r} - \frac{1}{r_*}}$ that has no counterpart on $\rn$.
+
+\subsection{Notation and Growth Classes}
+
+Throughout, $s, s_1, s_2 \in \mathbb{R}$, $0 < p, p_1, p_2, q, q_1, q_2, r, r_1, r_2 \le \infty$ (with $q = \infty$ whenever $p = \infty$, $q_i = \infty$ whenever $p_i = \infty$, and $1/\infty := 0$), and $0 < \theta < 1$. We set
+\[
+s_* := (1-\theta)s_1 + \theta s_2, \qquad
+\frac{1}{p_*} := \frac{1-\theta}{p_1} + \frac{\theta}{p_2}, \qquad
+\frac{1}{q_*} := \frac{1-\theta}{q_1} + \frac{\theta}{q_2}, \qquad
+\frac{1}{r_*} := \frac{1-\theta}{r_1} + \frac{\theta}{r_2},
+\]
+and, whenever $p_1 \neq p_2$, define the Sobolev scaling slope
+\[
+\alpha := \frac{s_2 - s_1}{\frac{n}{p_2} - \frac{n}{p_1}}.
+\]
+For quasi-Banach spaces $X_1, X_2$ and $0 \neq f \in X_1 \cap X_2$, we write
+\[
+R(f; X_1, X_2) := \frac{\|f\|_{X_1}}{\|f\|_{X_2}} + \frac{\|f\|_{X_2}}{\|f\|_{X_1}} \ge 2,
+\]
+\[
+L_1(f; X_1, X_2) := \log\big(e + R(f; X_1, X_2)\big) \ge 1, \qquad
+L_2(f; X_1, X_2) := \log\log\big(e^e + R(f; X_1, X_2)\big) \ge 1,
+\]
+with the convention that the right-hand side vanishes when $f = 0$. As in \cite{Paper3}, $\Gsub$ denotes the class of all nondecreasing sub-polynomial functions $\Psi : [2, \infty) \to [1, \infty)$ satisfying $\lim_{t \to \infty} t^{-\varepsilon}\Psi(t) = 0$ for every $\varepsilon > 0$.
+
+On $\tn$ or a bounded Lipschitz domain $\Omega \subset \rn$, two basic scaling tests (domain-filling high-frequency oscillations $e^{2\pi i \xi_j\cdot x}$ and concentrating wave packets $e^{2\pi i \xi_j\cdot x}\Phi(2^{j-2} x)$) replace the $\rn$ necessity $s_* - s \ge \frac{n}{p_*} - \frac{n}{p} \ge 0$ by the broader finite-volume necessary condition
+\begin{equation}\label{eq:nec-sp-dom}
+s_* - s \ge \max\!\left(0,\; \frac{n}{p_*} - \frac{n}{p}\right),
+\end{equation}
+which notably admits the entire region $p_* > p$ whenever $s_* \ge s$.
+
+\subsection{Main Theorems on Bounded Lipschitz Domains and Tori}
+
+Let $\mathcal{M}$ denote either the unit torus $\tn$ or any bounded Lipschitz domain $\Omega \subset \rn$.
+
+\begin{thm}[Complete classification and dual phase transitions in $\ihsf{s}{p}{q}{r}(\mathcal{M})$]\label{thm:dom-f}
+Let $0 < p, p_1, p_2 < \infty$, $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, $s, s_1, s_2 \in \mathbb{R}$, and $0 < \theta < 1$. Set $X := \ihsf{s}{p}{q}{r}(\mathcal{M})$, $X_1 := \ihsf{s_1}{p_1}{q_1}{r_1}(\mathcal{M})$, and $X_2 := \ihsf{s_2}{p_2}{q_2}{r_2}(\mathcal{M})$. Then every parameter tuple falls into exactly one of the following three mutually exclusive regimes:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \textbf{Multiplicative regime ($\beta = 0$):} $\|f\|_X \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ holds for all $f \in X_1 \cap X_2$ if and only if \eqref{eq:nec-sp-dom} holds and one of the following is satisfied:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $p_* > p$ and ($s_* > s$, or $s_1 \neq s_2$, or $r_* \le r$);
+  \item $p_* = p$ and $s_* > s$;
+  \item $p_* < p$ and ($s_* - s > \frac{n}{p_*} - \frac{n}{p}$, or $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$, or $q_* \le q$);
+  \item $p_* = p$, $s_* = s$, $s_1 \neq s_2$, and $q_* \le q$;
+  \item $p_* = p$, $s_* = s$, $s_1 = s_2$, $p_1 \neq p_2$, and ($r_* < r$, or [$r_* = r$ and ($r_1 = r_2$ or $q_* \le q$)]);
+  \item $p_* = p$, $s_* = s$, $s_1 = s_2$, $p_1 = p_2$, $q_* \le q$, and $r_* \le r$.
+  \end{enumerate}
+
+\item \textbf{Sharp single-logarithmic phase:} The parameters satisfy $p_* = p$, $s_* = s$, $0 < q < q_* \le \infty$, and one of:
+  \begin{enumerate}[label=\textup{(\Alph*)}]
+  \item $s_1 \neq s_2$, $p_1 \neq p_2$, and $\alpha \in (-\infty, 0) \cup (1, \infty)$;
+  \item $s_1 \neq s_2$ and $p_1 = p_2$;
+  \item $s_1 = s_2$, $p_1 \neq p_2$, $r = r_*$, $r_1 \neq r_2$, and $(p_2 - p_1)\!\left(\frac{1}{r_2} - \frac{1}{r_1}\right) > 0$.
+  \end{enumerate}
+In all three cases \textup{(A)--(C)}, the inequality
+\begin{equation}\label{eq:single-log}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \, L_1(f; X_1, X_2)^{\beta} \qquad \text{for all } f \in X_1 \cap X_2
+\end{equation}
+holds \textbf{if and only if} $\beta \ge \frac{1}{q} - \frac{1}{q_*}$ (and holds with the sharper one-sided logarithm $\log(e + \|f\|_{X_{\mathrm{str}}}/\|f\|_{X_{\mathrm{wk}}})$, where $X_{\mathrm{str}} \hookrightarrow X_{\mathrm{wk}}$ is the stronger endpoint).
+
+\item \textbf{Sub-polynomial impossibility regime:} Outside \textup{(I)} and \textup{(II)}---in particular, in the \textbf{forbidden window} $0 < \alpha \le 1$ of the critical diagonal and in \textup{(C)} with $(p_2 - p_1)(\frac{1}{r_2} - \frac{1}{r_1}) < 0$---the estimate
+\begin{equation}\label{eq:psi-dom-fail}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \, \Psi\big(R(f; X_1, X_2)\big)
+\end{equation}
+\textbf{fails} for every $\Psi \in \Gsub$.
+\end{enumerate}
+\end{thm}
+
+In Besov--Lorentz spaces on $\mathcal{M}$, a **fourth phase**---an exact iterated-logarithm regime---emerges cleanly between the multiplicative and single-logarithmic phases:
+
+\begin{thm}[Complete four-way quadrachotomy in $\ihsb{s}{p}{q}{r}(\mathcal{M})$]\label{thm:dom-b}
+Let $0 < p, p_1, p_2 \le \infty$ (with $q = \infty$ if $p = \infty$, $q_i = \infty$ if $p_i = \infty$), $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$, $s, s_1, s_2 \in \mathbb{R}$, and $0 < \theta < 1$. Set $X := \ihsb{s}{p}{q}{r}(\mathcal{M})$, $X_1 := \ihsb{s_1}{p_1}{q_1}{r_1}(\mathcal{M})$, and $X_2 := \ihsb{s_2}{p_2}{q_2}{r_2}(\mathcal{M})$. Then every parameter tuple falls into exactly one of four mutually exclusive regimes:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \textbf{Multiplicative regime ($\beta = 0$):} $\|f\|_X \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ holds if and only if \eqref{eq:nec-sp-dom} holds and one of the following is satisfied:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+  \item $p_* > p$ and ($s_* > s$, or $s_1 \neq s_2$, or $r_* \le r$);
+  \item $p_* = p$ and $s_* > s$;
+  \item $p_* < p$ and ($s_* - s > \frac{n}{p_*} - \frac{n}{p}$, or $s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$, or $r_* \le r$);
+  \item $p_* = p$, $s_* = s$, $p_1 \neq p_2$, and $r_* \le r$;
+  \item $p_* = p$, $s_* = s$, $s_1 \neq s_2$, $p_1 = p_2$, and ($q_* < q$, or [$q_* = q$ and ($q_1 = q_2$ or $r_* \le r$)]);
+  \item $p_* = p$, $s_* = s$, $s_1 = s_2$, $p_1 = p_2$, $q_* \le q$, and $r_* \le r$.
+  \end{enumerate}
+
+\item \textbf{Sharp double-logarithmic phase:} The parameters satisfy
+\begin{equation}\label{eq:double-log-cond}
+p_* = p = p_1 = p_2 < \infty, \qquad s_* = s, \qquad s_1 \neq s_2, \qquad q = q_*, \qquad q_1 \neq q_2, \qquad 0 < r < r_* \le \infty.
+\end{equation}
+In this regime (for \textbf{both} signs of $q_1 - q_2$), the iterated-logarithm inequality
+\begin{equation}\label{eq:double-log-ineq}
+\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta} \, L_2(f; X_1, X_2)^{\beta} \qquad \text{for all } f \in X_1 \cap X_2
+\end{equation}
+holds \textbf{if and only if} $\beta \ge \frac{1}{r} - \frac{1}{r_*}$ (and holds with $\log\log(e^e + \|f\|_{X_{\mathrm{hi}}}/\|f\|_{X_{\mathrm{lo}}})$ where $X_{\mathrm{hi}}$ has the larger smoothness $s_i$).
+
+\item \textbf{Sharp single-logarithmic phase:} The parameters satisfy $p_* = p$, $s_* = s$, $s_1 \neq s_2$, and either:
+  \begin{enumerate}[label=\textup{(\Alph*)}]
+  \item $p_1 \neq p_2$, $\alpha \in (-\infty, 0) \cup (1, \infty)$, and $0 < r < r_* \le \infty$, in which case \eqref{eq:single-log} holds \textbf{if and only if} $\beta \ge \frac{1}{r} - \frac{1}{r_*}$; or
+  \item $p_1 = p_2 < \infty$ and $0 < q < q_* \le \infty$ (for \textbf{all} $0 < r, r_1, r_2 \le \infty$), in which case \eqref{eq:single-log} holds \textbf{if and only if} $\beta \ge \frac{1}{q} - \frac{1}{q_*}$.
+  \end{enumerate}
+
+\item \textbf{Sub-polynomial impossibility regime:} For every parameter tuple outside \textup{(I)--(III)}---in particular, in the forbidden window $0 < \alpha \le 1$ of the critical diagonal---estimate \eqref{eq:psi-dom-fail} \textbf{fails} for every $\Psi \in \Gsub$.
+\end{enumerate}
+\end{thm}
+
+\begin{rmk}[Comparison with existing double-logarithmic inequalities on bounded domains]\label{rmk:mssw-diff}
+Double-logarithmic terms on bounded domains have previously appeared at the critical $L^\infty$ embedding endpoint $s = n/p$ (notably in Morii, Sato, Sawano, and Wadade \cite{MSSW}, where a secondary $\log\log$ correction accompanies a primary $\log$ factor). By contrast, Theorem~\ref{thm:dom-b}\textup{(II)} concerns an \emph{intermediate} Besov--Lorentz target space ($0 < \theta < 1$, $p = p_1 = p_2 < \infty$, $q = q_*$, $q_1 \neq q_2$, $r < r_*$), where no single-logarithmic factor is needed at all: the pure iterated-logarithm factor $[\log\log(e^e + A/B)]^{\frac{1}{r} - \frac{1}{r_*}}$, determined solely by the endpoint quasi-norm ratio $A/B$, is both necessary and sufficient.
+\end{rmk}
+
+Specializing to Sobolev--Lorentz spaces $\ihs{s}{p}{q}(\mathcal{M}) = \ihsf{s}{p}{q}{2}(\mathcal{M})$ ($1 < p < \infty$, or Hardy--Sobolev--Lorentz for $0 < p \le 1$) and classical Besov spaces $B^{s}_{p,r}(\mathcal{M}) = \ihsb{s}{p}{p}{r}(\mathcal{M})$ yields:
+
+\begin{cor}[Dual phase transitions in Sobolev--Lorentz and classical Besov spaces on $\mathcal{M}$]\label{cor:dom-sl-b}
+Let $0 < \theta < 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In $\ihs{s}{p}{q}(\mathcal{M})$ ($0 < p, p_1, p_2 < \infty$), across all failure regimes of the multiplicative inequality ($\beta = 0$), a logarithmic bound \eqref{eq:single-log} holds if and only if $p_* = p$, $s_* = s$, $s_1 \neq s_2$, $0 < q < q_* \le \infty$, and either $p_1 = p_2$ or ($p_1 \neq p_2$ and $\alpha \in (-\infty, 0) \cup (1, \infty)$), with sharp threshold $\beta \ge \frac{1}{q} - \frac{1}{q_*}$. In particular, on the critical diagonal $s = s_*$, $p = p_*$, $s_1 \neq s_2$, $p_1 < p_2$ with classical Sobolev endpoints $H^{s_1}_{p_1}(\mathcal{M}) \cap H^{s_2}_{p_2}(\mathcal{M})$ and $0 < q < p$, the sharp logarithmic bound with exponent $\frac{1}{q} - \frac{1}{p}$ holds whenever $s_1 < s_2$ (finite-volume phase, $\alpha < 0$) or $s_1 - \frac{n}{p_1} > s_2 - \frac{n}{p_2}$ (uncertainty-principle phase, $\alpha > 1$), and fails for every $\Psi \in \Gsub$ in the window $0 < s_1 - s_2 \le \frac{n}{p_1} - \frac{n}{p_2}$.
+\item In classical Besov spaces $B^{s}_{p,r}(\mathcal{M})$ ($0 < p, p_1, p_2 \le \infty$) on the critical diagonal $s = s_*$, $p = p_*$, $s_1 \neq s_2$, $p_1 \neq p_2$, $0 < r < r_* \le \infty$, the logarithmic bound holds if and only if $\alpha \in (-\infty, 0) \cup (1, \infty)$ and $\beta \ge \frac{1}{r} - \frac{1}{r_*}$; in the forbidden window $0 < \alpha \le 1$, no $\Psi \in \Gsub$ suffices.
+\end{enumerate}
+\end{cor}
+
+Finally, to explain quantitatively how the finite-volume phases of Theorems~\ref{thm:dom-f}--\ref{thm:dom-b} collapse as $|\Omega| \to \infty$ into the Euclidean phase diagram of \cite{Paper3}, we track the exact dependence on the period $L \ge 1$ on scaled tori $\tnL := (\mathbb{R}/L\mathbb{Z})^n$ (endowed with Lebesgue measure of total volume $L^n$):
+
+\begin{thm}[Quantitative infinite-volume limit on $\tnL$, $L \ge 1$]\label{thm:L-limit}
+Let $L \ge 1$ and $0 < \theta < 1$. All implicit constants below are independent of both $f$ and $L \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textbf{Finite-volume diagonal ($\alpha < 0$):} Let $s_* = s$, $p_* = p$, $p_1 < p < p_2$ ($p_2 < \infty$ for $F$, $p_2 \le \infty$ for $B$), and $s_1 < s < s_2$. Then for $0 < q < q_* \le \infty$ (respectively, $0 < r < r_* \le \infty$),
+\begin{align}
+\|f\|_{\ihsf{s}{p}{q}{r}(\tnL)} &\les A^{1-\theta} B^{\theta} \left[\log\!\left(e + L^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\frac{B}{A}\right)\right]^{\frac{1}{q} - \frac{1}{q_*}}, \label{eq:L-alpha-neg-f}\\
+\|f\|_{\ihsb{s}{p}{q}{r}(\tnL)} &\les A^{1-\theta} B^{\theta} \left[\log\!\left(e + L^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\frac{B}{A}\right)\right]^{\frac{1}{r} - \frac{1}{r_*}}. \label{eq:L-alpha-neg-b}
+\end{align}
+\item \textbf{Restored Row~8 duality in $F$-spaces:} Let $s = s_1 = s_2$, $p_* = p$, $p_1 < p < p_2 < \infty$, $r = r_*$, $r_2 < r_1$, and $0 < q < q_* \le \infty$. Then \eqref{eq:L-alpha-neg-f} holds verbatim.
+\item \textbf{Single-$p$ critical diagonal ($q < q_*$):} Let $s_* = s$, $s_1 > s > s_2$, $p = p_1 = p_2 < \infty$, and $0 < q < q_* \le \infty$. Then in both $X = \ihsf{s}{p}{q}{r}(\tnL)$ and $X = \ihsb{s}{p}{q}{r}(\tnL)$ (for all $0 < r, r_1, r_2 \le \infty$),
+\begin{equation}\label{eq:L-row7-q}
+\|f\|_{X} \les A^{1-\theta} B^{\theta} \left[\log(e + L) + \log\!\left(e + \frac{A}{B}\right)\right]^{\frac{1}{q} - \frac{1}{q_*}}.
+\end{equation}
+\item \textbf{Double-logarithmic phase in $B$-spaces:} Under \eqref{eq:double-log-cond} with $s_1 > s > s_2$,
+\begin{equation}\label{eq:L-double-log}
+\|f\|_{\ihsb{s}{p}{q_*}{r}(\tnL)} \les A^{1-\theta} B^{\theta} \left[\log\!\left(e + \log(e + L) + \log\!\left(e + \frac{A}{B}\right)\right)\right]^{\frac{1}{r} - \frac{1}{r_*}}.
+\end{equation}
+\item \textbf{Sharpness of the $L$-blow-up:} There exists $L_0 \ge 16$ (depending only on the fixed exponents and $n$) such that for every $L \ge L_0$, there is a nonzero $f_L \in C^\infty(\tnL)$ satisfying:
+  \begin{itemize}
+  \item in \eqref{eq:L-alpha-neg-f} and \textup{(b)}--\textup{(c)}: $\|f_L\|_X / (A^{1-\theta} B^{\theta}) \ges (\log L)^{\frac{1}{q} - \frac{1}{q_*}}$ while $R(f_L; X_1, X_2) \les (\log L)^{|1/q_1 - 1/q_2|}$, so the bracket in \eqref{eq:L-alpha-neg-f} and \eqref{eq:L-row7-q} is $\sim \log L$;
+  \item in \eqref{eq:L-alpha-neg-b}: $\|f_L\|_X / (A^{1-\theta} B^{\theta}) \ges (\log L)^{\frac{1}{r} - \frac{1}{r_*}}$ while $R(f_L; X_1, X_2) \les (\log L)^{|1/r_1 - 1/r_2|}$, so the bracket in \eqref{eq:L-alpha-neg-b} is $\sim \log L$;
+  \item in \eqref{eq:L-double-log} when $q_1 > q_2$: $\|f_L\|_X / (A^{1-\theta} B^{\theta}) \ges (\log\log L)^{\frac{1}{r} - \frac{1}{r_*}}$ while $R(f_L; X_1, X_2) \les (\log\log L)^{|1/r_1 - 1/r_2|}$, so the bracket in \eqref{eq:L-double-log} is $\sim \log\log L$.
+  \end{itemize}
+  In particular, uniformly in $L \ge 1$, the exponents in \eqref{eq:L-alpha-neg-f}--\eqref{eq:L-double-log} cannot be lowered, and the $\log L$ (respectively, $\log\log L$) growth inside the brackets cannot be replaced by any $o(\log L)$ (respectively, $o(\log\log L)$) function of $L$ as $L \to \infty$.
+\end{enumerate}
+\end{thm}
+
+Table~\ref{tab:dom-summary} summarizes the complete classification on $\mathcal{M}$ and highlights every regime whose behavior changes relative to $\rn$ \cite{Paper1,Paper3}. (The exhaustiveness and pairwise disjointness of the Boolean regime partitions in Theorems~\ref{thm:dom-f}--\ref{thm:dom-b} and Corollary~\ref{cor:dom-sl-b}, together with the algebraic cancellation identities in Sections~3--6, have been machine-checked in Lean~4.)
+
+\begin{table}[htbp]
+\centering
+\caption{Complete four-way classification on $\tn$ and bounded Lipschitz domains $\Omega \subset \rn$ across all regimes with $s_* - s \ge \max(0, n/p_* - n/p)$. Entries marked $\star$ differ strictly from the $\rn$ classification in \cite{Paper1,Paper3}.}
+\label{tab:dom-summary}
+\renewcommand{\arraystretch}{1.26}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime of $(s,p)$ on $\mathcal{M}$ & $\ihsf{s}{p}{q}{r}(\mathcal{M})$ & $\ihsb{s}{p}{q}{r}(\mathcal{M})$ \\
+\midrule
+$p_* > p,\ s_* > s$ ($\star$) & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$p_* > p,\ s_* = s,\ s_1 \neq s_2$ ($\star$) & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$p_* > p,\ s_* = s,\ s_1 = s_2$ ($\star$) & $\beta = 0$ iff $r_* \le r$; else $\Gsub$ fails & $\beta = 0$ iff $r_* \le r$; else $\Gsub$ fails \\
+\midrule
+$p_* < p,\ s_* - s > \frac{n}{p_*} - \frac{n}{p}$ & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$p_* < p,\ s_* - s = \frac{n}{p_*} - \frac{n}{p},\ s_2 - s_1 \neq \frac{n}{p_2} - \frac{n}{p_1}$ & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$p_* < p,\ s_* - s = \frac{n}{p_*} - \frac{n}{p},\ s_2 - s_1 = \frac{n}{p_2} - \frac{n}{p_1}$ & $\beta = 0$ iff $q_* \le q$; else $\Gsub$ fails & $\beta = 0$ iff $r_* \le r$; else $\Gsub$ fails \\
+\midrule
+$p_* = p,\ s_* > s$ (both $p_1 = p_2$ and $p_1 \neq p_2$) ($\star$) & $\beta = 0$ (all $q,r$) & $\beta = 0$ (all $q,r$) \\
+$p_* = p,\ s_* = s,\ s_1 \neq s_2,\ p_1 \neq p_2$: & & \\
+\quad $\alpha > 1$ (uncertainty principle) & $\beta=0$ iff $q_* \le q$; \textbf{$\log$ iff $\beta \ge \frac{1}{q} - \frac{1}{q_*}$} & $\beta=0$ iff $r_* \le r$; \textbf{$\log$ iff $\beta \ge \frac{1}{r} - \frac{1}{r_*}$} \\
+\quad $0 < \alpha \le 1$ (forbidden window) & $\beta=0$ iff $q_* \le q$; else $\Gsub$ fails & $\beta=0$ iff $r_* \le r$; else $\Gsub$ fails \\
+\quad $\alpha < 0$ (finite volume) ($\star$) & $\beta=0$ iff $q_* \le q$; \textbf{$\log$ iff $\beta \ge \frac{1}{q} - \frac{1}{q_*}$} & $\beta=0$ iff $r_* \le r$; \textbf{$\log$ iff $\beta \ge \frac{1}{r} - \frac{1}{r_*}$} \\
+\midrule
+$p_* = p,\ s_* = s,\ s_1 \neq s_2,\ p_1 = p_2$ ($\star$) & $\beta=0$ iff $q_* \le q$; & $\beta=0$ iff $q_* < q$ or ($q_*=q$, $[q_1=q_2 \text{ or } r_* \le r]$); \\
+ & \textbf{else $\log$ iff $\beta \ge \frac{1}{q} - \frac{1}{q_*}$} & \textbf{$q=q_*, q_1\neq q_2, r<r_*$: $\log\log$ iff $\beta \ge \frac{1}{r} - \frac{1}{r_*}$}; \\
+ & & \textbf{$q < q_*$: $\log$ iff $\beta \ge \frac{1}{q} - \frac{1}{q_*}$} \\
+$p_* = p,\ s_* = s,\ s_1 = s_2,\ p_1 \neq p_2$ ($\star$) & $\beta=0$ iff $r_* < r$ or ($r_*=r$, $[r_1=r_2 \text{ or } q_* \le q]$); & $\beta = 0$ iff $r_* \le r$; else $\Gsub$ fails \\
+ & \textbf{$r=r_*, r_1\neq r_2, q<q_*$: $\log$ iff} & \\
+ & \textbf{$(p_2-p_1)(\frac{1}{r_2}-\frac{1}{r_1})>0$ \& $\beta \ge \frac{1}{q}-\frac{1}{q_*}$}; else $\Gsub$ fails & \\
+$p_* = p,\ s_* = s,\ s_1 = s_2,\ p_1 = p_2$ & $\beta=0$ iff $q_* \le q$ and $r_* \le r$; else $\Gsub$ fails & $\beta=0$ iff $q_* \le q$ and $r_* \le r$; else $\Gsub$ fails \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Preliminaries, Scaled Tori, and Lipschitz Domain Transfer}
+
+Fix radial functions $\psi, \vp \in \scc(\rn)$ such that $\supp \widehat{\psi} \subset \{|\xi| \le \frac{13}{8}\}$, $\widehat{\psi} \equiv 1$ on $\{|\xi| \le \frac{5}{4}\}$, $\supp \widehat{\vp} \subset \{\frac{5}{8} \le |\xi| \le \frac{13}{8}\}$, $\widehat{\vp} \equiv 1$ on $\{\frac{13}{16} \le |\xi| \le \frac{5}{4}\}$, and $\widehat{\psi}(\xi) + \sum_{j=1}^\infty \widehat{\vp}(2^{-j}\xi) = 1$ on $\rn$. On $\rn$, $\Delta_0^\psi f := \mathcal{F}^{-1}(\widehat{\psi}\widehat{f})$ and $\Delta_j^\psi f := \mathcal{F}^{-1}(\widehat{\vp}(2^{-j}\cdot)\widehat{f})$ ($j \ge 1$) define $\ihsf{s}{p}{q}{r}(\rn)$ and $\ihsb{s}{p}{q}{r}(\rn)$ as in \cite{Paper1,Paper3,ST}.
+
+\subsection{Function Spaces on Scaled Tori $\tnL$ and Bounded Lipschitz Domains $\Omega$}
+
+For $L \ge 1$, let $\tnL := (\mathbb{R}/L\mathbb{Z})^n$ equipped with Lebesgue measure $dx$ of total measure $|\tnL| = L^n$. For a measurable function $g$ on $\tnL$, its decreasing rearrangement $g^*(t)$ is supported on $(0, L^n]$, and for $0 < p < \infty$, $0 < q \le \infty$,
+\[
+\|g\|_{L^{p,q}(\tnL)} := \left(\int_0^{L^n} \big(t^{1/p} g^*(t)\big)^q \frac{dt}{t}\right)^{1/q} \quad (q < \infty),
+\qquad
+\|g\|_{L^{p,\infty}(\tnL)} := \sup_{0 < t \le L^n} t^{1/p} g^*(t),
+\]
+with $L^{\infty,\infty}(\tnL) := L^\infty(\tnL)$. Notice that for $0 < p_a < p_b \le \infty$ and all $0 < q_a, q_b \le \infty$, H\"older's inequality on $(0, L^n]$ gives the exact finite-measure Lorentz embedding
+\begin{equation}\label{eq:lorentz-fin-meas}
+\|g\|_{L^{p_a, q_a}(\tnL)} \les L^{n\left(\frac{1}{p_a} - \frac{1}{p_b}\right)} \|g\|_{L^{p_b, \infty}(\tnL)} \les L^{n\left(\frac{1}{p_a} - \frac{1}{p_b}\right)} \|g\|_{L^{p_b, q_b}(\tnL)},
+\end{equation}
+with implicit constant depending only on $(p_a, p_b, q_a, q_b)$ and independent of $L \ge 1$.
+
+For $f \in \mathcal{D}'(\tnL)$ with Fourier coefficients $\widehat{f}(k) := L^{-n}\langle f, e^{-2\pi i (k/L)\cdot}\rangle$ ($k \in \mathbb{Z}^n$), we define the periodic Littlewood--Paley projections at physical frequency $\xi = k/L$:
+\[
+\Delta_0^{\psi, L} f(x) := \sum_{k \in \mathbb{Z}^n} \widehat{\psi}(k/L)\widehat{f}(k) e^{2\pi i (k/L)\cdot x}, \qquad
+\Delta_j^{\psi, L} f(x) := \sum_{k \in \mathbb{Z}^n} \widehat{\vp}(2^{-j} k/L)\widehat{f}(k) e^{2\pi i (k/L)\cdot x} \quad (j \ge 1).
+\]
+The periodic Triebel--Lizorkin--Lorentz and Besov--Lorentz quasi-norms are
+\[
+\|f\|_{\ihsf{s}{p}{q}{r}(\tnL)} := \left\|\big\|\{2^{js}\Delta_j^{\psi,L} f\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}\right\|_{L^{p,q}(\tnL)}, \qquad
+\|f\|_{\ihsb{s}{p}{q}{r}(\tnL)} := \big\|\{2^{js}\|\Delta_j^{\psi,L} f\|_{L^{p,q}(\tnL)}\}_{j \in \mathbb{N}_0}\big\|_{\ell^r}.
+\]
+When $L = 1$, we write $\tn := \mathbb{T}_1^n$ and $\Delta_j^\psi := \Delta_j^{\psi, 1}$. Note that on $\tnL$, \eqref{eq:lorentz-fin-meas} immediately gives
+\begin{equation}\label{eq:torus-p-embed}
+\|f\|_{\ihsf{s}{p_a}{q_a}{r}(\tnL)} \les L^{n\left(\frac{1}{p_a} - \frac{1}{p_b}\right)} \|f\|_{\ihsf{s}{p_b}{q_b}{r}(\tnL)}, \qquad
+\|f\|_{\ihsb{s}{p_a}{q_a}{r}(\tnL)} \les L^{n\left(\frac{1}{p_a} - \frac{1}{p_b}\right)} \|f\|_{\ihsb{s}{p_b}{q_b}{r}(\tnL)}
+\end{equation}
+for all $s \in \mathbb{R}$, $0 < p_a < p_b \le \infty$ ($p_b < \infty$ for $F$), and $0 < q_a, q_b, r \le \infty$.
+
+For a bounded Lipschitz domain $\Omega \subset \rn$, the restriction spaces $\ihsf{s}{p}{q}{r}(\Omega)$ and $\ihsb{s}{p}{q}{r}(\Omega)$ are equipped with the standard quotient quasi-norms
+\[
+\|f\|_{X(\Omega)} := \inf\big\{ \|g\|_{X(\rn)} : g \in X(\rn),\; g|_{\Omega} = f \text{ in } \mathcal{D}'(\Omega) \big\}.
+\]
+
+\begin{lem}[Uniform-in-$L$ periodic Bernstein and single-block Lorentz inequalities]\label{lem:per-bernstein}
+Let $L \ge 1$, $j \in \mathbb{N}_0$, and $h \in C^\infty(\tnL)$ satisfy $\supp \widehat{h} \subset \{k \in \mathbb{Z}^n : |k/L| \le 2^{j+1}\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $0 < p_1 < p_2 \le \infty$ and $0 < q_1, q_2 \le \infty$ (with $q_2 = \infty$ if $p_2 = \infty$),
+\begin{equation}\label{eq:per-bern}
+\|h\|_{L^{p_2, q_2}(\tnL)} \les 2^{j n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)} \|h\|_{L^{p_1, \infty}(\tnL)} \les 2^{j n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)} \|h\|_{L^{p_1, q_1}(\tnL)},
+\end{equation}
+with implicit constant independent of $j \ge 0$ and $L \ge 1$.
+\item For all $0 < p < \infty$ and $0 < q_a < q_b \le \infty$,
+\begin{equation}\label{eq:single-block-lorentz}
+\|h\|_{L^{p, q_a}(\tnL)} \les \big(1 + \log L + j\big)^{\frac{1}{q_a} - \frac{1}{q_b}} \|h\|_{L^{p, q_b}(\tnL)},
+\end{equation}
+with implicit constant independent of $j \ge 0$ and $L \ge 1$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) Regard $h$ as a bounded $L\mathbb{Z}^n$-periodic tempered distribution on $\rn$ whose Euclidean Fourier support lies in $\{|\xi| \le 2^{j+1}\}$. Fix $a := \frac{1}{2}\min(1, p_1) \in (0, 1)$, so $p_1 / a \ge 2 > 1$, and pick $M > n$. By the Plancherel--P\'olya--Nikolskii inequality on $\rn$ \cite[Section~1.4.1]{Triebel},
+\[
+|h(x)|^a \les 2^{jn} \int_{\rn} |h(y)|^a (1 + 2^j |x - y|)^{-M}\,dy = 2^{jn} \int_{[0, L)^n} |h(z)|^a K_{j, L}(x - z)\,dz,
+\]
+where $K_{j, L}(w) := \sum_{m \in \mathbb{Z}^n} (1 + 2^j |w + Lm|)^{-M}$. Because $2^j L \ge 1$ for all $j \ge 0$ and $L \ge 1$, the periodized kernel satisfies $K_{j, L}(w) \les (1 + 2^j \mathrm{dist}(w, L\mathbb{Z}^n))^{-M}$ uniformly in $j$ and $L$, so its decreasing rearrangement on $(0, L^n]$ obeys $K_{j, L}^*(t) \les (1 + 2^{jn} t)^{-M/n}$. For $\rho := (p_1/a)' \in (1, 2]$, this yields $\|K_{j, L}\|_{L^{\rho, 1}(\tnL)} \les 2^{-jn/\rho}$ uniformly in $j \ge 0$ and $L \ge 1$. Applying Lorentz--H\"older on $\tnL$ gives
+\[
+\|h\|_{L^\infty(\tnL)}^a \les 2^{jn} \cdot 2^{-jn/\rho} \big\||h|^a\big\|_{L^{p_1/a, \infty}(\tnL)} = 2^{jna/p_1} \|h\|_{L^{p_1, \infty}(\tnL)}^a,
+\]
+proving \eqref{eq:per-bern} for $p_2 = \infty$. For $p_1 < p_2 < \infty$, splitting the Lorentz integral on $(0, L^n]$ at $t = 2^{-jn} \le L^n$ gives
+\[
+\int_0^{2^{-jn}} \big(t^{1/p_2} h^*(t)\big)^{q_2}\frac{dt}{t} + \int_{2^{-jn}}^{L^n} \big(t^{1/p_2} h^*(t)\big)^{q_2}\frac{dt}{t}
+\les \Big(2^{-jn/p_2}\|h\|_{L^\infty} + 2^{jn(\frac{1}{p_1} - \frac{1}{p_2})}\|h\|_{L^{p_1,\infty}}\Big)^{q_2},
+\]
+yielding \eqref{eq:per-bern} for all $0 < q_2 \le \infty$.
+
+(b) Splitting the Lorentz integral on $(0, L^n]$ at $t_0 := 2^{-jn} \in (0, L^n]$ and applying \eqref{eq:per-bern} on $(0, t_0]$ together with H\"older's inequality with respect to $dt/t$ on $(t_0, L^n]$ gives
+\begin{align*}
+\|h\|_{L^{p, q_a}(\tnL)}
+&\les t_0^{1/p} \|h\|_{L^\infty(\tnL)} + \left(\log\frac{L^n}{t_0}\right)^{\frac{1}{q_a} - \frac{1}{q_b}} \|h\|_{L^{p, q_b}(\tnL)} \\
+&\les \|h\|_{L^{p, \infty}(\tnL)} + \big(n\log L + (n\log 2) j\big)^{\frac{1}{q_a} - \frac{1}{q_b}} \|h\|_{L^{p, q_b}(\tnL)} \\
+&\les (1 + \log L + j)^{\frac{1}{q_a} - \frac{1}{q_b}} \|h\|_{L^{p, q_b}(\tnL)}. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Universal Extension and Equivalence Between Bounded Lipschitz $\Omega$ and $\tn$}
+
+\begin{prop}[Quasi-Banach Rychkov extension and torus transfer]\label{prop:rychkov-transfer}
+Let $\Omega \subset \rn$ be a bounded Lipschitz domain. After translating and rescaling so that $\overline{\Omega} \subset (\frac{1}{4}, \frac{3}{4})^n$, fix $\chi_1, \chi_2 \in C^\infty_c((\frac{1}{8}, \frac{7}{8})^n)$ with $\chi_1 \equiv 1$ on $\Omega$ and $\chi_2 \equiv 1$ on $\supp \chi_1$. Let $E_\Omega$ be Rychkov's linear universal extension operator \cite{Rychkov}, and define the linear periodization map $\Pi f(x) := \sum_{k \in \mathbb{Z}^n} (\chi_1 E_\Omega f)(x + k)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $s \in \mathbb{R}$, $0 < p \le \infty$ ($p < \infty$ for $F$), and $0 < q, r \le \infty$, $E_\Omega : X(\Omega) \to X(\rn)$ is bounded for both $X = \ihsf{s}{p}{q}{r}$ and $X = \ihsb{s}{p}{q}{r}$.
+\item For every $s \in \mathbb{R}$, $0 < p \le \infty$ ($p < \infty$ for $F$), and $0 < q, r \le \infty$,
+\begin{equation}\label{eq:omega-torus-equiv}
+\|f\|_{X(\Omega)} \sim \|\Pi f\|_{X(\tn)} \qquad \text{for all } f \in X(\Omega),
+\end{equation}
+simultaneously for $X = \ihsf{s}{p}{q}{r}$ and $X = \ihsb{s}{p}{q}{r}$.
+\item Consequently, any interpolation inequality of the form
+\[
+\|f\|_{X(\tn)} \les \|f\|_{X_1(\tn)}^{1-\theta}\|f\|_{X_2(\tn)}^{\theta}\,\Psi\big(R(f; X_1(\tn), X_2(\tn))\big),
+\]
+where $\Psi : [2, \infty) \to [1, \infty)$ is nondecreasing and satisfies $\Psi(C t) \les_C \Psi(t)$ for every $C \ge 1$ (in particular $\Psi \equiv 1$, $[\log(e + t)]^{\beta}$, and $[\log\log(e^e + t)]^{\beta}$), immediately implies the identical inequality on $\Omega$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) By \cite[Theorem~4.1]{Rychkov}, $E_\Omega$ is a single linear extension operator bounded from $\ihsf{s}{p}{p}{r}(\Omega) \to \ihsf{s}{p}{p}{r}(\rn)$ ($0 < p < \infty$) and $\ihsb{s}{p}{p}{r}(\Omega) \to \ihsb{s}{p}{p}{r}(\rn)$ ($0 < p \le \infty$) for all $s \in \mathbb{R}$ and $0 < r \le \infty$. We lift this to general Lorentz indices $0 < q \le \infty$ in two real-interpolation steps:
+\begin{itemize}
+\item \emph{Step 1 ($F$-scale via $p$-interpolation).} Fix $s \in \mathbb{R}$, $0 < p < \infty$, and $0 < r \le \infty$, and pick $0 < p_- < p < p_+ < \infty$ with $1/p = (1-\eta)/p_- + \eta/p_+$. Using the standard Littlewood--Paley retraction/coretraction and $(L^{p_-}(\ell^r), L^{p_+}(\ell^r))_{\eta, q} = L^{p, q}(\ell^r)$ \cite[Section~2]{ST}, we have $(\ihsf{s}{p_-}{p_-}{r}(\rn), \ihsf{s}{p_+}{p_+}{r}(\rn))_{\eta, q} = \ihsf{s}{p}{q}{r}(\rn)$ for all $0 < q \le \infty$. Since $R_\Omega E_\Omega = \mathrm{Id}$ on $\Omega$ (where $R_\Omega$ is restriction to $\Omega$), real interpolation gives boundedness of $E_\Omega : \ihsf{s}{p}{q}{r}(\Omega) \to \ihsf{s}{p}{q}{r}(\rn)$ for all $0 < p < \infty$ and $0 < q, r \le \infty$.
+\item \emph{Step 2 ($B$-scale via $s$-interpolation).} If $p = \infty$ ($q = \infty$), Rychkov's theorem directly covers $\ihsb{s}{\infty}{\infty}{r}$. If $0 < p < \infty$, fix $q \in (0, \infty]$ and choose $s_- < s < s_+$ with $s = (1-\eta)s_- + \eta s_+$. By Step~1, $E_\Omega$ is bounded on $\ihsf{s_\pm}{p}{q}{2}(\Omega) \to \ihsf{s_\pm}{p}{q}{2}(\rn)$. Since $\ihsb{s_\pm}{p}{q}{\min(p,q,2)}(\rn) \hookrightarrow \ihsf{s_\pm}{p}{q}{2}(\rn) \hookrightarrow \ihsb{s_\pm}{p}{q}{\infty}(\rn)$ and real interpolation of weighted sequence spaces gives $(\ell^{r_0}_{s_-}(L^{p,q}), \ell^{r_1}_{s_+}(L^{p,q}))_{\eta, r} = \ell^r_s(L^{p,q})$ for all $0 < r_0, r_1, r \le \infty$ \cite{BL,Triebel}, we obtain $(\ihsf{s_-}{p}{q}{2}(\rn), \ihsf{s_+}{p}{q}{2}(\rn))_{\eta, r} = \ihsb{s}{p}{q}{r}(\rn)$. Real interpolation of $E_\Omega$ then yields boundedness of $E_\Omega : \ihsb{s}{p}{q}{r}(\Omega) \to \ihsb{s}{p}{q}{r}(\rn)$ for all $0 < p \le \infty$ and $0 < q, r \le \infty$.
+\end{itemize}
+
+(b) For $g \in X(\rn)$ supported in $(\frac{1}{8}, \frac{7}{8})^n$, periodization $g \mapsto g_{\mathrm{per}}$ and cutoff localization $h \mapsto \chi_2 h$ satisfy $\|g_{\mathrm{per}}\|_{X(\tn)} \sim \|g\|_{X(\rn)}$ for classical $F^s_{p,r}, B^s_{p,r}$ \cite[Chapter~3]{SchTri}, and hence for all $X \in \{\ihsf{s}{p}{q}{r}, \ihsb{s}{p}{q}{r}\}$ by the exact same two-step real interpolation above (and likewise multiplication by $\chi_1 \in C^\infty_c(\rn)$ is bounded on $X(\rn)$). Therefore
+\[
+\|\Pi f\|_{X(\tn)} \sim \|\chi_1 E_\Omega f\|_{X(\rn)} \les \|E_\Omega f\|_{X(\rn)} \les \|f\|_{X(\Omega)}.
+\]
+Conversely, because $\chi_2 \equiv 1$ on $\supp \chi_1$ and $\chi_1 \equiv 1$ on $\Omega$, we have $(\chi_2 \Pi f)|_{\Omega} = f$, so $\chi_2 \Pi f$ is an extension of $f$ to $\rn$ and
+\[
+\|f\|_{X(\Omega)} \le \|\chi_2 \Pi f\|_{X(\rn)} \les \|\Pi f\|_{X(\tn)},
+\]
+proving \eqref{eq:omega-torus-equiv}. Part (c) follows immediately from \eqref{eq:omega-torus-equiv} since $R(\Pi f; X_1(\tn), X_2(\tn)) \sim R(f; X_1(\Omega), X_2(\Omega))$ and $\Psi(Ct) \les_C \Psi(t)$.
+\end{proof}
+
+\subsection{Quantitative Localized Wave-Packet Lemmas}
+
+Fix a nontrivial radial $\Phi \in \scc(\rn)$ with $\supp \widehat{\Phi} \subset \{|\xi| \le \frac{1}{8}\}$ and $\Phi(0) = 1$, and set $\xi_j := (2^j, 0, \dots, 0) \in \rn$ ($j \in \mathbb{N}$). As in \cite{Paper3}, whenever $k \le j - 1$, $h(x) := e^{2\pi i \xi_j \cdot x}\Phi(2^k(x - x_0))$ satisfies $\Delta_l^\psi h = h$ for $l = j$ and $0$ for $l \neq j$.
+
+To cover all three wave-packet families used in Sections~4--5 with an \emph{explicit logarithmic} threshold on the minimal spatial scale, we prove the following quantitative localization lemma.
+
+\begin{lem}[Quantitative domain-localized wave packets: Types I--III]\label{lem:dom-wave}
+Let $\mathcal{M}$ be either $\tn$ or a bounded domain $\Omega \subset \rn$ containing a ball $B_0 = B(x_0, 2r_0)$ ($r_0 > 0$). Let $\mathcal{P} \subset (0, \infty)$ and $\mathcal{Q}, \mathcal{R} \subset (0, \infty]$ be finite sets, let $S \subset \mathbb{R}$ be finite, and let $\epsilon_0 \in (0, \frac{1}{2}]$ be arbitrary. There exists $C_0 = C_0(n, \Phi, r_0, \mathcal{P}, \mathcal{Q}, \mathcal{R}, S, \epsilon_0) > 0$ such that, setting
+\begin{equation}\label{eq:m0-explicit}
+m_0(N_{\mathrm{sp}}, N_{\mathrm{tot}}) := C_0 + \left\lceil \frac{1}{2}\log_2(2 + N_{\mathrm{sp}}) + \epsilon_0 \log_2(2 + N_{\mathrm{tot}}) \right\rceil,
+\end{equation}
+the equivalence $\|f|_{\Omega}\|_{X(\Omega)} \sim \|f\|_{X(\rn)}$ (respectively, $\|f_{\mathrm{per}}\|_{X(\tn)} \sim \|f\|_{X(\rn)}$) holds simultaneously for all $X \in \{\ihsf{s}{p}{q}{r}, \ihsb{s}{p}{q}{r}\}$ with $(s, p, q, r) \in S \times \mathcal{P} \times \mathcal{Q} \times \mathcal{R}$ (and also for $\ihsb{s}{\infty}{\infty}{r}$), with implicit constants independent of $N, K, \{j_m, k_m\}$, in each of the following three families (where $N_{\mathrm{sp}}$ is the maximal number of spatial centers in any single frequency block or across distinct scales, and $N_{\mathrm{tot}}$ is the total number of summands):
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \textbf{Type I (distinct frequencies and distinct scales):} $f(x) = \sum_{m=1}^N c_m e^{2\pi i \xi_{j_m}\cdot x}\Phi(2^{k_m}(x - x_m))$ with distinct $j_m \in \mathbb{N}$, strictly monotone $k_m \le j_m - 2$ satisfying $\min_m k_m \ge m_0(N, N)$, and $c_m > 0$ such that $2^{j_m s} c_m 2^{-k_m n/p} \sim \Lambda(s,p)$ uniformly in $m$ for each $(s,p) \in S \times \mathcal{P}$; then $\|f\|_{\ihsf{s}{p}{q}{r}(\mathcal{M})} \sim \Lambda(s,p) N^{1/q}$ and $\|f\|_{\ihsb{s}{p}{q}{r}(\mathcal{M})} \sim \Lambda(s,p) N^{1/r}$.
+\item \textbf{Type II (multi-scale bumps summed inside each frequency block):} $f(x) = \sum_{l=1}^K g_l(x)$ ($K \ge 1$) with distinct $j_l \in \mathbb{N}$ and
+\[
+g_l(x) := c_l e^{2\pi i \xi_{j_l}\cdot x}\sum_{m=1}^{M_l} 2^{k_{l,m} n/p}\Phi\big(2^{k_{l,m}}(x - x_{l,m})\big),
+\]
+where $p \in \mathcal{P}$ is fixed, $N_{\mathrm{sp}} := \max_l M_l$, $N_{\mathrm{tot}} := \sum_{l=1}^K M_l$, for each $l$ the scales $\{k_{l,m}\}_{m=1}^{M_l}$ are strictly monotone with $m_0(N_{\mathrm{sp}}, N_{\mathrm{tot}}) \le k_{l,m} \le j_l - 2$, and $2^{j_l s} c_l M_l^{1/q} \sim \Lambda(s,q)$ uniformly in $l$ for each $(s, q) \in S \times \mathcal{Q}$; then $\|f\|_{\ihsb{s}{p}{q}{r}(\mathcal{M})} \sim \Lambda(s,q) K^{1/r}$ (and when $K = 1$, $\|f\|_{\ihsf{s}{p}{q}{r}(\mathcal{M})} \sim 2^{j_1 s} c_1 M_1^{1/q}$).
+\item \textbf{Type III (repeated spatial scales across multiple frequencies):} $f(x) = \sum_{m=1}^N \sum_{j \in I_m} c_m 2^{-js} e^{2\pi i \xi_j\cdot x}\Phi(2^{k_m}(x - x_m))$ with fixed $s \in S$, pairwise disjoint finite sets $I_m \subset \mathbb{N}$ ($|I_m| = M_m$), $N_{\mathrm{sp}} := N$, $N_{\mathrm{tot}} := \sum_{m=1}^N M_m$, and either:
+  \begin{itemize}
+  \item $N = 1$, $k_1 \ge m_0(1, M_1)$, and $\min I_1 \ge k_1 + 2$: then $\|f\|_{\ihsf{s}{p}{q}{r}(\mathcal{M})} \sim \|f\|_{\ihsb{s}{p}{q}{r}(\mathcal{M})} \sim c_1 2^{-k_1 n/p} M_1^{1/r}$; or
+  \item $N \ge 1$, $\{k_m\}_{m=1}^N$ strictly monotone with $m_0(N, N_{\mathrm{tot}}) \le k_m \le \min I_m - 2$, and $c_m M_m^{1/r} 2^{-k_m n/p} \sim \Lambda(p, r)$ uniformly in $m$: then $\|f\|_{\ihsf{s}{p}{q}{r}(\mathcal{M})} \sim \Lambda(p, r) N^{1/q}$.
+  \end{itemize}
+\end{enumerate}
+In all three families, the centers $\{x_m\}$ (or $\{x_{l,m}\}$) lie in $B(x_0, r_0/2)$.
+\end{lem}
+
+\begin{proof}
+Set $\nu := \frac{1}{2}\min(\{1\} \cup \mathcal{P} \cup \mathcal{Q} \cup \mathcal{R}) \in (0, \frac{1}{2}]$ and choose a decay exponent $M_{\mathrm{dec}} \ge \frac{4}{\nu} + \frac{2n}{\min\mathcal{P}} + 4$. For any $M \ge 1$ bumps at distinct scales $k_1 < \dots < k_M$ with $k_m \ge m_0$, let $\tilde{K}_M := C_2 M^{1/2}$ ($C_2$ depending only on $\Phi, \mathcal{P}, \mathcal{Q}, \mathcal{R}$). Since $|\Phi(y)| \les (1 + |y|)^{-M_{\mathrm{dec}}}$, we have both:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $M \|\Phi\mathbf{1}_{|\cdot| > \tilde{K}_M}\|_{L^{p, q}}^{\nu} \le 1$ for all $p \in \mathcal{P}, q \in \mathcal{Q}$ (controlling the outer tails of the bumps by the $\nu$-triangle inequality);
+\item for every $l \neq m$, whenever the balls $B(x_m, \tilde{K}_M 2^{-k_m})$ are pairwise disjoint, on the core ball $E_m := B(x_m, \eta 2^{-k_m})$ (where $|\Phi| \ge \frac{1}{2}$) we have $2^{k_l}|x - x_l| \ge \tilde{K}_M 2^{\max(0, k_l - k_m)}$, so
+\[
+2^{k_l n/p}|\Phi(2^{k_l}(x - x_l))| \les \tilde{K}_M^{-M_{\mathrm{dec}}} 2^{-(M_{\mathrm{dec}} - n/p)\max(0, k_l - k_m)} 2^{k_m n/p} \le \frac{1}{4M} 2^{k_m n/p},
+\]
+ensuring $|g_l(x)| \ge \frac{1}{4} c_l 2^{k_m n/p}$ on $E_m$ without destructive interference in Type~II.
+\end{enumerate}
+To place $x_1, \dots, x_M \in B(x_0, r_0/2)$ so that the balls $B(x_m, \rho_m)$ ($\rho_m := \tilde{K}_M 2^{-k_m}$) are pairwise disjoint, proceed inductively from largest radius $\rho_1$ to smallest radius $\rho_M$: at step $m$, the forbidden set $\bigcup_{l < m} B(x_l, \rho_l + \rho_m) \subset \bigcup_{l < m} B(x_l, 2\rho_l)$ has total measure at most $\sum_{l=1}^{M} \omega_n (2 \tilde{K}_M 2^{-k_l})^n \le 2\omega_n (2 \tilde{K}_M 2^{-m_0})^n$, which is strictly smaller than $|B(x_0, r_0/2)| = \omega_n(r_0/2)^n$ as soon as $2^{m_0} \ge 8 r_0^{-1} \tilde{K}_M$, i.e., $m_0 \ge C_0' + \lceil \frac{1}{2}\log_2 M \rceil$. By the two-sided multi-scale bump estimate \cite[Lemma~2.4]{Paper3} (applied to each block $g_l$ in Type~II, and to the $\ell^r$ envelope in Types~I and~III), this yields the exact claimed Euclidean norms $\|f\|_{X(\rn)}$ in all three types.
+
+Clearly $\|f|_{\Omega}\|_{X(\Omega)} \le \|f\|_{X(\rn)}$. For the reverse bound, pick $\chi \in C^\infty_c(B_0)$ with $\chi \equiv 1$ on $B(x_0, r_0)$. For any extension $g \in X(\rn)$ of $f|_{\Omega}$, we have $\chi g = \chi f$, hence $\|g\|_{X(\rn)} \ges \|\chi f\|_{X(\rn)} \ge c_1' \|f\|_{X(\rn)} - c_2' \|(1 - \chi) f\|_{X(\rn)}$. Let $h_{j,k,x_*}(x) := 2^{-js} 2^{kn/p} e^{2\pi i \xi_j\cdot x}\Phi(2^k(x - x_*))$ be any single normalized summand with $x_* \in B(x_0, r_0/2)$ and $m_0 \le k \le j - 2$, and set $\Psi(x) := (1 - \chi(x))\Phi(2^k(x - x_*))$. Since $|x - x_*| \ge r_0/2$ on $\supp(1 - \chi)$, for any integer $K_1 > \frac{1}{2}(|s| + 2)$ and any $M_2 > |s| + n/\min\mathcal{P} + 4$, choosing $M_1$ sufficiently large yields
+\[
+\big\|(1 + |\cdot - x_*|)^{M_1/2} \partial^\gamma \Psi\big\|_{L^\infty} \les 2^{-M_2 k} \qquad (|\gamma| \le 2 K_1).
+\]
+Estimating $\Delta_l^\psi(e^{2\pi i \xi_j\cdot}\Psi)$ by boundedness on $l \in \{j-1, j, j+1\}$, by $K_1$-fold integration by parts via $\Delta_y^{K_1}$ on the vanishing-moment kernel $\vp_l$ for $l > j + 1$ (gaining $2^{-2K_1(l - j)} 2^{-M_2 k}$), and by $K_1$-fold integration by parts on $e^{2\pi i \xi_j\cdot y}$ for $0 \le l < j - 1$ (gaining $2^{-2K_1(j - \max(l, k))} 2^{-M_2 k}$, where $2^{(k-l)|s|} \le 2^{k|s|}$ is absorbed into $2^{-M_2 k}$), we obtain for any prescribed $M_3 > 0$:
+\[
+\big\|(1 - \chi) h_{j,k,x_*}\big\|_{X(\rn)} \le C_{M_3} 2^{-M_3 k} \qquad \text{uniformly in } j \ge k + 2.
+\]
+Summing over all $N_{\mathrm{tot}}$ terms via the $\nu$-triangle inequality gives $\|(1 - \chi) f\|_{X(\rn)} \le C_{M_3}' N_{\mathrm{tot}}^{1/\nu} 2^{-M_3 m_0} \|f\|_{X(\rn)}$ (using that each normalized amplitude is bounded by $\|f\|_{X(\rn)}$). Taking $M_3 := (\epsilon_0 \nu)^{-1}$ and $m_0 \ge m_0(N_{\mathrm{sp}}, N_{\mathrm{tot}})$ from \eqref{eq:m0-explicit} with $C_0$ sufficiently large ensures both $2^{m_0} \ge 8 r_0^{-1}\tilde{K}_{N_{\mathrm{sp}}}$ and $\|(1 - \chi) f\|_{X(\rn)} \le \frac{c_1'}{2 c_2'}\|f\|_{X(\rn)}$, completing the proof on $\Omega$. The periodic equivalence $\|f_{\mathrm{per}}\|_{X(\tn)} \sim \|f\|_{X(\rn)}$ follows by the identical tail bound on the period translates $x + \kappa$ ($\kappa \in \mathbb{Z}^n \setminus \{0\}$).
+\end{proof}
+
+For the infinite-volume limit $L \to \infty$ on $\tnL$ (Theorem~\ref{thm:L-limit}(e)), where negative spatial scales $k_m < 0$ are used, we establish a dedicated uniform-in-$L$ periodic wave-packet lemma using lattice frequencies.
+
+\begin{lem}[Uniform-in-$L$ negative-scale periodic wave packets on $\tnL$]\label{lem:torus-neg-scales}
+Let $\mathcal{P} \subset (0, \infty)$, $\mathcal{Q}, \mathcal{R} \subset (0, \infty]$, and $S \subset \mathbb{R}$ be finite sets, and fix a polynomial degree $D_0 \ge 1$. For $L \ge 16$, set $N_L := \lfloor \frac{1}{4}\log_2 L \rfloor \ge 1$ and define the lattice frequencies $\xi_j^L := \frac{\lfloor 2^j L \rfloor}{L} e_1 \in \frac{1}{L}\mathbb{Z}^n$ ($j \in \mathbb{N}$). There exists $L_0 = L_0(n, \Phi, \mathcal{P}, \mathcal{Q}, \mathcal{R}, S, D_0) \ge 16$ such that for every $L \ge L_0$ and every wave packet $f$ of Type~I, II, or~III (from Lemma~\ref{lem:dom-wave}, with $\xi_j$ replaced by $\xi_j^L$) having:
+\begin{itemize}
+\item negative spatial scales $k_m \in [-N_L, -1]$ (and $k_m \le j_m - 2$);
+\item at most $N_L$ distinct spatial centers per frequency block; and
+\item total term count $N_{\mathrm{tot}} \le L^{D_0}$,
+\end{itemize}
+there exist centers in $[\frac{L}{4}, \frac{3L}{4}]^n$ for which the periodization $f_{\mathrm{per}}(x) := \sum_{\kappa \in \mathbb{Z}^n} f(x + L\kappa) \in C^\infty(\tnL)$ satisfies
+\begin{equation}\label{eq:torus-neg-equiv}
+\|f_{\mathrm{per}}\|_{X(\tnL)} \sim \|f\|_{X(\rn)}
+\end{equation}
+simultaneously for all $(s, p, q, r) \in S \times \mathcal{P} \times \mathcal{Q} \times \mathcal{R}$ (and $\ihsb{s}{\infty}{\infty}{r}$), with implicit constants independent of $L \ge L_0$ and $N$.
+\end{lem}
+
+\begin{proof}
+Since $L \ge 16$ and $j \ge 1$, $|\xi_j^L - 2^j e_1| \le L^{-1} \le \frac{1}{32} 2^j$, so for every $k \le j - 2$, $\supp\widehat{e^{2\pi i \xi_j^L\cdot}\Phi(2^k\cdot)} \subset [\frac{13}{16} 2^j, \frac{5}{4} 2^j]$. By Poisson summation, $\widehat{h_{\mathrm{per}}}(\mu) = L^{-n}\widehat{h}(\mu/L)$ ($\mu \in \mathbb{Z}^n$), so $\Delta_l^{\psi, L}(h_{\mathrm{per}}) = h_{\mathrm{per}}$ for $l = j$ and $0$ for $l \neq j$.
+
+For up to $M \le N_L \le \frac{1}{4}\log_2 L$ distinct scales $k_m \in [-N_L, -1]$, the core radii satisfy $\rho_m = \tilde{K}_M 2^{-k_m} \le C_2 (\log_2 L)^{1/2} L^{1/4}$, so $2\omega_n (2\rho_{\max})^n \ll (L/2)^n$ for all $L \ge L_0$. Thus the greedy packing of Lemma~\ref{lem:dom-wave} places all centers in $[\frac{L}{4}, \frac{3L}{4}]^n$ with pairwise disjoint core balls strictly inside $[0, L)^n$.
+
+Finally, for every $x \in [0, L)^n$, $x_* \in [\frac{L}{4}, \frac{3L}{4}]^n$, and $\kappa \in \mathbb{Z}^n \setminus \{0\}$, we have $|x + L\kappa - x_*| \ge \frac{L}{4}|\kappa|$ and hence $2^k |x + L\kappa - x_*| \ge \frac{1}{4} L^{3/4}|\kappa|$ (since $k \ge -N_L$). Picking $M_{\mathrm{dec}}$ large enough that $\nu(\frac{3}{4} M_{\mathrm{dec}} - \frac{2n}{\min\mathcal{P}}) > D_0 + 5$, each normalized summand satisfies
+\[
+\left\| \sum_{\kappa \in \mathbb{Z}^n \setminus \{0\}} 2^{kn/p}|\Phi(2^k(\cdot + L\kappa - x_*))| \right\|_{L^{p, q}(\tnL)} \les L^{n/p} \cdot L^{-\left(\frac{3}{4} M_{\mathrm{dec}} - \frac{n}{p}\right)} \le L^{-\left(\frac{3}{4} M_{\mathrm{dec}} - \frac{2n}{\min\mathcal{P}}\right)}.
+\]
+Summing the $\nu$-th powers over all $N_{\mathrm{tot}} \le L^{D_0}$ terms bounds the entire periodization tail in $X(\tnL)$ by $C L^{-5/\nu}\|f\|_{X(\rn)}$, and the identical bound controls the $\rn$-tail of $f$ outside $[0, L)^n$. Thus $\|f_{\mathrm{per}}\|_{X(\tnL)} \sim \|f\|_{X(\rn)}$ uniformly in $L \ge L_0$.
+\end{proof}
+
+\section{Complete Multiplicative Classification on $\tn$ and $\Omega$}
+
+In this section we prove sufficiency of all multiplicative regimes ($\beta = 0$) in Theorems~\ref{thm:dom-f}(I) and \ref{thm:dom-b}(I) that are new relative to $\rn$ \cite{Paper1}. By Proposition~\ref{prop:rychkov-transfer}(c), it suffices to work on $\tn$.
+
+\begin{prop}[New finite-volume multiplicative inequalities on $\tn$]\label{prop:new-mult}
+Let $0 < \theta < 1$, and let $X_i$ ($i = 1, 2$) and $X$ be either all $\ihsf{\cdot}{\cdot}{\cdot}{\cdot}(\tn)$ ($p, p_1, p_2 < \infty$) or all $\ihsb{\cdot}{\cdot}{\cdot}{\cdot}(\tn)$ ($p, p_1, p_2 \le \infty$). Then $\|f\|_{X} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ holds in every one of the following regimes:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $p_* = p$ and $s_* > s$ (both $p_1 = p_2$ and $p_1 \neq p_2$, for all $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$);
+\item $p_* > p$ and $s_* > s$ (for all $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$);
+\item $p_* > p$, $s_* = s$, and $s_1 \neq s_2$ (for all $0 < q, q_1, q_2, r, r_1, r_2 \le \infty$);
+\item $p_* > p$, $s_* = s$, $s_1 = s_2$, and $r_* \le r$ (for all $0 < q, q_1, q_2 \le \infty$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We first note that every multiplicative inequality valid on $\rn$ \cite{Paper1} holds automatically on $\tn$ (for periodic functions, the Littlewood--Paley proofs in \cite{Paper1} rely only on pointwise sequence interpolation, Lorentz--H\"older, Lorentz real interpolation, and Lemma~\ref{lem:per-bernstein}(a) / periodic Seeger--Trebels embeddings).
+
+\smallskip
+\noindent\emph{Proof of (a).} If $p = \infty$, then $q = q_1 = q_2 = \infty$ and the $\rn$ result \cite[Theorem~4.1]{Paper1} already applies. Suppose $0 < p < \infty$. Since $s_* > s$, choose $\tilde{p} \in (p, \infty)$ close enough to $p$ that
+\[
+0 < \frac{n}{p_*} - \frac{n}{\tilde{p}} = \frac{n}{p} - \frac{n}{\tilde{p}} < s_* - s.
+\]
+Then the strict supercritical condition $s_* - s > \frac{n}{p_*} - \frac{n}{\tilde{p}} > 0$ holds, so \cite[Theorems~3.1 and~4.1]{Paper1} yield $\|f\|_{X(s, \tilde{p}, \infty, r)} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$ for all $q_1, q_2, r, r_1, r_2$. Applying the finite-measure embedding \eqref{eq:torus-p-embed} (since $p < \tilde{p}$) gives $\|f\|_{X(s, p, q, r)} \les \|f\|_{X(s, \tilde{p}, \infty, r)} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$.
+
+\smallskip
+\noindent\emph{Proof of (b).} Applying \eqref{eq:torus-p-embed} (since $p < p_*$) and then part (a) at $(s, p_*, \infty, r)$ immediately gives $\|f\|_{X(s, p, q, r)} \les \|f\|_{X(s, p_*, \infty, r)} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$.
+
+\smallskip
+\noindent\emph{Proof of (d).} Since $p < p_*$ and $r_* \le r$, applying \eqref{eq:torus-p-embed} gives $\|f\|_{X(s, p, q, r)} \les \|f\|_{X(s, p_*, \infty, r)}$, and because $q_{\mathrm{aux}} = \infty \ge q_*$ and $r_* \le r$, \cite[Theorems~3.1(i) and~4.1(i)]{Paper1} yield $\|f\|_{X(s, p_*, \infty, r)} \les \|f\|_{X_1}^{1-\theta}\|f\|_{X_2}^{\theta}$.
+
+\smallskip
+\noindent\emph{Proof of (c).} Write $A := \|f\|_{X_1}$ and $B := \|f\|_{X_2}$.
+\begin{itemize}
+\item \emph{$F$-scale ($p < p_* < \infty$).} Applying \eqref{eq:torus-p-embed} gives $\|f\|_{\ihsf{s}{p}{q}{r}(\tn)} \les \|f\|_{\ihsf{s}{p_*}{\infty}{r}(\tn)}$. Since $s_1 \neq s_2$ and $q_{\mathrm{aux}} = \infty \ge q_*$, \cite[Theorem~3.1(iii)]{Paper1} gives $\|f\|_{\ihsf{s}{p_*}{\infty}{r}(\tn)} \les A^{1-\theta} B^{\theta}$ for all $r, r_1, r_2$.
+\item \emph{$B$-scale ($p < p_* \le \infty$).} If $p_1 = p_2 = p_*$, then \eqref{eq:torus-p-embed} reduces to $\ihsb{s}{p_*}{\infty}{r}(\tn)$; whether $q_* < \infty$ or $q_1 = q_2 = \infty$, \cite[Theorem~4.1(iv)]{Paper1} yields $\|f\|_{\ihsb{s}{p_*}{\infty}{r}(\tn)} \les A^{1-\theta} B^{\theta}$ for all $r$.
+
+Suppose now $p_1 \neq p_2$; by symmetry assume $p_1 < p_* < p_2 \le \infty$. Since $\frac{1}{p} > \frac{1}{p_*} = \frac{1-\theta}{p_1} + \frac{\theta}{p_2}$, we may choose $\lambda \in (0, \theta)$ close enough to $\theta$ so that $\tilde{p}_1 := \left(\frac{1-\lambda}{p_1} + \frac{\lambda}{p_2}\right)^{-1}$ satisfies
+\[
+p < \tilde{p}_1 < p_* < p_2.
+\]
+(This single choice handles all $0 < p < p_*$, including $p < p_1$, $p = p_1$, and $p_1 < p < p_*$.) Set $\tilde{s}_1 := (1-\lambda)s_1 + \lambda s_2$, $\tilde{s}_2 := s_2$, and $\nu := \frac{\theta - \lambda}{1 - \lambda} \in (0, 1)$. Then $\tilde{s}_1 - \tilde{s}_2 = (1-\lambda)(s_1 - s_2) \neq 0$, $(1-\lambda)(1-\nu) = 1 - \theta$, and $(1-\nu)\tilde{s}_1 + \nu \tilde{s}_2 = s_* = s$. For every $j \in \mathbb{N}_0$, applying \eqref{eq:lorentz-fin-meas} (using the strict inequality $p < \tilde{p}_1$) followed by Lorentz real interpolation $(L^{p_1,\infty}, L^{p_2,\infty})_{\lambda, \infty} = L^{\tilde{p}_1,\infty}$ gives
+\[
+2^{j\tilde{s}_1}\|\Delta_j^\psi f\|_{L^{p,q}(\tn)} \les 2^{j\tilde{s}_1}\|\Delta_j^\psi f\|_{L^{\tilde{p}_1,\infty}(\tn)} \les \big(2^{j s_1}\|\Delta_j^\psi f\|_{L^{p_1, q_1}(\tn)}\big)^{1-\lambda} \big(2^{j s_2}\|\Delta_j^\psi f\|_{L^{p_2, q_2}(\tn)}\big)^{\lambda} \le A^{1-\lambda} B^{\lambda},
+\]
+while \eqref{eq:lorentz-fin-meas} (since $p < p_2$) gives $2^{j\tilde{s}_2}\|\Delta_j^\psi f\|_{L^{p,q}(\tn)} \les 2^{j s_2}\|\Delta_j^\psi f\|_{L^{p_2, q_2}(\tn)} \le B$. Applying sequence interpolation \cite[Lemma~2.2]{Paper1} with $\tilde{s}_1 \neq \tilde{s}_2$ and weight $\nu$ yields
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}(\tn)} \les \big(A^{1-\lambda} B^{\lambda}\big)^{1-\nu} B^{\nu} = A^{1-\theta} B^{\theta} \qquad \text{for all } 0 < r \le \infty. \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:dom-f} ($F^{s,r}_{p,q}$ on Bounded Domains and Tori)}
+
+Write $X = \ihsf{s}{p}{q}{r}(\mathcal{M})$, $X_1 = \ihsf{s_1}{p_1}{q_1}{r_1}(\mathcal{M})$, $X_2 = \ihsf{s_2}{p_2}{q_2}{r_2}(\mathcal{M})$, $A := \|f\|_{X_1}$, and $B := \|f\|_{X_2}$. All multiplicative cases in (I) follow from \cite{Paper1} and Proposition~\ref{prop:new-mult}. By Proposition~\ref{prop:rychkov-transfer}(c), we prove sufficiency in (II) on $\tn$ (in fact on $\tnL$ for $L \ge 1$, simultaneously establishing Theorem~\ref{thm:L-limit}(a)--(c) for the $F$-scale!).
+
+\subsection{Step 1: Sufficiency in Regime \textup{(II)} (All Three Phases \textup{(A)}, \textup{(B)}, \textup{(C)})}
+
+\begin{itemize}
+\item \emph{Case \textup{(A1)}: $\alpha > 1$.} This follows directly from the $\rn$ result \cite[Theorem~1.1(II)]{Paper3} via Rychkov's extension operator $E_\Omega$ (Proposition~\ref{prop:rychkov-transfer}(a)) and identically on $\tnL$ via the double-truncation proof of \cite[Section~3.1]{Paper3} (with constants independent of $L \ge 1$).
+
+\item \emph{Case \textup{(A2)}: $\alpha < 0$ (finite-volume logarithmic phase).} By symmetry assume $p_1 < p < p_2 < \infty$ and $s_1 < s < s_2$. On $\tnL$ ($L \ge 1$), let $g(x) := \|\{2^{js}\Delta_j^{\psi, L} f(x)\}_{j \in \mathbb{N}_0}\|_{\ell^r}$. Because $s < s_2$, for every $0 < r, r_2 \le \infty$,
+\begin{equation}\label{eq:g-pointwise-s2}
+g(x) \le \left(\sum_{j=0}^{\infty} 2^{-jr(s_2 - s)}\right)^{1/r} \sup_{j \ge 0} 2^{j s_2}|\Delta_j^{\psi, L} f(x)| \les \big\|\{2^{j s_2}\Delta_j^{\psi, L} f(x)\}\big\|_{\ell^{r_2}},
+\end{equation}
+so $\|g\|_{L^{p_2, \infty}(\tnL)} \les B$. Moreover, by \cite[Lemma~2.3(a)]{Paper3} (applied on $\tnL$ via pointwise sequence interpolation and Lorentz--H\"older, with constant independent of $L$), $\|g\|_{L^{p, q_*}(\tnL)} \les A^{1-\theta} B^{\theta}$. Fix $t_0 \in (0, L^n]$ to be chosen below and split $(0, L^n] = (0, t_0] \cup (t_0, L^n]$:
+\begin{align}
+\|g\|_{L^{p,q}(\tnL)}
+&\les \left(\int_0^{t_0} \big(t^{1/p} g^*(t)\big)^q \frac{dt}{t}\right)^{1/q} + \left(\int_{t_0}^{L^n} \big(t^{1/p} g^*(t)\big)^q \frac{dt}{t}\right)^{1/q} \notag\\
+&\les t_0^{\frac{1}{p} - \frac{1}{p_2}} B + \left(\log\frac{L^n}{t_0}\right)^{\frac{1}{q} - \frac{1}{q_*}} A^{1-\theta} B^{\theta}. \label{eq:fv-split}
+\end{align}
+Define $t_* > 0$ by $t_*^{\frac{1}{p} - \frac{1}{p_2}} B = A^{1-\theta} B^{\theta}$. Since $\frac{1}{p} - \frac{1}{p_2} = (1-\theta)\left(\frac{1}{p_1} - \frac{1}{p_2}\right)$, the factor $(1-\theta)$ cancels identically:
+\[
+t_* = \left(\frac{A}{B}\right)^{\frac{1}{\frac{1}{p_1} - \frac{1}{p_2}}}.
+\]
+If $t_* \ge L^n$, choose $t_0 := L^n$; the second term in \eqref{eq:fv-split} vanishes and the first term is bounded by $t_*^{\frac{1}{p} - \frac{1}{p_2}} B = A^{1-\theta} B^{\theta}$. If $t_* < L^n$, choose $t_0 := t_*$; then
+\[
+\log\frac{L^n}{t_0} = \frac{1}{\frac{1}{p_1} - \frac{1}{p_2}} \log\!\left(L^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\frac{B}{A}\right),
+\]
+which gives \eqref{eq:L-alpha-neg-f} for all $L \ge 1$ and (setting $L = 1$) proves Theorem~\ref{thm:dom-f}(II)(A) for $\alpha < 0$.
+
+\item \emph{Case \textup{(C)}: Restored Row~8 duality ($s = s_1 = s_2$, $p_* = p$, $p_1 \neq p_2$, $r = r_*$, $r_1 \neq r_2$, $(p_2 - p_1)(\frac{1}{r_2} - \frac{1}{r_1}) > 0$).} By symmetry assume $p_1 < p < p_2 < \infty$ and $r_2 < r_* < r_1 \le \infty$. Let $g(x) := \|\{2^{js}\Delta_j^{\psi, L} f(x)\}\|_{\ell^{r_*}}$. Because $r_2 < r_*$, we have $\|\cdot\|_{\ell^{r_*}} \le \|\cdot\|_{\ell^{r_2}}$ pointwise, so $\|g\|_{L^{p_2, \infty}(\tnL)} \les B$. By H\"older's inequality in $\ell^{r_*}$ and Lorentz--H\"older, $\|g\|_{L^{p, q_*}(\tnL)} \les A^{1-\theta} B^{\theta}$. Repeating \eqref{eq:fv-split} word for word yields \eqref{eq:L-alpha-neg-f} for all $L \ge 1$, proving both Theorem~\ref{thm:dom-f}(II)(C) and Theorem~\ref{thm:L-limit}(b).
+
+\item \emph{Case \textup{(B)}: Single-$p$ critical diagonal ($p = p_1 = p_2 < \infty$, $s_* = s$, $s_1 \neq s_2$, $0 < q < q_* \le \infty$).} By symmetry assume $s_1 > s > s_2$. On $\tnL$ ($L \ge 1$), fix $J \in \mathbb{N}$ and split $g(x) \les g_{<J}(x) + g_{\ge J}(x)$ pointwise as in \cite[Section~3.1]{Paper3}.
+  \begin{itemize}
+  \item \emph{High frequency $g_{\ge J}$:} Choose $\tilde{p} \in (p, \infty)$ so that $\delta := (s_1 - s) - (\frac{n}{p} - \frac{n}{\tilde{p}}) > 0$. By \eqref{eq:lorentz-fin-meas} and Lemma~\ref{lem:per-bernstein}(a) (using the $\sigma$-triangle inequality on $L^{\tilde{p}, \infty}(\tnL)$ with $\sigma = \frac{1}{2}\min(1, \tilde{p}, r)$),
+  \[
+  \|g_{\ge J}\|_{L^{p,q}(\tnL)} \les L^{n\left(\frac{1}{p} - \frac{1}{\tilde{p}}\right)} \|g_{\ge J}\|_{L^{\tilde{p}, \infty}(\tnL)} \les L^{n\left(\frac{1}{p} - \frac{1}{\tilde{p}}\right)} 2^{-J\delta} A.
+  \]
+  \item \emph{Low frequency $g_{<J}$:} By Lemma~\ref{lem:per-bernstein}(a) applied to each block $\Delta_j^{\psi, L} f$ ($0 \le j < J$),
+  \begin{align*}
+  \|g_{<J}\|_{L^\infty(\tnL)}
+  &\le \left\|\big\{2^{js}\|\Delta_j^{\psi, L} f\|_{L^\infty(\tnL)}\big\}_{0 \le j < J}\right\|_{\ell^r} \\
+  &\les \left(\sum_{j=0}^{J-1} 2^{j r n/p}\right)^{1/r} \|g_{<J}\|_{L^{p, \infty}(\tnL)} \les 2^{Jn/p} \|g_{<J}\|_{L^{p, q_*}(\tnL)}.
+  \end{align*}
+  Splitting $(0, L^n]$ at $t_0 := 2^{-Jn} \in (0, L^n]$ and using $\|g_{<J}\|_{L^{p, q_*}(\tnL)} \les A^{1-\theta} B^{\theta}$ yields
+  \begin{align*}
+  \|g_{<J}\|_{L^{p, q}(\tnL)}
+  &\les t_0^{1/p} \|g_{<J}\|_{L^\infty(\tnL)} + \left(\log\frac{L^n}{t_0}\right)^{\frac{1}{q} - \frac{1}{q_*}} \|g_{<J}\|_{L^{p, q_*}(\tnL)} \\
+  &\les \big(\log(e + L) + J\big)^{\frac{1}{q} - \frac{1}{q_*}} A^{1-\theta} B^{\theta}.
+  \end{align*}
+  \end{itemize}
+  Combining both parts gives $\|f\|_{\ihsf{s}{p}{q}{r}(\tnL)} \les (\log(e + L) + J)^{\frac{1}{q} - \frac{1}{q_*}} A^{1-\theta} B^{\theta} + L^{n(\frac{1}{p} - \frac{1}{\tilde{p}})} 2^{-J\delta} A$. Choosing
+  \[
+  J := \max\!\left\{1,\; \left\lceil \frac{n(\frac{1}{p} - \frac{1}{\tilde{p}})}{\delta}\log_2(e + L) + \frac{\theta}{\delta}\log_2\!\left(e + \frac{A}{B}\right) \right\rceil\right\} \sim \log(e + L) + \log\!\left(e + \frac{A}{B}\right)
+  \]
+  ensures $L^{n(\frac{1}{p} - \frac{1}{\tilde{p}})} 2^{-J\delta} A \le A^{1-\theta} B^{\theta}$ in both cases $A \ge B$ (where $2^{J\delta} \ge L^{n(\frac{1}{p} - \frac{1}{\tilde{p}})}(A/B)^{\theta}$) and $A < B$ (where $2^{J\delta} \ge L^{n(\frac{1}{p} - \frac{1}{\tilde{p}})}$ gives $L^{n(\frac{1}{p} - \frac{1}{\tilde{p}})} 2^{-J\delta} A \le A < A^{1-\theta} B^{\theta}$). This proves \eqref{eq:L-row7-q} for $F$-spaces and (setting $L = 1$) Theorem~\ref{thm:dom-f}(II)(B).
+\end{itemize}
+
+\subsection{Step 2: Sharpness of $\beta \ge \frac{1}{q} - \frac{1}{q_*}$ in Regime \textup{(II)}}
+
+In each case below, we apply Lemma~\ref{lem:dom-wave} with $\epsilon_0 = \frac{1}{2}$ and verify explicitly that $\min k_m \ge m_0(N_{\mathrm{sp}}, N_{\mathrm{tot}}) = C_0 + \lceil \frac{1}{2}\log_2(2 + N_{\mathrm{sp}}) + \frac{1}{2}\log_2(2 + N_{\mathrm{tot}}) \rceil$ for all sufficiently large $N$.
+\begin{itemize}
+\item \emph{Case \textup{(A1)} ($\alpha > 1$, $p_1 < p < p_2$; Lemma~\ref{lem:dom-wave}\textup{(I)}):} For $N \ge 2$, set $j_1 := \lceil \alpha N \rceil + 4$, $j_m := j_1 + m - 1$ ($1 \le m \le N$), $L_{\mathrm{sh}} := \lceil (\alpha - 1) j_N \rceil + 2$, and $k_m := \lfloor \alpha j_m \rfloor - L_{\mathrm{sh}}$. Then $k_{m+1} - k_m \ge 1$, $k_m \le j_m - 2$, and
+\[
+k_m \ge \alpha j_1 - 1 - \big((\alpha - 1)(j_1 + N) + 3\big) = j_1 - (\alpha - 1)N - 4 \ge N \ge m_0(N, N)
+\]
+for every $1 \le m \le N$ and all $N \ge N_0$ (since $m_0(N, N) = O(\log N)$). With $c_m := 2^{-j_m s_1 + k_m n/p_1}$, the Type~I wave packet $f_N$ satisfies $\|f_N\|_X / (\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^\theta) \sim N^{\frac{1}{q} - \frac{1}{q_*}}$ and $L_1(f_N; X_1, X_2) \sim L_{\mathrm{sh}} \sim (\alpha^2 - 1)N \sim N$, forcing $\beta \ge \frac{1}{q} - \frac{1}{q_*}$.
+
+\item \emph{Case \textup{(A2)} ($\alpha < 0$, $p_1 < p < p_2$, $s_1 < s < s_2$; Lemma~\ref{lem:dom-wave}\textup{(I)}):} Set $M := \lceil 2/|\alpha| \rceil \in \mathbb{N}$, $L_{\mathrm{sh}} := \lceil |\alpha| M N \rceil + N$, $J_0 := L_{\mathrm{sh}} + 2$, and for $1 \le m \le N$,
+\[
+j_m := J_0 + M m, \qquad k_m := L_{\mathrm{sh}} + \lfloor \alpha M m \rfloor.
+\]
+Then $k_m - k_{m+1} \ge 1$, $k_m \le L_{\mathrm{sh}} \le j_m - 2$, and $\min_m k_m \ge N - 1 \ge m_0(N, N)$ for all $N \ge N_0$, while $\alpha j_m - k_m = -(1 + |\alpha|)L_{\mathrm{sh}} + O(1)$ uniformly in $m$ and $N$. With $c_m := 2^{-j_m s_1 + k_m n/p_1}$, Lemma~\ref{lem:dom-wave}(I) gives $\|f_N\|_{X_1} \sim N^{1/q_1}$, $\|f_N\|_{X_2} \sim 2^{(1+|\alpha|)L_{\mathrm{sh}}(\frac{n}{p_1} - \frac{n}{p_2})} N^{1/q_2}$, and $\|f_N\|_{X} \sim 2^{\theta(1+|\alpha|)L_{\mathrm{sh}}(\frac{n}{p_1} - \frac{n}{p_2})} N^{1/q}$. Hence $\|f_N\|_X / (\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^\theta) \sim N^{\frac{1}{q} - \frac{1}{q_*}}$ while $L_1(f_N; X_1, X_2) \sim L_{\mathrm{sh}} \sim N$, forcing $\beta \ge \frac{1}{q} - \frac{1}{q_*}$.
+
+\item \emph{Case \textup{(B)} ($p = p_1 = p_2$, $s_1 > s > s_2$, $q < q_*$; Lemma~\ref{lem:dom-wave}\textup{(II)}, $K = 1$):} For $N \ge 2$, set $j := 2N + 2$ and $k_m := N + m$ ($1 \le m \le N$, so $m_0(N, N) \le N + 1 \le k_m \le j - 2$ for $N \ge N_0$), and define $f_N(x) := e^{2\pi i \xi_j \cdot x}\sum_{m=1}^N 2^{k_m n/p}\Phi(2^{k_m}(x - x_m))$. By Lemma~\ref{lem:dom-wave}(II), $\|f_N\|_{\ihsf{\tilde{s}}{p}{\tilde{q}}{\tilde{r}}(\mathcal{M})} \sim 2^{j\tilde{s}} N^{1/\tilde{q}}$, so $\|f_N\|_X / (\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^\theta) \sim N^{\frac{1}{q} - \frac{1}{q_*}}$ while $L_1(f_N; X_1, X_2) \sim j(s_1 - s_2) \sim N$, forcing $\beta \ge \frac{1}{q} - \frac{1}{q_*}$.
+
+\item \emph{Case \textup{(C)} ($s = s_1 = s_2$, $p_1 < p < p_2$, $r = r_*$, $r_2 < r_1$, $q < q_*$; Lemma~\ref{lem:dom-wave}\textup{(III)}):} Set $\rho := (1/r_2 - 1/r_1)/(1/p_1 - 1/p_2) > 0$, $d := \lceil 2n/\rho \rceil$, $M_m := 2^{dm}$, and $N_{\mathrm{tot}} := \sum_{m=1}^N M_m \le 2 \cdot 2^{dN}$, so $m_0(N, N_{\mathrm{tot}}) \sim N$. Set $L_{\mathrm{sh}} := \lceil \frac{\rho}{n} d N \rceil + m_0(N, N_{\mathrm{tot}}) \sim N$ and $k_m := L_{\mathrm{sh}} - \lfloor \frac{\rho}{n} d m \rfloor \ge m_0(N, N_{\mathrm{tot}})$ ($1 \le m \le N$). Choose pairwise disjoint frequency blocks $I_1, \dots, I_N \subset \{j \in \mathbb{N} : j \ge L_{\mathrm{sh}} + 2\}$ with $|I_m| = M_m$, set $c_m := M_m^{-1/r_1} 2^{k_m n/p_1}$, and define
+\[
+f_N(x) := \sum_{m=1}^N \sum_{j \in I_m} c_m 2^{-js} e^{2\pi i \xi_j \cdot x}\Phi\big(2^{k_m}(x - x_m)\big).
+\]
+Then $c_m M_m^{1/r_1} = 2^{k_m n/p_1}$, $c_m M_m^{1/r_2} \sim 2^{L_{\mathrm{sh}} n(\frac{1}{p_1} - \frac{1}{p_2})} 2^{k_m n/p_2}$, and $c_m M_m^{1/r_*} \sim 2^{\theta L_{\mathrm{sh}} n(\frac{1}{p_1} - \frac{1}{p_2})} 2^{k_m n/p}$ uniformly in $m$ and $N$. By Lemma~\ref{lem:dom-wave}(III), $\|f_N\|_X / (\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^\theta) \sim N^{\frac{1}{q} - \frac{1}{q_*}}$ while $L_1(f_N; X_1, X_2) \sim L_{\mathrm{sh}} \sim N$, forcing $\beta \ge \frac{1}{q} - \frac{1}{q_*}$.
+\end{itemize}
+
+\subsection{Step 3: Necessity of \eqref{eq:nec-sp-dom} and Impossibility in Regime \textup{(III)}}
+
+Suppose \eqref{eq:psi-dom-fail} holds for some $\Psi \in \Gsub$. Testing on concentrating bumps $g_j(x) = e^{2\pi i \xi_j\cdot x}\Phi(2^{j-2}(x - x_0))$ ($j \to \infty$, Lemma~\ref{lem:dom-wave}(I) with $N = 1$, $k = j - 2 \ge m_0(1,1)$) forces $s_* - s \ge \frac{n}{p_*} - \frac{n}{p}$, and testing on fixed-scale oscillations $h_j(x) = e^{2\pi i \xi_j\cdot x}\Phi(2^{m_0(1,1)}(x - x_0))$ ($j \to \infty$, Lemma~\ref{lem:dom-wave}(I) with $N = 1$) forces $s_* \ge s$; together these yield \eqref{eq:nec-sp-dom}. In every remaining case of regime (III), Lemma~\ref{lem:dom-wave} produces $\{f_N\}$ satisfying
+\begin{equation}\label{eq:poly-blow-dom}
+\frac{\|f_N\|_X}{\|f_N\|_{X_1}^{1-\theta}\|f_N\|_{X_2}^{\theta}} \sim N^{\eta} \quad (\eta > 0), \qquad R(f_N; X_1, X_2) \les N^{\gamma} \quad (\gamma \ge 0),
+\end{equation}
+contradicting \eqref{eq:psi-dom-fail} for every $\Psi \in \Gsub$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Forbidden window $0 < \alpha \le 1$ ($p_* = p$, $s_* = s$, $q < q_*$; Lemma~\ref{lem:dom-wave}\textup{(I)}, $\epsilon_0 = \frac{1}{2}$):} Set $M := \lceil 2/\alpha \rceil \ge 2$, $j_m := M(m_0(N, N) + m)$, and $k_m := \lfloor \alpha j_m \rfloor - 2$. Since $\alpha \le 1$, we have $m_0(N, N) \le k_m \le j_m - 2$ and $\alpha j_m - k_m \in [2, 3)$ uniformly in $m, N$, giving \eqref{eq:poly-blow-dom} with $\eta = \frac{1}{q} - \frac{1}{q_*}$.
+\item \emph{Collinear supercritical ($p_* < p$, $s_* - s = n/p_* - n/p$, $\alpha = 1$, $q < q_*$; Lemma~\ref{lem:dom-wave}\textup{(I)}, $\epsilon_0 = \frac{1}{2}$):} Take $j_m := m_0(N, N) + m + 1$, $k_m := m_0(N, N) + m - 1 \le j_m - 2$, $c_m := 2^{-j_m(s - n/p)}$, giving \eqref{eq:poly-blow-dom} with $\eta = \frac{1}{q} - \frac{1}{q_*}$.
+\item \emph{Row~8 opposite sign ($s = s_1 = s_2$, $p_1 < p < p_2$, $r = r_*$, $r_1 < r_2$, $q < q_*$; Lemma~\ref{lem:dom-wave}\textup{(III)}):} Set $\rho := (1/r_1 - 1/r_2)/(1/p_1 - 1/p_2) > 0$, $d := \lceil 2n/\rho \rceil$, and invoke Lemma~\ref{lem:dom-wave}(III) with $\epsilon_0 := \min(\frac{1}{2}, \frac{\rho}{4n})$. For any fixed $N \ge 2$, choose $m_1 \in \mathbb{N}$ sufficiently large and set $M_m := 2^{d(m_1 + m)}$ and $k_m := \lfloor \frac{\rho}{n} d(m_1 + m) \rfloor$ ($1 \le m \le N$). Then $N_{\mathrm{tot}} = \sum_{m=1}^N M_m \le 2 \cdot 2^{d(m_1 + N)}$, so
+\[
+m_0(N, N_{\mathrm{tot}}) \le C_0 + \frac{1}{2}\log_2(2 + N) + \frac{\rho}{4n} d(m_1 + N) + 2 < \left\lfloor \frac{\rho}{n} d(m_1 + 1) \right\rfloor = \min_{1 \le m \le N} k_m
+\]
+for $m_1$ sufficiently large. Because $\rho > 0$, no shift $L_{\mathrm{sh}}$ is needed, giving $\|f_N\|_{X_i} \sim N^{1/q_i}$, $\|f_N\|_X \sim N^{1/q}$, and hence \eqref{eq:poly-blow-dom} with $\eta = \frac{1}{q} - \frac{1}{q_*}$.
+\item \emph{Equal-smoothness with $r < r_*$ (Region~III.3, Row~8, Row~9; Lemma~\ref{lem:dom-wave}\textup{(III)}, $N = 1$, $\epsilon_0 = \frac{1}{2}$):} Take
+\[
+f_N(x) := \sum_{m=1}^N 2^{-(m_0(1, N) + m + 2)s} e^{2\pi i \xi_{m_0(1, N) + m + 2}\cdot x}\Phi\big(2^{m_0(1, N)}(x - x_0)\big),
+\]
+giving \eqref{eq:poly-blow-dom} with $\eta = \frac{1}{r} - \frac{1}{r_*}$.
+\item \emph{Row~9 with $q < q_*$ ($s = s_1 = s_2$, $p = p_1 = p_2$; Lemma~\ref{lem:dom-wave}\textup{(II)}, $K = 1$, $\epsilon_0 = \frac{1}{2}$):} Take
+\[
+f_N(x) := e^{2\pi i \xi_{m_0(N, N) + N + 2}\cdot x}\sum_{m=1}^N 2^{(m_0(N, N) + m)n/p}\Phi\big(2^{m_0(N, N) + m}(x - x_m)\big).
+\]
+Because $s = s_1 = s_2$, the frequency factor $2^{(m_0(N, N) + N + 2)s}$ is identical in all three spaces and cancels in $R(f_N; X_1, X_2)$, giving \eqref{eq:poly-blow-dom} with $\eta = \frac{1}{q} - \frac{1}{q_*}$.
+\end{enumerate}
+This completes the proof of Theorem~\ref{thm:dom-f}. \qed
+
+\section{Proof of Theorem~\ref{thm:dom-b} ($B^{s,r}_{p,q}$ — Double-Logarithmic Phase and Quadrachotomy)}
+
+Write $X = \ihsb{s}{p}{q}{r}(\mathcal{M})$, $X_1 = \ihsb{s_1}{p_1}{q_1}{r_1}(\mathcal{M})$, $X_2 = \ihsb{s_2}{p_2}{q_2}{r_2}(\mathcal{M})$, $A := \|f\|_{X_1}$, and $B := \|f\|_{X_2}$. All multiplicative cases in (I) follow from \cite{Paper1} and Proposition~\ref{prop:new-mult}.
+
+\subsection{Step 1: Sharp Double-Logarithmic Phase \textup{(II)} via Double Frequency Cutoff}
+
+Assume \eqref{eq:double-log-cond}, and by symmetry assume $s_1 > s > s_2$.
+
+\smallskip
+\noindent\emph{Upper bound on $\tnL$ ($L \ge 1$).} Set $c_j := 2^{js}\|\Delta_j^{\psi, L} f\|_{L^{p, q_*}(\tnL)}$, $a_j := 2^{j s_1}\|\Delta_j^{\psi, L} f\|_{L^{p, q_1}(\tnL)}$, and $b_j := 2^{j s_2}\|\Delta_j^{\psi, L} f\|_{L^{p, q_2}(\tnL)}$. Let $\gamma_1 := \max(0, \frac{1}{q_*} - \frac{1}{q_1})$ and $\gamma_2 := \max(0, \frac{1}{q_*} - \frac{1}{q_2})$. For every $j \in \mathbb{N}_0$, Lorentz--H\"older and Lemma~\ref{lem:per-bernstein}(b) yield three simultaneous bounds:
+\begin{align}
+c_j &\les a_j^{1-\theta} b_j^{\theta}, \label{eq:b-dl-1}\\
+c_j &\les 2^{-j(s_1 - s)} (1 + \log L + j)^{\gamma_1} a_j \le 2^{-j(s_1 - s)} (1 + \log L + j)^{\gamma_1} A, \label{eq:b-dl-2}\\
+c_j &\les 2^{j(s - s_2)} (1 + \log L + j)^{\gamma_2} b_j \le 2^{j(s - s_2)} (1 + \log L + j)^{\gamma_2} B. \label{eq:b-dl-3}
+\end{align}
+Define the central frequency scale and band half-width:
+\[
+M := \frac{1}{s_1 - s_2}\log_2\!\left(e + \frac{A}{B}\right) \ge 0, \qquad
+\Delta := C_1 \log_2\big(e + \log(e + L) + M\big) \ge 1,
+\]
+where $C_1 := \frac{1}{s_1 - s_2}\max\!\left(\frac{\gamma_1}{\theta},\, \frac{\gamma_2}{1-\theta},\, 1\right)$. Set $J_1 := \max(0, \lfloor M - \Delta \rfloor)$ and $J_2 := \lceil M + \Delta \rceil \ge 1$, and split $\mathbb{N}_0 = [0, J_1) \cup [J_1, J_2) \cup [J_2, \infty)$:
+\begin{itemize}
+\item \emph{High tail $j \ge J_2$:} Because $s_1 - s = \theta(s_1 - s_2) > 0$, summing \eqref{eq:b-dl-2} in $\ell^r$ gives
+\[
+\big\|\{c_j\}_{j \ge J_2}\big\|_{\ell^r} \les 2^{-J_2 \theta(s_1 - s_2)} (1 + \log L + J_2)^{\gamma_1} A.
+\]
+Since $J_2 \ge M + \Delta$, we have $2^{-M\theta(s_1 - s_2)} A = (e + A/B)^{-\theta} A \le A^{1-\theta} B^{\theta}$, while $2^{-\Delta\theta(s_1 - s_2)} \le (e + \log(e + L) + M)^{-\gamma_1}$, which cancels $(1 + \log L + J_2)^{\gamma_1} \les (e + \log(e + L) + M)^{\gamma_1}$! Hence $\|\{c_j\}_{j \ge J_2}\|_{\ell^r} \les A^{1-\theta} B^{\theta}$.
+\item \emph{Low tail $0 \le j < J_1$:} Only nonempty if $J_1 \ge 1$ (so $M > \Delta$). Summing \eqref{eq:b-dl-3} in $\ell^r$ (with $s - s_2 = (1-\theta)(s_1 - s_2) > 0$) gives
+\[
+\big\|\{c_j\}_{0 \le j < J_1}\big\|_{\ell^r} \les 2^{J_1(1-\theta)(s_1 - s_2)} (1 + \log L + J_1)^{\gamma_2} B.
+\]
+Note that if $A < B$, then $M < \frac{\log_2(e+1)}{s_1 - s_2} = O(1)$, so choosing $C_1$ slightly larger ensures $M \le \Delta$ and $J_1 = 0$ (no low tail at all!). When $A \ge B$, we have $2^{M(1-\theta)(s_1 - s_2)} B = (e + A/B)^{1-\theta} B \les A^{1-\theta} B^{\theta}$, while $2^{-\Delta(1-\theta)(s_1 - s_2)} \le (e + \log(e + L) + M)^{-\gamma_2}$ cancels $(1 + \log L + J_1)^{\gamma_2}$. Hence $\|\{c_j\}_{0 \le j < J_1}\|_{\ell^r} \les A^{1-\theta} B^{\theta}$.
+\item \emph{Middle band $J_1 \le j < J_2$:} Because $J_2 - J_1 \le 2\Delta + 2 \sim \log(e + \log(e + L) + \log(e + A/B))$, H\"older's inequality on $[J_1, J_2)$ together with \eqref{eq:b-dl-1} gives
+\begin{align*}
+\big\|\{c_j\}_{J_1 \le j < J_2}\big\|_{\ell^r}
+&\le (J_2 - J_1)^{\frac{1}{r} - \frac{1}{r_*}} A^{1-\theta} B^{\theta} \\
+&\les A^{1-\theta} B^{\theta} \left[\log\!\left(e + \log(e + L) + \log\!\left(e + \frac{A}{B}\right)\right)\right]^{\frac{1}{r} - \frac{1}{r_*}}.
+\end{align*}
+\end{itemize}
+Combining the three parts proves \eqref{eq:L-double-log} for all $L \ge 1$, and setting $L = 1$ proves the upper bound in Theorem~\ref{thm:dom-b}(II) (and transfers to $\Omega$ by Proposition~\ref{prop:rychkov-transfer}(c)).
+
+\smallskip
+\noindent\emph{Sharpness for both signs of $q_1 - q_2$.} Fix $K \ge 2$ and set $\gamma := (s_1 - s_2)/|\frac{1}{q_1} - \frac{1}{q_2}| > 0$, $M_{\max} := \lceil 2^{K\gamma} \rceil$, $m_0 := M_{\max}$, and $J_0 := 2 M_{\max} + 2$. For $1 \le l \le K$, define $j_l := J_0 + l$ and
+\[
+M_l := \begin{cases}
+\lceil 2^{(K - l)\gamma} \rceil & \text{if } q_1 < q_2, \\
+\lceil 2^{l\gamma} \rceil & \text{if } q_1 > q_2,
+\end{cases}
+\qquad c_l := 2^{-j_l s_2} M_l^{-1/q_2}.
+\]
+Note that $1 \le M_l \le M_{\max}$, $N_{\mathrm{sp}} = M_{\max}$, and $N_{\mathrm{tot}} = \sum_{l=1}^K M_l \le K M_{\max}$, so for Lemma~\ref{lem:dom-wave}(II) ($\epsilon_0 = \frac{1}{2}$) we have $m_0(N_{\mathrm{sp}}, N_{\mathrm{tot}}) = C_0 + O(K) \le M_{\max} < k_m \le J_0 - 2 < j_l - 2$ for all sufficiently large $K$! Define
+\[
+g_l(x) := c_l e^{2\pi i \xi_{j_l}\cdot x}\sum_{m=1}^{M_l} 2^{k_m n/p}\Phi\big(2^{k_m}(x - x_{l,m})\big), \qquad
+f_K(x) := \sum_{l=1}^{K} g_l(x) \in \scc_0(\rn),
+\]
+with centers $\{x_{l,m}\} \subset B(x_0, r_0/2)$ chosen by Lemma~\ref{lem:dom-wave}(II). Then uniformly in $1 \le l \le K$ and $K$:
+\[
+2^{j_l s_2}\|g_l\|_{L^{p, q_2}} \sim 1, \qquad
+2^{j_l s_1}\|g_l\|_{L^{p, q_1}} \sim C(K), \qquad
+2^{j_l s}\|g_l\|_{L^{p, q_*}} \sim C(K)^{1-\theta},
+\]
+where $C(K) := 2^{(J_0 + K)(s_1 - s_2)}$ if $q_1 < q_2$ and $C(K) := 2^{J_0(s_1 - s_2)}$ if $q_1 > q_2$. Hence $\|f_K\|_{X_1} \sim C(K) K^{1/r_1}$, $\|f_K\|_{X_2} \sim K^{1/r_2}$, and $\|f_K\|_{X} \sim C(K)^{1-\theta} K^{1/r}$, giving
+\[
+\frac{\|f_K\|_{X}}{\|f_K\|_{X_1}^{1-\theta}\|f_K\|_{X_2}^{\theta}} \sim K^{\frac{1}{r} - \frac{1}{r_*}},
+\]
+while $\log(e + R(f_K; X_1, X_2)) \sim J_0 \sim 2^{K\gamma}$ and therefore $L_2(f_K; X_1, X_2) = \log\log(e^e + R(f_K; X_1, X_2)) \sim K$! Thus \eqref{eq:double-log-ineq} forces $\beta \ge \frac{1}{r} - \frac{1}{r_*}$.
+
+\subsection{Step 2: Sharp Single-Logarithmic Phase \textup{(III)(B)} ($p_1 = p_2 < \infty$, $s_1 \neq s_2$, $q < q_*$)}
+
+Assume $p = p_1 = p_2 < \infty$, $s_* = s$, $s_1 > s > s_2$ (by symmetry), and $0 < q < q_* \le \infty$, with arbitrary $0 < r, r_1, r_2 \le \infty$. Let $J \in \mathbb{N}$ be a single frequency cutoff to be chosen on $\tnL$ ($L \ge 1$). We treat two subcases:
+\begin{itemize}
+\item \emph{Subcase 1: $q \le \min(q_1, q_2)$.} Set $\gamma_1 := \frac{1}{q} - \frac{1}{q_1} \ge 0$ and $\gamma_2 := \frac{1}{q} - \frac{1}{q_2} \ge 0$, noting $(1-\theta)\gamma_1 + \theta\gamma_2 = \frac{1}{q} - \frac{1}{q_*}$. By Lemma~\ref{lem:per-bernstein}(b), for every $j \in \mathbb{N}_0$,
+\[
+2^{js}\|\Delta_j^{\psi, L} f\|_{L^{p,q}(\tnL)} \les \min\!\Big(2^{-j(s_1 - s)} (1 + \log L + j)^{\gamma_1} A,\; 2^{j(s - s_2)} (1 + \log L + j)^{\gamma_2} B\Big).
+\]
+Set $M_L := 1 + \log L \ge 1$ and $\Lambda := M_L + \frac{1}{s_1 - s_2}\log_2(e + A/B) \sim \log(e + L) + \log(e + A/B)$, and define
+\[
+t_* := \frac{1}{s_1 - s_2}\log_2\!\left(\Lambda^{\gamma_1 - \gamma_2}\frac{A}{B}\right).
+\]
+If $t_* \le 0$ (i.e., $A/B \le \Lambda^{\gamma_2 - \gamma_1}$), summing the first bound over all $j \ge 0$ in $\ell^r$ gives
+\[
+\|f\|_{\ihsb{s}{p}{q}{r}(\tnL)} \les M_L^{\gamma_1} A \le \Lambda^{\gamma_1}\left(\frac{A}{B}\right)^{\theta} A^{1-\theta} B^{\theta} \le \Lambda^{\gamma_1 + \theta(\gamma_2 - \gamma_1)} A^{1-\theta} B^{\theta} = \Lambda^{\frac{1}{q} - \frac{1}{q_*}} A^{1-\theta} B^{\theta}.
+\]
+If $t_* > 0$, set $J := \lceil t_* \rceil \ge 1$; note that $t_* = \frac{\gamma_1 - \gamma_2}{s_1 - s_2}\log_2 \Lambda + \frac{1}{s_1 - s_2}\log_2(A/B) \les \Lambda$, so $1 + \log L + J \les \Lambda$. Summing the first bound over $j \ge J$ and the second over $0 \le j < J$ in $\ell^r$ (both geometric series converge for every $0 < r \le \infty$) yields
+\begin{align*}
+\|f\|_{\ihsb{s}{p}{q}{r}(\tnL)}
+&\les 2^{-J(s_1 - s)} \Lambda^{\gamma_1} A + 2^{(J-1)(s - s_2)} \Lambda^{\gamma_2} B \\
+&\le 2^{-t_* \theta(s_1 - s_2)} \Lambda^{\gamma_1} A + 2^{t_* (1-\theta)(s_1 - s_2)} \Lambda^{\gamma_2} B
+= 2\, \Lambda^{\frac{1}{q} - \frac{1}{q_*}} A^{1-\theta} B^{\theta}.
+\end{align*}
+In both cases we obtain \eqref{eq:L-row7-q} uniformly in $L \ge 1$.
+
+\item \emph{Subcase 2: $\min(q_1, q_2) < q < q_* < \max(q_1, q_2)$.} First suppose $q_1 < q < q_* < q_2 \le \infty$. Choose the unique $\lambda \in (0, \theta)$ satisfying $\frac{1}{q} = \frac{1-\lambda}{q_1} + \frac{\lambda}{q_2}$, and set $\tilde{s}_1 := (1-\lambda)s_1 + \lambda s_2$, $\tilde{s}_2 := s_2$, and $\nu := \frac{\theta - \lambda}{1 - \lambda} \in (0, 1)$. Then:
+\[
+(1-\lambda)(1-\nu) = 1 - \theta, \qquad (1-\nu)\tilde{s}_1 + \nu\tilde{s}_2 = s, \qquad \nu\left(\frac{1}{q} - \frac{1}{q_2}\right) = \frac{1}{q} - \frac{1}{q_*}.
+\]
+For every $j \in \mathbb{N}_0$, Lorentz--H\"older gives $2^{j\tilde{s}_1}\|\Delta_j^{\psi, L} f\|_{L^{p,q}(\tnL)} \les A^{1-\lambda} B^{\lambda}$, while Lemma~\ref{lem:per-bernstein}(b) gives $2^{j\tilde{s}_2}\|\Delta_j^{\psi, L} f\|_{L^{p,q}(\tnL)} \les (1 + \log L + j)^{\frac{1}{q} - \frac{1}{q_2}} B$. Applying Subcase~1 to the effective pair $(\tilde{A}, \tilde{B}) = (A^{1-\lambda} B^{\lambda}, B)$ with smoothnesses $\tilde{s}_1 > s > \tilde{s}_2$, weight $\nu$, and $(\tilde{\gamma}_1, \tilde{\gamma}_2) = (0, \frac{1}{q} - \frac{1}{q_2})$ yields
+\begin{align*}
+\|f\|_{\ihsb{s}{p}{q}{r}(\tnL)}
+&\les \tilde{A}^{1-\nu} \tilde{B}^{\nu} \left[\log(e + L) + \log\!\left(e + \frac{\tilde{A}}{\tilde{B}}\right)\right]^{\nu\left(\frac{1}{q} - \frac{1}{q_2}\right)} \\
+&\les A^{1-\theta} B^{\theta} \left[\log(e + L) + \log\!\left(e + \frac{A}{B}\right)\right]^{\frac{1}{q} - \frac{1}{q_*}}
+\end{align*}
+(since $\tilde{A}/\tilde{B} = (A/B)^{1-\lambda}$). The symmetric case $q_2 < q < q_* < q_1 \le \infty$ follows identically upon choosing $\lambda \in (\theta, 1)$ with $\frac{1}{q} = \frac{1-\lambda}{q_1} + \frac{\lambda}{q_2}$, $\tilde{s}_1 := s_1$, $\tilde{s}_2 := (1-\lambda)s_1 + \lambda s_2$, and $\nu := \theta/\lambda$, giving $(1-\nu)(\frac{1}{q} - \frac{1}{q_1}) = \frac{1}{q} - \frac{1}{q_*}$!
+\end{itemize}
+Sharpness of $\beta \ge \frac{1}{q} - \frac{1}{q_*}$ follows from the exact single-frequency wave packet $f_N$ of Section~4.2, Case~(B).
+
+\subsection{Step 3: Single-Logarithmic Phase \textup{(III)(A)}, Impossibility \textup{(IV)}, and Corollary~\ref{cor:dom-sl-b}}
+
+\begin{itemize}
+\item \emph{Case \textup{(III)(A)} ($\alpha > 1$ and $\alpha < 0$, $p_1 \neq p_2$, $0 < r < r_* \le \infty$):} For $\alpha > 1$, sufficiency follows from \cite[Theorem~1.2(II)(A)]{Paper3} via Proposition~\ref{prop:rychkov-transfer}(a), and sharpness from the wave packet of Section~4.2, Case~(A1) (which uses single bumps per frequency and works up to $p_2 = \infty$). For $\alpha < 0$ (WLOG $p_1 < p < p_2 \le \infty$, $s_1 < s < s_2$), on $\tnL$ ($L \ge 1$), splitting at frequency $J \in \mathbb{N}$ gives:
+  \begin{itemize}
+  \item High freq $j \ge J$: \eqref{eq:lorentz-fin-meas} gives $2^{js}\|\Delta_j^{\psi, L} f\|_{L^{p,q}(\tnL)} \les 2^{-j(s_2 - s)} L^{n(\frac{1}{p} - \frac{1}{p_2})} B$, so $\|\cdot\|_{\ell^r(j \ge J)} \les 2^{-J(s_2 - s)} L^{n(\frac{1}{p} - \frac{1}{p_2})} B$.
+  \item Low freq $0 \le j < J$: H\"older on $\{0, \dots, J-1\}$ and Lorentz real interpolation give $J^{\frac{1}{r} - \frac{1}{r_*}} A^{1-\theta} B^{\theta}$.
+  \end{itemize}
+  Since $s_2 - s = (1-\theta)(s_2 - s_1)$ and $\frac{1}{p} - \frac{1}{p_2} = (1-\theta)(\frac{1}{p_1} - \frac{1}{p_2})$, choosing
+  \[
+  J := \max\!\left\{1,\; \left\lceil \frac{1}{s_2 - s_1}\log_2\!\left(e + L^{n\left(\frac{1}{p_1} - \frac{1}{p_2}\right)}\frac{B}{A}\right) \right\rceil\right\}
+  \]
+  cancels $(1-\theta)$ identically and yields \eqref{eq:L-alpha-neg-b} for all $L \ge 1$ (and Theorem~\ref{thm:dom-b}(III)(A) at $L = 1$). Sharpness follows from the single-bump wave packet of Section~4.2, Case~(A2).
+
+\item \emph{Impossibility in Regime \textup{(IV)}:} Necessity of \eqref{eq:nec-sp-dom} follows from the same two tests as in Section~4.3. In the forbidden window $0 < \alpha \le 1$, collinear supercritical ($p_* < p, \alpha = 1$), equal-smoothness with $r < r_*$ (Region~III.3, Row~8, Row~9), and Row~9 with $q < q_*$, the wave packets from Section~4.3(1), (2), (4), (5) satisfy \eqref{eq:poly-blow-dom} in Besov--Lorentz spaces (including $p_i = \infty$), ruling out every $\Psi \in \Gsub$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:dom-b}. Corollary~\ref{cor:dom-sl-b} follows immediately by setting $r = r_1 = r_2 = 2$ in Theorem~\ref{thm:dom-f} and $q = p$, $q_i = p_i$ in Theorem~\ref{thm:dom-b}. \qed
+
+\section{Proof of Theorem~\ref{thm:L-limit} (Sharpness of the Infinite-Volume Limit $L \to \infty$)}
+
+All upper bounds \eqref{eq:L-alpha-neg-f}--\eqref{eq:L-double-log} were already proved uniformly in $L \ge 1$ in Sections~4.1, 5.1, 5.2, and 5.3. To prove part (e) rigorously with uniform-in-$L$ error control, we invoke Lemma~\ref{lem:torus-neg-scales} with $N_L := \lfloor \frac{1}{4}\log_2 L \rfloor \ge 1$ and lattice frequencies $\xi_j^L := \frac{\lfloor 2^j L \rfloor}{L} e_1 \in \frac{1}{L}\mathbb{Z}^n$ for all $L \ge L_0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Sharpness in \eqref{eq:L-alpha-neg-f} and \eqref{eq:L-alpha-neg-b} ($\alpha < 0$; Type~I in Lemma~\ref{lem:torus-neg-scales}, $D_0 = 1$):} Set $M := \lceil 2/|\alpha| \rceil$, $N := \lfloor N_L / (M|\alpha| + 1) \rfloor \sim \log L$, $j_m := M m$, and $k_m := \lfloor \alpha j_m \rfloor - 2 \in [-N_L, -2]$ ($1 \le m \le N$). Here $N_{\mathrm{sp}} = N_{\mathrm{tot}} = N \le N_L \le L$, $k_m \le -2 < j_m - 2$, and $\alpha j_m - k_m \in [2, 3)$. By Lemma~\ref{lem:torus-neg-scales}, the periodized wave packet $f_L := (f_N)_{\mathrm{per}} \in C^\infty(\tnL)$ (with $c_m = 2^{-j_m s_1 + k_m n/p_1}$) satisfies $\|f_L\|_{X_1} \sim N^{1/q_1}$, $\|f_L\|_{X_2} \sim N^{1/q_2}$, $\|f_L\|_X \sim N^{1/q}$ (and $1/r_i$ for $B$-spaces), uniformly in $L \ge L_0$. Hence $R(f_L; X_1, X_2) \les (\log L)^{|1/q_1 - 1/q_2|}$ (respectively, $(\log L)^{|1/r_1 - 1/r_2|}$), the bracket $\log(e + L^{n(1/p_1 - 1/p_2)} B/A)$ is $\sim \log L$, and $\|f_L\|_X / (A^{1-\theta} B^\theta) \sim (\log L)^{\frac{1}{q} - \frac{1}{q_*}}$ (respectively, $(\log L)^{\frac{1}{r} - \frac{1}{r_*}}$).
+
+\item \emph{Sharpness in Row~8 ($F$-spaces, $r_2 < r_1$; Type~III in Lemma~\ref{lem:torus-neg-scales}):} Set $\rho := (1/r_2 - 1/r_1)/(1/p_1 - 1/p_2) > 0$, $d := \lceil 2n/\rho \rceil$, and $N := \lfloor n N_L / (\rho d) \rfloor \sim \log L$. Take $M_m := 2^{dm}$ and $k_m := -\lfloor \frac{\rho}{n} d m \rfloor \in [-N_L, -1]$ ($1 \le m \le N$) with disjoint frequency sets $I_m \subset \mathbb{N}$ of size $|I_m| = M_m$ (so $k_m \le -1 \le \min I_m - 2$). Then $N_{\mathrm{sp}} = N \le N_L$ and $N_{\mathrm{tot}} = \sum_{m=1}^N M_m \le 2 \cdot 2^{dN} \le 2 L^{n/(4\rho)}$, so Lemma~\ref{lem:torus-neg-scales} applies with $D_0 := \lceil n/(4\rho) \rceil + 1$ and yields $\|f_L\|_{X_i} \sim N^{1/q_i}$, $\|f_L\|_X \sim N^{1/q}$ uniformly in $L \ge L_0$. Thus $R(f_L; X_1, X_2) \les (\log L)^{|1/q_1 - 1/q_2|}$ and $\|f_L\|_X / (A^{1-\theta} B^\theta) \sim (\log L)^{\frac{1}{q} - \frac{1}{q_*}}$.
+
+\item \emph{Sharpness in \eqref{eq:L-row7-q} (Row~7, $q < q_*$; Type~II in Lemma~\ref{lem:torus-neg-scales}, $K = 1$, $D_0 = 1$):} Take $N := N_L \sim \log L$ negative scales $k_m := -m \in [-N_L, -1]$ at frequency $j = 1$ with lattice frequency $\xi_1^L$:
+\[
+f_N(x) := e^{2\pi i \xi_1^L\cdot x}\sum_{m=1}^N 2^{-mn/p}\Phi\big(2^{-m}(x - x_m)\big).
+\]
+By Lemma~\ref{lem:torus-neg-scales}, $f_L := (f_N)_{\mathrm{per}} \in C^\infty(\tnL)$ satisfies $\|f_L\|_{\tilde{X}(\tnL)} \sim 2^{\tilde{s}} N^{1/\tilde{q}}$ uniformly in $L \ge L_0$. Hence $R(f_L; X_1, X_2) \les (\log L)^{|1/q_1 - 1/q_2|}$, $\log(e + L) + \log(e + A/B) \sim \log L$, and $\|f_L\|_X / (A^{1-\theta} B^\theta) \sim (\log L)^{\frac{1}{q} - \frac{1}{q_*}}$.
+
+\item \emph{Sharpness in \eqref{eq:L-double-log} ($q_1 > q_2$; Type~II in Lemma~\ref{lem:torus-neg-scales}, $D_0 = 1$):} Set $\tilde{\gamma} := (s_1 - s_2)/(1/q_2 - 1/q_1) > 0$ and choose $K := \lfloor \frac{1}{\tilde{\gamma}} \log_2(N_L) \rfloor \sim \log\log L$. For $1 \le l \le K$, set $j_l := l$, $M_l := \lceil 2^{l\tilde{\gamma}} \rceil \le N_L$, and $c_l := 2^{-l s_2} M_l^{-1/q_2}$, using negative scales $k_m := -m \in [-N_L, -1]$ ($1 \le m \le M_l$) and lattice frequencies $\xi_l^L$. Here $N_{\mathrm{sp}} \le N_L$ and $N_{\mathrm{tot}} \le K N_L \le L$ for $L \ge L_0$. By Lemma~\ref{lem:torus-neg-scales}, $f_L := (\sum_{l=1}^K g_l)_{\mathrm{per}} \in C^\infty(\tnL)$ satisfies $2^{l s_2}\|\Delta_l^{\psi, L} f_L\|_{L^{p, q_2}} \sim 1$, $2^{l s_1}\|\Delta_l^{\psi, L} f_L\|_{L^{p, q_1}} \sim 1$, and $2^{l s}\|\Delta_l^{\psi, L} f_L\|_{L^{p, q_*}} \sim 1$ uniformly in $1 \le l \le K$ and $L \ge L_0$. Thus $R(f_L; X_1, X_2) \les (\log\log L)^{|1/r_1 - 1/r_2|}$, the bracket in \eqref{eq:L-double-log} is $\sim \log\log L$, and $\|f_L\|_X / (A^{1-\theta} B^\theta) \sim (\log\log L)^{\frac{1}{r} - \frac{1}{r_*}}$.
+\end{enumerate}
+This completes the proof of Theorem~\ref{thm:L-limit}. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+J.~Bergh and J.~L\"ofstr\"om,
+\emph{Interpolation Spaces: An Introduction},
+Grundlehren der mathematischen Wissenschaften, vol.~223, Springer, Berlin, 1976.
+
+\bibitem{BG}
+H.~Brezis and T.~Gallou\"et,
+\emph{Nonlinear Schr\"odinger evolution equations},
+Nonlinear Anal. \textbf{4} (1980), no.~4, 677--681.
+
+\bibitem{BreMir}
+H.~Brezis and P.~Mironescu,
+\emph{Gagliardo--Nirenberg inequalities and non-inequalities: The full story},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35} (2018), no.~5, 1355--1376.
+
+\bibitem{BW}
+H.~Brezis and S.~Wainger,
+\emph{A note on limiting cases of Sobolev embeddings and convolution inequalities},
+Comm. Partial Differential Equations \textbf{5} (1980), no.~7, 773--789.
+
+\bibitem{BKO}
+J.~Byeon, H.~Kim, and J.~Oh,
+\emph{Interpolation inequalities in function spaces of Sobolev--Lorentz type},
+J. Math. Anal. Appl. \textbf{516} (2022), no.~2, 126519.
+
+\bibitem{Paper1}
+Author Name,
+\emph{A complete characterization of interpolation inequalities in quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz spaces},
+preprint (2026).
+
+\bibitem{Paper3}
+Author Name,
+\emph{A sharp phase transition for logarithmic interpolation inequalities in quasi-Banach Triebel--Lizorkin--Lorentz, Besov--Lorentz, and Sobolev--Lorentz spaces},
+preprint (2026).
+
+\bibitem{MSSW}
+K.~Morii, T.~Sato, Y.~Sawano, and H.~Wadade,
+\emph{Sharp constants of Br\'ezis--Gallou\"et--Wainger type inequalities with a double logarithmic term on bounded domains in Besov and Triebel--Lizorkin spaces},
+Bound. Value Probl. \textbf{2010} (2010), Art.~ID 584521, 38~pp.
+
+\bibitem{Rychkov}
+V.~S.~Rychkov,
+\emph{On restrictions and extensions of the Besov and Triebel--Lizorkin spaces with respect to Lipschitz domains},
+J. London Math. Soc. (2) \textbf{60} (1999), no.~1, 237--257.
+
+\bibitem{SchTri}
+H.-J.~Schmeisser and H.~Triebel,
+\emph{Topics in Fourier Analysis and Function Spaces},
+John Wiley \& Sons, Chichester, 1987.
+
+\bibitem{ST}
+A.~Seeger and W.~Trebels,
+\emph{Embeddings for spaces of Lorentz--Sobolev type},
+Math. Ann. \textbf{373} (2019), no.~3--4, 1017--1056.
+
+\bibitem{Triebel}
+H.~Triebel,
+\emph{Theory of Function Spaces},
+Monographs in Mathematics, vol.~78, Birkh\"auser, Basel, 1983.
+
+\end{thebibliography}
+
+\end{document}
