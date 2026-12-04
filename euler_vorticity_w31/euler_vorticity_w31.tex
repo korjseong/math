@@ -1,0 +1,649 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Psol}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Wdot}{\dot W^{3,1}}
+\newcommand{\Win}{W^{3,1}}
+\newcommand{\se}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\vort}{\mathcal V}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\begin{frontmatter}
+\title{Endpoint Vorticity Norm Inflation for the Three-Dimensional Euler Equations}
+\begin{abstract}
+We show strong ill-posedness of the three-dimensional incompressible Euler equations in the scaling-critical vorticity space \(W^{3,1}(\mathbb R^3)\). Near every smooth finite-energy flow with nonzero vorticity, perturbations of the initial velocity may be supported in any neighborhood of a point of nonzero vorticity. The resulting smooth solutions stay arbitrarily close to the background in \(W^{1,\infty}\) on a common time interval, while their vorticity differences become arbitrarily large in \(W^{3,1}\) at arbitrarily short times. This gives norm inflation at zero, including for velocities tending to zero in \(L^\infty_tW^{1,\infty}_x\). For a residual set of endpoint data the unique Lipschitz-velocity solution has unbounded \(W^{3,1}\) vorticity on every initial time interval. The proof identifies an angular Fourier multiplier in the linearized vortex stretching along a fluid trajectory. A rescaled Sobolev estimate and local compactness transfer its endpoint amplification to the full nonlinear equation for finitely many spatially separated perturbations.
+\end{abstract}
+\begin{keyword}
+Incompressible Euler equations \sep vorticity stretching \sep critical Sobolev spaces \sep norm inflation
+\MSC[2020] 35Q31 \sep 35B30 \sep 76B03 \sep 42B15
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+
+The incompressible Euler equations on \(\R^3\) are
+\begin{equation}\label{eq:euler}
+ \partial_t u+u\cdot\nabla u+\nabla p=0,\qquad
+ \diver u=0,\qquad \omega=\curl u .
+\end{equation}
+For finite-energy velocities, \(u=\K\omega=\curl(-\Delta)^{-1}\omega\).
+The corresponding vorticity equation is
+\begin{equation}\label{eq:vort}
+ (\partial_t+u\cdot\nabla)\omega=\omega\cdot\nabla u .
+\end{equation}
+The top-order \(L^1\) vorticity seminorm \(\|\omega\|_{\Wdot}\) is invariant
+under the spatial scaling \(\omega(t,x)\mapsto\omega(t,\lambda x)\) of
+\eqref{eq:vort}. Here and below homogeneous Sobolev seminorms of integer
+order are sums of the \(L^1\) norms of all derivatives of that order
+and of all vector components.
+
+Bourgain and Li proved strong ill-posedness at nonendpoint critical
+Sobolev regularity \cite{BL2,BL3}. At the \(L^1\) endpoint Danchin and Jeong
+\cite{DJ} proved global propagation of \(W^{2,1}\) vorticity in dimension
+two and of \(W^{3,1}\) vorticity for three-dimensional axisymmetric
+solutions without swirl. They asked in \cite[Section~1.5]{DJ} whether
+the three-dimensional endpoint is well-posed for general data.
+The continuous embedding \(W^{3,1}\hookrightarrow B^0_{\infty,1}\)
+ensures that the associated velocity is Lipschitz, so the usual
+construction of an arbitrarily large strain from small endpoint data
+is unavailable. Our instability comes from the nonlocal part of vortex
+stretching. It persists while the entire velocity perturbation is small
+in \(W^{1,\infty}\).
+
+Closely related \(L^1\) nonmultiplier arguments appear in the analysis
+of the two-dimensional Euler \emph{velocity} endpoint by Ban, Guo and
+Zhang \cite{BGZ}, and in the SQG construction of Cozzi, Harrison and
+Radke \cite{CHR}. Li and Yu \cite{LY} established endpoint
+discontinuity for the Euler equations with an imposed Coriolis term.
+Here the matrix symbol comes from the vorticity of a finite-energy
+background for \eqref{eq:euler}. We identify it along any trajectory
+starting at a point of nonzero vorticity. An \(H^7\) estimate in rescaled
+variables controls all perturbations at once. Local limits at the
+individual trajectories retain the full affine perturbation equation,
+including its pressure.
+
+\begin{theorem}[Localized norm inflation near smooth flows]\label{thm:local}
+Let \(U\) be a smooth solution of \eqref{eq:euler} on \([0,T]\), with
+\(U\in C([0,T];H^m(\R^3))\) for every integer \(m\geq 0\).
+Write \(\bar\omega=\curl U\), and assume \(\bar\omega(0,q_*)\ne 0\).
+For every open neighborhood \(G\) of \(q_*\), there is a
+\(t_*\in(0,T]\) with the following property. For every \(0<t<t_*\),
+\(\se>0\), and \(M<\infty\), there is a smooth solution \(u\) on
+\([0,T]\) with \(u(0)-U(0)\in C_c^\infty(G;\R^3)\) such that
+\begin{align}
+ \|\omega(0)-\bar\omega(0)\|_{\Win}&<\se,\label{eq:main-in}\\
+ \sup_{0\le s\le T}\|u(s)-U(s)\|_{W^{1,\infty}}&<\se,\label{eq:main-lip}\\
+ \|\omega(t)-\bar\omega(t)\|_{\Wdot}&>M .\label{eq:main-out}
+\end{align}
+The last inequality already holds with the seminorm integrated over a
+finite union of balls arbitrarily close to the flow image of \(q_*\)
+at time \(t\). If \(\bar\omega(0)\) is compactly supported, then
+\(\omega(s)\) is compactly supported for \(0\le s\le T\) and each
+seminorm in \eqref{eq:main-out} is finite.
+\end{theorem}
+
+\begin{corollary}[Norm inflation at zero]\label{cor:zero}
+For every open ball \(B\subset\R^3\), there are solenoidal
+\(u_j(0)\in C_c^\infty(B;\R^3)\) and smooth solutions \(u_j\) on
+\([0,1]\) with times \(t_j\downarrow 0\) such that
+\[
+ \|\curl u_j(0)\|_{\Win}
+ +\sup_{0\le s\le1}\|u_j(s)\|_{W^{1,\infty}}\longrightarrow 0,
+ \qquad
+ \|\curl u_j(t_j)\|_{\Wdot}\longrightarrow\infty .
+\]
+\end{corollary}
+
+\begin{theorem}[Generic immediate unboundedness]\label{thm:residual}
+Let \(X\) be either the space of all solenoidal \(W^{3,1}(\R^3)\)
+vorticities or its closed subspace of vorticities supported in a fixed
+closed ball of positive radius. For every \(L>0\) there is a common
+time \(T_L>0\) such that, in the open ball
+\(\{\omega_0\in X:\|\omega_0\|_{\Win}<L\}\), a residual set of data
+has the following property. The solution with initial velocity
+\(\K\omega_0\) is the unique finite-energy Lipschitz-velocity solution
+on \([0,T_L]\), and
+\begin{equation}\label{eq:res}
+  \operatorname*{ess\,sup}_{0<t<b}\|\omega(t)\|_{\Win}=+\infty
+  \qquad (0<b\le T_L).
+\end{equation}
+The \(W^{3,1}\) norm is understood as \(+\infty\) when \(\omega(t)\)
+does not belong to that space.
+\end{theorem}
+
+\section{Stretching along a trajectory}
+
+Let \(X_q(t)\) denote the trajectory of \(U\) starting at \(q\). Put
+\[
+ A_q(t)=\nabla U(t,X_q(t)),\qquad
+ \Omega_q(t)=\bar\omega(t,X_q(t)),\qquad
+ \dot F_q=A_qF_q,\quad F_q(0)=I .
+\]
+We have \(\operatorname{tr}A_q=0\), \(\det F_q=1\), and
+\(\Omega_q(t)=F_q(t)\Omega_q(0)\) by \eqref{eq:vort}.
+In this section we suppress \(q\) when it is fixed. Set
+\(\Q=\nabla\Delta^{-1}\diver\) and \(\Psol=I-\Q\).
+The affine linear velocity equation for a solenoidal perturbation \(V\) is
+\begin{equation}\label{eq:L}
+ \partial_t V+(Ay)\cdot\nabla V+A V=2\Q(A V).
+\end{equation}
+The right side is the pressure correction, since
+\(\diver((Ay)\cdot\nabla V)=\diver(A V)\). The linear solution operator
+from time zero is denoted by \(S_q(t)\).
+
+If \(\eta=\curl V\), taking curl in \eqref{eq:L} gives
+\begin{equation}\label{eq:Lvort}
+ (\partial_t+(Ay)\cdot\nabla)\eta=A\eta+(\Omega\cdot\nabla)\K\eta .
+\end{equation}
+Indeed, the curl of the sum of the two transport terms from the
+background \(Ay\) and the perturbation \(V\) equals
+\((Ay)\cdot\nabla\eta-\eta\cdot\nabla(Ay)-\Omega\cdot\nabla V\),
+since \(\curl(Ay)=\Omega\) is spatially constant.
+Define \(Z(t,z)=F(t)^{-1}\eta(t,F(t)z)\).
+The Fourier transform in \(z\) satisfies
+\begin{align}
+ \partial_t\widehat Z(t,\xi)&=L(t,\xi)\widehat Z(t,\xi),\label{eq:ode}\\
+ L(t,\xi)v
+ &=-\frac{\Omega(0)\cdot\xi}{|F(t)^{-T}\xi|^2}
+      F(t)^{-1}\big((F(t)^{-T}\xi)\times F(t)v\big),
+      \qquad \xi\ne0 .\label{eq:symbol}
+\end{align}
+In fact the term \(A\eta\) cancels under this change of variables,
+and \(\Omega(t)\cdot F(t)^{-T}\xi=\Omega(0)\cdot\xi\).
+The matrix \(L(t,\xi)\) is smooth off zero, real, even and homogeneous of
+degree zero. It maps into \(\xi^\perp\). Let \(E(t,\xi)\) be the matrix
+solution of \(\partial_t E=LE\), \(E(0,\xi)=I\).
+These formulas determine \(S_q(t)\) by taking curl, applying
+the multiplier \(E\), undoing the affine change of variables and
+applying \(\K\).
+
+We will also use the evolution \(S_q(t,s)\) of \eqref{eq:L} starting
+at time \(s\). The analogous formula uses \(F(t)F(s)^{-1}\) and
+\(\Omega(s)\). It defines bounded operators on solenoidal \(H^k\)
+for each integer \(k\geq0\), uniformly for \(0\le s\le t\le T\)
+and \(q\in\R^3\). To see the cancellation of derivative orders,
+write \(\zeta=(F(t)F(s)^{-1})^{-T}\xi\). The initial curl contributes
+\(|\xi|\), the inverse curl contributes \(1/|\zeta|\), and the
+two frequencies are comparable uniformly. The intermediate matrix
+operators are uniformly bounded by the ODE and the bounds on \(A_q\).
+The linear equation is recovered from the curl identity and the
+divergence condition, first for smooth data with compact Fourier
+support away from zero. The difference of the two sides of
+\eqref{eq:L} for these data is a Schwartz vector field with zero
+divergence and zero curl, hence is zero. Density gives the equation
+in distributions for \(H^k\) initial data. The ODE formula and
+strong continuity of affine changes of variables on \(H^k\) also give
+continuity of \(q\mapsto S_q(t)v\) in \(H^k\) for every fixed \(v\in H^k\).
+For example this follows first for Fourier support compact and away
+from zero by smooth parameter dependence and then for \(H^k\) by the
+uniform bounds.
+
+\begin{lemma}[Affine amplification]\label{lem:bp}
+Suppose \(\Omega_{q_*}(0)\ne0\).
+For all sufficiently small \(t>0\) and every \(D>0\), there are a
+real solenoidal \(v\in C_c^\infty(\R^3;\R^3)\), a radius \(R>0\), and
+a neighborhood \(G_0\) of \(q_*\) such that
+\begin{equation}\label{eq:bp}
+ \|\curl v\|_{\Wdot}\le1,\qquad
+ \sum_{|\alpha|=3}\|D^\alpha\curl S_q(t)v\|_{L^1(B_R)}>D
+ \quad(q\in G_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose Cartesian coordinates with \(\Omega_{q_*}(0)=\gamma e_3\)
+for \(\gamma>0\), and write \(E_*(t,\xi)\) for the matrix at \(q_*\).
+On the plane \(\xi_2=0\), the input polarization \(e_2\) is
+solenoidal. Consider the scalar symbol
+\[
+ m_t(\xi_1,\xi_3)
+   =e_1\cdot E_*(t,(\xi_1,0,\xi_3))e_2 .
+\]
+It is smooth, real and even off zero, and homogeneous of degree zero.
+At \((\xi_1,\xi_3)=(1,0)\) it is zero for all \(t\), because
+\(L(t,e_1)=0\). At \((0,1)\) its derivative at time zero is \(\gamma\)
+by \eqref{eq:symbol}. Thus \(m_t\) is nonconstant for every
+sufficiently small \(t>0\). By Bonami and Poornima \cite[Theorem~2]{BP},
+\(m_t(D)\) is unbounded on \(\dot W^{3,1}(\R^2)\).
+
+We give the restriction argument ensuring this unboundedness acts on
+solenoidal fields on \(\R^3\). Assume \(E_*(t,D)\) were bounded in the
+\(\Wdot\) seminorm on solenoidal Schwartz fields whose Fourier transforms
+vanish near zero. For a real Schwartz function \(g\) on the
+\((x_1,x_3)\)-plane with Fourier support in an annulus, put
+\[
+ P_g=(-\partial_3 h_g,0,\partial_1 h_g),\qquad
+ h_g=(-\partial_1^2-\partial_3^2)^{-1}g .
+\]
+As a field independent of \(x_2\), \(P_g\) has curl \(e_2g\).
+Take a real nonnegative Schwartz function \(h\) on \(\R\) with
+\(\int h=1\), set \(h_\delta(x_2)=\delta h(\delta x_2)\), and put
+\(f_\delta=\curl(h_\delta P_g)\). This solenoidal Schwartz field has
+Fourier support away from the three-dimensional origin. Its integral
+in \(x_2\) equals \(e_2g\), and
+\(\|f_\delta\|_{\Wdot}\to\|g\|_{\dot W^{3,1}(\R^2)}\), since every
+term with an \(x_2\) derivative of \(h_\delta\) tends to zero in
+\(L^1\). Taking the first component of \(E_*(t,D)f_\delta\) and
+integrating in \(x_2\) gives \(m_t(D)g\). Integrating its order-three
+planar derivatives yields
+\[
+ \|m_t(D)g\|_{\dot W^{3,1}(\R^2)}
+ \le \|E_*(t,D)f_\delta\|_{\Wdot}.
+\]
+Letting \(\delta\to0\) contradicts the nonmultiplier theorem.
+Indeed, a bound restricted to annular Fourier support extends to
+Schwartz data by removing smooth low and high frequency cutoffs.
+The low frequency error in the homogeneous order-three seminorm is
+bounded by \(C\delta^3\|g\|_1\), and the high frequency error tends to
+zero by smooth approximation. The outputs converge in distributions
+and their derivatives for Schwartz \(g\) are locally smooth, so the
+same seminorm bound follows by testing on compact sets. Real inputs
+suffice since the symbol is real and even.
+
+We have thus obtained arbitrarily large amplification for real
+solenoidal vorticities \(f\) that are Schwartz and spectrally separated
+from zero. Going back to \(\eta(t,y)=F(t)Z(t,F(t)^{-1}y)\)
+changes the homogeneous seminorm by at most fixed multiplicative
+factors. The initial velocity \(v=\K f\) is Schwartz and has
+Schwartz vector potential \(\K v\). Choose a smooth cutoff
+\(\chi(y/L)\) equal to one near zero. Then
+\(\curl(\chi(y/L)\K v)\to v\) in Schwartz space as \(L\to\infty\).
+First choose the amplification with a strict margin, then restrict
+its integral to a large fixed \(B_R\). The \(H^4\) bound for \(S_{q_*}(t)\)
+ensures that the cutoff approximation preserves the lower bound there.
+The initial seminorm can be normalized to at most one by a constant
+factor tending to one if needed. Continuity of \(S_q(t)v\) in \(H^4\)
+gives \eqref{eq:bp} throughout a neighborhood of \(q_*\).
+If the coordinates used for the symbol differ from the original
+ones, fixed equivalence constants of the Sobolev seminorms are absorbed
+by increasing the strict amplification margin.
+\end{proof}
+
+\section{Local limits of the nonlinear perturbations}
+
+The next lemma freezes the coefficients along finitely many distinct
+trajectories. Its hypothesis is smallness in a single rescaled
+Sobolev norm. The physical endpoint seminorm does not appear in that
+smallness condition.
+
+\begin{lemma}[Localization of the affine dynamics]\label{lem:loc}
+Fix \(U\) and \(T\) as in Theorem~\ref{thm:local}.
+Take a real solenoidal \(v\in C_c^\infty(\R^3;\R^3)\), distinct centers
+\(q_1,\dots,q_N\), and a scalar \(a>0\). For \(0<\rho\le1\) define
+\begin{equation}\label{eq:multi}
+ u_\rho(0,x)=U(0,x)+\rho a\sum_{i=1}^{N}
+             v\big((x-q_i)/\rho\big).
+\end{equation}
+There are constants \(c,C>0\), depending only on \(U,T\), such that
+if \(a\sqrt N\|v\|_{H^7}\le c\), the following claims hold for all
+sufficiently small \(\rho\).
+\begin{enumerate}
+ \item The smooth solution exists on \([0,T]\) and
+ \begin{equation}\label{eq:lip-small}
+  \sup_{0\le s\le T}\|u_\rho(s)-U(s)\|_{W^{1,\infty}}
+      \le C a\sqrt N \|v\|_{H^7}.
+ \end{equation}
+ \item In coordinates centered at \(X_{q_i}\), the rescaled difference
+ \[
+  w_{\rho,i}(s,z)
+   =\rho^{-1}(u_\rho-U)(s,X_{q_i}(s)+\rho z)
+ \]
+ converges in \(C([0,T];H^5(B_R))\) for each \(R<\infty\) to a
+ solenoidal \(w_i\) satisfying \(w_i(0)=av\) and
+ \begin{equation}\label{eq:compar}
+  \sup_{s\in[0,T]}\|w_i(s)-aS_{q_i}(s)v\|_{H^6}
+       \le C a^2\|v\|_{H^7}^2 .
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In global rescaled coordinates \(y=x/\rho\) set
+\[
+ B_\rho(s,y)=\rho^{-1}U(s,\rho y),\qquad
+ W_\rho(s,y)=\rho^{-1}(u_\rho-U)(s,\rho y).
+\]
+The spatial scaling leaves the Euler equation invariant.
+The perturbation in these coordinates satisfies
+\[
+ \partial_s W_\rho+
+ \Psol\big(B_\rho\cdot\nabla W_\rho+W_\rho\cdot\nabla B_\rho
+                  +W_\rho\cdot\nabla W_\rho\big)=0.
+\]
+Although \(\|B_\rho\|_\infty\) may grow as \(\rho\to0\),
+the norms \(\|\nabla B_\rho\|_{W^{7,\infty}}\) are uniformly bounded.
+With the derivative-sum Hilbert norm on \(H^7\), the usual differentiated
+energy estimate yields
+\begin{equation}\label{eq:energy}
+ \frac{d}{ds}\|W_\rho\|_{H^7}
+    \le C_U\|W_\rho\|_{H^7}+C\|W_\rho\|_{H^7}^2 .
+\end{equation}
+The \(H^7\) products with \(\nabla B_\rho\) and the commutator of
+derivatives with \(B_\rho\cdot\nabla\) use only the indicated bounded
+derivatives of \(B_\rho\). The undifferentiated transport coefficients
+drop out by divergence freedom. The projector is orthogonal and
+commutes with derivatives. For the self-advection commutator one uses
+the integer Sobolev product estimate
+\(\|[D^\alpha,W_\rho\cdot\nabla]W_\rho\|_2
+\le C\|W_\rho\|_{H^7}^2\) for \(1\le|\alpha|\le7\), which follows
+from Leibniz's rule and \(H^7\hookrightarrow W^{5,\infty}\).
+For sufficiently small \(\rho\), the translates of \(v\) at \(q_i/\rho\)
+have disjoint supports, so the initial \(H^7\) norm is exactly
+\(a\sqrt N\|v\|_{H^7}\). The differential inequality gives the
+corresponding bound up to a constant on \([0,T]\) for small initial norm.
+For each fixed \(\rho\), \(B_\rho\) has a bounded \(H^7\) norm on
+\([0,T]\). Classical local \(H^7\) existence and continuation
+\cite{Kato} therefore give a solution on the full interval.
+Persistence of smoothness follows from the standard higher-order
+Euler energy estimate \cite{KP}. Sobolev embedding gives
+\eqref{eq:lip-small}, since \(\nabla_x(u_\rho-U)\) is the gradient
+of \(W_\rho\) in \(y\).
+
+In the moving coordinates of the \(i\)-th trajectory, the background
+transport coefficient becomes
+\[
+ b_{\rho,i}(s,z)=
+  \frac{U(s,X_{q_i}(s)+\rho z)-U(s,X_{q_i}(s))}{\rho}.
+\]
+On compact sets \(b_{\rho,i}\) converges with all spatial derivatives
+to \(A_{q_i}(s)z\), uniformly in time. It has spatial derivatives of
+positive order uniformly bounded on the full space. Writing
+\(w=w_{\rho,i}\), \(b=b_{\rho,i}\), the equation becomes
+\begin{equation}\label{eq:moving}
+ \partial_s w+b\cdot\nabla w+(w\cdot\nabla)b+w\cdot\nabla w
+   =2\Q((w\cdot\nabla)b)+\Q(w\cdot\nabla w).
+\end{equation}
+The identity for the pressure follows from
+\(\diver(b\cdot\nabla w)=\diver(w\cdot\nabla b)\), valid for
+divergence-free \(b,w\).
+All the terms inside \(\Q\) are bounded in \(H^6\) uniformly in
+\(\rho\), by the global \(H^7\) bound and the derivative bounds on \(b\).
+The time derivatives of \(w\) are therefore bounded in \(H^6(B_R)\)
+for each fixed \(R\).
+
+Rellich compactness and time equicontinuity give subsequential
+convergence in \(C([0,T];H^5(B_R))\) on every ball and weak-*
+convergence in \(L^\infty([0,T];H^7)\). The other initial packets
+leave every compact set in these coordinates, so the limit has data
+\(av\). The arguments of \(\Q\) converge strongly on compact sets
+and are bounded in global space-time \(L^2\). By density of compactly
+supported tests they converge weakly in global space-time \(L^2\).
+Boundedness of \(\Q\) on this space passes the pressure to the limit:
+\begin{equation}\label{eq:affine-nl}
+ \partial_s w_i+(A_{q_i}z)\cdot\nabla w_i+A_{q_i}w_i
+ =2\Q(A_{q_i}w_i)-\Psol(w_i\cdot\nabla w_i).
+\end{equation}
+
+Uniqueness in \(L^\infty_s H^7_z\) with the local time continuity
+above follows by an \(L^2\) difference estimate. For completeness,
+test the difference equation against the difference times a smooth
+spatial cutoff equal to one on \(B_R\) and zero outside \(B_{2R}\).
+In the transport term the factor
+\((A_{q_i}z)\cdot\nabla\chi(z/R)\) is uniformly bounded and supported
+in the annulus. Its contribution tends to zero in the time-integrated
+estimate by the global \(L^2\) bound. Transport by either perturbation
+is bounded in the same way. Pressure terms converge to their full
+pairings, which are zero by divergence freedom. The remaining linear
+term and the term involving the gradient of one perturbation are
+bounded by \(C(1+\|\nabla w_i\|_\infty)\) times the squared
+\(L^2\) norm of the difference. Gronwall's inequality gives uniqueness.
+Consequently the full family converges locally. Applying this same
+argument with only the \(i\)-th packet gives the same limit and the
+sharper bound \(\|w_i\|_{L^\infty H^7}\le C a\|v\|_{H^7}\).
+
+In \eqref{eq:affine-nl} the forcing
+\(-\Psol(w_i\cdot\nabla w_i)\) has \(H^6\) norm at most
+\(C a^2\|v\|_{H^7}^2\). Variation of constants using
+\(S_{q_i}(t,s)\), bounded on \(H^6\), gives \eqref{eq:compar}.
+The formula is valid in distributions by approximation of the
+forcing and uniqueness for the linear equation, the latter given
+by the same cutoff energy argument. It gives the estimate at every
+time by local time continuity.
+\end{proof}
+
+\section{Proofs of the inflation statements}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Fix \(0<t<t_*\) as in Lemma~\ref{lem:bp}, and choose \(m>0\)
+with \(2m<\se\). Pick \(D>0\) so that \(mD/2>M\).
+Take the profile \(v\) and the ball \(B_R\) from Lemma~\ref{lem:bp}.
+The neighborhood \(G_0\) of centers may be shrunk inside \(G\),
+so its flow image is arbitrarily close to \(X_{q_*}(t)\).
+
+Take \(N\) distinct centers in \(G_0\) and set \(a=m/N\).
+Choose \(N\) large enough that \(m\|v\|_{H^7}/\sqrt N\) satisfies
+the smallness condition of Lemma~\ref{lem:loc} and gives a bound
+strictly below \(\se\) in \eqref{eq:lip-small}. Make \(N\) large
+enough also that the error in \eqref{eq:compar}, measured after
+taking \(\curl\) and the three further derivatives on \(B_R\),
+is at most \(aD/4\). This is possible because the bound for this
+error is \(C|B_R|^{1/2}a^2\|v\|_{H^7}^2\), with a constant
+independent of the centers and \(N\). The total contribution
+of the affine nonlinear limits at the observation time is
+therefore at least \(3NaD/4\).
+
+Now choose \(\rho\) sufficiently small in \eqref{eq:multi}.
+The initial perturbations are supported in \(G\). The top-order
+seminorm of their initial vorticity is at most
+\(Na\|\curl v\|_{\Wdot}\le m\). Their lower derivatives have
+\(L^1\) norms bounded by
+\(Na\sum_{|\alpha|<3}\rho^{3-|\alpha|}
+       \|D^\alpha\curl v\|_1\), which can be made smaller than \(m\).
+This gives \eqref{eq:main-in}. The balls \(X_{q_i}(t)+\rho B_R\)
+are disjoint for small \(\rho\) because the background flow is
+injective. On each such ball the change of variables
+\(x=X_{q_i}(t)+\rho z\) gives exactly
+\[
+ \sum_{|\alpha|=3}\int_{X_{q_i}(t)+\rho B_R}
+         |D_x^\alpha(\omega_\rho-\bar\omega)(t,x)|\,dx
+  =\sum_{|\alpha|=3}\int_{B_R}
+         |D_z^\alpha\curl w_{\rho,i}(t,z)|\,dz .
+\]
+Here the three factors \(\rho^{-1}\) from the derivatives cancel
+the spatial Jacobian. The convergence in Lemma~\ref{lem:loc}
+gives, after further decreasing \(\rho\), a contribution greater
+than \(NaD/2=mD/2\) over the union. This proves
+\eqref{eq:main-out} and its localization claim.
+For compactly supported initial vorticity, \eqref{eq:vort} propagates
+its support by the flow, so the resulting smooth vorticities have
+finite \(W^{3,1}\) norms throughout the interval.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zero}]
+Choose a smooth solenoidal velocity compactly supported in \(B\)
+with nonzero curl and let \(U\) be its smooth Euler flow on some
+positive time interval. The flows \(U^\lambda(s)=\lambda U(\lambda s)\)
+are defined on \([0,1]\) for sufficiently small \(\lambda>0\).
+Their velocity \(L^\infty_sW^{1,\infty}_x\) and vorticity
+\(L^\infty_sW^{3,1}_x\) norms tend to zero as \(\lambda\to0\).
+Apply Theorem~\ref{thm:local} to a sequence of these backgrounds
+with \(\se\to0\), \(M\to\infty\), and observation times decreasing
+to zero. The upper bounds and the reverse triangle inequality
+give the assertions.
+\end{proof}
+
+\section{Generic unboundedness in the endpoint data space}
+
+For solenoidal \(\omega_0\in\Win\) the velocity \(u_0=\K\omega_0\)
+satisfies
+\begin{equation}\label{eq:bridge}
+ \|u_0\|_2+\|u_0\|_{B^1_{\infty,1}}\le C\|\omega_0\|_{\Win}.
+\end{equation}
+Indeed, the usual Sobolev embedding and interpolation give
+\(\omega_0\in L^{6/5}\), so the fractional integration bound
+for the inverse curl gives \(\|u_0\|_2\le C\|\omega_0\|_{6/5}\).
+
+For the endpoint Besov bound, set \(g=-\Delta\omega_0\) and let
+\(\dot\Delta_j\) denote the homogeneous dyadic blocks. The coarea
+formula and the isoperimetric inequality give
+\(\int_0^\infty |\{|g|>\lambda\}|^{2/3}\,d\lambda
+\le C\|\nabla g\|_1\), componentwise. On each annulus the inverse
+Laplacian gives \(\dot\Delta_j\omega_0=2^{-2j}K_j*g\), where
+\(\|K_j\|_1\le C\) and \(\|K_j\|_\infty\le C2^{3j}\).
+Writing \(|g|\) as the integral of its level-set indicators and using
+\(\sum_{j\in\mathbb Z}2^{-2j}\min(1,2^{3j}a)\le Ca^{2/3}\)
+for \(a>0\), we get
+\[
+ \|\omega_0\|_{\dot B^0_{\infty,1}}
+ \le C\int_0^\infty |\{|g|>\lambda\}|^{2/3}\,d\lambda
+ \le C\|\omega_0\|_{\Wdot}.
+\]
+The scalar estimates are summed over the components. The dyadic
+inverse curl gains one derivative at high frequency, and the lowest
+velocity block is controlled by \(\|u_0\|_2\).
+
+By \eqref{eq:bridge} and the critical local theorem of Guo, Li
+and Yin \cite[Theorem~1.1]{GLY}, the velocities of endpoint data in
+a bounded ball have a common existence interval \([0,T_L]\) and
+are bounded in \(C([0,T_L]; B^1_{\infty,1})\).
+They are finite-energy solutions. This follows, for instance, by
+approximating the initial velocity by smooth finite-energy data,
+using continuous dependence in \(B^1_{\infty,1}\), uniform Lipschitz
+bounds, and the energy difference estimate in \(L^2\) for the
+approximants. The same difference estimate gives uniqueness among
+finite-energy Lipschitz velocities. Continuity of the data-to-solution
+map into distributions also follows directly from the continuity
+in \(B^1_{\infty,1}\). Smooth data yield smooth solutions on the
+common interval by persistence of higher regularity. The embedding
+\(B^1_{\infty,1}\hookrightarrow W^{1,\infty}\) is used here for
+the velocity only.
+
+\begin{proof}[Proof of Theorem~\ref{thm:residual}]
+We first record the density of smooth compactly supported
+solenoidal data. In the fixed-support space, shrink the support
+by a dilation about the center of the ball, and then mollify inside
+the ball. In the unrestricted space, a solenoidal \(L^1\) field
+has zero mean, since its continuous Fourier transform is orthogonal
+to \(\xi\) for \(\xi\ne0\). Removing the lowest frequencies tends to
+the identity in \(W^{3,1}\) on such fields. In the \(L^1\) term this
+follows by writing convolution with a rescaled low-pass kernel
+as an integral of differences of translates of that kernel, using
+the zero mean and dominated convergence. For each positive-order
+derivative it also follows from the \(L^1\) size of the differentiated
+kernel. Removing the highest frequencies converges in \(W^{3,1}\)
+by smooth approximation. For a fixed annular frequency cutoff the
+projector times a slightly larger annular cutoff is convolution by
+a Schwartz kernel. Applying it to Schwartz approximants gives
+solenoidal Schwartz approximants with Fourier support away from zero.
+For any such approximant \(f\), the velocity \(\K f\) and its
+vector potential are Schwartz. Cutting off the potential and
+taking curl yields compactly supported velocities converging in
+Schwartz space. Their vorticities give the desired approximation.
+
+Write \(\mathcal B_L=\{\omega_0\in X:\|\omega_0\|_{\Win}<L\}\).
+This is a Baire space, since \(X\) is a closed subspace of the
+Banach space \(\Win\).
+For any vector distribution \(F\) put
+\[
+ \vort(F)=
+ \sum_{j=1}^3\ \sum_{|\alpha|=3}
+ \sup_{\substack{\phi\in C_c^\infty(\R^3;\R)\\\|\phi\|_\infty\le1}}
+     |\langle D^\alpha F_j,\phi\rangle|.
+\]
+It is lower semicontinuous for distributional convergence and agrees
+with the \(\Wdot\) seminorm when the derivatives are in \(L^1\).
+This choice of functional allows for distributional derivatives that
+are measures. For positive integers \(k,n\) define the sets
+\[
+ \mathcal O_{k,n}=
+ \left\{\omega_0\in\mathcal B_L:
+    \vort(\omega(t))>k\text{ for some }0<t<\min(T_L,1/n)\right\}.
+\]
+They are open by continuity of the solution map into distributions.
+They are dense by first approximating any data with nonzero smooth
+compactly supported vorticity and applying Theorem~\ref{thm:local}
+at a point of nonzero vorticity. For data in the fixed-support
+space this point and the initial perturbation are chosen in the
+interior of the ball. Smooth vorticity approximants have
+smooth finite-energy velocities, and their endpoint norms at the
+observation time are finite since their vorticity remains compactly
+supported. The reverse triangle inequality thus yields
+\(\vort(\omega(t))>k\) by increasing the amplification target,
+with the initial norm difference small enough to stay in
+\(\mathcal B_L\).
+
+Baire's theorem gives a residual set in the intersection of all
+\(\mathcal O_{k,n}\). For each such datum and each \(b>0\)
+as in \eqref{eq:res}, \(\vort(\omega(t))\) exceeds any prescribed
+threshold somewhere in \((0,b)\). The strict inequality then
+holds on a nonempty open time interval, since \(\omega(t)\) is
+continuous into distributions. The lower semicontinuous function
+\(t\mapsto\vort(\omega(t))\) is measurable and therefore satisfies
+\(\operatorname*{ess\,sup}_{0<t<b}\vort(\omega(t))=+\infty\).
+The pointwise bound \(\|\omega(t)\|_{\Win}\ge\vort(\omega(t))\)
+gives \eqref{eq:res}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BGZ}
+Y.~Ban, M.~Guo and Q.~Zhang,
+\emph{Compactly supported strong ill-posedness of the two-dimensional Euler
+flow in \(W^{3,1}(\mathbb R^2)\)}, preprint, 2026.
+\href{https://arxiv.org/abs/2610.04872}{arXiv:2610.04872}.
+
+\bibitem{BP}
+A.~Bonami and S.~Poornima,
+\emph{Nonmultipliers of the Sobolev spaces \(W^{k,1}(\mathbb R^n)\)},
+J. Funct. Anal. \textbf{71} (1987), no.~1, 175--181.
+
+\bibitem{BL2}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the incompressible Euler equation in
+borderline Sobolev spaces}, Invent. Math. \textbf{201} (2015), no.~1, 97--157.
+
+\bibitem{BL3}
+J.~Bourgain and D.~Li,
+\emph{Strong ill-posedness of the 3D incompressible Euler equation in
+borderline spaces}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~16,
+12155--12264.
+
+\bibitem{CHR}
+E.~Cozzi, N.~Harrison and Z.~Radke,
+\emph{Strong ill-posedness for the surface quasi-geostrophic equations in
+\(W^{k,1}(\mathbb R^2)\)}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.34893}{arXiv:2611.34893}.
+
+\bibitem{DJ}
+R.~Danchin and I.-J.~Jeong,
+\emph{Global well-posedness for the incompressible Euler equations in an
+endpoint Sobolev space}, preprint, 2026.
+\href{https://arxiv.org/abs/2607.17110}{arXiv:2607.17110}.
+
+\bibitem{GLY}
+Z.~Guo, J.~Li and Z.~Yin,
+\emph{Local well-posedness of the incompressible Euler equations in
+\(B^1_{\infty,1}\) and the inviscid limit of the Navier--Stokes
+equations}, J. Funct. Anal. \textbf{276} (2019), no.~9, 2821--2830.
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Nonstationary flows of viscous and ideal fluids in \(\mathbb R^3\)},
+J. Funct. Anal. \textbf{9} (1972), 296--305.
+
+\bibitem{KP}
+T.~Kato and G.~Ponce,
+\emph{Commutator estimates and the Euler and Navier--Stokes equations},
+Comm. Pure Appl. Math. \textbf{41} (1988), no.~7, 891--907.
+
+\bibitem{LY}
+J.~Li and Y.~Yu,
+\emph{The Coriolis effect-induced \(B^s_{\infty,r}\) and \(B^s_{1,r}\)
+ill-posedness in the 3D rotating Euler equations}, preprint, 2026.
+\href{https://arxiv.org/abs/2601.15922}{arXiv:2601.15922v3}.
+\end{thebibliography}
+
+\end{document}
