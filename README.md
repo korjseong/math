@@ -26,10 +26,11 @@ A chronological archive of research manuscripts (LaTeX sources, compiled PDFs, a
 | 11 | [`euler_weighted_critical_dichotomy/`](euler_weighted_critical_dichotomy/) | *An Exact Weighted Regularity Threshold for the Two-Dimensional Euler Equations* | [`.tex`](euler_weighted_critical_dichotomy/euler_weighted_critical_dichotomy.tex) · [`.pdf`](euler_weighted_critical_dichotomy/euler_weighted_critical_dichotomy.pdf) |
 | 12 | [`euler_sharp_dichotomy/`](euler_sharp_dichotomy/) | *Sharp Well-Posedness and Strong Ill-Posedness Dichotomy for the Incompressible Euler Equations in Critical Triebel--Lizorkin--Lorentz and Besov--Lorentz Spaces* | [`.tex`](euler_sharp_dichotomy/euler_sharp_dichotomy.tex) · [`.pdf`](euler_sharp_dichotomy/euler_sharp_dichotomy.pdf) · [`.lean`](euler_sharp_dichotomy/verify_dichotomy.lean) |
 
-### Part III. Three-Dimensional Euler $L^1$-Endpoint Regularity Loss & Prescribed Swirl
+### Part III. Three-Dimensional Euler $L^1$-Endpoint Regularity Loss, Prescribed Swirl & Time Averaging
 
 | # | Directory | Title | Artifacts |
 | :-: | :--- | :--- | :--- |
 | 13 | [`euler_vorticity_w31/`](euler_vorticity_w31/) | *Endpoint Vorticity Norm Inflation for the Three-Dimensional Euler Equations* | [`.tex`](euler_vorticity_w31/euler_vorticity_w31.tex) · [`.pdf`](euler_vorticity_w31/euler_vorticity_w31.pdf) |
 | 14 | [`euler_persistent_endpoint_loss/`](euler_persistent_endpoint_loss/) | *Persistent Local Loss of Endpoint Regularity in Three-Dimensional Euler Flows* | [`.tex`](euler_persistent_endpoint_loss/euler_persistent_endpoint_loss.tex) · [`.pdf`](euler_persistent_endpoint_loss/euler_persistent_endpoint_loss.pdf) |
 | 15 | [`euler_prescribed_swirl/`](euler_prescribed_swirl/) | *Persistent Loss of Euler Regularity and the Singular Set for Prescribed Swirl* | [`.tex`](euler_prescribed_swirl/euler_prescribed_swirl.tex) · [`.pdf`](euler_prescribed_swirl/euler_prescribed_swirl.pdf) |
+| 16 | [`euler_signed_time_averages/`](euler_signed_time_averages/) | *Loss of Endpoint Regularity under Signed Time Averaging of Euler Particle Maps* | [`.tex`](euler_signed_time_averages/euler_signed_time_averages.tex) · [`.pdf`](euler_signed_time_averages/euler_signed_time_averages.pdf) |
