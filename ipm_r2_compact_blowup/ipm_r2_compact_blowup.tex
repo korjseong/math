@@ -1,0 +1,1395 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pj}{\mathbb{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ep}{\varepsilon}
+
+\setlength{\emergencystretch}{2em}
+
+\title[Finite-Time Blow-Up for Unforced 2D IPM with Compactly Supported Smooth Data]{Finite-Time Singularity Formation for the Unforced 2D Incompressible Porous Media Equation with Compactly Supported Smooth Data}
+
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove finite-time singularity formation for the unforced two-dimensional incompressible porous media (IPM) equation on $\R^2$ starting from odd, smooth, compactly supported initial data $\rho_0 \in C_c^\infty(B_1(0))$. Specifically, there exist $\rho_0 \in C_c^\infty(B_1(0))$ with $\rho_0(-x) = -\rho_0(x)$ and a finite time $T^* \in (0,\infty)$ such that the unique classical solution $\rho \in C^\infty([0,T^*); C_c^\infty(B_1(0)))$ extends continuously to $C([0,T^*]; \bigcap_{\eta \in (0,1)} C_c^\eta(B_1(0)))$ and satisfies $\lim_{t \uparrow T^*} |\nabla\rho(t,0)| = +\infty$ and $\int_0^{T^*} \|\nabla\rho(t)\|_{L^\infty(\R^2)}\,dt = +\infty$.
+
+Unlike the periodic torus $\T^2$, the whole-space problem admits no nontrivial compactly supported stationary states, ruling out static background layers and periodic Fourier localization. We overcome this via five mechanisms: (i) an all-backward-from-$T^*$ construction with exact closed-form terminal profiles $\rho^{(n)}(T^*,x) = \phi(x/R_0)f_0(k_0\cdot x) + \sum_{j=1}^n \chi_j(x) f_j(\lambda_j k_j\cdot x)$, eliminating forward Rayleigh--Taylor amplification $\exp(c/d_n^2)$ at every scale; (ii) an explicit global $\R^2$ contact-term decomposition yielding a uniform one-sided pressure Hessian bound $\nabla^2 p \preceq C_* I$ and log-free velocity gradients for compactly supported asymmetric Gevrey-2 layers; (iii) an exact gradient-ray Hessian identity $D_t(|v|g_n)/(|v|g_n) = -\langle v^\perp, (\nabla^2 p_P) v^\perp\rangle/|v|^2 \ge -C_*$ enforcing both global dynamic Hessian persistence and exponential backward suppression across all earlier layers; (iv) an anisotropically rescaled composite shear flow and mixed-radius Lax--Milgram Gevrey-2 elliptic estimate avoiding exponential-in-shear Gevrey radius loss; and (v) an exact nonlinear relative-flow system paired with a direct two-dimensional Piola divergence identity that closes the exact nonlinear remainder in $\ell^2$-Gevrey-2 without derivative loss.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+We consider the unforced two-dimensional incompressible porous media (IPM) equation on $\R^2$,
+\begin{equation}\label{eq:ipm}
+\partial_t \rho + u \cdot \nabla \rho = 0, \qquad u = -\Pj(\rho e_2) = -\rho e_2 - \nabla p, \qquad \Delta p = -\partial_{x_2}\rho,
+\end{equation}
+where $\rho(t,x) \in \R$ is the scalar density, $e_2 = (0,1)$, and $\Pj = I - \nabla\Delta^{-1}\diver$ is the Leray projection onto divergence-free vector fields on $\R^2$. In Fourier variables,
+\[
+\widehat{u}(\xi) = -\left(e_2 - \frac{\xi_2}{|\xi|^2}\xi\right)\widehat{\rho}(\xi), \qquad \widehat{\nabla^2 p}_{jk}(\xi) = -i \frac{\xi_j \xi_k \xi_2}{|\xi|^2}\widehat{\rho}(\xi).
+\]
+System \eqref{eq:ipm} preserves odd symmetry $\rho(t,-x) = -\rho(t,x)$, under which the velocity is also odd ($u(t,-x) = -u(t,x)$) and the origin is a stagnation point ($u(t,0) \equiv 0$). Local well-posedness holds in $H^s(\R^2)$ ($s > 2$) and $C^{1,\alpha}(\R^2) \cap L^2(\R^2)$ ($\alpha \in (0,1)$), with continuation governed by the Beale--Kato--Majda criterion $\int_0^T \|\nabla\rho(t)\|_{L^\infty(\R^2)}\,dt < \infty$ \cite{CGO07}.
+
+Whether classical solutions of the unforced 2D IPM equation can lose regularity in finite time has been a central open problem in incompressible fluid dynamics since the pioneering work of C\'ordoba, Gancedo, and Orive \cite{CGO07}. Over the past decade, major progress established asymptotic stability of stratified states \cite{Elg17}, infinite-time gradient growth and finite-time blow-up in $H^s$ / $C^{1,\alpha}$ or with singular/forced structures \cite{KY23,CMZ24}, and finite-time blow-up for smooth solutions on the periodic torus $\T^2$ \cite{Zhe26,Dai26} (see also \cite{ABC26} for related instability mechanisms and \cite{CHX26} for inviscid 2D Boussinesq blow-up on $\T^2$). On the torus $\T^2$, however, periodic layer profiles $\rho(x) = f(k\cdot x)$ are exact stationary solutions with infinite $L^2(\R^2)$ energy when viewed on the plane. On $\R^2$ with compactly supported smooth data $\rho_0 \in C_c^\infty(\R^2)$, no nontrivial stationary states exist at all (Proposition \ref{prop:no-stat}), and the finite-time blow-up problem for unforced 2D IPM from $\rho_0 \in C_c^\infty(\R^2)$ remained open.
+
+The purpose of this paper is to resolve this problem affirmatively.
+
+\begin{theorem}[Finite-time blow-up from compactly supported smooth data on $\R^2$]\label{thm:main}
+There exist an odd smooth compactly supported initial density $\rho_0 \in C_c^\infty(B_1(0))$ with $\rho_0(-x) = -\rho_0(x)$ and a finite time $T^* \in (0,\infty)$ such that the unique smooth solution $\rho$ of the unforced 2D IPM equation \eqref{eq:ipm} on $[0,T^*) \times \R^2$ satisfies:
+\begin{enumerate}
+\item[(i)] $\rho \in C^\infty([0,T^*); C_c^\infty(B_1(0)))$ is odd for all $t \in [0,T^*)$, and $\rho$ extends continuously to $[0,T^*]$ in $C_c^\eta(B_1(0))$ for every $\eta \in (0,1)$, i.e.,
+\[
+\rho \in C\Big([0,T^*]; \bigcap_{\eta \in (0,1)} C_c^\eta(B_1(0))\Big);
+\]
+\item[(ii)] the gradient blows up at the origin as $t \uparrow T^*$:
+\[
+\lim_{t \uparrow T^*} |\nabla\rho(t,0)| = +\infty \qquad \text{and} \qquad \int_0^{T^*} \|\nabla\rho(t)\|_{L^\infty(\R^2)}\,dt = +\infty.
+\]
+\end{enumerate}
+\end{theorem}
+
+The fundamental geometric obstruction separating $\R^2$ from $\T^2$ is immediate from the potential-energy identity.
+
+\begin{proposition}[Non-existence of compactly supported stationary states on $\R^2$]\label{prop:no-stat}
+If $\rho \in C_c^1(\R^2)$ is a stationary solution of \eqref{eq:ipm}, i.e., $u \cdot \nabla\rho = 0$ with $u = -\Pj(\rho e_2)$, then $\rho \equiv 0$.
+\end{proposition}
+
+\begin{proof}
+Since $\rho \in C_c^1(\R^2)$, we have $u \in L^2(\R^2)$ and $\diver u = 0$. Testing $u\cdot\nabla\rho = 0$ against a compactly supported smooth cutoff equal to $x_2$ on $\supp\rho$ and integrating by parts gives
+\[
+0 = \int_{\R^2} x_2 (u\cdot\nabla\rho)\,dx = -\int_{\R^2} u_2 \rho\,dx = \langle u, -\rho e_2\rangle_{L^2(\R^2)} = \langle u, -\Pj(\rho e_2)\rangle_{L^2(\R^2)} = \|u\|_{L^2(\R^2)}^2.
+\]
+Hence $u \equiv 0$. Taking the curl of $u = -\rho e_2 - \nabla p$ yields $0 = \nabla^\perp\cdot u = -\partial_{x_1}\rho$, and compact support forces $\rho \equiv 0$.
+\end{proof}
+
+\subsection{Overview of the proof architecture}\label{subsec:overview}
+
+Proposition \ref{prop:no-stat} shows that any compactly supported tilted layer $\chi(x) f(\lambda k\cdot x)$ on $\R^2$ is necessarily time-dependent. Worse still, a tilted unstable layer with gradient $\Gamma_n$ and tilt angle $d_n \ll 1$ exhibits a discrete Rayleigh--Taylor instability with forward growth rate $\sigma_{\mathrm{RT}} \approx c_0 \Gamma_n$ over the cascade epoch $\Delta t_n \asymp (\Gamma_n d_n^2)^{-1}$. Forward in time, any cutoff or interaction residual would amplify by $\exp(c_0/d_n^2)$, overwhelming the frequency $\lambda_n \le \exp(C/d_{n-1})$ allowed by $C^\infty$ convergence whenever $d_n \ll \sqrt{d_{n-1}}$.
+
+Our proof bypasses both the absence of stationary backgrounds and the forward Rayleigh--Taylor barrier completely through five interlocking ingredients:
+
+\begin{enumerate}
+\item \textbf{All-backward-from-$T^*$ construction with exact closed-form terminal data.}
+We preassign all tilts $d_n$, gradients $\Gamma_n$, Hessian budgets $\eta_n$, epoch durations $\Delta t_n \asymp (\Gamma_n d_n^2)^{-1}$, and one finite terminal time $T^* = \sum_{n=0}^\infty \Delta t_n < \infty$ in unshrunk coordinates on $B_{3R_0}(0)$ (rescaling into $B_1(0)$ only at the final line by exact invariance $\rho(t,x) = (3R_0)^{-1}\tilde\rho(t,3R_0 x)$). Every approximant $\rho^{(n)}$ is prescribed at $t = T^*$ by the exact elementary finite sum
+\begin{equation}\label{eq:exact-terminal}
+\rho^{(n)}(T^*,x) = \phi(x/R_0) f_0(k_0\cdot x) + \sum_{j=1}^n \chi_j(x) f_j(\lambda_j k_j\cdot x)
+\end{equation}
+and solved \emph{purely backward} from $T^*$ to $0$. Because $\nabla^2 p^{(n)} \preceq C_* I$ holds globally on $[0,T^*]\times\R^2$, backward time is Rayleigh--Taylor \emph{stable}: forward evolution never occurs anywhere in the induction.
+
+\item \textbf{Global $\R^2$ contact-term decomposition (Lemma \ref{lem:profile-hessian}).}
+Using an explicit odd $2\pi$-periodic Gevrey-2 asymmetric profile $f_w$ whose derivative satisfies $f_w'(0) \in (3/4,1)$ and $f_w' \ge -w$, we derive an exact distributional contact-term identity for $\nabla^2 p = (\cR \otimes \cR)\partial_2(\chi g)$ on $\R^2$. Splitting the singular integral at $\min(R, \eta/(\lambda\Gamma))$ and $R$ yields global one-sided Hessian control $\nabla^2 p \preceq 2\eta I$ and a log-free velocity gradient bound $\|\nabla u\|_{L^\infty(\R^2)} \le 2\Gamma\sin\delta + 2\eta$ whenever $\lambda R \ge C_1\log(e + \Gamma/\eta)$.
+
+\item \textbf{Exact gradient-ray Hessian identity (Lemma \ref{lem:ray-hessian}).}
+For any smooth solution $(P,U)$ of \eqref{eq:ipm} with $\nabla^2 p_P \preceq C_* I$, the WKB phase gradient $v = \nabla\phi$ ($D_t\phi = 0$) and ray amplitude $g_n$ ($D_t g_n = \sigma_n g_n$) satisfy the exact identity
+\[
+\frac{D_t(|v| g_n)}{|v| g_n} = -\frac{\langle v^\perp, (\nabla^2 p_P) v^\perp\rangle}{|v|^2} \ge -C_* \qquad \text{on } [0,T^*]\times\R^2.
+\]
+Consequently, $|v(t)|g_n(t)$ decays monotonically backward in time (up to $e^{C_* T^*}$) across \emph{all} earlier layers $[0,t_{n-1}]$. This single identity simultaneously guarantees: (a) global dynamic one-sided Hessian persistence $\nabla^2(p^{(n)} - p^{(n-1)}) \preceq 2\eta_n I$ across both right-sign ($v_2 \ge 0$) and post-flip wrong-sign ($v_2 < 0$) regimes, and (b) uniform $C^{n+5}$ suppression on the entire interval $[0, t_{n-1}]$ with no forward Gronwall amplification.
+
+\item \textbf{Anisotropically rescaled composite shear flow and mixed-radius Lax--Milgram elliptic estimate (Propositions \ref{prop:comp-flow} and \ref{prop:elliptic-gevrey}).}
+On each epoch $I_j = [t_j, t_{j+1}]$, the dominant shear velocity $u_{\mathrm{dom}} = U^{(n-1)} + u_{\mathrm{app},0}^{(n)}$ has large integrated shear $L \asymp \Gamma_n/(\Gamma_{n-1} d_{n-1}) \gg 1$. Pulling back by the parent flow $\Psi^{(n-1)}_t$ reduces the incremental flow $\Xi_t$ to a nearly pure 1D shear in $(k_n\cdot y, k_n^\perp\cdot y)$; an anisotropic rescaling $\hat\tau = (k_n^\perp\cdot y)/L$ yields $\|D\Psi_t\|_{L^\infty} \le C L_{\mathrm{tot}}$ and a \emph{polynomial} Gevrey-2 parameter $A_M$ (zero $\exp(L)$ loss). For the pulled-back pressure equation $\diver(M M^T\nabla\tilde\pi) = \diver(M\tilde g)$ with $\det M \equiv 1$, uniform coercivity $M M^T \succeq L_{\mathrm{tot}}^{-2} I$ and Young's $\ell^1 * \ell^2 \to \ell^2$ convolution inequality give both unweighted and $\sqrt{|\alpha|}$-weighted $\ell^2$-Gevrey-2 bounds at radius $\tilde A = 8 L_{\mathrm{tot}}^2 \|M M^T\|_{G^\infty_{A_M}} A_M$ with zero $\exp(L_{\mathrm{tot}})$ loss.
+
+\item \textbf{Exact nonlinear relative-flow system and direct 2D Piola identity (Theorem \ref{thm:nonlinear-backward}).}
+Comparing the exact backward solution $\rho$ to the optimally truncated WKB approximant $\bar\rho$ ($\rho(T^*) = \bar\rho(T^*)$) via the area-preserving relative flow $\Theta(t,x) = \bar\Phi_{T^*\to t}(\Phi_{t\to T^*}(x))$ and displacement $\eta = x - \Theta$ yields the exact nonlinear decomposition $\rho(t,x) = \bar\rho(t,x-\eta) + Q_r(t,x)$, where $(Q_r,\eta)$ solves a closed backward system with $Q_r(T^*) = \eta(T^*) = 0$ and zero Taylor error. Pulling back by $\Psi_t$ eliminates $u_{\mathrm{dom}}$ identically, while differentiating the exact 2D determinant identity $\diver_y(M E) = \det(DE) = \frac{1}{2}\diver_y(\adj(DE)E)$ directly gives
+\begin{align*}
+\diver_y(M D^\alpha E) &= \diver_y\bigg[-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D^\beta M)(D^{\alpha-\beta}E) + \adj(DE)D^\alpha E \\
+&\qquad\qquad + \frac{1}{2}\sum_{0<\beta<\alpha}\binom{\alpha}{\beta}\adj(D^{\beta+1}E)(D^{\alpha-\beta}E)\bigg].
+\end{align*}
+Every linear term is strictly lower-triangular ($|\beta| \ge 1$) and every quadratic term has derivative order at most $|\alpha|$ (zero derivative loss), closing the backward $\ell^2$-Gevrey-2 bootstrap with polynomial Gevrey parameter and $O((1+\Delta t)e^{C_*\Delta t}\ep_K)$ amplitude.
+\end{enumerate}
+
+\section{Gevrey-2 spaces, asymmetric profiles, and global $\R^2$ pressure Hessian}\label{sec:stage1}
+
+\subsection{Gevrey-2 norms, Banach algebra, and composition}\label{subsec:gevrey}
+
+Throughout the paper, for multi-indices $\alpha = (\alpha_1,\alpha_2) \in \Z_{\ge 0}^2$ we write $|\alpha| = \alpha_1 + \alpha_2$, $D^\alpha = \partial_{x_1}^{\alpha_1}\partial_{x_2}^{\alpha_2}$, and $\binom{\alpha}{\beta} = \binom{\alpha_1}{\beta_1}\binom{\alpha_2}{\beta_2}$. For $A > 0$ (equivalently $\tau = A^{-1} > 0$), we define the $\ell^1$-weighted $L^\infty$ Gevrey-2 multiplier norm and the $\ell^2$-weighted $L^2$ Gevrey-2 norms on $\R^2$ by
+\begin{align}
+\|a\|_{G^\infty_A} &:= \sum_{\beta \in \Z_{\ge 0}^2} \frac{A^{-|\beta|}}{(|\beta|!)^2} \|D^\beta a\|_{L^\infty(\R^2)}, \label{eq:Ginf-norm}\\
+\|h\|_{\cG^2_A}^2 &:= \sum_{\alpha \in \Z_{\ge 0}^2} \frac{A^{-2|\alpha|}}{((|\alpha|!)^2)^2} \|D^\alpha h\|_{L^2(\R^2)}^2, \qquad
+\|h\|_{\cG^2_{A,1/2}}^2 := \sum_{\alpha \in \Z_{\ge 0}^2} |\alpha|\,\frac{A^{-2|\alpha|}}{((|\alpha|!)^2)^2} \|D^\alpha h\|_{L^2(\R^2)}^2, \label{eq:G2-norm}
+\end{align}
+where for matrix-valued $a$ we use the spectral operator norm $\|D^\beta a\|_{L^\infty(\R^2)} = \sup_{x\in\R^2}\|D^\beta a(x)\|_{\mathrm{op}}$. For $m \in \Z_{\ge 0}$ and functions $h(y,s)$ on $\R^2 \times \T$ ($\T := \R/2\pi\Z$), we also use the $m$-shifted Gevrey-2 norm
+\begin{equation}\label{eq:shifted-norm}
+\|h\|_{m,A}^2 := \sum_{\alpha \in \Z_{\ge 0}^2,\, k \ge 0} \frac{A^{-2(m+|\alpha|+k)}}{(((m+|\alpha|+k)!)^2)^2} \|D_y^\alpha \partial_s^k h\|_{L^2(\R^2\times\T)}^2,
+\end{equation}
+and for $s$-independent $h(y)$ on $\R^2$ we write $\|h\|_{m,A}$ for the same sum restricted to $k = 0$ (normalized by $(2\pi)^{1/2}$ so $\|h\|_{L^2(\R^2\times\T)} = (2\pi)^{1/2}\|h\|_{L^2(\R^2)}$).
+
+\begin{lemma}[Gevrey-2 multiplier and 2D/3D algebra bounds]\label{lem:gevrey-algebra}
+There exists a universal constant $C_{\mathrm{alg}} \ge 1$ such that for every $A \ge 1$ and $m, m_1, m_2 \in \Z_{\ge 0}$:
+\begin{enumerate}
+\item[(i)] \emph{Multiplier bounds:} For $a, b \in G^\infty_A$ and $h \in \cG^2_A$,
+\begin{align*}
+\|ab\|_{G^\infty_A} &\le \|a\|_{G^\infty_A}\|b\|_{G^\infty_A}, \qquad \|ah\|_{m,A} \le \|a\|_{G^\infty_A}\|h\|_{m,A},\\
+\|ah\|_{\cG^2_{A,1/2}} &\le \|a\|_{G^\infty_A}\|h\|_{\cG^2_{A,1/2}} + \|a\|_{G^\infty_{A/\sqrt{2}}}\|h\|_{\cG^2_A}.
+\end{align*}
+\item[(ii)] \emph{Sobolev embedding and $\ell^2$-algebra:} For $f, g$ on $\R^2$ (or on $\R^2\times\T$),
+\[
+\|f\|_{L^\infty} \le C_{\mathrm{alg}} A^2 \|f\|_{\cG^2_A}, \qquad \|Df\|_{L^\infty} \le C_{\mathrm{alg}} A^3 \|f\|_{\cG^2_A},
+\]
+and for all $m_1, m_2 \in \Z_{\ge 0}$ (with $m = m_1 + m_2$),
+\begin{equation}\label{eq:shifted-algebra}
+\|fg\|_{m,A} \le C_{\mathrm{alg}} A^2 \|f\|_{m_1,A}\|g\|_{m_2,A},
+\end{equation}
+as well as $\|fg\|_{\cG^2_A} \le C_{\mathrm{alg}} A \|f\|_{\cG^2_A}\|g\|_{\cG^2_A}$ on $\R^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $w_N := A^{-N}/(N!)^2$. For any multi-indices $\beta,\gamma$ with $|\beta|=j$, $|\gamma|=N-j$ and any shift $m \ge 0$,
+\begin{equation}\label{eq:binom-gevrey}
+\begin{aligned}
+\binom{\beta+\gamma}{\beta} \frac{w_{m+N}}{w_j w_{m+N-j}}
+&\le \binom{N}{j}\frac{(j!)^2((m+N-j)!)^2}{((m+N)!)^2} \\
+&\le \binom{m+N}{j}\frac{(j!)^2((m+N-j)!)^2}{((m+N)!)^2}
+= \binom{m+N}{j}^{-1} \le 1.
+\end{aligned}
+\end{equation}
+Thus $\|ab\|_{G^\infty_A} \le \|a\|_{G^\infty_A}\|b\|_{G^\infty_A}$, and Young's convolution inequality $\ell^1(\Z_{\ge 0}^2) * \ell^2(\Z_{\ge 0}^2) \to \ell^2(\Z_{\ge 0}^2)$ yields $\|ah\|_{m,A} \le \|a\|_{G^\infty_A}\|h\|_{m,A}$. For the $\sqrt{|\alpha|}$-weighted norm, $\sqrt{|\beta+\gamma|} \le \sqrt{|\gamma|} + \sqrt{|\beta|} \le \sqrt{|\gamma|} + 2^{|\beta|/2}$, giving the third inequality in (i).
+
+For (ii), Sobolev embedding $H^2(\R^2\times\T) \hookrightarrow L^\infty(\R^2\times\T)$ gives $\|f\|_{L^\infty} \le C \sum_{|\alpha|+k \le 2} \|D_y^\alpha \partial_s^k f\|_{L^2} \le C_{\mathrm{alg}} A^2 \|f\|_{\cG^2_A}$ (and on $\R^2$, scaling by $A^{-1}$ via $\|f\|_{L^\infty(\R^2)} \le C(\|f\|_{L^2}^{1/2}\|D^2 f\|_{L^2}^{1/2} + \dots)$ gives the sharper factor $A$ in the 2D algebra). To prove \eqref{eq:shifted-algebra}, expand $D_y^\alpha \partial_s^k(fg)$ by Leibniz's rule with $N := m + |\alpha| + k$, $J_1 := m_1 + |\beta| + k_1$, and $J_2 := m_2 + |\alpha-\beta| + (k-k_1) = N - J_1$. For terms with $J_1 \le N/2$, place $D_y^\beta \partial_s^{k_1} f$ in $L^\infty \hookleftarrow H^2(\R^2\times\T)$ and $D_y^{\alpha-\beta}\partial_s^{k-k_1} g$ in $L^2$: the ratio of weights is bounded by
+\[
+\binom{|\alpha|}{|\beta|}\binom{k}{k_1}\frac{w_N}{w_{J_1+2} w_{J_2}}
+\le A^2 \frac{((J_1+1)(J_1+2))^2}{\binom{N}{J_1}}.
+\]
+For $J_1 \le 5$, there are $O(1)$ indices $(\beta,k_1)$ and the ratio is $\le C A^2$. For $6 \le J_1 \le N/2$, we have $\binom{N}{J_1} \ge \binom{N}{6} \ge c N^6 \ge c J_1^6$, while the number of triples $(\beta_1,\beta_2,k_1)$ with $|\beta|+k_1 = J_1 - m_1$ is at most $(J_1+1)^2$; hence $\sum_{6 \le J_1 \le N/2} (J_1+1)^2 \frac{((J_1+1)(J_1+2))^4}{\binom{N}{J_1}^2} \le C \sum_{J_1 \ge 6} J_1^{-2} < \infty$. By Cauchy--Schwarz in $(\beta,k_1)$ and symmetry for $J_2 < N/2$, summing over $(\alpha,k)$ yields \eqref{eq:shifted-algebra}.
+\end{proof}
+
+\begin{lemma}[Self-contained Gevrey-2 composition, pullback, and perturbed composition]\label{lem:gevrey-comp}
+There exists a universal constant $C_{\mathrm{comp}} \ge 128$ such that:
+\begin{enumerate}
+\item[(i)] \emph{Composition in $G^\infty$:} If $F \in G^\infty_{A_F}$ on $\R^2$ and $\Phi : \R^2 \to \R^2$ satisfies $D\Phi \in G^\infty_{A_\Phi}$, then $F \circ \Phi \in G^\infty_{A'}$ with $\|F \circ \Phi\|_{G^\infty_{A'}} \le \|F\|_{G^\infty_{A_F}}$ whenever $A' \ge 4 A_\Phi + 32 A_F \|D\Phi\|_{G^\infty_{A_\Phi}}$.
+\item[(ii)] \emph{Diffeomorphic pullback in $\cG^2$, $\|\cdot\|_{m,A}$, and $\cG^2_{A,1/2}$:} If $\Phi : \R^2 \to \R^2$ is a diffeomorphism with $J_{\min} := \inf_{y\in\R^2}|\det D\Phi(y)| > 0$ and $D\Phi \in G^\infty_{A_\Phi}$, and if $h \in \cG^2_A$ (or $\|h\|_{m,A} < \infty$), then for every $A' \ge 8 A_\Phi + 64 A \|D\Phi\|_{G^\infty_{A_\Phi}}$,
+\[
+\|h \circ \Phi\|_{\cG^2_{A'}} \le J_{\min}^{-1/2} \|h\|_{\cG^2_A}, \qquad
+\|h \circ \Phi\|_{m,A'} \le J_{\min}^{-1/2} \|h\|_{m,A}, \qquad
+\|h \circ \Phi\|_{\cG^2_{A',1/2}} \le \sqrt{2}\, J_{\min}^{-1/2} \|h\|_{\cG^2_{A,1/2}}.
+\]
+In particular, when $\det D\Phi \equiv 1$, the factor $J_{\min}^{-1/2}$ equals $1$.
+\item[(iii)] \emph{Perturbed $G^\infty$-composition at $\tilde A \ge 4 A_1$:} If $F \in G^\infty_{A_F}$, $D\Phi \in G^\infty_{A_\Phi}$, $A_1 := C_{\mathrm{comp}}(A_\Phi + A_F \|D\Phi\|_{G^\infty_{A_\Phi}})$, and $E \in \cG^2_{\tilde A}$ satisfies $\tilde A \ge 4 A_1$ and $C_{\mathrm{comp}} C_{\mathrm{alg}} \tilde A^3 \|E\|_{\cG^2_{\tilde A}} \le \frac{1}{4}$, then $F(\Phi - E) - F(\Phi) \in \cG^2_{\tilde A}$ satisfies
+\[
+\|F(\Phi - E) - F(\Phi)\|_{\cG^2_{\tilde A}} \le C_{\mathrm{comp}} A_F \|F\|_{G^\infty_{A_F}} \|E\|_{\cG^2_{\tilde A}},
+\]
+and if $E \in \cG^2_{\tilde A, 1/2}$ then
+\[
+\|F(\Phi - E) - F(\Phi)\|_{\cG^2_{\tilde A, 1/2}} \le C_{\mathrm{comp}} A_F \|F\|_{G^\infty_{A_F}} \big(\|E\|_{\cG^2_{\tilde A, 1/2}} + \|E\|_{\cG^2_{\tilde A}}\big).
+\]
+\item[(iv)] \emph{Near-identity perturbed $\cG^2$-composition from $A_1$ to $\tilde A \ge 64 A_1$:} If $h \in \cG^2_{A_1}$ and $\tilde E \in \cG^2_{\tilde A}$ satisfy $\tilde A \ge 64 A_1$ and $C_{\mathrm{comp}} C_{\mathrm{alg}} \tilde A^3 \|\tilde E\|_{\cG^2_{\tilde A}} \le \frac{1}{4}$, then
+\[
+\|h(\cdot - \tilde E) - h\|_{\cG^2_{\tilde A}} \le C_{\mathrm{comp}} A_1 \tilde A \|h\|_{\cG^2_{A_1}} \|\tilde E\|_{\cG^2_{\tilde A}}.
+\]
+\item[(v)] \emph{Finite-$N$ truncation:} For every integer $N \ge 10$, parts (iii) and (iv) remain valid verbatim (with the identical universal constants) when the full norms $\|\cdot\|_{\cG^2_{\tilde A}}$ and $\|\cdot\|_{\cG^2_{\tilde A, 1/2}}$ of $E$, $\tilde E$, and the output are replaced by the truncated sums $\|\cdot\|_{N,\tilde A}$ and $\|\cdot\|_{N,\tilde A, 1/2}$ over $|\alpha| \le N$, while retaining the full outer-profile norms $\|F\|_{G^\infty_{A_F}}$, $\|D\Phi\|_{G^\infty_{A_\Phi}}$, and $\|h\|_{\cG^2_{A_1}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For classical Gevrey composition theory see \cite{Kom79,Rod93}; we give a completely self-contained proof tracking all explicit constants and finite truncations from Taylor's chain rule and two elementary combinatorial inequalities. First, for any integers $m \ge q \ge 1$ and $j_1,\dots,j_q \ge 1$ with $j_1 + \dots + j_q = m$, we claim that
+\begin{equation}\label{eq:comb-fact}
+\frac{q!\, j_1!\cdots j_q!}{m!} \le 1,
+\qquad
+\frac{r!\, ((m+q)!)^2 \prod_{i=1}^q (j_i - 1)!}{((m+r)!)^2 q!} \le 1 \quad (\forall m \ge 0,\; 1 \le q \le r = j_1+\dots+j_q).
+\end{equation}
+The first bound follows by induction on $m - q$: for $m = q$ ($j_i \equiv 1$) both sides equal $1$, and reducing any $j_i \ge 2$ to $j_i - 1$ multiplies the left-hand side by $m/j_i \ge 1$ when reversing the step (equivalently, increasing $j_i \ge 1$ to $j_i+1$ multiplies the left-hand side by $(j_i+1)/(m+1) \le 1$). The second bound factors as
+\[
+\frac{r!(m+q)!}{(m+r)! q!} \cdot \frac{(m+q)!\prod_{i=1}^q(j_i-1)!}{(m+r)!}
+= \prod_{\ell=q+1}^r \frac{\ell}{m+\ell} \cdot \binom{m+r}{m+q,\, j_1-1, \dots, j_q-1}^{-1} \le 1,
+\]
+since $(m+q) + \sum_{i=1}^q (j_i - 1) = m + r$. Second, for any $\alpha = \beta^{(1)} + \dots + \beta^{(q)} \in \Z_{\ge 0}^2$ with $|\beta^{(i)}| = j_i$ and $|\alpha| = r$, comparing the coefficient of $\prod_{i=1}^q x_i^{\beta^{(i)}_1} y_i^{\beta^{(i)}_2}$ in $(x_1+\dots+x_q)^{\alpha_1}(y_1+\dots+y_q)^{\alpha_2}$ with its value at $y_i = x_i$ yields
+\begin{equation}\label{eq:multinom-2d}
+\frac{\alpha!}{\beta^{(1)}!\cdots\beta^{(q)}!} \le \frac{|\alpha|!}{|\beta^{(1)}|!\cdots|\beta^{(q)}|!}.
+\end{equation}
+
+\medskip
+\noindent\emph{Proof of (i).} At any $y_0 \in \R^2$, the ordered multivariate Taylor chain rule expresses $D^\alpha(F\circ\Phi)(y_0)/\alpha!$ as the coefficient $[z^\alpha]$ of $\sum_{q\ge 0}\frac{1}{q!}\sum_{\ell_1,\dots,\ell_q \in \{1,2\}} (\partial_{\ell_1}\cdots\partial_{\ell_q} F)(\Phi(y_0))\prod_{i=1}^q\big(\sum_{|\beta|\ge 1} \frac{D^\beta\Phi_{\ell_i}(y_0)}{\beta!} z^\beta\big)$. Taking absolute values, putting $z = (t,t)$, and summing over $|\alpha| = r \ge 1$ gives
+\[
+\sum_{|\alpha|=r} \frac{\|D^\alpha(F\circ\Phi)\|_{L^\infty}}{(r!)^2}
+\le \frac{1}{r!}\sum_{q=1}^r \left(\sum_{|\gamma|=q} \frac{\|D^\gamma F\|_{L^\infty}}{\gamma!}\right)
+\sum_{\substack{j_1+\dots+j_q=r \\ j_i \ge 1}} \prod_{i=1}^q \left(\sum_{\ell=1}^2\sum_{|\beta|=j_i}\frac{\|D^\beta\Phi_\ell\|_{L^\infty}}{\beta!}\right),
+\]
+where summing over $\ell \in \{1,2\}$ inside each factor accounts for all $2^q$ component choices. Set $F_q := \sum_{|\gamma|=q} \frac{A_F^{-q}}{(q!)^2}\|D^\gamma F\|_{L^\infty}$ and $\Phi_j := \sum_{\ell=1}^2\sum_{|\beta|=j} \frac{A_\Phi^{-(j-1)}}{((j-1)!)^2}\|D^\beta\Phi_\ell\|_{L^\infty}$, noting that $\sum_{j\ge 1} \Phi_j \le 4 \|D\Phi\|_{G^\infty_{A_\Phi}}$ (each $|\beta| = j \ge 1$ writes as $\beta' + e_a$ with $|\beta'| = j-1$, $a, \ell \in \{1,2\}$). Since $1/\gamma! \le 2^q/q!$ and $1/\beta! \le 2^{j_i}/j_i!$, we obtain
+\[
+\frac{1}{r!}\left(\frac{2^q (q!)^2}{q!} A_F^q F_q\right)\prod_{i=1}^q \left(\frac{2^{j_i}((j_i-1)!)^2}{j_i!} A_\Phi^{j_i-1}\Phi_{j_i}\right)
+= 2^{q+r} A_F^q A_\Phi^{r-q} F_q \frac{q!\prod_{i=1}^q(j_i-1)!}{r!}\prod_{i=1}^q \frac{\Phi_{j_i}}{j_i}.
+\]
+By \eqref{eq:comb-fact}, $\frac{q!\prod(j_i-1)!}{r!} \le 1$. Multiplying by $(A')^{-r} = (A')^{-q}\prod_{i=1}^q (A')^{-(j_i-1)}$ and summing over all $r \ge 1$ yields
+\[
+\sum_{r=1}^\infty \frac{(A')^{-r}}{(r!)^2}\sum_{|\alpha|=r}\|D^\alpha(F\circ\Phi)\|_{L^\infty}
+\le \sum_{q=1}^\infty F_q \left(\frac{4 A_F}{A'}\right)^q \left(\sum_{j=1}^\infty \Phi_j \left(\frac{2 A_\Phi}{A'}\right)^{j-1}\right)^q.
+\]
+For $A' \ge 4 A_\Phi + 32 A_F \|D\Phi\|_{G^\infty_{A_\Phi}}$, we have $2 A_\Phi/A' \le \frac{1}{2}$ and $\frac{4 A_F}{A'}\cdot 4\|D\Phi\|_{G^\infty_{A_\Phi}} \le \frac{1}{2}$, so the sum is at most $\sum_{q=1}^\infty 2^{-q} F_q \le \sum_{q\ge 1} F_q$. Adding $r = 0$ gives $\|F\circ\Phi\|_{G^\infty_{A'}} \le \|F\|_{G^\infty_{A_F}}$.
+
+\medskip
+\noindent\emph{Proof of (ii).} By change of variables, $\|(D^\gamma h)\circ\Phi\|_{L^2(\R^2)} \le J_{\min}^{-1/2}\|D^\gamma h\|_{L^2(\R^2)}$. Put $H_{m,q} := \big(\sum_{|\gamma|=q} \frac{A^{-2(m+q)}}{(((m+q)!)^2)^2}\|D^\gamma h\|_{L^2}^2\big)^{1/2}$ and $W_{m,r} := \big(\sum_{|\alpha|=r} \frac{(A')^{-2(m+r)}}{(((m+r)!)^2)^2}\|D^\alpha(h\circ\Phi)\|_{L^2}^2\big)^{1/2}$. By Cauchy--Schwarz over the $q+1$ multi-indices with $|\gamma| = q$, we have $\sum_{|\gamma|=q} \frac{\|D^\gamma h\|_{L^2}}{\gamma!} \le \frac{2^q\sqrt{q+1}}{q!} A^{m+q}((m+q)!)^2 H_{m,q}$. Bounding the $\ell^2$-norm over $|\alpha| = r$ by the $\ell^1$-norm and applying the same Fa\`a di Bruno expansion together with the second inequality in \eqref{eq:comb-fact} and $\sqrt{q+1} \le 2^q$ gives, for every $r \ge 1$,
+\[
+W_{m,r} \le J_{\min}^{-1/2} \sum_{q=1}^r H_{m,q}\,\theta^q\, c_{q, r-q},
+\]
+where $\rho := \frac{2 A_\Phi}{A'} \le \frac{1}{4}$, $\theta := \frac{8 A \cdot 4\|D\Phi\|_{G^\infty_{A_\Phi}}}{A'} \le \frac{1}{2}$, and $c_{q,d} \ge 0$ is the coefficient of $t^d$ in the probability-bounded power series $p_q(t) := \big((4\|D\Phi\|_{G^\infty_{A_\Phi}})^{-1}\sum_{j\ge 1}\Phi_j (\rho t)^{j-1}\big)^q$ (so $\sum_{d\ge 0} c_{q,d} = p_q(1) \le 1$, hence $c_{q,d}^2 \le c_{q,d}$). Applying Cauchy--Schwarz in $q$ (using $\sum_{q=1}^r \theta^q \le 1$) and summing over $r \ge 1$ gives
+\[
+\sum_{r=1}^\infty W_{m,r}^2 \le J_{\min}^{-1} \sum_{q=1}^\infty H_{m,q}^2 \theta^q \sum_{d=0}^\infty c_{q,d} \le J_{\min}^{-1}\sum_{q=1}^\infty H_{m,q}^2.
+\]
+Adding $r = 0$ yields $\|h\circ\Phi\|_{m,A'} \le J_{\min}^{-1/2}\|h\|_{m,A}$ (and the same for $m = 0$). For $\cG^2_{A',1/2}$, multiplying $W_{0,r}^2$ by $r = q + d$ and noting $\sum_{d\ge 0}(q+d) c_{q,d} = q p_q(1) + p_q'(1) \le q + q\sum_{j\ge 2}(j-1)\rho^{j-1}\frac{\Phi_j}{4\|D\Phi\|_{G^\infty_{A_\Phi}}} \le 2q$ (since $(j-1)4^{-(j-1)} \le 1$) gives $\|h\circ\Phi\|_{\cG^2_{A',1/2}} \le \sqrt{2}\,J_{\min}^{-1/2}\|h\|_{\cG^2_{A,1/2}}$.
+
+\medskip
+\noindent\emph{Proof of (iii).} Write $F(\Phi - E) - F(\Phi) = -\int_0^1 G(\Phi - s E)\cdot E\,ds$ with $G := \nabla F \in G^\infty_{2 A_F}$ ($\|G\|_{G^\infty_{2 A_F}} \le 4 A_F \|F\|_{G^\infty_{A_F}}$). For fixed $s \in [0,1]$, expand $D^\alpha(G(\Phi - s E) - G(\Phi))$ ($|\alpha| = r \ge 1$) by the ordered Fa\`a di Bruno formula and decompose by the number $k \in \{0,1,\dots,q\}$ of differentiated $E$-factors in $\prod_{i=1}^q (D^{\beta^{(i)}}\Phi - s D^{\beta^{(i)}} E)$:
+\begin{itemize}
+\item \emph{Zero differentiated $E$-factors ($k = 0$, evaluation-point shift):} Here the difference is
+\[
+\sum_{1 \le q \le r} \frac{1}{q!}\sum_{\ell_1,\dots,\ell_q} \Big((\partial_{\ell_1}\cdots\partial_{\ell_q} G)(\Phi - sE) - (\partial_{\ell_1}\cdots\partial_{\ell_q} G)(\Phi)\Big) \sum_{\beta^{(1)}+\dots+\beta^{(q)}=\alpha} \frac{\alpha!}{\beta^{(1)}!\cdots\beta^{(q)}!} \prod_{i=1}^q D^{\beta^{(i)}}\Phi_{\ell_i}.
+\]
+By the mean value theorem pointwise in $y$, $|(\partial_{\ell_1}\cdots\partial_{\ell_q} G)(\Phi(y) - sE(y)) - (\partial_{\ell_1}\cdots\partial_{\ell_q} G)(\Phi(y))| \le s \|\nabla D^\gamma G\|_{L^\infty}|E(y)|$, whose $L^2(\R^2)$ norm is at most $\|\nabla D^\gamma G\|_{L^\infty}\|E\|_{L^2(\R^2)}$. Applying the exact computation of (i) to $\nabla G \in G^\infty_{4 A_F}$ (with $A_1 \le \frac{1}{4}\tilde A$, absorbing $\sqrt{r}$ for $\cG^2_{\tilde A, 1/2}$ into $(A_1/\tilde A)^r \le 4^{-r}$) bounds the $k = 0$ contribution in both $\cG^2_{\tilde A}$ and $\cG^2_{\tilde A, 1/2}$ by $C A_F^2 \|F\|_{G^\infty_{A_F}} \|E\|_{L^2(\R^2)}$.
+\item \emph{At least one differentiated $E$-factor ($k \ge 1$):} For each fixed ordered tuple of lengths $(j_1,\dots,j_q)$ ($j_1+\dots+j_q = r$) and subset $E \subseteq \{1,\dots,q\}$ ($|E| = k \ge 1$), let $i_0 \in E$ achieve $j_0 := \max_{i\in E} j_i$. Place $D^{\beta^{(i_0)}} E$ in $L^2(\R^2)$, place $(\partial_{\ell_1}\cdots\partial_{\ell_q} G)(\Phi - sE)$ in $L^\infty$ (bounded by $(2 A_F)^q (q!)^2 G_q$), place each $\Phi$-factor in $L^\infty$ (bounded by $A_\Phi^{j_i-1}((j_i-1)!)^2\Phi_{j_i}$), and place every remaining $E$-factor ($i \in E\setminus\{i_0\}$) in $L^\infty(\R^2) \hookleftarrow H^2(\R^2)$ (bounded by $C_{\mathrm{Sob}}\tilde A^{j_i+2}((j_i+2)!)^2 E_{j_i+2}$). Once the $q-1$ multi-indices $\beta^{(i)}$ ($i \ne i_0$) are chosen, $\beta^{(i_0)} = \alpha - \sum_{i\ne i_0}\beta^{(i)}$ is uniquely determined; hence the number of admissible partitions $\beta^{(1)}+\dots+\beta^{(q)} = \alpha$ for fixed $(j_1,\dots,j_q)$ is at most $\prod_{i\ne i_0}(j_i + 1)$, and each component choice contributes a factor of $2$ (included in $\Phi_{j_i}$ and $E_n$). Using \eqref{eq:multinom-2d} (no $2^r$ loss), the $\tilde A$-weighted norm of a $(q, k, j_1,\dots,j_q)$ shell is bounded by
+\begin{align*}
+&\left(\frac{8 A_F}{\tilde A}\right)^q G_q \cdot \frac{q!\, j_0!\prod_{i\in\Phi}(j_i-1)!\prod_{i\in E\setminus\{i_0\}}\big[j_i!(j_i+1)^3(j_i+2)^2\big]}{r!} \\
+&\qquad \times \prod_{i\in\Phi}\Big(\frac{(j_i+1) A_\Phi^{j_i-1}}{\tilde A^{j_i-1}}\Phi_{j_i}\Big)
+\cdot E_{j_0} \prod_{i\in E\setminus\{i_0\}} \big(C_{\mathrm{Sob}}\tilde A^2 E_{j_i+2}\big).
+\end{align*}
+Observe how every regime of $j_0$ closes cleanly:
+\begin{enumerate}
+\item If $j_0 = 1$, then $j_i = 1$ for all $i \in E$, so each $i \in E\setminus\{i_0\}$ carries the small factor $C_{\mathrm{Sob}} 2^3 3^2 \tilde A^2 E_3 \le C \tilde A^2 \|E\|_{\cG^2_{\tilde A}} \ll 1$, while $(j_i+1)(A_\Phi/\tilde A)^{j_i-1} \le 2\cdot 2^{-(j_i-1)}$ for $i \in \Phi$ and $(8 A_F/\tilde A)^q$ provides geometric decay $\le 4^{-q}$ in $q$.
+\item For general $j_0 \ge 1$, split $E\setminus\{i_0\}$ into $E_{<20} := \{i : j_i \le 19\}$ (where $(j_i+1)^3(j_i+2)^2 \le 20^3\cdot 21^2$, absorbed by $C_{\mathrm{comp}}\tilde A^2\|E\|_{\cG^2_{\tilde A}} \le \frac{1}{4}$) and $E_{\ge 20} := \{i : j_i \ge 20\}$ (ordered as $i_1,\dots,i_p$). Writing $m_\ell := j_0 + j_{i_1} + \dots + j_{i_\ell} \ge \max(2 j_{i_\ell}, j_{i_\ell} + 20\ell)$ (since $j_0 \ge j_{i_\ell} \ge 20$), we factor
+\[
+\frac{q!\, j_0!\prod_{i\in E_{\ge 20}} j_i!}{(q-p)!\,(j_0 + \sum_{E_{\ge 20}} j_i)!}
+= \binom{q}{p}\prod_{\ell=1}^p \frac{\ell}{\binom{m_\ell}{j_{i_\ell}}}.
+\]
+For all $j \ge 20$ and $\ell \ge 1$, $\frac{\ell (j+1)^3 (j+2)^2 j^{5/2}}{\binom{\max(2j, j+20\ell)}{j}} \le \frac{1}{10}$ (simultaneously absorbing the $(j+1)$-fold partition multiplicity, a factor $\sqrt{j}$ for $\cG^2_{\tilde A, 1/2}$, and a summable $j^{-2}$ tail), while $\binom{q}{p} \le 2^q$ and $\frac{(q-p)!(j_0+\sum_{E_{\ge 20}} j_i)!\prod_{\mathrm{rest}} j_i!}{r!} \le 1$ by \eqref{eq:comb-fact}.
+\end{enumerate}
+Summing over all partitions via Young's $\ell^2 * \ell^1 \to \ell^2$ convolution inequality in $r = j_0 + (r - j_0)$ and combining with the $k = 0$ shift gives
+\begin{align*}
+\|G(\Phi - s E) - G(\Phi)\|_{\cG^2_{\tilde A}}
+&\le C A_F^2 \|F\|_{G^\infty_{A_F}} \|E\|_{\cG^2_{\tilde A}} \sum_{q=1}^\infty \left(\frac{32 A_F (4\|D\Phi\|_{G^\infty_{A_\Phi}} + C\tilde A^2\|E\|_{\cG^2_{\tilde A}})}{\tilde A}\right)^{q-1}\\
+&\le C A_F^2 \|F\|_{G^\infty_{A_F}} \|E\|_{\cG^2_{\tilde A}}
+\end{align*}
+whenever $\tilde A \ge 4 A_1$ and $C_{\mathrm{comp}} C_{\mathrm{alg}} \tilde A^3 \|E\|_{\cG^2_{\tilde A}} \le \frac{1}{4}$. Adding $(G\circ\Phi)\cdot E$ (bounded by Lemma \ref{lem:gevrey-algebra}(i)) and multiplying $(G(\Phi-sE)-G(\Phi))$ by $E$ via Lemma \ref{lem:gevrey-algebra}(ii) proves the $\cG^2_{\tilde A}$ bound. For $\cG^2_{\tilde A, 1/2}$, subadditivity $\sqrt{r} \le \sqrt{j_0} + \sum_{i\in\Phi}\sqrt{j_i} + \sum_{i\in E\setminus\{i_0\}}\sqrt{j_i}$ places $\sqrt{j_0}$ on $E_{j_0}$ (yielding $\|E\|_{\cG^2_{\tilde A, 1/2}}$), absorbs $\sqrt{j_i}$ ($i \in \Phi$) into $(A_\Phi/\tilde A)^{j_i-1} \le 4^{-(j_i-1)}$, and absorbs $\sqrt{j_i}$ ($i \in E_{\ge 20}$) into the $j^{5/2}$ margin above, completing (iii).
+\end{itemize}
+
+\medskip
+\noindent\emph{Proof of (iv).} Write $h(y - \tilde E(y)) - h(y) = -\int_0^1 (\nabla h)(y - s\tilde E(y))\cdot \tilde E(y)\,ds$. By our smallness assumption on $\tilde E$, $\Phi_s(y) := y - s\tilde E(y)$ satisfies $\det D\Phi_s \ge \frac{1}{2}$ and $\|D\Phi_s\|_{L^\infty} \le \frac{5}{4}$ on $\R^2$, while $\nabla h \in \cG^2_{2 A_1}$ satisfies $\|\nabla h\|_{\cG^2_{2 A_1}} \le 4 A_1 \|h\|_{\cG^2_{A_1}}$. Crucially, $\tilde A \ge 64 A_1$ provides a fixed geometric gap $(2 A_1/\tilde A)^q \le 32^{-q}$ that crushes stretching factors. In the ordered Fa\`a di Bruno expansion of $D^\alpha((\nabla h)\circ\Phi_s)$ with $1 \le q \le r$ and $\beta^{(1)}+\dots+\beta^{(q)} = \alpha$, let $M_* := \max(q, j_1,\dots,j_q)$ and place the \emph{single} factor achieving $M_*$ in $L^2(\R^2)$ (using $\|(D^\gamma\nabla h)\circ\Phi_s\|_{L^2} \le \sqrt{2}\|D^\gamma\nabla h\|_{L^2}$ when $M_* = q$, and placing $D^{\beta^{(i_0)}}\tilde E$ in $L^2$ when $M_* = j_{i_0} > q$), while placing all other factors in $L^\infty(\R^2) \hookleftarrow H^2(\R^2)$. In particular:
+\begin{itemize}
+\item When $j_1 = \dots = j_q = 1$ ($q = r$, the pure stretching shell), the $2^q$ component choices, $2^q$ partition choices, and stretching factor $\|D\Phi_s\|_{L^\infty}^q \le (5/4)^q$ combine with $(2 A_1/\tilde A)^q$ to give $(10 A_1/\tilde A)^q \le (10/64)^q < 6^{-q}$.
+\item When $M_* = j_{i_0} > q$, the factor $(q+1)^2(q+2)^2$ from placing $D^\gamma\nabla h$ in $L^\infty \hookleftarrow H^2$ is absorbed by $(4 A_1/\tilde A)^q \le 16^{-q}$, while the partition multiplicity $\prod_{i\ne i_0}(j_i + 1)$ and every remaining $\tilde E$-factor ($j_i \le j_{i_0}$) are bounded by the identical $j_i \le 19$ vs.\ $j_i \ge 20$ binomial bound relative to $M_*$ as in (iii).
+\item When $M_* = q \ge j_i$ with some $j_i \ge 2$, the same $j_i \le 19$ vs.\ $j_i \ge 20$ binomial bound applies with $q$ playing the role of $j_0$.
+\end{itemize}
+Summing via Young's $\ell^2 * \ell^1 \to \ell^2$ inequality yields $\|(\nabla h)\circ\Phi_s\|_{\cG^2_{\tilde A}} \le C A_1 \|h\|_{\cG^2_{A_1}}$, and multiplying by $\tilde E$ via Lemma \ref{lem:gevrey-algebra}(ii) proves (iv).
+
+\medskip
+\noindent\emph{Proof of (v).} In both (iii) and (iv), for any multi-index $|\alpha| = r \le N$, every derivative of $E$ (or $\tilde E$) produced by the chain rule has order at most $r \le N$, and every non-maximal factor $i \ne i_0$ satisfies $j_i \le j_0$ with $j_i + j_0 \le r \le N$, hence $j_i \le \lfloor N/2\rfloor$; placing it in $L^\infty \hookleftarrow H^2$ uses derivatives of order at most $j_i + 2 \le \lfloor N/2\rfloor + 2 \le N$ (since $N \ge 10$). Similarly $\|E\|_{L^\infty}, \|DE\|_{L^\infty}$ use order at most $3 \le N$. Thus all bounds in (iii)--(iv) close strictly within the truncation $|\alpha| \le N$ with no $N$-dependence.
+\end{proof}
+
+\subsection{Explicit asymmetric profile and global $\R^2$ one-sided pressure Hessian}\label{subsec:hessian}
+
+Let $\varphi(t) := \exp(-(1-t^2)^{-1})\mathbf{1}_{|t|<1} \in G^2_c((-1,1))$, with $c_\varphi := \varphi(0) = e^{-1}$ and $\mu_\varphi := \int_{-1}^1 \varphi(t)\,dt \in (0, 2e^{-1})$. For $w \in (0,1/4)$, define the $2\pi$-periodic, even, mean-zero Gevrey-2 function $h_w$ and its odd, $2\pi$-periodic, mean-zero primitive $f_w$ by
+\begin{equation}\label{eq:fw-def}
+h_w(s) := \frac{1}{c_\varphi}\varphi\!\left(\frac{s}{w}\right) - \frac{w\mu_\varphi}{2\pi c_\varphi} \quad (s \in [-\pi,\pi]), \qquad f_w(s) := \int_0^s h_w(\tau)\,d\tau.
+\end{equation}
+Then $h_w(0) = 1 - \frac{w\mu_\varphi}{2\pi c_\varphi} \in (3/4,1)$, $h_w(s) \ge -\frac{w\mu_\varphi}{2\pi c_\varphi} > -w$ for all $s \in \R$, $\|f_w\|_{L^\infty(\R)} \le \pi w$, and the unique $2\pi$-periodic mean-zero primitive $F_w$ of $f_w$ ($F_w' = f_w$) satisfies $\|F_w\|_{L^\infty(\R)} \le 2\pi^2 w$. Moreover, since $\varphi \in G^2_c((-1,1))$ with Gevrey-2 constant $A_\varphi$, we have
+\begin{equation}\label{eq:fw-gevrey}
+\|f_w^{(k)}\|_{L^\infty(\R)} \le C_\varphi (A_\varphi/w)^{k-1} ((k-1)!)^2 \qquad \forall k \ge 1.
+\end{equation}
+
+\begin{lemma}[Global $\R^2$ contact-term identity and one-sided pressure Hessian]\label{lem:profile-hessian}
+There exist universal constants $C_{\mathrm{CZ}}, C_1 \ge 1$ with the following property. Let $\delta \in (0,\pi/6)$, $k = (-\sin\delta,\cos\delta)$, $k^\perp = (-\cos\delta,-\sin\delta)$, $\Gamma > 0$, $\eta \in (0, \frac{1}{4}\Gamma\cos\delta)$, $w := \frac{\eta}{\Gamma\cos\delta} \in (0,1/4)$, $\lambda > 0$, and $R > 0$. Let $\chi \in G^2_c(B_R(0))$ be radial (which exists since Gevrey index $2 > 1$ is non-quasianalytic, e.g.\ by convolving or integrating $\varphi$) with $0 \le \chi \le 1$, $\chi \equiv 1$ on $B_{R/2}(0)$, and $\|\nabla^j \chi\|_{L^\infty} \le C_{\mathrm{cut}} R^{-j}$ for $j=1,2$. Set
+\begin{equation}\label{eq:layer-def}
+f(s) := \frac{\Gamma}{\lambda h_w(0)} f_w(s), \qquad g(x) := f(\lambda k\cdot x), \qquad \rho(x) := \chi(x) g(x).
+\end{equation}
+Then $\rho \in G^2_c(B_R(0))$ is odd, $\nabla\rho(0) = \Gamma k$, $\|g\|_{L^\infty(\R^2)} \le \frac{4\pi\eta}{\lambda}$, $\|\nabla g\|_{L^\infty(\R^2)} \le 2\Gamma$, and the pressure Hessian $\nabla^2 p = (\cR \otimes \cR)\partial_2\rho$ and velocity $u = -\Pj(\rho e_2)$ satisfy globally on $\R^2$:
+\begin{enumerate}
+\item[(i)] $\nabla^2 p(x) = -\chi(x)\,\lambda\cos\delta\, f'(\lambda k\cdot x)\,(k\otimes k) + E(x)$, where
+\begin{equation}\label{eq:contact-E}
+E_{jk}(x) = -\frac{1}{4}\big(\delta_{jk}\partial_2\chi + \delta_{j2}\partial_k\chi + \delta_{k2}\partial_j\chi\big)(x) g(x)
+- \mathrm{p.v.}\!\int_{\R^2} K_{jk2}(x-y)\big(\chi(y)-\chi(x)\big) g(y)\,dy,
+\end{equation}
+with $K_{jk2}(z) := \partial_j\partial_k\partial_2\big(\frac{1}{2\pi}\log|z|\big)$ homogeneous of degree $-3$ and mean-zero on $S^1$, and
+\begin{equation}\label{eq:E-bound}
+\|E\|_{L^\infty(\R^2)} \le C_{\mathrm{CZ}} \frac{\eta}{\lambda R}\left(1 + \log\!\left(e + \frac{\lambda R \Gamma}{\eta}\right)\right).
+\end{equation}
+\item[(ii)] Whenever $\lambda R \ge C_1 \log(e + \Gamma/\eta)$, we have globally on $\R^2$
+\begin{equation}\label{eq:global-hessian-vel}
+\nabla^2 p(x) \preceq 2\eta I \qquad \text{and} \qquad \|\nabla u\|_{L^\infty(\R^2)} \le 2\Gamma\sin\delta + 2\eta.
+\end{equation}
+\item[(iii)] Letting $F(s) := \frac{\Gamma}{\lambda h_w(0)} F_w(s)$ ($F' = f$) and $u_{\mathrm{df}} := \nabla^\perp\big(\chi(x)\frac{\sin\delta}{\lambda} F(\lambda k\cdot x)\big)$, we have $\diver u_{\mathrm{df}} \equiv 0$, $u_{\mathrm{df}} \in G^2_c(B_R(0))$, and $u_{\mathrm{err}} := u - u_{\mathrm{df}}$ satisfies $\|\nabla u_{\mathrm{err}}\|_{L^\infty(\R^2)} \le C_{\mathrm{CZ}}\frac{\eta}{\lambda R}(1 + \log(e + \frac{\lambda R\Gamma}{\eta}))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $f_w$ is odd and $\chi$ is radial, $\rho$ is odd and supported in $B_R(0)$. Using $h_w(0) \in (3/4,1)$, $h_w \ge -w$, and $\|f_w\|_{L^\infty} \le \pi w$, we obtain $\nabla\rho(0) = \Gamma k$, $\|g\|_{L^\infty} \le \frac{4\pi\eta}{\lambda}$, $\|\nabla g\|_{L^\infty} \le 2\Gamma$, and $-\lambda\cos\delta\, f'(\lambda k\cdot x) \le \frac{\Gamma\cos\delta}{h_w(0)} w = \frac{\eta}{h_w(0)} < \frac{4}{3}\eta$.
+
+To derive \eqref{eq:contact-E}, let $G(z) = \frac{1}{2\pi}\log|z|$ be the Newtonian potential ($\Delta G = \delta_0$) and $K_{jk}(z) := \partial_j\partial_k G(z) = \frac{1}{2\pi|z|^2}(\delta_{jk} - 2\hat z_j\hat z_k)$ ($\hat z = z/|z|$). For any $h \in \mathcal{S}(\R^2)$, since $\Delta p_h = -\partial_2 h$ gives $p_h = -(G * \partial_2 h)$, the standard Calder\'on--Zygmund contact formula yields
+\[
+\partial_j\partial_k p_h(x) = -\frac{1}{2}\delta_{jk}\partial_2 h(x) - \lim_{\ep\downarrow 0}\int_{|x-y|>\ep} K_{jk}(x-y)\partial_{y_2} h(y)\,dy.
+\]
+Integrating $\partial_{y_2}$ by parts on $|x-y|>\ep$ (with outward unit normal $-\hat z$ for $z=x-y$, and $\partial_{y_2} = -\partial_{z_2}$) gives
+\[
+-\int_{|x-y|>\ep} K_{jk}(x-y)\partial_{y_2} h(y)\,dy
+= -\int_{|x-y|>\ep} K_{jk2}(x-y) h(y)\,dy + \int_{|z|=\ep} K_{jk}(z)\,\hat z_2\, h(x-z)\,dS(z).
+\]
+Expanding $h(x-z) = h(x) - \ep \hat z\cdot\nabla h(x) + O(\ep^2)$ on $|z|=\ep$ and using the circle averages $\frac{1}{2\pi}\int_{S^1} \hat z_a\hat z_b\,d\theta = \frac{1}{2}\delta_{ab}$ and $\frac{1}{2\pi}\int_{S^1} \hat z_a\hat z_b\hat z_c\hat z_d\,d\theta = \frac{1}{8}(\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc})$, the boundary integral converges as $\ep \downarrow 0$ to
+\[
+\frac{1}{2}\delta_{jk}\partial_2 h(x) - \frac{1}{4}\big(\delta_{jk}\partial_2 h + \delta_{j2}\partial_k h + \delta_{k2}\partial_j h\big)(x).
+\]
+Adding $-\frac{1}{2}\delta_{jk}\partial_2 h(x)$ yields the exact identity
+\[
+\partial_j\partial_k p_h(x) = -\frac{1}{4}\big(\delta_{jk}\partial_2 h + \delta_{j2}\partial_k h + \delta_{k2}\partial_j h\big)(x) - \mathrm{p.v.}\!\int_{\R^2} K_{jk2}(x-y) h(y)\,dy.
+\]
+Applying this to $h = \chi g$ and subtracting $\chi(x)$ times the periodic plane-wave multiplier $\nabla^2 p_g(x) := -\lambda\cos\delta\, f'(\lambda k\cdot x)(k\otimes k)$ (which agrees identically with the symmetric spherical-truncation limit $\lim_{\rho\to\infty}\int_{\ep<|x-y|<\rho}$ on $2\pi$-periodic mean-zero plane waves) gives \eqref{eq:contact-E}.
+
+To prove \eqref{eq:E-bound} cleanly without angular cancellations at $r = 0$, we use the equivalent commutator representation in terms of the even degree-$-2$ kernel $K_{jk}$ (noting that the local $\delta$-term $-\frac{1}{2}\delta_{jk}\partial_2(\chi g)$ cancels identically in $[\cR_j\cR_k, \chi]$):
+\begin{align*}
+E_{jk}(x) &= (\nabla^2 p)_{jk}(x) - \chi(x)(\nabla^2 p_g)_{jk}(x)\\
+&= -\lim_{\substack{\ep\downarrow 0 \\ \rho\to\infty}}\int_{\ep < |x-y| < \rho} K_{jk}(x-y)\big(\chi(y)-\chi(x)\big)\partial_{y_2} g(y)\,dy
+- (\cR_j\cR_k)(g\partial_2\chi)(x).
+\end{align*}
+Split the first integral at $r_0 := \min(R, \frac{\eta}{\lambda\Gamma})$ and $2R$:
+\begin{enumerate}
+\item On $|x-y| \le r_0$: $|\chi(y)-\chi(x)| \le C R^{-1}|x-y|$ and $|\partial_2 g(y)| \le 2\Gamma$, so the integral is bounded by $\int_{|z|\le r_0} \frac{C}{|z|^2} R^{-1}|z| \Gamma\,dz \le C \frac{\Gamma r_0}{R} \le C \frac{\eta}{\lambda R}$.
+\item On $r_0 < |x-y| \le 2R$: integrating $\partial_{y_2} g(y)$ by parts on the annulus $r_0 \le |x-y| \le 2R$, where $K_{jk}(x-y)$ is smooth, gives
+\begin{align*}
+&-\int_{r_0<|x-y|<2R} K_{jk}(x-y)(\chi(y)-\chi(x))\partial_{y_2} g(y)\,dy \\
+&\qquad = \int_{r_0<|x-y|<2R} \Big[-K_{jk2}(x-y)(\chi(y)-\chi(x)) + K_{jk}(x-y)\partial_2\chi(y)\Big] g(y)\,dy\\
+&\qquad\quad - \int_{|x-y|=r_0, 2R} K_{jk}(x-y)(\chi(y)-\chi(x)) g(y)\,\nu_2\,dS(y).
+\end{align*}
+On $r_0 < |x-y| < 2R$, we have $|K_{jk2}(z)| \le C|z|^{-3}$, $|\chi(y)-\chi(x)| \le C R^{-1}|z|$, $|K_{jk}(z)| \le C|z|^{-2}$, $|\partial_2\chi| \le C R^{-1}$, and $|g| \le \frac{4\pi\eta}{\lambda}$, so the annulus bulk integral is bounded by
+\[
+C \frac{\eta}{\lambda R}\int_{r_0}^{2R} \frac{dr}{r} = C \frac{\eta}{\lambda R}\log\!\left(\frac{2R}{r_0}\right) \le C \frac{\eta}{\lambda R}\left(1 + \log\!\left(e + \frac{\lambda R\Gamma}{\eta}\right)\right),
+\]
+and the two circle boundary integrals at $r = r_0$ and $r = 2R$ are each bounded by $C r^{-2} (R^{-1} r) \frac{\eta}{\lambda} (2\pi r) = C \frac{\eta}{\lambda R}$.
+\item On $2R < |x-y| < \rho$: integrating $\partial_{y_2} g(y)$ by parts yields $\int_{2R<|x-y|<\rho} [-K_{jk2}(x-y)(\chi(y)-\chi(x)) + K_{jk}(x-y)\partial_2\chi(y)] g(y)\,dy$ plus a boundary integral at $|x-y|=2R$ of size $C\frac{\eta}{\lambda R}$ and an outer boundary integral at $|x-y|=\rho$ bounded by $C \rho^{-2} (\eta/\lambda) (2\pi\rho) = O(\rho^{-1}) \to 0$ as $\rho \to \infty$ (justifying the conditional convergence even when $\chi(x) \ne 0$). Since $\chi(y)$ and $\partial_2\chi(y)$ vanish for $|y| > R$, if $|x| \le 3R$ then $|\chi(y)-\chi(x)| \le 1$ and $\int_{|z|>2R} |z|^{-3}\,dz = O(R^{-1})$ (while $\partial_2\chi(y)$ is supported on $|y|<R$, giving $\int_{|y|<R} R^{-2} R^{-1}\,dy = O(R^{-1})$), yielding $O(\frac{\eta}{\lambda R})$. If $|x| > 3R$, then $\chi(x) = 0$ and $|x-y| \ge \frac{2}{3}|x| \ge 2R$ for all $y \in B_R(0)$, so the integral over $|y| < R$ is bounded by $C |x|^{-3} R^2 \frac{\eta}{\lambda} + C |x|^{-2} R^{-1} R^2 \frac{\eta}{\lambda} \le C \frac{\eta}{\lambda R}$.
+\end{enumerate}
+Finally, for the second term $(\cR_j\cR_k)(g\partial_2\chi)(x)$, write $H := g\partial_2\chi \in C_c^1(B_R(0))$ with $\|H\|_{L^\infty} \le C\frac{\eta}{\lambda R}$ and $\|\nabla H\|_{L^\infty} \le C(\frac{\Gamma}{R} + \frac{\eta}{\lambda R^2})$. The local $\delta$-term $-\frac{1}{2}\delta_{jk} H(x)$ is bounded by $C\frac{\eta}{\lambda R}$; splitting the principal-value integral of $\cR_j\cR_k H$ at $r_0$ and $2R$ (subtracting $H(x)$ on $|x-y| < r_0$ since $K_{jk}$ is mean-zero on $S^1$) gives
+\[
+\|(\cR_j\cR_k)(g\partial_2\chi)\|_{L^\infty(\R^2)} \le C r_0 \|\nabla H\|_{L^\infty} + C \|H\|_{L^\infty}\left(1 + \log\!\left(\frac{2R}{r_0}\right)\right) \le C \frac{\eta}{\lambda R}\left(1 + \log\!\left(e + \frac{\lambda R\Gamma}{\eta}\right)\right),
+\]
+where $r_0 \|\nabla H\|_{L^\infty} \le C\frac{\eta}{\lambda R}$ holds both when $r_0 = R \le \frac{\eta}{\lambda\Gamma}$ and when $r_0 = \frac{\eta}{\lambda\Gamma} < R$ (so $r_0/R < 1$). Combining all regions proves \eqref{eq:E-bound}.
+
+For (ii), if $\lambda R \ge C_1\log(e + \Gamma/\eta)$ with $C_1$ sufficiently large, then \eqref{eq:E-bound} implies $\|E\|_{L^\infty(\R^2)} \le \frac{1}{2}\eta$. Since $-\chi\lambda\cos\delta\, f'(\lambda k\cdot x)(k\otimes k) \preceq \frac{4}{3}\eta I$, we obtain $\nabla^2 p \preceq (\frac{4}{3} + \frac{1}{2})\eta I \preceq 2\eta I$. Moreover,
+\[
+\nabla u = -e_2\otimes\nabla\rho - \nabla^2 p
+= -\chi\lambda f'(\lambda k\cdot x)\big(e_2\otimes k - \cos\delta\, k\otimes k\big) - (e_2\otimes\nabla\chi) g - E.
+\]
+Because $e_2 - \cos\delta\, k = -\sin\delta\, k^\perp$ is orthogonal to $k$, the rank-one matrix $e_2\otimes k - \cos\delta\, k\otimes k = -\sin\delta\, k^\perp\otimes k$ has operator norm $\sin\delta$, whence $\|\nabla u\|_{L^\infty} \le 2\Gamma\sin\delta + C\frac{\eta}{\lambda R} + \frac{1}{2}\eta \le 2\Gamma\sin\delta + 2\eta$.
+
+For (iii), note that $u_{\mathrm{df}} = \chi\sin\delta\, g\, k^\perp + \frac{\sin\delta}{\lambda} F(\lambda k\cdot x)\nabla^\perp\chi$, while $u_{\mathrm{plane}} := -\Pj(g e_2) = \sin\delta\, g\, k^\perp$. Hence $u - u_{\mathrm{df}} = -[\Pj, \chi](g e_2) - \frac{\sin\delta}{\lambda} F(\lambda k\cdot x)\nabla^\perp\chi$, whose gradient equals $-E + (e_2\otimes\nabla\chi)g - \nabla(\frac{\sin\delta}{\lambda} F\nabla^\perp\chi)$ up to $\chi$-gradient terms bounded by $C\frac{\eta}{\lambda R}$, yielding the stated bound on $\|\nabla u_{\mathrm{err}}\|_{L^\infty}$.
+\end{proof}
+
+\begin{remark}[Avoiding the logarithmic contact error]\label{rem:contact-proof}
+Notice that the proof of Lemma \ref{lem:profile-hessian} uses only the even degree-$-2$ Calder\'on--Zygmund kernel $K_{jk} = \partial_j\partial_k G$ before integrating $\partial_{y_2} g$ by parts on the outer annulus $\{|x-y| > r_0\}$, thereby avoiding any subtle angular cancellation at $r = 0$ and obtaining the global bound \eqref{eq:E-bound} in closed form.
+\end{remark}
+
+\subsection{Backward Gevrey-2 stability of the compactly supported seed $\rho^{(0)}$}\label{subsec:seed}
+
+We now construct the base layer $\rho^{(0)}$ on $[0, T^*]$ by prescribing it at the terminal time $T^*$ and solving \eqref{eq:ipm} backward to $t = 0$.
+
+\begin{proposition}[Backward long-time Gevrey-2 stability of the compact seed]\label{prop:seed}
+Fix $d_0 \in (0,1/100)$, $\Gamma_0 = 1$, $\eta_0 = 2^{-6}$, $w_0 = \frac{\eta_0}{\cos d_0}$, $k_0 = (-\sin d_0,\cos d_0)$, $T^* \in (0, 6/d_0^2]$, and a radial cutoff $\phi \in G^2_c(B_1(0))$ with $0 \le \phi \le 1$ and $\phi \equiv 1$ on $B_{1/2}(0)$. For $R_0 \ge 100 T^*$, define the odd compactly supported terminal datum in unshrunk coordinates
+\begin{equation}\label{eq:seed-terminal}
+\rho^{(0)}(T^*, x) := \phi(x/R_0) f_0(k_0\cdot x) \in G^2_c(B_{R_0}(0)), \qquad f_0(s) := \frac{1}{h_{w_0}(0)} f_{w_0}(s).
+\end{equation}
+For every $\ep_0 \in (0, 10^{-3})$, there exists $R_0 = R_0(d_0, \ep_0) \ge 100 T^*$ such that the unique backward solution $\rho^{(0)}$ of \eqref{eq:ipm} exists smoothly in $G^2_c(\R^2)$ on $[0,T^*]$ and satisfies:
+\begin{enumerate}
+\item[(i)] $\supp(\rho^{(0)}(t)) \subset B_{1.1 R_0}(0)$ and $\|u^{(0)}(t)\|_{L^\infty(\R^2)} \le 1$ for all $t \in [0,T^*]$;
+\item[(ii)] the difference $w^{(0)}(t,x) := \rho^{(0)}(t,x) - \phi(x/R_0) f_0(k_0\cdot x)$ satisfies
+\[
+\sup_{t \in [0,T^*]} \|w^{(0)}(t)\|_{C^4(\R^2)} \le \ep_0, \qquad \sup_{t \in [0,T^*]} \|w^{(0)}(t)\|_{G^\infty_{A_0}} \le \ep_0,
+\]
+with a Gevrey-2 parameter $A_0 \le C_{\mathrm{seed}} d_0^{-C_{\mathrm{seed}}}$ \emph{independent of $R_0$};
+\item[(iii)] global one-sided pressure Hessian: $\nabla^2 p^{(0)}(t,x) \preceq 2\eta_0 I$ for all $(t,x) \in [0,T^*]\times\R^2$;
+\item[(iv)] the area-preserving flow $\Psi^{(0)}_t$ of $u_{\mathrm{dom}}^{(0)} := \nabla^\perp\big(\phi(x/R_0)\sin d_0\, F_0(k_0\cdot x)\big)$ with $\Psi^{(0)}_{T^*} = \Id$ satisfies $\|D\Psi^{(0)}_t\|_{L^\infty(\R^2)} \le C d_0^{-1}$ and $D\Psi^{(0)}_t \in G^\infty_{A_{M,0}}$ with $A_{M,0} \le C d_0^{-C}$ independent of $R_0$, and the residual velocity $W_{\mathrm{sub}}^{(0)} := (D\Psi^{(0)}_t)^{-1}(u^{(0)} - u_{\mathrm{dom}}^{(0)})\circ\Psi^{(0)}_t$ satisfies $\int_0^{T^*} \|D W_{\mathrm{sub}}^{(0)}(t)\|_{G^\infty_{A_0}}\,dt \le \ep_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $\bar\rho(x) := \phi(x/R_0) f_0(k_0\cdot x)$, $\bar u := -\Pj(\bar\rho e_2)$, and $u_{\mathrm{err}}^{(0)} := \bar u - u_{\mathrm{dom}}^{(0)}$. By Lemma \ref{lem:profile-hessian} with $\lambda = 1$, $R = R_0$, $\Gamma = 1$, and $\eta = \eta_0$, for $R_0 \ge C_1\log(e + \eta_0^{-1})$ we have $\nabla^2\bar p \preceq \frac{3}{2}\eta_0 I$ globally on $\R^2$, $\|\nabla\bar u\|_{L^\infty} \le 2\sin d_0 + 2\eta_0$, $\|\bar u\|_{L^\infty} \le 4\pi\eta_0\sin d_0 + C R_0^{-1}\log R_0 \le \frac{1}{2}$, and $\|\nabla u_{\mathrm{err}}^{(0)}\|_{L^\infty} \le C R_0^{-1}\log R_0$. Moreover, since $u_{\mathrm{err}}^{(0)}(0) = 0$ by oddness, $\|u_{\mathrm{err}}^{(0)}\|_{L^\infty(B_{R_0})} \le C\log R_0$ (in fact, applying the exact commutator representation of Lemma \ref{lem:profile-hessian} to $u_{\mathrm{err}}^{(0)} = -[\Pj, \phi(\cdot/R_0)](f_0(k_0\cdot) e_2) - \sin d_0\, F_0\nabla^\perp(\phi(\cdot/R_0))$ and integrating $\partial_{y_2} F_0$ by parts gives $\|u_{\mathrm{err}}^{(0)}\|_{L^\infty(\R^2)} \le C R_0^{-1}\log R_0$). Since $k_0^\perp\cdot\nabla(f_0(k_0\cdot x)) \equiv 0$ and $\nabla\bar\rho$ vanishes identically outside $B_{R_0}(0)$, the residual $R_{\mathrm{seed}} := -\bar u\cdot\nabla\bar\rho = -(u_{\mathrm{dom}}^{(0)} + u_{\mathrm{err}}^{(0)})\cdot\nabla\bar\rho$ is compactly supported in $B_{R_0}(0)$ with $\|R_{\mathrm{seed}}\|_{L^\infty} \le C R_0^{-1}\log R_0$.
+
+Fixing $d_0$ first and choosing $R_0 = R_0(d_0,\ep_0)$ afterward, we work in the $W^{1,4}$-based Gevrey-2 norm $X_\tau(h) := \|h\|_{G^{1,4}_{1/\tau}} := \sum_\alpha \frac{\tau^{|\alpha|}}{(|\alpha|!)^2}\|D^\alpha h\|_{W^{1,4}(\R^2)}$ (noting $\|\mathbf{1}_{B_{R_0}}\|_{L^4(\R^2)} \asymp R_0^{1/2}$ whereas $\|\mathbf{1}_{B_{R_0}}\|_{L^2(\R^2)} \asymp R_0$), pulled back by the flow $\Psi^{(0)}_t$ of $u_{\mathrm{dom}}^{(0)}$ ($\Psi^{(0)}_{T^*} = \Id$).
+\begin{enumerate}
+\item Because $u_{\mathrm{dom}}^{(0)}$ is a nearly one-dimensional shear along $k_0^\perp$ with $b(x) = \phi(x/R_0)\sin d_0$ and $A_b \le C R_0^{-1}$, Proposition \ref{prop:comp-flow} below (with $U = 0$ and integrated shear $L_0 = 1 + T^*\sin d_0 \le 7/d_0$) yields \emph{polynomial} growth $\|D\Psi^{(0)}_t\|_{L^\infty} \le C d_0^{-1}$ (not exponential in $T^*$) and $M^{(0)} := (D\Psi^{(0)}_t)^{-1} \in G^\infty_{A_{M,0}}$ with $A_{M,0} \le C d_0^{-2} A_\varphi/w_0$ independent of $R_0$ whenever $R_0 \ge C d_0^{-4}$.
+\item Since $\bar\rho \in G^\infty_{A_{\mathrm{bg}}}$ ($A_{\mathrm{bg}} = C A_\varphi/w_0$ independent of $R_0$), $\supp(R_{\mathrm{seed}}) \subset B_{R_0}(0)$, and $\|\mathbf{1}_{B_{R_0}}\|_{L^4} \le C R_0^{1/2}$, Lemma \ref{lem:gevrey-comp} yields
+\[
+\|R_{\mathrm{seed}}\circ\Psi^{(0)}_t\|_{G^{1,4}_{A_1}} \le C(d_0) R_0^{-1/2}\log R_0, \qquad \|D W_{\mathrm{err}}^{(0)}\|_{G^\infty_{A_1}} \le C(d_0) R_0^{-1}\log R_0,
+\]
+where $W_{\mathrm{err}}^{(0)} := M^{(0)}(u_{\mathrm{err}}^{(0)}\circ\Psi^{(0)}_t)$ and $A_1 \le C d_0^{-3} A_\varphi/w_0$ is independent of $R_0$.
+\item For the conjugated Leray projector $\tilde\Pj_t h := (\Pj(h\circ(\Psi^{(0)}_t)^{-1}))\circ\Psi^{(0)}_t$, area preservation $\det D\Psi^{(0)}_t \equiv 1$ gives $\|\tilde\Pj_t\|_{L^4\to L^4} = \|\Pj\|_{L^4\to L^4} = C_4$. Likewise, with $J := D\Psi^{(0)}_t$ and $M^{(0)} = J^{-1}$, the elliptic equation $\diver_y(a\nabla_y\psi) = \diver_y(F)$ ($a := M^{(0)}(M^{(0)})^T$) pulls back via the Piola identity from $\Delta_x(\psi\circ(\Psi^{(0)}_t)^{-1}) = \diver_x((J F)\circ(\Psi^{(0)}_t)^{-1})$, giving $\|\nabla_y\psi\|_{L^4} \le C_4 L_0^2 \|F\|_{L^4}$. Differentiating by $D_y^\alpha$ and weighting by $\tilde A^{-|\alpha|}/(|\alpha|!)^2$ with $\tilde A := 8 C_4 L_0^2 \|a\|_{G^\infty_{A_{M,0}}} A_{M,0} \le C d_0^{-6} A_\varphi/w_0$ (using \eqref{eq:binom-gevrey} so the commutator sum is bounded by $\frac{1}{3} < \frac{1}{2}$) yields $\|\tilde\Pj_t h\|_{G^{1,4}_{\tilde A}} \le 2 C_4 L_0^3 \|h\|_{G^{1,4}_{\tilde A}}$ uniformly on $[0,T^*]$, completely independent of $R_0$.
+\item Pulling back the exact backward error equation $(\partial_t + (u_{\mathrm{dom}}^{(0)} + u_{\mathrm{err}}^{(0)} + u_{w^{(0)}})\cdot\nabla)w^{(0)} + u_{w^{(0)}}\cdot\nabla\bar\rho = R_{\mathrm{seed}}$ ($w^{(0)}(T^*) = 0$) by $\Psi^{(0)}_t$ eliminates $u_{\mathrm{dom}}^{(0)}$ identically and yields for $\tilde w := w^{(0)}\circ\Psi^{(0)}_t$:
+\[
+\partial_t\tilde w + b\cdot\nabla_y\tilde w + \tilde u_{\tilde w}\cdot\nabla_y(\bar\rho\circ\Psi^{(0)}_t) = R_{\mathrm{seed}}\circ\Psi^{(0)}_t, \qquad \tilde w(T^*) = 0,
+\]
+where $b := W_{\mathrm{err}}^{(0)} + \tilde u_{\tilde w}$ and $\tilde u_{\tilde w} := M^{(0)}(-\tilde\Pj_t(\tilde w e_2))$. Defining the backward-shrinking radius $\tau(t)$ via $\tau(T^*) := \tau_0 := \tilde A^{-1}$ and $\tau'(t) = C_0 X^+_{\tau(t)}(b(t))$ (where $X^+_\tau$ omits the zeroth-order summand, following the Kukavica--Vicol Gevrey transport calculus \cite{KV11}), the summed commutator $[D_y^\alpha, b\cdot\nabla_y]\tilde w$ is bounded by $C_0 X^+_{\tau(t)}(b(t))\,\partial_\tau X_{\tau(t)}(\tilde w)$ and cancels identically against $\tau'(t)\partial_\tau X_{\tau(t)}(\tilde w)$, while the order-zero term $\tilde u_{\tilde w}\cdot\nabla_y(\bar\rho\circ\Psi^{(0)}_t)$ requires no radius shrinking and contributes a Gronwall growth factor $\exp(C T^* L_0^3 \|\nabla(\bar\rho\circ\Psi^{(0)}_t)\|_{G^\infty_{\tilde A}}) \le \exp(C/d_0^6)$ independent of $R_0$. Under the bootstrap hypothesis $C_0\int_t^{T^*} X^+_{\tau(s)}(b(s))\,ds \le \frac{1}{2}\tau_0$ (so $\tau(t) \in [\frac{1}{2}\tau_0, \tau_0]$), choosing $R_0 = R_0(d_0,\ep_0) \ge 100 T^*$ large enough so that $C(d_0) e^{C/d_0^6} R_0^{-1/2}\log R_0 \le \min(\frac{1}{8}\tau_0 (1 + T^*)^{-1}, \ep_0 (1 + C_{\mathrm{Sob}}(d_0))^{-1})$ strictly closes the radius bootstrap and yields $\sup_{t\in[0,T^*]} \|\tilde w(t)\|_{G^{1,4}_{2\tilde A}} \le \ep_0 (1 + C_{\mathrm{Sob}}(d_0))^{-1}$. By $W^{1,4}(\R^2) \hookrightarrow L^\infty(\R^2)$ and Lemma \ref{lem:gevrey-comp}(i) (composing with $(\Psi^{(0)}_t)^{-1}$), we obtain $\|w^{(0)}(t)\|_{G^\infty_{A_0}} \le \ep_0$ with polynomial $A_0 \le C d_0^{-C}$ independent of $R_0$, $\|w^{(0)}(t)\|_{C^4(\R^2)} \le \ep_0$, $\|\nabla^2 p_{w^{(0)}}(t)\|_{L^\infty} \le C\|w^{(0)}(t)\|_{W^{2,4}} \le \frac{1}{2}\eta_0$ (hence $\nabla^2 p^{(0)} \preceq 2\eta_0 I$), $\|u^{(0)}(t)\|_{L^\infty} \le 1$, and $\supp(\rho^{(0)}(t)) \subset B_{R_0 + T^*}(0) \subset B_{1.1 R_0}(0)$ since $R_0 \ge 100 T^*$.
+\end{enumerate}
+\end{proof}
+
+
+\section{Composite shear flows, elliptic Gevrey-2 estimates, and exact nonlinear backward stability}\label{sec:nonlinear}
+
+In this section we establish the three analytic engines that allow us to propagate Gevrey-2 regularity backward across a shear epoch $I = [t_-, t_+] \subset [0, T^*]$ without incurring exponential-in-shear Gevrey radius or amplitude loss.
+
+\subsection{Anisotropically rescaled composite shear flows}\label{subsec:comp-flow}
+
+\begin{proposition}[Composite shear flow with polynomial Gevrey-2 parameter]\label{prop:comp-flow}
+Let $I = [t_-, t_+]$ have length $\Delta t = t_+ - t_- > 0$, let $U \in C(I; G^\infty)$ be a divergence-free velocity field whose area-preserving flow $\Psi^{\mathrm{bg}}_t$ ($\Psi^{\mathrm{bg}}_{t_+} = \Id$, $\det D\Psi^{\mathrm{bg}}_t \equiv 1$) satisfies
+\[
+\sup_{t \in I} \|D\Psi^{\mathrm{bg}}_t\|_{L^\infty(\R^2)} \le L_{\mathrm{bg}}, \qquad \sup_{t \in I} \|D\Psi^{\mathrm{bg}}_t\|_{G^\infty_{A_{\mathrm{bg}}}} \le C_{\mathrm{bg}} L_{\mathrm{bg}},
+\]
+for constants $L_{\mathrm{bg}} \ge 1$, $A_{\mathrm{bg}} \ge 1$, $C_{\mathrm{bg}} \ge 1$. Let $\phi$ solve $(\partial_t + U\cdot\nabla)\phi = 0$ on $I\times\R^2$ with terminal datum $\phi(t_+, x) = k\cdot x$ ($|k| = 1$). Let $f \in C^\infty(\R)$ be $2\pi$-periodic and mean-zero with $2\pi$-periodic mean-zero primitive $F$ ($F' = f$) satisfying, for parameters $\lambda \ge 1$, $\eta \in (0,1)$, $\Gamma \ge 1$, $A_f \ge 1$,
+\begin{equation}\label{eq:f-hyp}
+\|F\|_{L^\infty(\R)} + \|f\|_{L^\infty(\R)} \le \frac{C_0 \eta}{\lambda}, \qquad \|f^{(k)}\|_{L^\infty(\R)} \le \|f'\|_{L^\infty(\R)} A_f^{k-1} ((k-1)!)^2 \quad \forall k \ge 1,
+\end{equation}
+and let $b \in C(I; G^\infty_{A_b})$ satisfy $\sup_{t\in I} \|b(t)\|_{G^\infty_{A_b}} \le B_0$ with $A_b \ge 1$ independent of $\lambda$. Define the divergence-free composite velocity
+\[
+u_{\mathrm{dom}}(t,x) := U(t,x) + \nabla^\perp\!\Big(b(t,x)\,\lambda^{-1} F\big(\lambda\phi(t,x)\big)\Big)
+\]
+and set $L := 1 + \int_I \lambda \|b(t)\|_{L^\infty}\|f'\|_{L^\infty}\,dt$. Let $A_{\tilde b} := C_{\mathrm{comp}}(A_{\mathrm{bg}} + A_b C_{\mathrm{bg}} L_{\mathrm{bg}})$. Whenever
+\begin{equation}\label{eq:lambda-comp-hyp}
+\lambda \ge 100 C_0 (1 + \Delta t) L (1 + B_0) A_{\tilde b}^2,
+\end{equation}
+the area-preserving flow $\Psi_t = \Psi^{\mathrm{bg}}_t \circ \Xi_t$ of $u_{\mathrm{dom}}$ on $I$ with $\Psi_{t_+} = \Id$ satisfies $\det D\Psi_t \equiv 1$ and, for a universal constant $C \ge 1$,
+\begin{equation}\label{eq:comp-flow-bound}
+\sup_{t \in I} \|D\Psi_t\|_{L^\infty(\R^2)} \le C L_{\mathrm{bg}} L, \qquad \sup_{t \in I} \|D\Psi_t\|_{G^\infty_{A_M}} + \sup_{t \in I} \|(D\Psi_t)^{-1}\|_{G^\infty_{A_M}} \le C C_{\mathrm{bg}} L_{\mathrm{bg}} L,
+\end{equation}
+with polynomial Gevrey-2 parameter
+\begin{equation}\label{eq:AM-def}
+A_M := C\Big(A_{\mathrm{bg}} + C_{\mathrm{bg}} L_{\mathrm{bg}} \max\big(\lambda A_f,\, L A_{\tilde b}\big)\Big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\Psi_t = \Psi^{\mathrm{bg}}_t \circ \Xi_t$ satisfies $\partial_t\Psi_t = U(\Psi_t) + D\Psi^{\mathrm{bg}}_t(\Xi_t)\partial_t\Xi_t$, the incremental flow $\Xi_t$ ($\Xi_{t_+} = \Id$) solves $\partial_t\Xi_t(y) = \tilde u(t, \Xi_t(y))$ where $\tilde u(t,y) := (D\Psi^{\mathrm{bg}}_t(y))^{-1} \nabla^\perp_x\big(b(t,x)\lambda^{-1}F(\lambda\phi(t,x))\big)\big|_{x = \Psi^{\mathrm{bg}}_t(y)}$. Because $\Psi^{\mathrm{bg}}_t$ is area-preserving in $\R^2$ ($\det D\Psi^{\mathrm{bg}}_t \equiv 1$, hence symplectic) and $\phi(t, \Psi^{\mathrm{bg}}_t(y)) = \phi(t_+,y) = k\cdot y$, the pullback of the Hamiltonian vector field is exact:
+\[
+\tilde u(t,y) = \nabla^\perp_y\!\Big(\tilde b(t,y)\,\lambda^{-1} F(\lambda k\cdot y)\Big), \qquad \tilde b(t,y) := b\big(t, \Psi^{\mathrm{bg}}_t(y)\big).
+\]
+By Lemma \ref{lem:gevrey-comp}(i), $\|\tilde b(t)\|_{G^\infty_{A_{\tilde b}}} \le 2 B_0$ uniformly on $I$.
+
+Rotate into orthonormal coordinates $(s,\tau) := (k\cdot y, k^\perp\cdot y)$ (with $\nabla^\perp_y(k\cdot y) = k^\perp$ and $\nabla^\perp_y(k^\perp\cdot y) = -k$), and introduce the \emph{anisotropic rescaling} $\hat\tau := \tau / L$. In coordinates $z = (s,\hat\tau)$, the rescaled ODE $\dot z = \hat v(t, z)$ reads
+\[
+\dot s = -\lambda^{-1} F(\lambda s)\, \partial_\tau \tilde b(t, s, L\hat\tau), \qquad
+\dot{\hat\tau} = L^{-1} \tilde b(t, s, L\hat\tau) f(\lambda s) + L^{-1}\lambda^{-1} F(\lambda s)\, \partial_s \tilde b(t, s, L\hat\tau).
+\]
+Let $\hat B := 4\max(\lambda A_f, L A_{\tilde b})$. Every $s$-derivative on $f(\lambda s)$ or $F(\lambda s)$ costs at most $\lambda A_f \le \frac{1}{4}\hat B$, and every $(s,\hat\tau)$-derivative on $\tilde b(t,s,L\hat\tau)$ costs at most $L A_{\tilde b} \le \frac{1}{4}\hat B$. Compute the four Jacobian entries of $D_z \hat v(t,z)$:
+\begin{align*}
+\partial_s \dot{\hat\tau} &= L^{-1}\lambda \tilde b\, f'(\lambda s) + L^{-1}\big(2 f(\lambda s)\partial_s\tilde b + \lambda^{-1} F(\lambda s)\partial_s^2\tilde b\big),\\
+\partial_{\hat\tau}\dot s &= -L \lambda^{-1} F(\lambda s)\, \partial_\tau^2\tilde b,\\
+\partial_s \dot s &= -f(\lambda s)\partial_\tau\tilde b - \lambda^{-1} F(\lambda s)\partial_s\partial_\tau\tilde b, \qquad
+\partial_{\hat\tau}\dot{\hat\tau} = f(\lambda s)\partial_\tau\tilde b + \lambda^{-1} F(\lambda s)\partial_s\partial_\tau\tilde b.
+\end{align*}
+By \eqref{eq:f-hyp} and \eqref{eq:lambda-comp-hyp}, writing $V(t) := \|D_z \hat v(t)\|_{G^\infty_{\hat B}} = \sum_{q=1}^\infty V_q(t)$, where
+\[
+V_q(t) := \sum_{|\gamma'|=q-1} \frac{\hat B^{-(q-1)}}{((q-1)!)^2} \|D_z^{\gamma'} D_z\hat v(t)\|_{L^\infty},
+\]
+the integrated Gevrey-2 norm of the Jacobian satisfies
+\begin{equation}\label{eq:V-int-bound}
+\int_I V(t)\,dt
+\le \frac{2}{L}\int_I \lambda \|b(t)\|_{L^\infty}\|f'\|_{L^\infty}\,dt
++ C_0 \Delta t \Big(\frac{B_0 A_{\tilde b}}{\lambda} + \frac{L B_0 A_{\tilde b}^2}{\lambda^2}\Big)
+\le 2 + \frac{1}{10} < 3.
+\end{equation}
+
+We now prove self-contained Gevrey-2 ODE flow propagation for $\Theta(s, z) := \hat\Xi_{t_+ - s}(z)$ ($s := t_+ - t \in [0,\Delta t]$, $\Theta(0,z) = z$, $\partial_s\Theta = -\hat v(t_+ - s, \Theta)$) with an explicit universal constant. Define the exact $\alpha!\,m!$-weighted derivative norms
+\[
+\tilde y_m(s) := \sum_{\ell=1}^2 \sum_{|\alpha|=m} \frac{1}{\alpha!\, m!} \|D_z^\alpha \Theta_\ell(s)\|_{L^\infty(\R^2)} \qquad (m \ge 1),
+\]
+so that $\tilde y_1(0) = 2$, $\tilde y_m(0) = 0$ for $m \ge 2$, and $\sum_{|\alpha|=m}\frac{1}{(m!)^2}\|D_z^\alpha\Theta(s)\|_{L^\infty} \le \tilde y_m(s)$ (since $\alpha! \le m!$). For every $m \ge 1$ and $z_0 \in \R^2$, differentiate $\partial_s\Theta_\ell = -\hat v_\ell(t_+ - s, \Theta)$ by $D_z^\alpha$ ($|\alpha| = m$):
+\begin{itemize}
+\item The $q = 1$ chain-rule contribution is $-\sum_{k=1}^2 (\partial_k\hat v_\ell)(\Theta) D_z^\alpha\Theta_k$, whose exact $(\alpha!\,m!)^{-1}$-weighted sum over $\ell \in \{1,2\}$ and $|\alpha| = m$ is bounded by $2 V_1(t_+ - s)\tilde y_m(s)$ (with no $2^m$ loss).
+\item For $q \ge 2$, applying Taylor's formal power-series chain rule at $z_0$, taking absolute values, setting $w = (t,t)$, and dividing by $m!$ gives
+\[
+\sum_{\ell=1}^2 \sum_{|\alpha|=m}\frac{\|D_z^\alpha(\hat v_\ell\circ\Theta)\|_{L^\infty,\; q\ge 2}}{\alpha!\,m!}
+\le \frac{1}{m!}\sum_{q=2}^m \left(\sum_{\ell=1}^2\sum_{|\gamma|=q}\frac{\|D^\gamma\hat v_\ell\|_{L^\infty}}{\gamma!}\right)
+\sum_{\substack{j_1+\dots+j_q=m \\ j_i\ge 1}}\prod_{i=1}^q \big(j_i!\,\tilde y_{j_i}(s)\big),
+\]
+because $\sum_{|\beta|=j_i} \frac{\|D_z^\beta\Theta\|_{L^\infty}}{\beta!} \le j_i!\,\tilde y_{j_i}(s)$ identically without any $2^{j_i}$ factor. Since $1/\gamma! \le 2^q/q!$ and $\sum_{\ell=1}^2\sum_{|\gamma|=q}\|D^\gamma\hat v_\ell\|_{L^\infty} \le 4 ((q-1)!)^2 \hat B^{q-1} V_q(t_+ - s)$, the first inequality in \eqref{eq:comb-fact} ($\frac{q!\,j_1!\cdots j_q!}{m!} \le 1$) gives
+\[
+\frac{d}{ds}\tilde y_m(s) \le 2 V_1(t_+ - s)\tilde y_m(s) + \sum_{q=2}^m \frac{4\cdot 2^q}{q^2}\hat B^{q-1} V_q(t_+ - s) \sum_{j_1+\dots+j_q=m} \tilde y_{j_1}(s)\cdots\tilde y_{j_q}(s)
+\]
+(understood in the integral form $\tilde y_m(s) \le \tilde y_m(0) + \int_0^s (\cdots)\,d\sigma$).
+\end{itemize}
+Fix any truncation order $N \ge 1$ and define the finite majorant sum $\tilde Y_N(s, r) := \sum_{m=1}^N r^{m-1}\tilde y_m(s)$ for $r > 0$ (which is finite and continuous on $[0,\Delta t]$ since $\hat\Xi_t$ is $C^\infty$). Multiplying the $m$-th integral inequality by $r^{m-1}$ and summing over $1 \le m \le N$ using $(m-1) = (q-1) + \sum_{i=1}^q (j_i - 1)$ gives
+\[
+\tilde Y_N(s, r) \le 2 + \int_0^s 8 V(t_+ - \sigma)\,\tilde Y_N(\sigma, r)\sum_{q=1}^N \big(2 r \hat B\,\tilde Y_N(\sigma, r)\big)^{q-1}\,d\sigma.
+\]
+Choose $r := (32 e^{50} \hat B)^{-1}$. On any subinterval $[0, s_0] \subseteq [0,\Delta t]$ where $\tilde Y_N(\sigma, r) \le 4 e^{50}$ (which holds at $\sigma = 0$ since $\tilde Y_N(0, r) = 2$), we have $2 r \hat B\,\tilde Y_N(\sigma, r) \le \frac{1}{4}$, so $\sum_{q=1}^N (\frac{1}{4})^{q-1} < 2$. Gronwall's inequality and \eqref{eq:V-int-bound} then yield
+\[
+\tilde Y_N(s, r) \le 2 \exp\!\left(16\int_0^s V(t_+ - \sigma)\,d\sigma\right) \le 2 e^{48} < 4 e^{50} \qquad \forall s \in [0,\Delta t].
+\]
+By continuity, this bound holds on all of $[0,\Delta t]$ uniformly in $N$. Letting $N \to \infty$ gives $\sum_{m=1}^\infty r^{m-1}\sum_{\ell=1}^2\sum_{|\alpha|=m}\frac{1}{(m!)^2}\|D_z^\alpha\Theta_\ell(s)\|_{L^\infty} \le 2 e^{48}$. Reindexing $\alpha = \beta + e_a$ ($|\beta| = n = m - 1$) shifts $((n+1)!)^{-2}$ to $(n!)^{-2}$ at a cost of $(n+1)^2 \le 4^n$; setting $C_0 := 4 r^{-1}\hat B^{-1} = 128 e^{50}$ absorbs $4^n$ and yields $\sup_{t\in I} \|D_z\hat\Xi_t\|_{G^\infty_{C_0\hat B}} \le 2 e^{48}$ with explicit universal constant $C_0 = 128 e^{50}$ independent of $L$, $\Delta t$, and $\hat B$. Undoing the scaling $\tau = L\hat\tau$ multiplies $\|D\Xi_t\|$ by at most $L$ and keeps the Gevrey-2 parameter $\le C_0\hat B$. Composing $\Psi_t = \Psi^{\mathrm{bg}}_t \circ \Xi_t$ via Lemma \ref{lem:gevrey-comp}(i) and using $(D\Psi_t)^{-1} = \adj(D\Psi_t)$ in 2D ($\det D\Psi_t \equiv 1$, linear in the entries of $D\Psi_t$) yields \eqref{eq:comp-flow-bound}--\eqref{eq:AM-def} (and the identical bound holds for the inverse flow $\Psi_t^{-1}$ by reversing time on $I$).
+\end{proof}
+
+\subsection{Pulled-back elliptic Gevrey-2 estimates}\label{subsec:elliptic}
+
+\begin{proposition}[Lax--Milgram mixed-radius Gevrey-2 elliptic estimate]\label{prop:elliptic-gevrey}
+Let $M \in G^\infty_{A_M}(\R^2; \R^{2\times 2})$ satisfy $\det M(y) \equiv 1$ and $\|M\|_{L^\infty(\R^2)} \le L_{\mathrm{tot}}$ with $L_{\mathrm{tot}} \ge 1$, $A_M \ge 1$, and set $a := M M^T \in G^\infty_{A_M}$. For any $g \in \cG^2_{\tilde A}(\R^2; \R^2)$, let $\nabla\tilde\pi \in L^2(\R^2; \R^2)$ be the unique finite-energy solution (modulo constants for $\tilde\pi$) of
+\begin{equation}\label{eq:elliptic-div}
+\diver_y\big(a(y)\nabla_y\tilde\pi(y)\big) = \diver_y\big(M(y) g(y)\big) \qquad \text{on } \R^2.
+\end{equation}
+Then for every $\tilde A \ge 8 L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}} A_M$, we have $\nabla_y\tilde\pi \in \cG^2_{\tilde A}$ with
+\begin{equation}\label{eq:elliptic-unweighted}
+\|\nabla_y\tilde\pi\|_{\cG^2_{\tilde A}} \le 2 L_{\mathrm{tot}}^2 \|M g\|_{\cG^2_{\tilde A}} \le 2 L_{\mathrm{tot}}^2 \|M\|_{G^\infty_{A_M}} \|g\|_{\cG^2_{\tilde A}},
+\end{equation}
+and the same bound holds in the $m$-shifted norm $\|\cdot\|_{m,\tilde A}$ for every $m \ge 0$. Furthermore, if $g \in \cG^2_{\tilde A, 1/2}$, then
+\begin{equation}\label{eq:elliptic-half}
+\|\nabla_y\tilde\pi\|_{\cG^2_{\tilde A, 1/2}} \le 2 L_{\mathrm{tot}}^2 \|M g\|_{\cG^2_{\tilde A, 1/2}} + 2 L_{\mathrm{tot}}^2 \|M g\|_{\cG^2_{\tilde A}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\det M \equiv 1$ in $\R^2$, the singular values of $M(y)$ are $\sigma_{\max}(M(y)) \le L_{\mathrm{tot}}$ and $\sigma_{\min}(M(y)) = \sigma_{\max}(M(y))^{-1} \ge L_{\mathrm{tot}}^{-1}$, so $a(y) = M(y) M(y)^T \succeq L_{\mathrm{tot}}^{-2} I$ uniformly on $\R^2$. By Lax--Milgram on $\dot H^1(\R^2)$, equation \eqref{eq:elliptic-div} admits a unique gradient solution $\nabla_y\tilde\pi \in L^2(\R^2)$ with $\|\nabla_y\tilde\pi\|_{L^2} \le L_{\mathrm{tot}}^2 \|M g\|_{L^2}$. Moreover, since $a \in W^{N,\infty}(\R^2)$ and $M g \in H^N(\R^2)$ for every $N \in \N$, iterating global difference quotients on $\R^2$ gives $\nabla_y\tilde\pi \in H^N(\R^2)$ for every $N \in \N$.
+
+Fix $N \ge 0$ and any multi-index $\alpha \in \Z_{\ge 0}^2$ with $|\alpha| \le N$. Differentiating \eqref{eq:elliptic-div} by $D_y^\alpha$ yields
+\[
+\diver_y\big(a \nabla_y(D_y^\alpha\tilde\pi)\big)
+= \diver_y\!\left(D_y^\alpha(M g) - \sum_{0 < \beta \le \alpha} \binom{\alpha}{\beta} (D_y^\beta a)\nabla_y(D_y^{\alpha-\beta}\tilde\pi)\right).
+\]
+Testing against $D_y^\alpha\tilde\pi \in \dot H^1(\R^2)$, using $a \succeq L_{\mathrm{tot}}^{-2} I$ and Cauchy--Schwarz, and canceling $\|\nabla_y D_y^\alpha\tilde\pi\|_{L^2}$ gives
+\[
+\|\nabla_y D_y^\alpha\tilde\pi\|_{L^2}
+\le L_{\mathrm{tot}}^2 \sum_{0 < \beta \le \alpha} \binom{\alpha}{\beta} \|D_y^\beta a\|_{L^\infty} \|\nabla_y D_y^{\alpha-\beta}\tilde\pi\|_{L^2}
++ L_{\mathrm{tot}}^2 \|D_y^\alpha(M g)\|_{L^2}.
+\]
+Set $w_{m,r} := \tilde A^{-(m+r)}/((m+r)!)^2$ and $w'_j := A_M^{-j}/(j!)^2$. Using \eqref{eq:binom-gevrey} with ratio $x := A_M/\tilde A \le (8 L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}})^{-1} \le 1/8$, we have $\binom{\alpha}{\beta} w_{m,|\alpha|} \le x^{|\beta|} w'_{|\beta|} w_{m,|\alpha-\beta|}$. Multiplying by $w_{m,|\alpha|}$ and taking the $\ell^2$-norm over $|\alpha| \le N$ via Young's convolution inequality $\ell^1 * \ell^2 \to \ell^2$ on $\Z_{\ge 0}^2$ yields
+\[
+\Pi_N \le L_{\mathrm{tot}}^2 \left(\sum_{|\beta| \ge 1} x^{|\beta|} w'_{|\beta|} \|D_y^\beta a\|_{L^\infty}\right) \Pi_N + L_{\mathrm{tot}}^2 \|M g\|_{m,\tilde A},
+\]
+where $\Pi_N^2 := \sum_{|\alpha|\le N} w_{m,|\alpha|}^2 \|\nabla_y D_y^\alpha\tilde\pi\|_{L^2}^2 < \infty$. Since $x \le \frac{1}{8}(L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}})^{-1}$, the sum in parentheses is bounded by $L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}} \frac{x}{1-x} \le \frac{1}{7} < \frac{1}{2}$. Absorbing into the left-hand side and letting $N \to \infty$ proves \eqref{eq:elliptic-unweighted} (and its $m$-shifted counterpart).
+
+For \eqref{eq:elliptic-half}, multiply by $\sqrt{|\alpha|}\, w_{0,|\alpha|}$ instead and use $\sqrt{|\alpha|} \le \sqrt{|\alpha-\beta|} + 2^{|\beta|/2}$ for $0 < \beta \le \alpha$. Applying Young's inequality on $|\alpha| \le N$ gives
+\[
+\Pi_{N,1/2} \le L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}}\!\left(\frac{x}{1-x}\Pi_{N,1/2} + \frac{\sqrt{2}\, x}{1 - \sqrt{2}\, x} \Pi_N\right) + L_{\mathrm{tot}}^2 \|M g\|_{\cG^2_{\tilde A, 1/2}}.
+\]
+Since $L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}} \frac{\sqrt{2}\,x}{1-\sqrt{2}\,x} \le \frac{\sqrt{2}}{8 - \sqrt{2}} < \frac{1}{4}$, absorbing $\Pi_{N,1/2}$ into the left-hand side and substituting \eqref{eq:elliptic-unweighted} for $\Pi_N$ yields \eqref{eq:elliptic-half} as $N \to \infty$.
+\end{proof}
+
+\subsection{Exact nonlinear relative-flow system and direct 2D Piola identity}\label{subsec:nonlinear-backward}
+
+We now prove the core backward nonlinear stability theorem on a single epoch $I = [t_-, t_+]$.
+
+\begin{theorem}[Exact nonlinear backward Gevrey-2 stability with zero $\exp(L_{\mathrm{tot}})$ loss]\label{thm:nonlinear-backward}
+Let $I = [t_-, t_+]$ have length $\Delta t = t_+ - t_- > 0$. Suppose $\bar\rho \in C(I; G^2_c(\R^2))$ solves the forced 2D IPM equation
+\[
+\partial_t \bar\rho + \bar u \cdot \nabla\bar\rho = -R_K, \qquad \bar u = -\Pj(\bar\rho e_2) = -\bar\rho e_2 - \nabla\bar p,
+\]
+with global one-sided pressure Hessian bound $H := \nabla^2\bar p \preceq C_* I$ on $I \times \R^2$ ($C_* \ge 0$). Let $u_{\mathrm{dom}}$ be a divergence-free velocity on $I\times\R^2$ whose area-preserving flow $X(t,y) := \Psi_t(y)$ ($\Psi_{t_+} = \Id$, $\det DX \equiv 1$, $M := (DX)^{-1}$, $a := M M^T$) and inverse flow $X^{-1}$ satisfy $\|M\|_{L^\infty(I\times\R^2)} \le L_{\mathrm{tot}}$ and $\|M\|_{G^\infty_{A_M}} + \|DX\|_{G^\infty_{A_M}} + \|D(X^{-1})\|_{G^\infty_{A_M}} \le C_M L_{\mathrm{tot}}$ ($L_{\mathrm{tot}}, A_M, C_M \ge 1$). Assume the quantitative background Gevrey-2 bounds with $A_1 := C_{\mathrm{comp}}(A_M + A_{\mathrm{bg}} C_M L_{\mathrm{tot}}) \ge A_M$:
+\begin{enumerate}
+\item[(H1)] $H, \nabla\bar\rho \in C(I; G^\infty_{A_{\mathrm{bg}}})$ with $\int_I \|H\circ X\|_{G^\infty_{A_1}}\,dt \le K_H$ and $\sup_{t\in I} \big(\|\nabla\bar\rho\|_{G^\infty_{A_{\mathrm{bg}}}} + \|H\|_{G^\infty_{A_{\mathrm{bg}}}} + \|\nabla\bar\rho\circ X\|_{G^\infty_{A_1}} + \|H\circ X\|_{G^\infty_{A_1}}\big) \le K_\rho$;
+\item[(H2)] the residual pulled-back velocity $W_{\mathrm{sub}} := M(\bar u - u_{\mathrm{dom}})\circ X$ ($\diver_y W_{\mathrm{sub}} \equiv 0$) satisfies
+\[
+\int_I \|D_y W_{\mathrm{sub}}(t)\|_{G^\infty_{A_1}}\,dt \le \frac{1}{100 C_{\mathrm{rad}}};
+\]
+\item[(H3)] define the mixed Gevrey-2 parameter
+\begin{equation}\label{eq:Atilde-def}
+\tilde A := \Lambda A_1, \qquad \Lambda := C_0 C_M^3 L_{\mathrm{tot}}^4 \big(1 + K_H + K_\rho \Delta t\big),
+\end{equation}
+where $C_0 \ge 100$ is a sufficiently large universal constant (in particular $\tilde A \ge 8 L_{\mathrm{tot}}^2 \|a\|_{G^\infty_{A_M}} A_M$).
+\end{enumerate}
+Let $\rho$ be a smooth backward solution of the exact unforced 2D IPM equation \eqref{eq:ipm} on $[t_0, t_+] \subseteq I$ (for some $t_0 \in [t_-, t_+)$) with terminal trace $\rho(t_+)$ given in relative-flow form $\rho(t_+, x) = \bar\rho(t_+, x - \eta_+) + Q_+$ where $\Theta_+(x) := x - \eta_+(x)$ satisfies $\det D\Theta_+ \equiv 1$. Define globally on $[t_0, t_+]\times\R^2$ the relative flow and integrated residual
+\begin{equation}\label{eq:Theta-Q-def}
+\Theta(t,x) := \bar\Phi_{t_+\to t}\!\big(\Theta_+(\Phi_{t\to t_+}(x))\big), \qquad \eta(t,x) := x - \Theta(t,x),
+\end{equation}
+\begin{equation}\label{eq:Q-def}
+Q_r(t,x) := Q_+\!\big(\Phi_{t\to t_+}(x)\big) - \int_t^{t_+} R_K\!\Big(s, \bar\Phi_{t_+\to s}\big(\Theta_+(\Phi_{t\to t_+}(x))\big)\Big)\,ds,
+\end{equation}
+and their pullbacks $\tilde Q(t,y) := Q_r(t, X(t,y))$ and $E(t,y) := \eta(t, X(t,y))$. Put
+\[
+\ep_{\mathrm{in}} := \|Q_+\|_{\cG^2_{\tilde A}} + \|\eta_+\|_{\cG^2_{\tilde A}} + \int_I \|R_K(t, X(t,\cdot))\|_{\cG^2_{A_1}}\,dt.
+\]
+If $\ep_{\mathrm{in}}$ obeys the smallness threshold
+\begin{equation}\label{eq:eps-smallness}
+\ep_{\mathrm{in}} \le \Big(C_0 C_M L_{\mathrm{tot}} (1 + \Delta t) e^{C_*\Delta t} (1 + K_\rho)(1 + K_H) \tilde A\Big)^{-12},
+\end{equation}
+then $\rho$ extends smoothly backward to the entire interval $I = [t_-, t_+]$, and there exists a monotone backward-increasing Gevrey-2 parameter $A(t) \in [\tilde A, 2\tilde A]$ on $I$ ($A(t_+) = \tilde A$) such that
+\begin{equation}\label{eq:nonlinear-conclusion}
+\sup_{t \in I} \Big(\|\tilde Q(t)\|_{\cG^2_{A(t)}} + \|E(t)\|_{\cG^2_{A(t)}}\Big) \le C_{\mathrm{amp}}\, \ep_{\mathrm{in}}, \qquad C_{\mathrm{amp}} := 4\big(1 + C_0 C_M L_{\mathrm{tot}}^3 \Delta t\big) e^{C_*\Delta t},
+\end{equation}
+and consequently the physical difference $r := \rho - \bar\rho$ satisfies
+\begin{equation}\label{eq:r-physical-bound}
+\sup_{t \in I} \|r(t, X(t,\cdot))\|_{\cG^2_{2\tilde A}} \le C_{\mathrm{comp}} (1 + K_\rho) C_{\mathrm{amp}}\, \ep_{\mathrm{in}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We divide the proof into four steps.
+
+\medskip
+\noindent\textbf{Step 1: Exact nonlinear relative-flow identities.}
+Along any exact characteristic of $u$, the label $z = \Phi_{t\to t_+}(x)$ is constant, so $\rho(t,x) = \rho(t_+, z) = \bar\rho(t_+, \Theta_+(z)) + Q_+(z)$. Integrating $\partial_s \bar\rho + \bar u\cdot\nabla\bar\rho = -R_K$ along the characteristic $s \mapsto \bar\Phi_{t_+\to s}(\Theta_+(z))$ from $s = t$ to $s = t_+$ gives
+\[
+\bar\rho(t_+, \Theta_+(z)) = \bar\rho(t, \Theta(t,x)) - \int_t^{t_+} R_K\big(s, \bar\Phi_{t_+\to s}(\Theta_+(z))\big)\,ds.
+\]
+Adding $Q_+(z)$ yields the exact identity with zero Taylor error:
+\begin{equation}\label{eq:exact-decomp}
+\rho(t,x) = \bar\rho\big(t, \Theta(t,x)\big) + Q_r(t,x) = \bar\rho\big(t, x - \eta(t,x)\big) + Q_r(t,x).
+\end{equation}
+Since $\bar\Phi_{t_+\to t}$, $\Theta_+$, and $\Phi_{t\to t_+}$ are all area-preserving, $\det D_x\Theta(t,x) \equiv 1$. Differentiating \eqref{eq:Q-def} and \eqref{eq:Theta-Q-def} along $D_u := \partial_t + u\cdot\nabla$ (where $z = \Phi_{t\to t_+}(x)$ has $D_u z = 0$) gives $D_u Q_r(t,x) = +R_K(t, \Theta(t,x))$ and $D_u \Theta(t,x) = \bar u(t, \Theta(t,x))$, whence
+\[
+D_u \eta(t,x) = u(t,x) - \bar u(t, \Theta(t,x)) = \big(\bar u(t,x) - \bar u(t, \Theta(t,x))\big) + u_r(t,x).
+\]
+Write $\delta(t,x) := \bar\rho(t, \Theta(t,x)) - \bar\rho(t,x)$, so $r = \delta + Q_r$ and $u_r = -\Pj(r e_2) = -\Pj(\delta e_2) - \Pj(Q_r e_2)$. Substituting $\bar u(t,x) - \bar u(t,\Theta) = \delta e_2 - (\nabla\bar p(t,x) - \nabla\bar p(t,\Theta))$ gives
+\[
+\delta e_2 - \Pj(\delta e_2) = (I - \Pj)(\delta e_2) =: -\nabla\pi_{\mathrm{nl}},
+\]
+and therefore $(Q_r, \eta)$ solves the exact closed nonlinear system
+\begin{align}
+D_u Q_r &= R_K(t, x - \eta), \label{eq:sys-Q}\\
+D_u \eta &= -\big(\nabla\bar p(t,x) - \nabla\bar p(t, x - \eta)\big) - \Pj(Q_r e_2) - \nabla\pi_{\mathrm{nl}}, \label{eq:sys-eta}
+\end{align}
+where $\nabla\pi_{\mathrm{nl}} := -(I - \Pj)\big((\bar\rho(t,x-\eta) - \bar\rho(t,x)) e_2\big)$.
+
+\medskip
+\noindent\textbf{Step 2: Pullback by $X = \Psi_t$ and the direct 2D Piola identity.}
+Pulling \eqref{eq:sys-Q}--\eqref{eq:sys-eta} back by $x = X(t,y)$ eliminates $u_{\mathrm{dom}}$ identically: setting $\tilde W := W_{\mathrm{sub}} + M(u_r\circ X)$ ($\diver_y \tilde W \equiv 0$), $\tilde\pi := \pi_{\mathrm{nl}}\circ X$, $\tilde g := -(\bar\rho(t, X - E) - \bar\rho(t, X)) e_2$, and $H_{\mathrm{avg}}(t,y) := \int_0^1 H(t, X(t,y) - s E(t,y))\,ds$, we obtain
+\begin{align}
+(\partial_t + \tilde W\cdot\nabla_y)\tilde Q &= R_K(t, X - E), \label{eq:pull-Q}\\
+(\partial_t + \tilde W\cdot\nabla_y) E &= -H_{\mathrm{avg}} E - (\Pj(Q_r e_2))\circ X - M^T \nabla_y\tilde\pi, \label{eq:pull-eta}
+\end{align}
+where $\nabla_y\tilde\pi$ solves $\diver_y(a \nabla_y\tilde\pi) = \diver_y(M\tilde g)$ on $\R^2$ (since $\Delta_x\pi_{\mathrm{nl}} = \diver_x(-\delta e_2)$ pulls back via $\det DX \equiv 1$ to \eqref{eq:elliptic-div}).
+
+Crucially, $\tilde\Theta := \Theta\circ X = X - E$ satisfies $\det(D_y X - D_y E) = \det D_y\tilde\Theta \equiv 1 = \det D_y X$. Expanding the $2\times 2$ determinant gives
+\[
+1 = \det(D_y X - D_y E) = \det(D_y X) - \tr\big(\adj(D_y X) D_y E\big) + \det(D_y E) = 1 - \tr(M D_y E) + \det(D_y E).
+\]
+By the two-dimensional Piola identity $\partial_{y_j} M_{jk} = \partial_{y_j}(\adj(D_y X)_{jk}) \equiv 0$, we have $\tr(M D_y E) = \diver_y(M E)$, and similarly $2\det(D_y E) = \tr(\adj(D_y E) D_y E) = \diver_y(\adj(D_y E) E)$. Hence
+\begin{equation}\label{eq:piola-m0}
+\diver_y(M E) = \det(D_y E) = \frac{1}{2}\diver_y\big(\adj(D_y E) E\big).
+\end{equation}
+Now apply $D_y^\alpha$ ($|\alpha| = m \ge 1$) directly to \eqref{eq:piola-m0} and commute $D_y^\alpha$ with $\diver_y$. On the right-hand side, for any $u,v \in C^2(\R^2;\R^2)$, the symmetry $\tr(\adj(Du) Dv) = \tr(\adj(Dv) Du)$ implies $\diver_y(\adj(Du) v) = \diver_y(\adj(Dv) u)$; setting $u = D_y^\alpha E$ and $v = E$ turns the $\beta = \alpha$ endpoint term $\frac{1}{2}\diver_y(\adj(D_y(D_y^\alpha E)) E)$ into $\frac{1}{2}\diver_y(\adj(D_y E) D_y^\alpha E)$, which combines with the $\beta = 0$ term to yield the exact identity for every $|\alpha| = m \ge 1$:
+\begin{equation}\label{eq:piola-direct}
+\begin{aligned}
+\diver_y(M D_y^\alpha E) &= \diver_y\bigg[-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D_y^\beta M)(D_y^{\alpha-\beta} E) + \adj(D_y E) D_y^\alpha E \\
+&\qquad\qquad + \frac{1}{2}\sum_{0<\beta<\alpha}\binom{\alpha}{\beta}\adj(D_y^{\beta+1} E)(D_y^{\alpha-\beta} E)\bigg].
+\end{aligned}
+\end{equation}
+Notice that (i) every linear-in-$E$ term has $|\beta| \ge 1$ (strictly lower-triangular), and (ii) every quadratic term has at most $m$ derivatives on each factor of $E$ (zero $(m+1)$-derivative loss).
+
+\medskip
+\noindent\textbf{Step 3: Finite-$N$ backward $\ell^2$-Gevrey-2 energy estimate with monotone radius $A(t)$.}
+Fix any truncation order $N \ge 10$ (so that every $C^\infty$ smooth backward solution on $[t_0, t_+]$ has finite truncated norms below, requiring \emph{no} prior Gevrey-2 assumption on $\rho$). Define the truncated energies
+\begin{align*}
+\mathcal{E}_N(t)^2 &:= \sum_{|\alpha|\le N} w_\alpha(t)^2 \big(\|D_y^\alpha\tilde Q(t)\|_{L^2}^2 + \|D_y^\alpha E(t)\|_{L^2}^2\big),\\
+\mathcal{D}_N(t)^2 &:= \sum_{|\alpha|\le N} |\alpha|\, w_\alpha(t)^2 \big(\|D_y^\alpha\tilde Q(t)\|_{L^2}^2 + \|D_y^\alpha E(t)\|_{L^2}^2\big),
+\end{align*}
+where $w_\alpha(t) := \tau(t)^{|\alpha|}/(|\alpha|!)^2$, $\tau(t) := A(t)^{-1}$, and the dynamic Gevrey-2 parameter $A(t)$ is defined by $A(t_+) := \tilde A$ and
+\begin{equation}\label{eq:radius-ode}
+-\frac{A'(t)}{A(t)} = \frac{\tau'(t)}{\tau(t)} = C_{\mathrm{rad}}\Big(\|D_y W_{\mathrm{sub}}(t)\|_{L^\infty} + \|D_y(M u_r\circ X)\|_{L^\infty} + L_{\mathrm{tot}}^3 C_M K_\rho \|D_y E(t)\|_{L^\infty}\Big),
+\end{equation}
+with $C_{\mathrm{rad}} \ge 1$ universal. On $[t_0, t_+] \subseteq I$ we impose the $N$-uniform bootstrap hypotheses:
+\begin{equation}\label{eq:bootstrap-hyp}
+\sup_{t\in[t_0, t_+]} \mathcal{E}_N(t) \le 2 C_{\mathrm{amp}}\,\ep_{\mathrm{in}}, \qquad A(t) \in [\tilde A, 2\tilde A] \quad \forall t \in [t_0, t_+].
+\end{equation}
+Notice that every $L^\infty$ norm appearing below via $H^2(\R^2) \hookrightarrow L^\infty(\R^2)$ involves derivatives of order at most $\max(4, \lfloor N/2\rfloor + 3) \le N$ (since $N \ge 10$), and no order-$(N+1)$ derivative survives anywhere: in transport, $\langle \tilde W\cdot\nabla_y D_y^\alpha h, D_y^\alpha h\rangle = 0$ by $\diver_y\tilde W \equiv 0$; in the top pressure pairing, writing \eqref{eq:piola-direct} as $\diver_y(M D_y^\alpha E) = \diver_y(V_\alpha)$ (where the flux $V_\alpha$ involves derivatives of $E$ of order at most $N$) and integrating by parts twice yields
+\[
+\langle M D_y^\alpha E, \nabla_y D_y^\alpha\tilde\pi\rangle
+= -\langle \diver_y(M D_y^\alpha E), D_y^\alpha\tilde\pi\rangle
+= -\langle \diver_y(V_\alpha), D_y^\alpha\tilde\pi\rangle
+= +\langle V_\alpha, \nabla_y D_y^\alpha\tilde\pi\rangle,
+\]
+where $\nabla_y D_y^\alpha\tilde\pi$ is controlled strictly at order $|\alpha| \le N$ by the truncated elliptic bounds $\Pi_N(\nabla_y\tilde\pi)$ and $\Pi_{N,1/2}(\nabla_y\tilde\pi)$ of Proposition \ref{prop:elliptic-gevrey}. Hence every estimate closes strictly inside the finite truncation $|\alpha| \le N$ via Lemma \ref{lem:gevrey-comp}(v) and Proposition \ref{prop:elliptic-gevrey}. In particular, by \eqref{eq:eps-smallness} and Lemma \ref{lem:gevrey-algebra}(ii), $\|E\|_{L^\infty} + \|D_y E\|_{L^\infty} \le C_{\mathrm{alg}}(2\tilde A)^3 \mathcal{E}_N(t) \ll (C_0 C_M L_{\mathrm{tot}}(1+K_\rho)(1+K_H)\tilde A)^{-6}$, so Lemma \ref{lem:gevrey-comp}(iii)--(iv) and the truncated elliptic bounds of Proposition \ref{prop:elliptic-gevrey} (proved on finite sums $\Pi_N, \Pi_{N,1/2}$) yield uniformly on $[t_0, t_+]$:
+\begin{align}
+\Pi_N(\nabla_y\tilde\pi) &\le C C_M L_{\mathrm{tot}}^3 K_\rho \|E\|_{N, A(t)}, \label{eq:pi-est-unw}\\
+\Pi_{N,1/2}(\nabla_y\tilde\pi) &\le C C_M L_{\mathrm{tot}}^3 K_\rho \big(\|E\|_{N, A(t), 1/2} + \|E\|_{N, A(t)}\big), \label{eq:pi-est-half}
+\end{align}
+where $\|h\|_{N, A(t)}^2 := \sum_{|\alpha|\le N} w_\alpha(t)^2\|D_y^\alpha h\|_{L^2}^2$ and $\|h\|_{N, A(t), 1/2}^2 := \sum_{|\alpha|\le N} |\alpha| w_\alpha(t)^2 \|D_y^\alpha h\|_{L^2}^2$. Likewise, $r\circ X = \tilde Q + (\bar\rho(t, X - E) - \bar\rho(t, X))$ satisfies $\|r\circ X\|_{N, A(t)} \le C(1+K_\rho)\mathcal{E}_N(t)$, so $\|M(u_r\circ X)\|_{N, A(t)} \le C C_M L_{\mathrm{tot}}^3 (1+K_\rho)\mathcal{E}_N(t)$ and $\|D_y(M u_r\circ X)\|_{L^\infty} \le C C_M L_{\mathrm{tot}}^3(1+K_\rho)\tilde A^3 \mathcal{E}_N(t)$. Integrating \eqref{eq:radius-ode} over $[t_0, t_+]$ using (H2) and \eqref{eq:eps-smallness} gives $\log(A(t_0)/\tilde A) \le \frac{1}{100} + 10^{-6} < \log(3/2)$, strictly improving $A(t) \le 2\tilde A$ to $A(t) \le 1.5\tilde A$.
+
+Applying $D_y^\alpha$ ($|\alpha| = m \le N$) to \eqref{eq:pull-Q}--\eqref{eq:pull-eta}, pairing with $D_y^\alpha\tilde Q$ and $D_y^\alpha E$ in $L^2(\R^2)$, multiplying by $w_\alpha(t)^2$, and summing over $|\alpha| \le N$ gives
+\[
+-\frac{1}{2}\frac{d}{dt}\mathcal{E}_N(t)^2 + \frac{\tau'(t)}{\tau(t)}\mathcal{D}_N(t)^2 = I_{\mathrm{trans}} + I_{\mathrm{Hess}} + I_{\mathrm{src}} + I_{\mathrm{press}}.
+\]
+We bound each group explicitly:
+\begin{itemize}
+\item \emph{Transport commutators $I_{\mathrm{trans}}$:} Since $\diver_y\tilde W \equiv 0$, the top-order terms $\langle \tilde W\cdot\nabla_y D_y^\alpha\tilde Q, D_y^\alpha\tilde Q\rangle$ and $\langle \tilde W\cdot\nabla_y D_y^\alpha E, D_y^\alpha E\rangle$ vanish identically. In $\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D_y^\beta\tilde W)\cdot\nabla_y D_y^{\alpha-\beta} h$:
+  \begin{itemize}
+  \item For $|\beta| = 1$: $\binom{\alpha}{e_j} = \alpha_j \le |\alpha|$, contributing at most $2 \|D_y\tilde W\|_{L^\infty} \mathcal{D}_N(t)^2$, absorbed into $\frac{1}{4}\frac{\tau'(t)}{\tau(t)}\mathcal{D}_N(t)^2$ by \eqref{eq:radius-ode}.
+  \item For $2 \le j = |\beta| \le m$: writing $\tau^m = \tau^{j-1}\tau^{m-j+1}$ gives $\frac{\binom{m}{j}((j-1)!)^2((m-j+1)!)^2}{(m!)^2} = \frac{m-j+1}{j\binom{m}{j-1}} \le \frac{1}{2}$. For $W_{\mathrm{sub}}$ this gains $(A_1/A(t))^{j-1} \le \Lambda^{-1}$ and contributes at most $\Lambda^{-1}\|D_y W_{\mathrm{sub}}\|_{G^\infty_{A_1}}\mathcal{E}_N(t)^2$; for $M(u_r\circ X)$, applying Lemma \ref{lem:gevrey-algebra}(ii) contributes at most $C C_M L_{\mathrm{tot}}^3(1+K_\rho)\tilde A^2 \mathcal{E}_N(t)^3 \ll (1+\Delta t)^{-1} 10^{-6}\mathcal{E}_N(t)^2$.
+  \end{itemize}
+\item \emph{One-sided Hessian term $I_{\mathrm{Hess}}$:} Since $H \preceq C_* I$ globally, $H_{\mathrm{avg}} \preceq C_* I$ pointwise, so the top-order term ($\beta = 0$) satisfies $+\langle D_y^\alpha E, H_{\mathrm{avg}} D_y^\alpha E\rangle_{L^2} \le C_* \|D_y^\alpha E\|_{L^2}^2$. For $0 < \beta \le \alpha$, split $H_{\mathrm{avg}} = (H\circ X) + (H_{\mathrm{avg}} - H\circ X)$. The linear-in-$E$ part $(D_y^\beta(H\circ X))(D_y^{\alpha-\beta} E)$ has $|\beta| \ge 1$, gaining $(A_1/A(t))^{|\beta|} \le \Lambda^{-|\beta|}$ and contributing at most $2 \Lambda^{-1} \|H\circ X\|_{G^\infty_{A_1}} \mathcal{E}_N(t)^2$. For the nonlinear difference $H_{\mathrm{avg}} - H\circ X = \int_0^1 (H(X - sE) - H(X))\,ds$, Lemma \ref{lem:gevrey-comp}(iii) (applied to $F = H \in G^\infty_{A_{\mathrm{bg}}}$) and Lemma \ref{lem:gevrey-algebra}(ii) give
+\[
+\|(H_{\mathrm{avg}} - H\circ X) E\|_{N, A(t)} \le C A_{\mathrm{bg}} A(t) \|H\|_{G^\infty_{A_{\mathrm{bg}}}} \|E\|_{N, A(t)}^2 \le C A_{\mathrm{bg}} K_\rho \tilde A\, \mathcal{E}_N(t)^2,
+\]
+contributing at most $C A_{\mathrm{bg}} K_\rho \tilde A\,\mathcal{E}_N(t)^3 \ll (1+\Delta t)^{-1} 10^{-6}\mathcal{E}_N(t)^2$ by \eqref{eq:eps-smallness}.
+\item \emph{Sources $I_{\mathrm{src}}$:} For $R_K(t, X - E)$ in \eqref{eq:pull-Q}, set $\tilde R_K(t, y) := R_K(t, X(t, y))$ and $\tilde E(t,y) := y - X^{-1}(X(t,y) - E(t,y)) = \int_0^1 (D X^{-1})(X(t,y) - s E(t,y)) E(t,y)\,ds$, so $R_K(t, X - E) - R_K(t, X) = \tilde R_K(t, y - \tilde E) - \tilde R_K(t, y)$. Applying Lemma \ref{lem:gevrey-comp}(iii) to $F = D(X^{-1}) \in G^\infty_{A_M}$ gives $\|\tilde E\|_{N, A(t)} \le C C_M L_{\mathrm{tot}}\|E\|_{N, A(t)}$, and since $A(t) \ge \tilde A = \Lambda A_1 \ge 64 A_1$, Lemma \ref{lem:gevrey-comp}(iv) yields
+\[
+\|R_K(t, X - E) - R_K(t, X)\|_{N, A(t)} \le C C_M L_{\mathrm{tot}} A_1 \tilde A \|\tilde R_K(t)\|_{\cG^2_{A_1}} \|E(t)\|_{N, A(t)},
+\]
+contributing at most $C C_M L_{\mathrm{tot}} A_1 \tilde A \|\tilde R_K(t)\|_{\cG^2_{A_1}} \mathcal{E}_N(t)^2$ (whose time integral is $\le C C_M L_{\mathrm{tot}} A_1 \tilde A\,\ep_{\mathrm{in}} \ll 10^{-6}$ by \eqref{eq:eps-smallness}), while $\tilde R_K(t)$ contributes $\|\tilde R_K(t)\|_{\cG^2_{A_1}}\|\tilde Q(t)\|_{N, A(t)}$. For $-(\Pj(Q_r e_2))\circ X$ in \eqref{eq:pull-eta}, writing $\Pj(Q_r e_2) = Q_r e_2 + \nabla\pi_Q$ ($\Delta\pi_Q = -\partial_2 Q_r$) and applying Proposition \ref{prop:elliptic-gevrey} to $\tilde\pi_Q = \pi_Q\circ X$ yields $\|(\Pj(Q_r e_2))\circ X\|_{N, A(t)} \le (1 + 2 C_M L_{\mathrm{tot}}^3)\|\tilde Q(t)\|_{N, A(t)}$.
+\item \emph{Pressure pairing $I_{\mathrm{press}}$:} Expanding
+\[
+D_y^\alpha(M^T \nabla_y\tilde\pi) = M^T \nabla_y(D_y^\alpha\tilde\pi) + \sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D_y^\beta M^T)\nabla_y(D_y^{\alpha-\beta}\tilde\pi):
+\]
+  \begin{itemize}
+  \item The commutator sum ($|\beta| \ge 1$) gains $(A_M/A(t))^{|\beta|} \le \Lambda^{-1}$ and by \eqref{eq:pi-est-unw} contributes at most $C C_M^2 L_{\mathrm{tot}}^4 K_\rho \Lambda^{-1} \mathcal{E}_N(t)^2$.
+  \item For the top term $\langle D_y^\alpha E, M^T \nabla_y(D_y^\alpha\tilde\pi)\rangle = \langle M D_y^\alpha E, \nabla_y(D_y^\alpha\tilde\pi)\rangle$, integrate by parts using the exact direct 2D Piola identity \eqref{eq:piola-direct} (for $|\alpha| \ge 1$) and \eqref{eq:piola-m0} (for $|\alpha| = 0$):
+    \begin{enumerate}
+    \item The linear sum $-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D_y^\beta M)(D_y^{\alpha-\beta} E)$ has $|\beta| \ge 1$, so by Young's inequality its $\ell^2$-weighted norm is $\le 2 C_M L_{\mathrm{tot}} \Lambda^{-1}\|E\|_{N, A(t)}$; paired with $\Pi_N(\nabla_y\tilde\pi)$ via \eqref{eq:pi-est-unw} it contributes at most $C C_M^2 L_{\mathrm{tot}}^4 K_\rho \Lambda^{-1} \mathcal{E}_N(t)^2$.
+    \item The endpoint quadratic term $\adj(D_y E) D_y^\alpha E$ and the $|\beta| = m - 1$ shell in the interior sum contribute at most
+    \[
+    C(1 + |\alpha|)\|D_y E\|_{L^\infty}\|D_y^\alpha E\|_{L^2}\|\nabla_y D_y^\alpha\tilde\pi\|_{L^2}
+    \]
+    (plus the $m=0$ term $\|D_y E\|_{L^\infty}\|E\|_{L^2}\|\nabla_y\tilde\pi\|_{L^2}$). Splitting $|\alpha| = \sqrt{|\alpha|}\cdot\sqrt{|\alpha|}$, applying Cauchy--Schwarz and Young's inequality, and invoking \eqref{eq:pi-est-half} bounds the sum over all $|\alpha| \le N$ by
+    \[
+    C C_M L_{\mathrm{tot}}^3 K_\rho \|D_y E\|_{L^\infty}\big(\mathcal{D}_N(t)^2 + \mathcal{E}_N(t)^2\big),
+    \]
+    whose $\mathcal{D}_N(t)^2$ part is absorbed completely into $\frac{1}{4}\frac{\tau'(t)}{\tau(t)}\mathcal{D}_N(t)^2$ by \eqref{eq:radius-ode}, while the $\mathcal{E}_N(t)^2$ part is $\ll (1+\Delta t)^{-1} 10^{-6}\mathcal{E}_N(t)^2$ by \eqref{eq:eps-smallness}.
+    \item \emph{Interior quadratic shells $1 \le j = |\beta| \le m - 2$ ($m \ge 3$):} Split each sum $\frac{1}{2}\sum_{1 \le |\beta| \le m-2}\binom{\alpha}{\beta}\adj(D_y^{\beta+1} E)(D_y^{\alpha-\beta} E)$ into two halves:
+      \begin{itemize}
+      \item For $1 \le j \le \lfloor(m-1)/2\rfloor$: place $D_y^{\beta+1} E$ in $L^\infty \hookleftarrow H^2$ (order $j + 3 \le \max(4, \lfloor N/2\rfloor + 3) \le N$) and $D_y^{\alpha-\beta} E$ in $L^2$ (order $m - j$). The weight ratio is
+      \[
+      \binom{\alpha}{\beta}\frac{w_m}{w_{j+3} w_{m-j}}
+      \le A(t)^3 \frac{((j+1)(j+2)(j+3))^2}{\binom{m}{j}},
+      \]
+      which is $\le C A(t)^3$ for $1 \le j \le 7$ and decays faster than $C A(t)^3 (j+1)^{-2} j^{-2}$ for $8 \le j \le (m-1)/2$ (since $\binom{m}{j} \ge \binom{2j+1}{j}$).
+      \item For $\lfloor(m-1)/2\rfloor < j \le m - 2$: set $k := m - j = |\alpha - \beta| \in \{2, \dots, \lceil(m-1)/2\rceil\}$, place $D_y^{\alpha-\beta} E$ in $L^\infty \hookleftarrow H^2$ (order $k + 2 \le N$) and $D_y^{\beta+1} E$ in $L^2$ (order $m - k + 1$). The weight ratio is
+      \[
+      \binom{\alpha}{\beta}\frac{w_m}{w_{m-k+1} w_{k+2}}
+      \le A(t)^3 \frac{(m - k + 1)^2 ((k+1)(k+2))^2}{\binom{m}{k}}.
+      \]
+      Crucially, at the boundary shell $k = 2$ ($|\beta| = m - 2$), $\frac{(m-1)^2\cdot 144}{m(m-1)/2} \le 288$ has \emph{no} factor of $m$; for $3 \le k \le 7$ it is $O(m^{-1})$; and for $8 \le k \le \lceil(m-1)/2\rceil$ it decays faster than $C(k+1)^{-2} k^{-2}$.
+      \end{itemize}
+    Summing over $|\alpha| \le N$ via Cauchy--Schwarz and pairing with $\Pi_N(\nabla_y\tilde\pi)$ via \eqref{eq:pi-est-unw} bounds all interior shells by $C C_M L_{\mathrm{tot}}^3 K_\rho \tilde A^3 \mathcal{E}_N(t)^3 \ll (1+\Delta t)^{-1} 10^{-6}\mathcal{E}_N(t)^2$ (with zero factor of $m$ and zero derivative loss).
+    \end{enumerate}
+  \end{itemize}
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 4: Closing the $N$-uniform bootstrap, letting $N \to \infty$, and continuation.}
+Collecting all terms (keeping $\|\tilde Q\|_{N, A(t)}$ and $\|E\|_{N, A(t)}$ separate so the coupling $(\Pj(Q_r e_2))\circ X$ acts triangularly from $\tilde Q$ into $E$) yields
+\begin{align*}
+-\frac{d}{dt}\|\tilde Q(t)\|_{N, A(t)} &\le \gamma(t)\|\tilde Q(t)\|_{N, A(t)} + \|\tilde R_K(t)\|_{\cG^2_{A_1}},\\
+-\frac{d}{dt}\|E(t)\|_{N, A(t)} &\le \big(C_* + \gamma(t)\big)\|E(t)\|_{N, A(t)} + C C_M L_{\mathrm{tot}}^3 \|\tilde Q(t)\|_{N, A(t)},
+\end{align*}
+where $\int_I \gamma(t)\,dt \le C C_M^2 L_{\mathrm{tot}}^4 (K_H + K_\rho\Delta t)\Lambda^{-1} + 10^{-2} \le \frac{1}{10}$ by \eqref{eq:Atilde-def}. Integrating backward from $t_+$ to $t \in [t_0, t_+]$ first for $\tilde Q$ and then for $E$ gives $\mathcal{E}_N(t) \le C_{\mathrm{amp}}\,\ep_{\mathrm{in}}$, strictly improving \eqref{eq:bootstrap-hyp} uniformly in $N \ge 10$. Letting $N \to \infty$ by monotone convergence proves $(\tilde Q(t), E(t)) \in \cG^2_{A(t)}$ and \eqref{eq:nonlinear-conclusion} on $[t_0, t_+]$. Since $\|\nabla\rho(t)\|_{L^\infty} \le \|\nabla\bar\rho(t)\|_{L^\infty} + \|D_y(r\circ X)\|_{L^\infty} L_{\mathrm{tot}} < \infty$ uniformly on $[t_0, t_+]$, standard $H^s$ continuation extends $\rho$ across all of $I = [t_-, t_+]$. Finally, \eqref{eq:r-physical-bound} follows from \eqref{eq:exact-decomp} and Lemma \ref{lem:gevrey-comp}(iii).
+\end{proof}
+
+As an immediate specialization of Theorem \ref{thm:nonlinear-backward} (dropping all quadratic-in-$E$ terms and using the $m$-shifted weight \eqref{eq:shifted-norm} together with \eqref{eq:binom-gevrey}), we obtain the linear backward terminal-displacement solver needed for the mean WKB correctors $\bar\rho_m$ in Section \ref{sec:wkb}.
+
+\begin{corollary}[Linearized $m$-shifted backward terminal-displacement solver]\label{cor:linear-mean-solver}
+Under hypotheses (H1)--(H3) of Theorem \ref{thm:nonlinear-backward} for an exact solution $(P, U)$ of \eqref{eq:ipm} ($R_K \equiv 0$, $H = \nabla^2 p_P \preceq C_* I$), let $F \in L^1(I; \cG^2_{A_1})$ satisfy $\|F(t)\|_{m, A(t)} < \infty$ for a given $m \in \Z_{\ge 0}$, where the single $m$-independent monotone parameter $A(t) \in [\tilde A, 1.5\tilde A]$ is defined by $A(t_+) = \tilde A$ and $-A'(t)/A(t) = C_{\mathrm{rad}}\|D_y W_{\mathrm{sub}}(t)\|_{L^\infty}$ (independent of $m$). Then the linear forced equation
+\[
+(\partial_t + U\cdot\nabla) q + u_q\cdot\nabla P = F, \qquad u_q = -\Pj(q e_2),
+\]
+admits a unique backward solution of the form $q = Q - \nabla P\cdot\eta$ with prescribed terminal data $Q(t_+) = Q_+$, $\eta(t_+) = \eta_+$ (where $\diver\eta_+ = 0$), obtained by solving
+\[
+D_U Q = F, \qquad D_U\eta = -H\eta - \Pj(Q e_2) - (I-\Pj)\big((\nabla P\cdot\eta)e_2\big),
+\]
+such that $\diver\eta \equiv 0$, $\supp(q(t)) \subset \supp(P(t)) \cup \Phi^U_{t_+\to t}(\supp Q_+) \cup \bigcup_{s \in [t,t_+]}\Phi^U_{s\to t}(\supp F(s))$, and for every $m \ge 0$ (uniformly in $m$ with the same $A(t)$):
+\begin{equation}\label{eq:linear-m-bound}
+\sup_{t \in I} \big(\|Q\circ X\|_{m, A(t)} + \|\eta\circ X\|_{m, A(t)}\big)
+\le C_{\mathrm{lin}} \left(\|Q_+\|_{m,\tilde A} + \|\eta_+\|_{m,\tilde A} + \int_I \|F(t, X(t,\cdot))\|_{m, A(t)}\,dt\right),
+\end{equation}
+where $C_{\mathrm{lin}} := 4(1 + C C_M L_{\mathrm{tot}}^3 \Delta t) e^{C_*\Delta t}$ is independent of $m$.
+\end{corollary}
+
+\begin{proof}
+Setting $q := Q - \nabla P\cdot\eta$, we verify directly using $D_U(\nabla P) = -(\nabla U)^T\nabla P$ and $\nabla U + H = -e_2\otimes\nabla P$:
+\begin{align*}
+D_U q &= D_U Q + \nabla P\cdot\big((\nabla U)\eta - D_U\eta\big)\\
+&= F + \nabla P\cdot\Big(\big(-e_2\otimes\nabla P\big)\eta + \Pj(Q e_2) + (I-\Pj)\big((\nabla P\cdot\eta)e_2\big)\Big)\\
+&= F + \nabla P\cdot \Pj(q e_2) = F - u_q\cdot\nabla P.
+\end{align*}
+Moreover, rewriting the $\eta$-equation as $\partial_t\eta + [U,\eta] = \Pj((\nabla P\cdot\eta - Q)e_2)$ shows that $\diver\eta \equiv 0$ whenever $\diver\eta_+ = 0$. Pulling back by $X = \Psi_t$, the linear Piola identity $\diver_y(M D_y^\alpha E) = -\diver_y(\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}(D_y^\beta M)(D_y^{\alpha-\beta} E))$ has zero quadratic terms, and by \eqref{eq:binom-gevrey} every factorial ratio for the $m$-shifted weight $((m+|\alpha|)!)^{-2}$ is strictly smaller than for $m = 0$ ($\binom{r}{j} \le \binom{m+r}{j}$). Because $-\frac{d}{dt}(A(t)^{-2(m+|\alpha|)}) = 2(m+|\alpha|)\frac{-A'(t)}{A(t)}A(t)^{-2(m+|\alpha|)} \ge 2|\alpha| C_{\mathrm{rad}}\|D_y W_{\mathrm{sub}}\|_{L^\infty} A(t)^{-2(m+|\alpha|)}$, the exact same single $m$-independent profile $A(t)$ absorbs the $|\beta|=1$ transport commutator for every $m \ge 0$ without compounding.
+\end{proof}
+
+\section{High-frequency Gevrey-2 WKB expansion, exact ray-Hessian identity, and optimal truncation}\label{sec:wkb}
+
+Throughout this section we fix a step $n \ge 1$ and an exact odd compactly supported $G^2$ background solution $(P, U) = (\rho^{(n-1)}, U^{(n-1)})$ of \eqref{eq:ipm} on $[0,T^*]\times\R^2$ satisfying $\nabla^2 p_P \preceq C_{n-1} I \preceq C_* I$ globally on $[0,T^*]\times\R^2$, whose flow on each epoch $I_j = [t_j, t_{j+1}]$ ($j = 0, \dots, n-2$) and on $[t_{n-1}, T^*]$ admits composite shear flow representations satisfying (H1)--(H3) with combined Gevrey-2 parameter $\cP_{n-1}$ and total Jacobian bound $L_{\mathrm{bg}, n-1} \le \cP_{n-1}$. On $[t_{n-1}, T^*]$, $P$ is dominated on $B_{R_{n-1}/2}(0)$ by Layer $n-1$ with gradient $\Gamma_{n-1}$, tilt $k_{n-1} = (-\sin d_{n-1}, \cos d_{n-1})$, and spike width $w_{n-1}/(2\lambda_{n-1})$.
+
+\subsection{The exact gradient-ray Hessian identity}\label{subsec:ray-hessian}
+
+Let $k_n = (-\sin d_n, \cos d_n)$ ($0 < d_n \le 10^{-3} d_{n-1}$). Define the backward transported WKB phase $\phi_n$ and ray amplitude $g_n$ on $[0,T^*]\times\R^2$ by
+\begin{align}
+(\partial_t + U\cdot\nabla)\phi_n &= 0, & \phi_n(T^*, x) &= k_n \cdot x, \label{eq:phase-pde}\\
+(\partial_t + U\cdot\nabla) g_n &= \sigma_n g_n, & g_n(T^*, x) &= 1, \label{eq:gain-pde}
+\end{align}
+where $v := \nabla\phi_n$ and
+\begin{equation}\label{eq:sigma-def}
+\sigma_n(t,x) := \frac{v_1^2 \partial_{x_2} P - v_1 v_2 \partial_{x_1} P}{|v|^2}.
+\end{equation}
+Note that $\phi_n(t,-x) = -\phi_n(t,x)$, $v(t,-x) = v(t,x)$, and $g_n(t,-x) = g_n(t,x)$.
+
+\begin{lemma}[Exact gradient-ray Hessian identity and global backward suppression]\label{lem:ray-hessian}
+For any smooth solution $(P,U)$ of \eqref{eq:ipm} on $[0,T^*]\times\R^2$ satisfying $\nabla^2 p_P \preceq C_* I$, the phase gradient $v = \nabla\phi_n$ and ray amplitude $g_n$ satisfy the exact identity
+\begin{equation}\label{eq:exact-vg-identity}
+\frac{D_U(|v| g_n)}{|v| g_n} = -\frac{\langle v^\perp, (\nabla^2 p_P) v^\perp\rangle}{|v|^2} \ge -C_* \qquad \text{on } [0,T^*]\times\R^2.
+\end{equation}
+Consequently, along every characteristic $\Phi^U_{s\to t}(x)$ for all $0 \le t \le s \le T^*$,
+\begin{equation}\label{eq:vg-monotone}
+\big|v(t, \Phi^U_{s\to t}(x))\big|\, g_n\big(t, \Phi^U_{s\to t}(x)\big)
+\le e^{C_*(s-t)} \big|v(s,x)\big|\, g_n(s,x).
+\end{equation}
+In particular, since $|v(T^*,x)| = g_n(T^*,x) = 1$, we have $\sup_{[0,T^*]\times\R^2} |v| g_n \le e^{C_* T^*}$. Moreover, suppose on $[t_{n-1}, T^*]$ (with $t_n - t_{n-1} = \Delta t_{n-1} = \frac{\cot(d_{n-1}-d_n)+10}{\Gamma_{n-1}\sin d_{n-1}}$ and $T^* - t_n \le 2\Delta t_n \ll d_n^2 \Delta t_{n-1}$) that every characteristic starting in $B_{R_n}(0)$ at $t = T^*$ stays inside the uniform-gradient spike region where $|\nabla P(t,x) - \Gamma_{n-1} k_{n-1}| \le 3\ep_0 \Gamma_{n-1}$ and $|\nabla U(t,x) - \Gamma_{n-1}\sin d_{n-1}(k_{n-1}^\perp\otimes k_{n-1})| \le 3\ep_0 \Gamma_{n-1}\sin d_{n-1}$ ($\ep_0 \le 10^{-3}$). Then for every $x \in B_{R_n}(0)$ and its backward trajectory $X_t := \Phi^U_{T^*\to t}(x)$:
+\begin{enumerate}
+\item[(i)] \emph{Right-sign regime:} For all $t \in [t_{\mathrm{flip}}(x), T^*]$ where $v_2(t, X_t) \ge 0$,
+\[
+0 \le v_2(t, X_t)\, g_n(t, X_t) \le (1 + 10\ep_0)\cos d_n.
+\]
+\item[(ii)] \emph{Flip point and wrong-sign regime:} At the unique time $t_{\mathrm{flip}}(x) \in (t_{n-1}, t_n)$ where $v_2(t, X_t) = 0$, and hence for \emph{all} $t \in [0, t_{\mathrm{flip}}(x)]$ (including the entire past interval $[0,t_{n-1}]$),
+\begin{equation}\label{eq:post-flip-bound}
+\big|v(t, X_t)\big|\, g_n(t, X_t) \le C e^{C_* T^*} \exp\!\left(-\frac{(1 - 4\ep_0)\pi}{2 d_{n-1}}\right).
+\end{equation}
+\item[(iii)] \emph{Past-interval suppression:} For \emph{all} $t \in [0, t_{n-1}]$,
+\begin{equation}\label{eq:past-suppression}
+\big|v(t, X_t)\big|\, g_n(t, X_t) \le C e^{C_* T^*} \exp\!\left(-\frac{(1 - 4\ep_0)\cdot 2.9}{d_{n-1}}\right),
+\end{equation}
+and since $L_{\mathrm{bg}, n-1}^{-1} \le |v(t,x)| \le L_{\mathrm{bg}, n-1}$, $g_n(t, X_t) \le C L_{\mathrm{bg}, n-1} e^{C_* T^*} \exp\!\big(-\frac{2.85}{d_{n-1}}\big)$ on $[0, t_{n-1}]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiating \eqref{eq:phase-pde} yields $D_U v = -(\nabla U)^T v$, so
+\[
+\frac{D_U |v|}{|v|} = -\frac{\langle v, (\nabla U) v\rangle}{|v|^2}.
+\]
+Substituting $\nabla U = -e_2\otimes\nabla P - \nabla^2 p_P$ gives
+\[
+\frac{D_U |v|}{|v|} = \frac{v_1 v_2 \partial_{x_1} P + v_2^2 \partial_{x_2} P + \langle v, (\nabla^2 p_P) v\rangle}{|v|^2}.
+\]
+Adding \eqref{eq:sigma-def} cancels $v_1 v_2 \partial_{x_1} P$ identically and leaves
+\[
+\frac{D_U(|v| g_n)}{|v| g_n} = \sigma_n + \frac{D_U |v|}{|v|} = \partial_{x_2} P + \frac{\langle v, (\nabla^2 p_P) v\rangle}{|v|^2}.
+\]
+Since $\Delta p_P = -\partial_{x_2} P$, we have $\partial_{x_2} P = -\tr(\nabla^2 p_P) = -(|v|^{-2}\langle v, (\nabla^2 p_P)v\rangle + |v|^{-2}\langle v^\perp, (\nabla^2 p_P)v^\perp\rangle)$, which yields \eqref{eq:exact-vg-identity} immediately. Integrating \eqref{eq:exact-vg-identity} backward along characteristics gives \eqref{eq:vg-monotone}.
+
+For (i)--(iii), let us evaluate the unperturbed model $\nabla P = \Gamma_{n-1} k_{n-1}$, $\nabla U = \Gamma_{n-1}\sin d_{n-1}(k_{n-1}^\perp\otimes k_{n-1})$ on $[t_{n-1}, T^*]$ (the $3\ep_0$ perturbation modifies $z(t)$ and the exponent by at most $4\ep_0$). Writing $v(t) = c (z(t) k_{n-1} + k_{n-1}^\perp)$ with $c := k_{n-1}^\perp\cdot k_n = -\sin(d_{n-1}-d_n) < 0$, the ray ODE $D_U v = -\Gamma_{n-1}\sin d_{n-1}(k_{n-1}^\perp\cdot v) k_{n-1}$ reduces to $\dot z = -\Gamma_{n-1}\sin d_{n-1}$ with terminal value $z(T^*) = z_1 := -\cot(d_{n-1}-d_n)$ and value at $t_{n-1}$ equal to $z(t_{n-1}) = 10 + O(d_n^2)$. Since $v_1 = c(-z\sin d_{n-1} - \cos d_{n-1})$ and $v\cdot k_{n-1}^\perp = c$, \eqref{eq:sigma-def} simplifies identically to
+\[
+\sigma_n(z) = \Gamma_{n-1} \frac{\cos d_{n-1} + z\sin d_{n-1}}{1 + z^2}, \qquad \frac{d}{dz}\log g_n(z) = -\frac{\cot d_{n-1} + z}{1 + z^2}.
+\]
+Hence, for $z \in [z_1, 10]$,
+\begin{equation}\label{eq:exact-log-g}
+\log g_n(z) = -\cot d_{n-1}\big(\arctan z - \arctan z_1\big) - \frac{1}{2}\log\!\left(\frac{1 + z^2}{1 + z_1^2}\right).
+\end{equation}
+On $[z_1, \tan d_{n-1}]$, we have $v_2(z) = \sin(d_{n-1}-d_n)(\sin d_{n-1} - z\cos d_{n-1}) \ge 0$, which is strictly decreasing in $z$ with $v_2(z_1) = \cos d_n$ and $v_2(\tan d_{n-1}) = 0$. Meanwhile $g_n(z)$ is strictly decreasing on $[-\cot d_{n-1}, \tan d_{n-1}]$, and on the tiny interval $[z_1, -\cot d_{n-1}]$ of width $O(d_n/d_{n-1}^2)$ we have $|\log g_n(z)| = O(d_n^2/d_{n-1}^2) \ll \ep_0$. Thus $0 \le v_2(z) g_n(z) \le (1 + 10\ep_0)\cos d_n$ throughout $[z_1, \tan d_{n-1}]$, proving (i).
+
+At the flip point $z_{\mathrm{flip}} := \tan d_{n-1}$, we have $|v(z)| = |c|\sqrt{1+z^2}$ and $|v(z_1)| = 1 = |c|\sqrt{1+z_1^2}$. Combining this with \eqref{eq:exact-log-g} cancels $\sqrt{1+z^2}$ identically (matching \eqref{eq:exact-vg-identity} directly for the 1D layer where $\nabla^2 p_P = -\Gamma_{n-1}\cos d_{n-1}\, k_{n-1}\otimes k_{n-1}$):
+\[
+|v(z)|\, g_n(z) = \exp\!\Big(-\cot d_{n-1}\big(\arctan z - \arctan z_1\big)\Big) \qquad \forall z \in [z_1, 10].
+\]
+Evaluating at $z_{\mathrm{flip}} = \tan d_{n-1}$ ($\arctan z_{\mathrm{flip}} - \arctan z_1 = \frac{\pi}{2} + d_n$) and at $z = 10$ ($\arctan 10 - \arctan z_1 = \pi - \arctan(1/10) - d_{n-1} + d_n > 3.04 - d_{n-1}$) yields
+\begin{align*}
+|v(z_{\mathrm{flip}})| g_n(z_{\mathrm{flip}}) &= \exp\!\left(-\cot d_{n-1}\Big(\frac{\pi}{2} + d_n\Big)\right),\\
+|v(10)| g_n(10) &= \exp\!\left(-\cot d_{n-1}\Big(\pi - \arctan(1/10) - d_{n-1} + d_n\Big)\right).
+\end{align*}
+Incorporating the $3\ep_0$ perturbation and applying the universal backward monotonicity \eqref{eq:vg-monotone} on $[0, t_{\mathrm{flip}}]$ and $[0, t_{n-1}]$ yields \eqref{eq:post-flip-bound} and \eqref{eq:past-suppression}.
+\end{proof}
+
+\subsection{Triangular Gevrey-2 WKB recursion with Catalan weights}\label{subsec:wkb-recursion}
+
+For a frequency parameter $\lambda = \lambda_n \ge 1$ and truncation order $K = K_n \in \N$ (to be chosen in Section \ref{sec:induction}), we construct the odd compactly supported approximate perturbation on $[0,T^*]\times\R^2$ in the WKB form
+\begin{equation}\label{eq:wkb-ansatz}
+\rho_{\mathrm{app}}(t,x) := \sum_{m=0}^K \lambda^{-m-1}\Big(\tilde\rho_m\big(t, x, \lambda\phi_n(t,x)\big) + \bar\rho_m(t,x)\Big),
+\end{equation}
+where $\bar\rho_0 \equiv 0$, every $\tilde\rho_m(t,x,s)$ is $2\pi$-periodic and mean-zero in $s \in \T$, odd in $(x,s)$ ($\tilde\rho_m(t,-x,-s) = -\tilde\rho_m(t,x,s)$), and compactly supported in $x$ inside $\Phi^U_{T^*\to t}(B_{R_n}(0))$, while every $\bar\rho_m(t,x)$ is odd in $x$ and supported inside $\supp(P(t))$.
+
+The leading oscillatory profile is prescribed at $t = T^*$ by the explicit asymmetric layer from Lemma \ref{lem:profile-hessian}:
+\begin{equation}\label{eq:rho0-leading}
+\tilde\rho_0(t, x, s) := g_n(t, x)\,\chi_n\big(\Phi^U_{T^*\to t}(x)\big)\,\frac{\Gamma_n}{h_{w_n}(0)} f_{w_n}(s) \qquad (w_n := \frac{\eta_n}{\Gamma_n\cos d_n}),
+\end{equation}
+so that at $t = T^*$, $\lambda^{-1}\tilde\rho_0(T^*, x, \lambda k_n\cdot x) = \chi_n(x) f_n(\lambda k_n\cdot x)$ identically.
+
+To match $\Delta p_{\mathrm{app}} = -\partial_{x_2}\rho_{\mathrm{app}}$ order by order in $\lambda^{-1}$, we define the exact mean pressures $\Delta\bar p_m = -\partial_{x_2}\bar\rho_m$ (so $\bar u_m := -\Pj(\bar\rho_m e_2)$) and the oscillatory pressures $\tilde p_m(t,x,s)$ ($m = 0,\dots,K$, uniquely $2\pi$-periodic and mean-zero in $s$) pointwise in $x$ by
+\begin{equation}\label{eq:wkb-pressure}
+|v|^2 \partial_s^2\tilde p_m = -v_2 \partial_s\tilde\rho_m - \partial_{x_2}\tilde\rho_{m-1} - (2 v\cdot\nabla_x + \Delta\phi_n)\partial_s\tilde p_{m-1} - \Delta_x\tilde p_{m-2},
+\end{equation}
+with $\tilde\rho_{-1} = \tilde p_{-1} = \tilde p_{-2} = 0$. Because \eqref{eq:wkb-pressure} holds pointwise in $x$ and $|v(t,x)| \ge L_{\mathrm{bg},n-1}^{-1} > 0$, we have $\supp_x(\tilde p_m(t,\cdot,s)) \subset \bigcup_{j\le m}\supp_x(\tilde\rho_j(t,\cdot,s)) \subset \Phi^U_{T^*\to t}(B_{R_n}(0))$. Define the oscillatory velocity terms
+\begin{equation}\label{eq:wkb-vel}
+\tilde u_m := -\tilde\rho_m e_2 - v\,\partial_s\tilde p_m - \nabla_x\tilde p_{m-1} \quad (0 \le m \le K), \qquad \tilde u_{K+1}^{\mathrm{rem}} := -\nabla_x\tilde p_K.
+\end{equation}
+Then the exact velocity $u_{\mathrm{app}} = -\Pj(\rho_{\mathrm{app}} e_2)$ equals
+\begin{equation}\label{eq:uapp-decomp}
+u_{\mathrm{app}}(t,x) = \sum_{m=0}^K \lambda^{-m-1}\Big(\tilde u_m(t,x,\lambda\phi_n) + \bar u_m(t,x)\Big) + \lambda^{-K-2}\tilde u_{K+1}^{\mathrm{rem}}(t,x,\lambda\phi_n) - \nabla p_{\mathrm{err}}(t,x),
+\end{equation}
+where the pressure defect $p_{\mathrm{err}}$ solves on $\R^2$
+\begin{equation}\label{eq:perr-eq}
+\Delta p_{\mathrm{err}} = -\lambda^{-K-1}\Big[\partial_{x_2}\tilde\rho_K + (2 v\cdot\nabla_x + \Delta\phi_n)\partial_s\tilde p_K + \Delta_x\tilde p_{K-1}\Big]\Big|_{s=\lambda\phi_n} - \lambda^{-K-2}\Delta_x\tilde p_K\big|_{s=\lambda\phi_n}.
+\end{equation}
+Observe that $\Delta p_{\mathrm{err}} = \diver_x\big(\sum_{m=0}^K \lambda^{-m-1}\tilde u_m(t,x,\lambda\phi_n) + \lambda^{-K-2}\tilde u_{K+1}^{\mathrm{rem}}(t,x,\lambda\phi_n)\big)$ is the divergence of a smooth vector field compactly supported in $B_{R_{n-1}}(0)$; hence $\supp(\Delta p_{\mathrm{err}}) \subset B_{R_{n-1}}(0)$ and $\int_{\R^2}\Delta p_{\mathrm{err}}\,dx = 0$.
+
+Substituting \eqref{eq:wkb-ansatz} and \eqref{eq:uapp-decomp} into $D_U\rho_{\mathrm{app}} + u_{\mathrm{app}}\cdot\nabla P + u_{\mathrm{app}}\cdot\nabla\rho_{\mathrm{app}} = 0$ and separating the $s$-mean $\overline{(\cdot)} := \frac{1}{2\pi}\int_\T (\cdot)\,ds$ from the mean-zero oscillatory part $\widetilde{(\cdot)} := (\cdot) - \overline{(\cdot)}$ at each order $\lambda^{-m-1}$ ($1 \le m \le K$) yields a strictly \emph{triangular} system:
+\begin{itemize}
+\item First, note that at $m = 0$, $\tilde u_0 = -\tilde\rho_0 \frac{v_1}{|v|^2} v^\perp$ satisfies $v\cdot\tilde u_0 \equiv 0$ and $\tilde u_0\cdot\nabla P = -\sigma_n\tilde\rho_0$, so \eqref{eq:rho0-leading} solves the leading order equation $D_U\tilde\rho_0 + \tilde u_0\cdot\nabla P = 0$ identically.
+\item At each order $m \in \{1,\dots,K\}$, the \emph{mean equation} for $\bar\rho_m$ reads
+\begin{equation}\label{eq:wkb-mean}
+D_U\bar\rho_m + \bar u_m\cdot\nabla P = \bar F_m := -\sum_{j=0}^{m-1} \overline{\big(\tilde u_j + \bar u_j\big)\cdot\nabla_x\big(\tilde\rho_{m-1-j} + \bar\rho_{m-1-j}\big)} - \sum_{j=1}^{m} \overline{(v\cdot\tilde u_j)\,\partial_s\tilde\rho_{m-j}}.
+\end{equation}
+Crucially, even at $j = m$, the normal velocity $v\cdot\tilde u_m$ is completely determined by orders $\le m-1$ through \eqref{eq:wkb-pressure} and \eqref{eq:wkb-vel}:
+\[
+\partial_s(v\cdot\tilde u_m) = -v_2\partial_s\tilde\rho_m - |v|^2\partial_s^2\tilde p_m - v\cdot\nabla_x\partial_s\tilde p_{m-1} = \partial_{x_2}\tilde\rho_{m-1} + (v\cdot\nabla_x + \Delta\phi_n)\partial_s\tilde p_{m-1} + \Delta_x\tilde p_{m-2},
+\]
+with mean-zero $s$-antiderivative $v\cdot\tilde u_m$. Thus every term of $\bar F_m$ depends strictly on orders $\le m-1$. We solve \eqref{eq:wkb-mean} backward from $T^*$ via Corollary \ref{cor:linear-mean-solver} with \emph{zero terminal data} $Q_m(T^*) = 0$, $\eta_m(T^*) = 0$ (hence $\bar\rho_m(T^*) \equiv 0$).
+\item Next, with $\bar\rho_m$ and $\bar u_m = -\Pj(\bar\rho_m e_2)$ already determined, the \emph{oscillatory equation} for $\tilde\rho_m$ reads
+\begin{equation}\label{eq:wkb-osc}
+D_U\tilde\rho_m - \sigma_n\tilde\rho_m = \tilde F_m, \qquad \tilde\rho_m(T^*, x, s) = 0,
+\end{equation}
+where $\tilde F_m$ collects all mean-zero terms at order $\lambda^{-m-1}$:
+\begin{align}
+\tilde F_m &:= -\tilde u_m^{\mathrm{sub}}\cdot\nabla P - (\bar u_m\cdot v)\partial_s\tilde\rho_0 - \sum_{j=1}^{m} \widetilde{(v\cdot\tilde u_j)\partial_s\tilde\rho_{m-j}} \nonumber\\
+&\quad - \sum_{j=0}^{m-1} \widetilde{(\tilde u_j + \bar u_j)\cdot\nabla_x(\tilde\rho_{m-1-j} + \bar\rho_{m-1-j})} - \sum_{j=1}^{m-1}(\bar u_j\cdot v)\partial_s\tilde\rho_{m-j}, \label{eq:Ftilde-def}
+\end{align}
+with $\tilde u_m^{\mathrm{sub}} := \tilde u_m - (-\tilde\rho_m\frac{v_1}{|v|^2} v^\perp) = -\nabla_x\tilde p_{m-1} + \frac{v}{|v|^2}\partial_s^{-1}\big(\partial_{x_2}\tilde\rho_{m-1} + (2 v\cdot\nabla_x + \Delta\phi_n)\partial_s\tilde p_{m-1} + \Delta_x\tilde p_{m-2}\big)$ depending strictly on orders $\le m-1$.
+\end{itemize}
+
+\begin{lemma}[Gevrey-2 regularity of $v$, $\log g_n$, $g_n$, and epoch-stitched WKB radius $A_{\mathrm{wkb}}(t)$]\label{lem:logg-stitch}
+Under the standing hypotheses of Section \ref{sec:wkb} for the background $(P,U) = (\rho^{(n-1)}, U^{(n-1)})$ on $[0,T^*]$ (with composite shear frames $\Psi^{(n-1,j)}_t$ on $I_{n-1}^{\mathrm{top}} = [t_{n-1}, T^*]$ and $I_j = [t_j, t_{j+1}]$ for $0 \le j \le n-2$ obeying $\mathcal{H}(n-1)$), the WKB phase gradient $v = \nabla\phi_n$, ray exponent $\log g_n$, and amplitude $g_n$ satisfy uniformly for $t \in [0,T^*]$:
+\begin{enumerate}
+\item[(i)] \emph{Flow, phase gradient, and reciprocal:} $\|D\Phi^U_{t\to T^*}\|_{G^\infty_{A_{\mathrm{flow}}}} \le \cP_{n-1}^3$, $|v(t,x)| \ge \cP_{n-1}^{-3}$, $\|v(t)\|_{G^\infty_{2 A_{\mathrm{flow}}}} \le C\cP_{n-1}^3$, and $\||v(t)|^{-2}\|_{G^\infty_{A_{\mathrm{inv}}}} \le 4\cP_{n-1}^6$, with $A_{\mathrm{flow}} \le C\cP_{n-1}^4$ and $A_{\mathrm{inv}} \le C\cP_{n-1}^{12}$.
+\item[(ii)] \emph{Ray logarithm and non-exponentially-weighted amplitude $g_n$:}
+\[
+\|\log g_n(t)\|_{G^\infty_{A_{\mathrm{log}}}} \le C \cP_{n-1}^{16}\Gamma_{n-1}, \qquad
+\|g_n(t)\|_{G^\infty_{A_g}} \le 2 L_{\mathrm{bg},n-1} e^{C_* T^*},
+\]
+with polynomial Gevrey-2 parameters $A_{\mathrm{log}} \le C\cP_{n-1}^{16}$ and $A_g \le C\cP_{n-1}^{32}\Gamma_{n-1}$ (in particular, no $\exp(\|\log g_n\|_{L^\infty})$ loss occurs in $g_n$).
+\item[(iii)] \emph{Stitched $m$-independent monotone radius profile $A_{\mathrm{wkb}}(t)$:} Given any terminal parameter $A_{\mathrm{wkb},+} \ge C \max(A_g, \cP_{n-1}^8 \Gamma_n d_n^{-2} R_n^{-1} 2^n)$, define $A_{\mathrm{wkb}}(t)$ piecewise backward on $[0,T^*]$ by solving $-A'_{\mathrm{wkb}}(t)/A_{\mathrm{wkb}}(t) = C_{\mathrm{rad}}\|D_y W_{\mathrm{sub}}^{(n-1,j)}(t)\|_{L^\infty}$ on each epoch $I_j$ and jumping upward at each junction $t_j$ ($j = n-1,\dots,1$) to
+\[
+A_{\mathrm{wkb}}(t_j^-) := \max\!\Big(\tilde A_{j-1},\; 8 A_{M, j} + 64 C_M L_j\, A_{\mathrm{wkb}}(t_j^+)\Big).
+\]
+Then $A_{\mathrm{wkb}}(t)$ is independent of $m$, satisfies $A_{\mathrm{wkb}}(0) \le C \cP_{n-1}^3 A_{\mathrm{wkb},+}$, and for every $m \ge 0$ and every function $h$ transferred across a junction $t_j$ via the area-preserving map $(\Psi^{(n-1,j)}_{t_j})^{-1}$,
+\begin{equation}\label{eq:junction-transfer-m}
+\|h(t_j)\|_{m, A_{\mathrm{wkb}}(t_j^-)} \le \|h(t_j)\circ\Psi^{(n-1,j)}_{t_j}\|_{m, A_{\mathrm{wkb}}(t_j^+)}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), on each epoch $I_j$ ($0 \le j \le n-1$) write the exact background flow as $\Phi^U_{t\to t_{j+1}} = \Xi_{\mathrm{sub},j}(t)\circ(\Psi^{(n-1,j)}_t)^{-1}$, where $\Psi^{(n-1,j)}_t$ is the frame of epoch $I_j$ (satisfying $\|D\Psi^{(n-1,j)}_t\|_{G^\infty} \le C_M \cP_j$ for $0 \le j \le n-2$ and $\le C_M \cP_{n-1}$ on $I_{n-1}^{\mathrm{top}}$) and $\Xi_{\mathrm{sub},j}$ is the area-preserving flow of $W_{\mathrm{sub}}^{(n-1,j)}$ satisfying $\int_{I_j}\|D_y W_{\mathrm{sub}}^{(n-1,j)}\|_{G^\infty_{\cP_{n-1}}}\,dt \le \frac{1}{100 C_{\mathrm{rad}}}$. By the self-contained ODE flow propagation of Proposition \ref{prop:comp-flow}, $\|D_y\Xi_{\mathrm{sub},j}\|_{G^\infty_{C_0\cP_{n-1}}} \le 4$. By the super-exponential hierarchy $\cP_j \ge \max(256 C_M, \cP_{j-1}^{10})$ in \eqref{eq:Pn-budget}, we have $\prod_{j=0}^{n-2}(4 C_M \cP_j) \le \prod_{j=0}^{n-2}\cP_j^2 \le \cP_{n-1}^{2/9}$; composing across all $n$ epochs via Lemma \ref{lem:gevrey-comp}(i) therefore gives $\|D\Phi^U_{t\to T^*}\|_{G^\infty_{A_{\mathrm{flow}}}} \le (4 C_M \cP_{n-1})\cP_{n-1}^{2/9} \le \cP_{n-1}^3$ with $A_{\mathrm{flow}} \le C\cP_{n-1}^4$ (with no hidden $C^n$ growth). Since $\det D\Phi^U_{t\to T^*} \equiv 1$ in $\R^2$, we have $\|(D\Phi^U_{t\to T^*})^{-1}\|_{\mathrm{op}} = \|D\Phi^U_{t\to T^*}\|_{\mathrm{op}} \le \cP_{n-1}^3$, whence $|v(t,x)| = |(D\Phi^U_{t\to T^*})^T k_n| \ge \cP_{n-1}^{-3}$ everywhere. Applying Lemma \ref{lem:gevrey-comp}(i) to $F_{\mathrm{inv}}(z) := z^{-1}$ on $\{z \ge \frac{1}{2}\cP_{n-1}^{-6}\}$ (where $|F_{\mathrm{inv}}^{(q)}(z)| = q!\,z^{-q-1} \le (q!)^2 (2\cP_{n-1}^6)^{q+1}$, so $F_{\mathrm{inv}} \in G^\infty_{4\cP_{n-1}^6}$) yields $\||v|^{-2}\|_{G^\infty_{A_{\mathrm{inv}}}} \le 4\cP_{n-1}^6$ with $A_{\mathrm{inv}} \le C\cP_{n-1}^{12}$.
+
+For (ii), note that $T^* < 6/d_0^2$ is preassigned and independent of $n$ (so $e^{C_* T^*}$ is an $n$-independent constant absorbed into $\cP_0$). From \eqref{eq:sigma-def} and Lemma \ref{lem:gevrey-algebra}(i), $\|\sigma_n(s)\|_{G^\infty_{A_{\mathrm{inv}}}} \le C\cP_{n-1}^{12}\|\nabla P(s)\|_{G^\infty_{\cP_{n-1}}}$. Composing with $\Phi^U_{t\to s}$ via Lemma \ref{lem:gevrey-comp}(i) and integrating $\log g_n(t,x) = -\int_t^{T^*}\sigma_n(s, \Phi^U_{t\to s}(x))\,ds$ over $s \in [t, T^*]$ gives $\|\log g_n(t)\|_{G^\infty_{A_{\mathrm{log}}}} \le C\cP_{n-1}^{14}\Gamma_{n-1} T^* \le C\cP_{n-1}^{16}\Gamma_{n-1}$ with $A_{\mathrm{log}} \le C\cP_{n-1}^{16}$. To pass from $\log g_n$ to $g_n = \exp(\log g_n)$ without exponential amplitude loss, note that by Lemma \ref{lem:ray-hessian}, $M_g := \sup_{[0,T^*]\times\R^2} \log g_n \le \log(L_{\mathrm{bg},n-1} e^{C_* T^*})$; on the entire half-line $(-\infty, M_g]$, every derivative of $F_{\exp}(z) := e^z$ satisfies $|F_{\exp}^{(q)}(z)| = e^z \le e^{M_g}$, so in the Gevrey-2 $(q!)^{-2}$ norm
+\[
+\|F_{\exp}\|_{G^\infty_2((-\infty, M_g])} = e^{M_g}\sum_{q=0}^\infty \frac{2^{-q}}{(q!)^2} \le 2 L_{\mathrm{bg},n-1} e^{C_* T^*}.
+\]
+Applying Lemma \ref{lem:gevrey-comp}(i) to $g_n = F_{\exp}(\log g_n)$ yields $\|g_n(t)\|_{G^\infty_{A_g}} \le 2 L_{\mathrm{bg},n-1} e^{C_* T^*}$ with $A_g := 4 A_{\mathrm{log}} + 64\|D\log g_n\|_{G^\infty_{A_{\mathrm{log}}}} \le C\cP_{n-1}^{32}\Gamma_{n-1}$.
+
+For (iii), since $\det D\Psi^{(n-1,j)}_{t_j} \equiv 1$ and $\Psi^{(n-1,j-1)}_{t_j} = \Id$, Lemma \ref{lem:gevrey-comp}(ii) gives \eqref{eq:junction-transfer-m} with exact constant $1$ for every $m \ge 0$ (where the per-epoch jump factor $64 C_M L_j$ covers the radius multiplier $64$ from Lemma \ref{lem:gevrey-comp}(ii)). Multiplying the jump factors $64 C_M L_j$ and intra-epoch drift factors $\le 1.5$ across all $n$ epochs and using $\cP_j \ge \max(C_{\mathrm{abs}}, \cP_{j-1}^{10})$ from \eqref{eq:Pn-budget} yields $\prod_{j=0}^{n-1}(128 C_M L_j) \le (128 C_M \cP_{n-1})\prod_{j=0}^{n-2}\cP_j^2 \le \cP_{n-1}^3$, hence $A_{\mathrm{wkb}}(0) \le C\cP_{n-1}^3 A_{\mathrm{wkb},+}$.
+\end{proof}
+
+\begin{proposition}[Fixed-monotone-radius Catalan Gevrey-2 WKB bounds and $g_n$-factorization]\label{prop:wkb-gevrey}
+With the explicit universal exponent $C_1 := 160$, the triangular WKB system \eqref{eq:wkb-pressure}, \eqref{eq:wkb-mean}, \eqref{eq:wkb-osc} admits a unique smooth odd compactly supported solution $(\bar\rho_m, \tilde\rho_m, \tilde p_m)_{m=0}^K$ on $[0,T^*]\times\R^2$ satisfying:
+\begin{enumerate}
+\item[(i)] \emph{Exact $g_n$-factorization and terminal vanishing:} For every $0 \le m \le K$, $\tilde\rho_m(t,x,s) = g_n(t,x)\hat\rho_m(t,x,s)$ and $\tilde p_m(t,x,s) = g_n(t,x)\hat p_m(t,x,s)$ with $\hat\rho_m(T^*) \equiv 0$ and $\bar\rho_m(T^*) \equiv 0$ for all $m \ge 1$, $\supp_x(\hat\rho_m(t),\hat p_m(t)) \subset \Phi^U_{T^*\to t}(B_{R_n}(0))$, and $\supp(\bar\rho_m(t)) \subset \supp(P(t))$.
+\item[(ii)] \emph{Uniform joint Gevrey-2 bounds:} Let $A_{\mathrm{wkb}}(t)$ be the single $m$-independent epoch-stitched monotone profile from Lemma \ref{lem:logg-stitch}(iii). There exists a constant
+\begin{equation}\label{eq:Mn-bound}
+\cM_n \le C \big(\cP_{n-1}\,\Gamma_n\, d_n^{-1}\, R_n^{-1}\, 2^n\big)^{C_1}
+\end{equation}
+completely independent of $\lambda$ and $K$ such that on every epoch $I_j$ (in its composite shear coordinates $y = (\Psi^{(n-1,j)}_t)^{-1}(x)$), for all $0 \le m \le K$ and all $t \in I_j$,
+\begin{equation}\label{eq:catalan-bound}
+\|\hat\rho_m(t)\|_{m, A_{\mathrm{wkb}}(t)} + \|\bar\rho_m(t)\|_{m, A_{\mathrm{wkb}}(t)} + \|\partial_s^2\hat p_m(t)\|_{m, A_{\mathrm{wkb}}(t)}
+\le \frac{\Gamma_n \cM_n^m}{(m+1)^2}.
+\end{equation}
+\item[(iii)] \emph{Exact WKB residual and pressure defect:} Writing $\bar\rho := P + \rho_{\mathrm{app}}$ and $R_K := -(\partial_t\bar\rho + \bar u\cdot\nabla\bar\rho)$, the pressure defect \eqref{eq:perr-eq} satisfies
+\begin{equation}\label{eq:perr-bound}
+\|\nabla p_{\mathrm{err}}(t)\|_{\cG^2_{C\lambda\cM_n}} \le C(1 + R_{n-1})\|\Delta p_{\mathrm{err}}(t)\|_{\cG^2_{C\lambda\cM_n}},
+\end{equation}
+and for the optimal truncation order $K = K_n := \lfloor\sqrt{\lambda / (16 \cM_n)}\rfloor$ (assuming $\lambda \ge 64 \cM_n$),
+\begin{equation}\label{eq:RK-bound}
+\sup_{t \in [0,T^*]} \|R_K(t, \Psi^{(n-1,j)}_t(\cdot))\|_{\cG^2_{C\lambda\cM_n}}
+\le C \Gamma_n^2 \lambda^4 \exp\!\left(-\sqrt{\frac{\lambda}{4\cM_n}}\right).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $\tilde\rho_m = g_n \hat\rho_m$ and $\tilde p_m = g_n \hat p_m$. Since $D_U g_n = \sigma_n g_n$, equation \eqref{eq:wkb-osc} reduces immediately to the pure transport equation $D_U\hat\rho_m = \hat F_m := g_n^{-1}\tilde F_m$ with $\hat\rho_m(T^*) = 0$. Using Lemma \ref{lem:logg-stitch}(i)--(ii), every term in \eqref{eq:Ftilde-def} and \eqref{eq:wkb-pressure} is free of $g_n^{-1}$:
+\begin{itemize}
+\item Spatial derivatives acting on $g_n$ obey $\nabla_x(g_n h) = g_n(\nabla_x h + (\nabla_x\log g_n) h)$ and $\Delta_x(g_n h) = g_n(\Delta_x h + 2\nabla_x\log g_n\cdot\nabla_x h + (\Delta_x\log g_n + |\nabla_x\log g_n|^2) h)$, whose coefficients lie in $G^\infty_{2 A_{\mathrm{log}}}$ with norm $\le C \cP_{n-1}^{34}\Gamma_{n-1}^2$.
+\item The linear coupling $(\bar u_m\cdot v)\partial_s\tilde\rho_0$ and every oscillatory-mean product carry one factor of $g_n$, canceling $g_n^{-1}$ identically.
+\item Every quadratic oscillatory-oscillatory term carries $g_n^2$, so dividing by $g_n$ leaves one factor of $g_n \in G^\infty_{A_g}$ with norm $\le 2 L_{\mathrm{bg},n-1} e^{C_* T^*}$ by Lemma \ref{lem:logg-stitch}(ii).
+\end{itemize}
+To verify the explicit exponent $C_1 = 160$ in \eqref{eq:Mn-bound}, choose $A_{\mathrm{wkb},+} := C \cP_{n-1}^{32}\Gamma_n d_n^{-2} R_n^{-1} 2^n$ in Lemma \ref{lem:logg-stitch}(iii), so that $A_{\mathrm{wkb}}(0) \le C \cP_{n-1}^{35}\Gamma_n d_n^{-2} R_n^{-1} 2^n$. Inducting on $m = 0,1,\dots,K$ for $X_m := \sup_{j}\sup_{t\in I_j}\big(\|\hat\rho_m(t)\circ\Psi^{(n-1,j)}_t\|_{m, A_{\mathrm{wkb}}(t)} + \|\bar\rho_m(t)\circ\Psi^{(n-1,j)}_t\|_{m, A_{\mathrm{wkb}}(t)} + \|\partial_s^2\hat p_m(t)\circ\Psi^{(n-1,j)}_t\|_{m, A_{\mathrm{wkb}}(t)}\big)$:
+\begin{itemize}
+\item At $m = 0$, $\hat\rho_0(t,x,s) = \chi_n(\Phi^U_{T^*\to t}(x))\frac{\Gamma_n}{h_{w_n}(0)} f_{w_n}(s)$, $\bar\rho_0 = 0$, and $|v|^2\partial_s^2\hat p_0 = -v_2\partial_s\hat\rho_0$; by \eqref{eq:fw-gevrey} ($w_n^{-1} \le 2\Gamma_n/\eta_n$), Lemma \ref{lem:logg-stitch}(i), and Lemma \ref{lem:gevrey-comp}(ii), $X_0 \le C_0 \Gamma_n$.
+\item Assume $X_j \le \frac{\Gamma_n B^j}{(j+1)^2}$ for all $0 \le j \le m - 1$. In \eqref{eq:wkb-pressure}, $\partial_{x_2}\hat\rho_{m-1}$ keeps $m+|\alpha|+k$ invariant, while $\partial_x\partial_s\hat p_{m-1}$ and $\Delta_x\hat p_{m-2}$ decrease $m+|\alpha|+k$ relative to $\partial_s^2\hat p$ (using Poincar\'e $\|\partial_s^j h\|_{L^2(\T)} \le \|\partial_s^{j+1} h\|_{L^2(\T)}$ for mean-zero $h$).
+\item For every quadratic product $a_j\cdot\nabla_x b_{m-1-j}$ (or $a_j\partial_s b_{m-j}$), Lemma \ref{lem:gevrey-algebra}(ii) gives
+\[
+\|a_j\nabla_x b_{m-1-j}\|_{m, A_{\mathrm{wkb}}(t)} \le C_{\mathrm{alg}} A_{\mathrm{wkb}}(t)^2 \|a_j\|_{j, A_{\mathrm{wkb}}(t)}\|b_{m-1-j}\|_{m-j, A_{\mathrm{wkb}}(t)},
+\]
+and summing over $0 \le j \le m - 1$ uses the Catalan convolution bound
+\[
+\sum_{j=0}^{m-1} \frac{1}{(j+1)^2 (m-j)^2} \le \frac{4\zeta(2)}{(m+1)^2} \le \frac{8}{(m+1)^2}.
+\]
+\item Solving \eqref{eq:wkb-mean} backward epoch-by-epoch via Corollary \ref{cor:linear-mean-solver} and transferring across each junction $t_j$ with constant $1$ via \eqref{eq:junction-transfer-m} (with cumulative linear factor $\le \prod_{j=0}^{n-1} C_{\mathrm{lin},j} \le C \cP_{n-1}^4$) gives $\|\bar\rho_m(t)\|_{m, A_{\mathrm{wkb}}(t)} \le C_{\mathrm{step}} \big(\frac{B^{m-1}}{m^2} + \frac{8 \Gamma_n B^{m-1}}{(m+1)^2}\big)$, where $C_{\mathrm{step}} \le C \cP_{n-1}^{36}\Gamma_n d_n^{-2}$ (absorbing $(\bar u_m\cdot v)\partial_s\hat\rho_0$ integrated over $[t_n, T^*]$, which contributes $\Gamma_n\Delta t_n \asymp d_n^{-2}$). Integrating $D_U\hat\rho_m = \hat F_m$ backward with the identical profile $A_{\mathrm{wkb}}(t)$ and junction transfer \eqref{eq:junction-transfer-m} yields the same bound for $\|\hat\rho_m(t)\|_{m, A_{\mathrm{wkb}}(t)}$.
+\end{itemize}
+Because each quadratic product multiplies $(\Gamma_n B^j)(\Gamma_n B^{m-1-j}) = \Gamma_n^2 B^{m-1}$ with 3D algebra constant $C_{\mathrm{alg}} A_{\mathrm{wkb}}(0)^2$ from \eqref{eq:shifted-algebra} while the order-$m$ target is $\Gamma_n B^m$, choosing $B := 100 C_{\mathrm{step}}(1 + C_{\mathrm{alg}} A_{\mathrm{wkb}}(0)^2 \Gamma_n)$ and $\cM_n := 4 B A_{\mathrm{wkb}}(0)$ closes \eqref{eq:catalan-bound} for all $0 \le m \le K$. Using $\Gamma_{n-1} < \Gamma_n$ (so $A_g \le C\cP_{n-1}^{32}\Gamma_n$), we track every factor in $\cM_n \propto C_{\mathrm{step}} A_{\mathrm{wkb}}(0)^3 \Gamma_n$: the exponent is $36 + 3\cdot 35 = 141$ on $\cP_{n-1}$, $2 + 3 + 1 = 6$ on $\Gamma_n$, $2 + 6 = 8$ on $d_n^{-1}$, $3$ on $R_n^{-1}$, and $3$ on $2^n$---all strictly below $C_1 = 160$, establishing \eqref{eq:Mn-bound}.
+
+Finally, for \eqref{eq:perr-bound}, since $\supp(\Delta p_{\mathrm{err}}) \subset B_{R_{n-1}}(0)$ and $\int_{\R^2}\Delta p_{\mathrm{err}}\,dx = 0$, Plancherel's theorem on $|\xi| \le R_{n-1}^{-1}$ (where $|\widehat{\Delta p_{\mathrm{err}}}(\xi)| \le C R_{n-1}^2 |\xi| \|\Delta p_{\mathrm{err}}\|_{L^2}$) and $|\xi| > R_{n-1}^{-1}$ yields $\|\nabla p_{\mathrm{err}}\|_{L^2} \le C R_{n-1}\|\Delta p_{\mathrm{err}}\|_{L^2}$, while for $|\alpha| \ge 1$, $\|D^\alpha\nabla p_{\mathrm{err}}\|_{L^2} \le \|D^{\alpha'}(\Delta p_{\mathrm{err}})\|_{L^2}$. Evaluating $R_K$ at $s = \lambda\phi_n$ via Lemma \ref{lem:gevrey-comp} at parameter $C\lambda\cM_n$ multiplies each order-$K$ term by $(4\cM_n)^K (K!)^2 \lambda^{-K} \le C\sqrt{K}\exp(-2\sqrt{\lambda/(4\cM_n)}) \le C\exp(-\sqrt{\lambda/(4\cM_n)})$ for $K = \lfloor\sqrt{\lambda/(16\cM_n)}\rfloor$, establishing \eqref{eq:RK-bound}.
+\end{proof}
+
+\begin{proposition}[Dynamic global one-sided pressure Hessian persistence]\label{prop:dynamic-hessian}
+Under the hypotheses of Lemma \ref{lem:ray-hessian} and Proposition \ref{prop:wkb-gevrey}, assume $\lambda = \lambda_n$ satisfies $\lambda_n R_n \ge C_1 \log(e + \Gamma_n/\eta_n)$, $\lambda_n \ge 100 \Gamma_n \cM_n^4 \eta_n^{-1}$, and
+\begin{equation}\label{eq:wrong-sign-cond}
+C e^{C_* T^*} \Gamma_n L_{\mathrm{bg}, n-1} \exp\!\left(-\frac{(1 - 4\ep_0)\pi}{2 d_{n-1}}\right) \le \frac{1}{10} \eta_n.
+\end{equation}
+Then the approximate pressure $p_{\mathrm{app}}$ satisfies globally on $[0,T^*]\times\R^2$:
+\begin{equation}\label{eq:papp-hessian}
+\nabla^2 p_{\mathrm{app}}(t,x) \preceq \frac{3}{2} \eta_n I \qquad \forall (t,x) \in [0,T^*]\times\R^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:uapp-decomp}--\eqref{eq:perr-eq}, the exact pressure $p_{\mathrm{app}}$ of $\rho_{\mathrm{app}}$ admits the explicit decomposition
+\[
+p_{\mathrm{app}}(t,x) = \lambda^{-2}\tilde p_0(t,x,\lambda\phi_n) + \sum_{m=1}^K \lambda^{-m-2}\tilde p_m(t,x,\lambda\phi_n) + \sum_{m=1}^K \lambda^{-m-1}\bar p_m(t,x) + p_{\mathrm{err}}(t,x).
+\]
+Differentiating the leading term $\lambda^{-2}\tilde p_0(t,x,\lambda\phi_n)$ twice via the chain rule and substituting the $m = 0$ pressure equation $|v|^2\partial_s^2\tilde p_0 = -v_2\partial_s\tilde\rho_0$ from \eqref{eq:wkb-pressure} (recalling from \eqref{eq:rho0-leading} and \eqref{eq:layer-def} the $\lambda$-independent normalization $\tilde\rho_0(t,x,s) = a_0(t,x)\frac{\Gamma_n}{h_{w_n}(0)} f_{w_n}(s) = a_0(t,x)\,\lambda f_n(s)$, which is mean-zero in $s$, so $\partial_s\tilde\rho_0 = a_0\,\lambda f_n'(s)$ and $|v(t,x)| \ge L_{\mathrm{bg},n-1}^{-1} > 0$) yields
+\begin{align*}
+\nabla^2\big(\lambda^{-2}\tilde p_0(t,x,\lambda\phi_n)\big)
+&= \partial_s^2\tilde p_0(t,x,\lambda\phi_n)\,(v\otimes v) + \lambda^{-1}\big(2\,\mathrm{sym}(v\otimes\nabla_x\partial_s\tilde p_0) + (\partial_s\tilde p_0)\nabla^2\phi_n\big) + \lambda^{-2}\nabla_x^2\tilde p_0\\
+&= -a_0(t,x)\,\frac{v_2(t,x)}{|v(t,x)|^2}\,\lambda f_n'(\lambda\phi_n(t,x))\,(v\otimes v)(t,x) + E_0(t,x),
+\end{align*}
+where $a_0(t,x) := g_n(t,x)\chi_n(\Phi^U_{T^*\to t}(x))$ and, by Proposition \ref{prop:wkb-gevrey}(ii) and $H^2(\R^2\times\T) \hookrightarrow L^\infty(\R^2\times\T)$, the lower-order chain-rule terms satisfy $\|E_0(t)\|_{L^\infty(\R^2)} \le C \lambda_n^{-1}\Gamma_n\cM_n^4 \le \frac{1}{20}\eta_n$. Likewise, for every $m \ge 1$, the oscillatory terms $\nabla^2(\lambda^{-m-2}\tilde p_m(t,x,\lambda\phi_n))$ and the slow pressures $\Delta\bar p_m = -\partial_2\bar\rho_m$ (satisfying $\|\nabla^2\bar p_m\|_{L^\infty(\R^2)} \le C\|\partial_2\bar\rho_m\|_{H^2(\R^2)} \le C\|\bar\rho_m\|_{H^3(\R^2)}$) sum to
+\[
+\left\|\sum_{m=1}^K \nabla^2\big(\lambda^{-m-2}\tilde p_m(t,x,\lambda\phi_n) + \lambda^{-m-1}\bar p_m(t,x)\big)\right\|_{L^\infty(\R^2)}
+\le C \lambda_n^{-1}\Gamma_n\cM_n^4 \le \frac{1}{20}\eta_n,
+\]
+and the pressure defect $p_{\mathrm{err}}$ satisfies by Sobolev embedding and Proposition \ref{prop:wkb-gevrey}(iii):
+\[
+\|\nabla^2 p_{\mathrm{err}}(t)\|_{L^\infty(\R^2)} \le C \|\nabla^2 p_{\mathrm{err}}(t)\|_{H^2(\R^2)} \le C \|\Delta p_{\mathrm{err}}(t)\|_{H^2(\R^2)} \le C \Gamma_n \lambda_n^4 \exp\!\left(-\sqrt{\frac{\lambda_n}{4\cM_n}}\right) \le \frac{1}{20}\eta_n.
+\]
+It remains to bound the principal matrix $M_0(t,x) := -a_0(t,x) v_2(t,x)\,\lambda f_n'(\lambda\phi_n(t,x)) (\hat v\otimes\hat v)$ ($\hat v = v/|v|$) at every $(t,x) \in \supp(a_0)$:
+\begin{itemize}
+\item \emph{Case 1 ($v_2(t,x) \ge 0$, i.e.\ $t \in [t_{\mathrm{flip}}, T^*]$):} Since $a_0(t,x) \in [0, g_n(t,x)]$, $v_2(t,x) \ge 0$, and $-\lambda f_n'(s) \le \frac{\eta_n}{h_{w_n}(0)\cos d_n} < \frac{4}{3}\frac{\eta_n}{\cos d_n}$, Lemma \ref{lem:ray-hessian}(i) gives
+\[
+M_0(t,x) \preceq \frac{4}{3}\frac{\eta_n}{\cos d_n}\big(v_2(t,x) g_n(t,x)\big) I \preceq \frac{4}{3}(1 + 10\ep_0)\eta_n I \preceq 1.35\,\eta_n I.
+\]
+\item \emph{Case 2 ($v_2(t,x) < 0$, i.e.\ $t \in [0, t_{\mathrm{flip}})$):} Using $|\lambda f_n'(s)| \le 2\Gamma_n$ and $|v_2(t,x)| g_n(t,x) \le |v(t,x)| g_n(t,x)$ together with Lemma \ref{lem:ray-hessian}(ii) and \eqref{eq:wrong-sign-cond},
+\[
+\|M_0(t,x)\|_{\mathrm{op}} \le 2\Gamma_n\, |v(t,x)| g_n(t,x) \le 2 C e^{C_* T^*} \Gamma_n \exp\!\left(-\frac{(1-4\ep_0)\pi}{2 d_{n-1}}\right) \le \frac{1}{20}\eta_n.
+\]
+\end{itemize}
+Summing all contributions yields $\nabla^2 p_{\mathrm{app}} \preceq (1.35 + 0.15)\eta_n I = \frac{3}{2}\eta_n I$ globally on $[0,T^*]\times\R^2$.
+\end{proof}
+
+
+\section{Non-circular all-backward induction and proof of Theorem \ref{thm:main}}\label{sec:induction}
+
+We now assemble Sections \ref{sec:stage1}--\ref{sec:wkb} into a non-circular infinite induction on the fixed interval $[0,T^*]$ in unshrunk coordinates on $B_{3R_0}(0)$, pass to the $C_c^\infty$ limit, and rescale into $B_1(0)$.
+
+\subsection{Preassigned parameter hierarchy and inductive hypothesis}\label{subsec:params}
+
+Let $C_1 := 160$ be the explicit universal exponent from Proposition \ref{prop:wkb-gevrey} \eqref{eq:Mn-bound}, and let $C_4 := 32$ be the explicit universal exponent governing the multi-subinterval Gevrey-2 parameter update in Lemma \ref{lem:stitch} below. Set $C_{\mathrm{univ}} := 100 C_1 C_4$ and $\ep_0 := 10^{-4}$.
+
+Before initiating the induction, we preassign the following geometric and physical sequences for all $n \ge 0$:
+\begin{align}
+d_0 &:= \frac{1}{1000 C_{\mathrm{univ}}^3}, &
+d_n &:= \frac{d_{n-1}}{1000 C_{\mathrm{univ}}^3 (n + 10)^4} \quad (n \ge 1), \label{eq:dn-def}\\
+\Gamma_0 &:= 1, &
+\Gamma_n &:= \Gamma_{n-1} d_n^{-6} \quad (n \ge 1), \label{eq:Gamman-def}\\
+\eta_n &:= 2^{-n-6}, &
+C_n &:= 2\eta_0 + \sum_{j=1}^n 4\eta_j < C_* := \frac{3}{32} \quad (n \ge 0), \label{eq:etan-def}\\
+w_n &:= \frac{\eta_n}{\Gamma_n\cos d_n}, &
+k_n &:= (-\sin d_n, \cos d_n), \label{eq:wn-def}\\
+\Delta t_n &:= \frac{\cot(d_n - d_{n+1}) + 10}{\Gamma_n \sin d_n}, &
+t_0 &:= 0, \quad t_{n+1} := t_n + \Delta t_n, \quad T^* := \sum_{n=0}^\infty \Delta t_n. \label{eq:tn-def}
+\end{align}
+Since $\Delta t_n \asymp (\Gamma_n d_n^2)^{-1}$, we have $\Delta t_n / \Delta t_{n-1} \asymp d_n^4 d_{n-1}^2 \ll 2^{-n-10}$, so $T^* < \frac{3}{2}\Delta t_0 < 6/d_0^2 < \infty$ and
+\begin{equation}\label{eq:tail-time}
+T^* - t_{n+1} = \sum_{j=n+1}^\infty \Delta t_j \le 2 \Delta t_{n+1} \ll d_{n+1}^4 \Delta t_n \qquad \forall n \ge 0.
+\end{equation}
+We fix $R_0 = R_0(d_0, \ep_0) \ge 100 T^*$ from Proposition \ref{prop:seed} (producing $\rho^{(0)}$ on $[0,T^*]$ with Gevrey-2 parameter $\cP_0 \le C d_0^{-C_4}$ independent of $R_0$, and we set $\lambda_0 := 1$).
+
+\begin{definition}[Inductive hypothesis $\mathcal{H}(n)$]\label{def:Hn}
+For $n \ge 0$, we say that $\mathcal{H}(n)$ holds if there exist radii $R_0 > R_1 > \dots > R_n > 0$, frequencies $1 = \lambda_0 < \lambda_1 < \dots < \lambda_n$, a Gevrey-2 parameter $\cP_n \ge 1$, and an exact odd compactly supported smooth $G^2$ solution $\rho^{(n)}$ of \eqref{eq:ipm} on $[0,T^*]\times\R^2$ such that:
+\begin{enumerate}
+\item[(I1)] \emph{Exact closed-form terminal datum:}
+\[
+\rho^{(n)}(T^*, x) = \phi(x/R_0) f_0(k_0\cdot x) + \sum_{j=1}^n \chi_j(x) f_j(\lambda_j k_j\cdot x),
+\]
+where $\chi_j \in G^2_c(B_{R_j}(0))$ is radial ($0 \le \chi_j \le 1$, $\chi_j \equiv 1$ on $B_{R_j/2}(0)$) and $f_j(s) = \frac{\Gamma_j}{\lambda_j h_{w_j}(0)} f_{w_j}(s)$.
+\item[(I2)] \emph{Uniform velocity and compact support:} For all $t \in [0,T^*]$,
+\[
+\|u^{(n)}(t)\|_{L^\infty(\R^2)} \le 1 + \sum_{j=1}^n 2^{-j-10} < 2, \qquad \supp(\rho^{(n)}(t)) \subset B_{1.5 R_0}(0) \subset B_{3 R_0}(0).
+\]
+\item[(I3)] \emph{Global one-sided pressure Hessian with slack:} $\nabla^2 p^{(n)}(t,x) \preceq C_n I < C_* I$ for all $(t,x) \in [0,T^*]\times\R^2$.
+\item[(I4)] \emph{Composite shear frames and polynomial Gevrey-2 budget:} On each epoch $I_j = [t_j, t_{j+1}]$ ($0 \le j \le n-1$) and on $I_n^{\mathrm{top}} := [t_n, T^*]$, there is an area-preserving flow $\Psi^{(n,j)}_t$ ($\Psi^{(n,j)}_{t_{j+1}} = \Id$, and $\Psi^{(n,n)}_{T^*} = \Id$) satisfying (H1)--(H3) of Theorem \ref{thm:nonlinear-backward} with $\sup_j \|D\Psi^{(n,j)}_t\|_{L^\infty} \le L_{\mathrm{bg},n} \le \cP_n$, $\int \|D_y W_{\mathrm{sub}}^{(n,j)}\|_{G^\infty_{\cP_n}}\,dt \le \frac{1}{100 C_{\mathrm{rad}}}$, and Gevrey-2 parameter $\cP_n$ obeying
+\begin{equation}\label{eq:Pn-budget}
+\begin{aligned}
+\max(C_{\mathrm{abs}},\, \cP_{n-1}^{10}) &\le \cP_n, &
+\log \cP_n &\le \frac{1}{100 C_1 (n + 11)^3 d_n},\\
+\log(1/R_n) &\le \frac{2}{100 C_1 (n + 10)^3 d_{n-1}} & (n &\ge 1),
+\end{aligned}
+\end{equation}
+where $C_{\mathrm{abs}} \ge 256 C_M e^{C_* T^*}$ bounds all universal constants ($C, C_{\mathrm{alg}}, C_{\mathrm{comp}}, C_M, C_{\mathrm{rad}}$) and $\cP_0 \ge C_{\mathrm{abs}}$ at $n = 0$.
+\item[(I5)] \emph{Uniform parent gradient on $[t_n, T^*]$:} On the spike strip $S_n := \{x \in B_{R_n/2}(0) : |k_n\cdot x| \le \frac{\sqrt{\ep_0}\, w_n}{2\lambda_n}\}$ and for all $t \in [t_n, T^*]$,
+\[
+\big|\nabla\rho^{(n)}(t,x) - \Gamma_n k_n\big| \le 2\ep_0 \Gamma_n, \qquad
+\big|\nabla u^{(n)}(t,x) - \Gamma_n\sin d_n (k_n^\perp\otimes k_n)\big| \le 2\ep_0 \Gamma_n\sin d_n.
+\]
+\item[(I6)] \emph{Uniform $C^{n+5}$ and $C^\eta$ convergence increments ($n \ge 1$):}
+\begin{equation}\label{eq:C-increment}
+\sup_{t \in [0, t_{n-1}]} \big\|\rho^{(n)}(t) - \rho^{(n-1)}(t)\big\|_{C^{n+5}(\R^2)} \le 2^{-n-15},
+\qquad
+\sup_{t \in [0, T^*]} \big\|\rho^{(n)}(t) - \rho^{(n-1)}(t)\big\|_{L^\infty(\R^2)} \le \frac{8\pi\eta_n}{\lambda_n}.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+By Proposition \ref{prop:seed}, $\mathcal{H}(0)$ holds for $R_0 = R_0(d_0,\ep_0) \ge 100 T^*$ (noting $\log\cP_0 \le C_4\log(1/d_0) \ll \frac{1}{100 C_1 \cdot 11^3 d_0}$ by \eqref{eq:dn-def}).
+
+\subsection{Multi-subinterval stitching and the inductive step $\mathcal{H}(n-1) \implies \mathcal{H}(n)$}\label{subsec:inductive-step}
+
+Before closing the inductive step, we isolate the explicit exponent tracking across all $n+1$ backward epochs.
+
+\begin{lemma}[Multi-subinterval backward stitching and explicit exponent $C_4 = 32$]\label{lem:stitch}
+Suppose $\bar\rho = P + \rho_{\mathrm{app}}^{(n)}$ on $[0,T^*]\times\R^2$ satisfies $\nabla^2\bar p \preceq C_* I$, residual bound $\sup_{t\in[0,T^*]}\|R_K(t, \Psi^{(n,j)}_t(\cdot))\|_{\cG^2_{C\lambda_n\cM_n}} \le \ep_{K_n}$, and admits composite shear frames $\Psi^{(n,j)}_t$ on $I_n^{\mathrm{top}} = [t_n, T^*]$, $I_{n-1} = [t_{n-1}, t_n]$, and $I_j = [t_j, t_{j+1}]$ ($0 \le j \le n-2$) satisfying (H1)--(H2) of Theorem \ref{thm:nonlinear-backward} with:
+\begin{itemize}
+\item on $I_n^{\mathrm{top}}$: $L_n \le C d_n^{-1}$, $A_{M,n} \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^4$, $K_{\rho,n}\Delta t_n + K_{H,n} \le C d_n^{-2}$;
+\item on $I_{n-1}$: $L_{n-1}^{\mathrm{new}} \le C\cP_{n-1} d_n^{-6} d_{n-1}^{-1}$, $A_{M,n-1}^{\mathrm{new}} \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^{10}$, $K_{\rho,n-1}\Delta t_{n-1} + K_{H,n-1} \le C \Gamma_n\Delta t_{n-1} \le C d_n^{-6} d_{n-1}^{-2}$;
+\item on $I_j$ ($0 \le j \le n-2$): $\Psi^{(n,j)}_t = \Psi^{(n-1,j)}_t$ with $L_j + A_{M,j} \le C\cP_j$ and $K_{\rho,j}\Delta t_j + K_{H,j} \le C \cP_j$.
+\end{itemize}
+Define the terminal-to-initial stitched parameter $\cP_n$ recursively from $j = n$ down to $j = 0$ by
+\[
+\tilde A_n^{\mathrm{eff}} := \tilde A_n, \qquad
+A_j^{\mathrm{phys}} := 8 A_{M,j} + 64 C_M L_j (2\tilde A_j^{\mathrm{eff}}), \qquad
+\tilde A_{j-1}^{\mathrm{eff}} := \max(A_j^{\mathrm{phys}}, \tilde A_{j-1}), \qquad
+\cP_n := A_0^{\mathrm{phys}},
+\]
+where $\tilde A_j = \Lambda_j A_{1,j}$ is the threshold \eqref{eq:Atilde-def} on epoch $I_j$. Then, with explicit universal exponent $C_4 := 32$:
+\begin{equation}\label{eq:Pn-recurrence}
+\cP_n \le C \left(\lambda_n\, \cM_n\, \Gamma_n\, d_n^{-1} \prod_{j=0}^{n-1} \cP_j\right)^{C_4}.
+\end{equation}
+Moreover, if $\ep_{K_n}$ obeys \eqref{eq:eps-smallness} on every epoch relative to $\cP_n$ and cumulative amplitude factor $C_{\mathrm{cum},n} := \prod_{j=0}^n C_{\mathrm{amp},j} \le (C\cP_{n-1}\Gamma_n d_n^{-1})^{10(n+1)} e^{C_* T^*}$, then the exact backward solution $\rho^{(n)}$ of \eqref{eq:ipm} with $\rho^{(n)}(T^*) = \bar\rho(T^*)$ exists smoothly on $[0,T^*]$ and satisfies $\sup_{t\in[0,T^*]} \|r^{(n)}(t)\|_{\cG^2_{\cP_n}} \le C(1 + \Gamma_n) C_{\mathrm{cum},n}\ep_{K_n}$.
+\end{lemma}
+
+\begin{proof}
+Track the exact exponent on each epoch:
+\begin{enumerate}
+\item On $I_n^{\mathrm{top}}$: $A_{1,n} \le C L_n A_{M,n} \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^5$ and $\Lambda_n \le C L_n^4(1 + d_n^{-2}) \le C d_n^{-6}$, so $\tilde A_n \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^{11}$ and $A_n^{\mathrm{phys}} \le C L_n \tilde A_n \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^{12}$.
+\item On $I_{n-1}$: $A_{1,n-1}^{\mathrm{new}} \le C L_{n-1}^{\mathrm{new}} A_{M,n-1}^{\mathrm{new}}$ (exponent $\le 12$ in $\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1}$, noting $d_{n-1}^{-1} \le d_n^{-1}$ and $d_n^{-6} \le \Gamma_n$) and $\Lambda_{n-1}^{\mathrm{new}} \le C (L_{n-1}^{\mathrm{new}})^4 (1 + d_n^{-6} d_{n-1}^{-2}) \le C(\cP_{n-1}\Gamma_n d_n^{-1})^{12}$, so $\tilde A_{n-1}^{\mathrm{eff}} = \max(A_n^{\mathrm{phys}}, \tilde A_{n-1}) \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^{24}$ and $A_{n-1}^{\mathrm{phys}} \le C(\lambda_n\cM_n\Gamma_n d_n^{-1}\cP_{n-1})^{26}$.
+\item Across every earlier epoch $I_j$ ($j = n-2, \dots, 0$): we have $\tilde A_j \le C\cP_j^7 \le A_{j+1}^{\mathrm{phys}}$, so $\tilde A_j^{\mathrm{eff}} = A_{j+1}^{\mathrm{phys}}$, and each junction multiplies the parameter by at most $128 C_M L_j + 8 \le 256 C_M \cP_j$. By the lower hierarchy $\cP_j \ge \max(256 C_M, \cP_{j-1}^{10})$ in \eqref{eq:Pn-budget}, we have $256 C_M \le \cP_j$ for all $j \ge 0$ and $\sum_{j=0}^{n-2}\log\cP_j \le \frac{10}{9}\log\cP_{n-2} \le \frac{1}{9}\log\cP_{n-1}$, whence $\prod_{j=0}^{n-2}(256 C_M \cP_j) \le \prod_{j=0}^{n-2}\cP_j^2 \le \cP_{n-1}^{2/9} \le B_n := \lambda_n\cM_n\Gamma_n d_n^{-1}\prod_{j<n}\cP_j$. Therefore
+\[
+\cP_n = A_0^{\mathrm{phys}} \le \left(\prod_{j=0}^{n-2} (256 C_M \cP_j)\right) A_{n-1}^{\mathrm{phys}}
+\le C B_n^{26}\cdot B_n = C B_n^{27} \le C B_n^{32},
+\]
+proving \eqref{eq:Pn-recurrence} with $C_4 = 32$.
+\end{enumerate}
+For backward continuation, define $(Q_r, \eta)$ globally on $[0,T^*]$ via \eqref{eq:Theta-Q-def}--\eqref{eq:Q-def} with $t_+ = T^*$, $\Theta_+ = \Id$, $Q_+ = 0$. At each junction $t_j$ ($j = n, \dots, 1$), Lemma \ref{lem:gevrey-comp}(ii) with $\det D\Psi^{(n,j)}_{t_j} \equiv 1$ transfers the exact physical trace $(Q_r(t_j), \eta(t_j))$ from $\Psi^{(n,j)}_{t_j}$-coordinates back to Cartesian coordinates (= $\Psi^{(n,j-1)}_{t_j}$-coordinates since $\Psi^{(n,j-1)}_{t_j} = \Id$) with \emph{exact amplitude factor $1$} and parameter $A_j^{\mathrm{phys}} \le \tilde A_{j-1}^{\mathrm{eff}}$, preserving $\det D(x - \eta(t_j,x)) \equiv 1$ globally. Applying Theorem \ref{thm:nonlinear-backward} inductively from $j = n$ down to $j = 0$ closes the backward continuity/bootstrap on $[0,T^*]$ and yields the stated bound on $r^{(n)}$.
+\end{proof}
+
+\begin{proposition}[Inductive step]\label{prop:inductive-step}
+For every $n \ge 1$, $\mathcal{H}(n-1)$ implies $\mathcal{H}(n)$.
+\end{proposition}
+
+\begin{proof}
+Assume $\mathcal{H}(n-1)$ holds with $(P, U) := (\rho^{(n-1)}, U^{(n-1)})$ on $[0,T^*]$.
+
+\medskip
+\noindent\textbf{Step 1: Choice of $R_n$, $\cM_n$, $\lambda_n$, and $K_n$ (non-circular).}
+Define
+\begin{equation}\label{eq:Rn-choice}
+R_n := \frac{1}{100}\min\!\left(d_{n-1} R_{n-1},\; \frac{\sqrt{\ep_0}\, w_{n-1}}{10\lambda_{n-1}},\; \frac{d_{n-1}^2}{\cP_{n-1}}\right).
+\end{equation}
+Let us check that every term in $\log(1/R_n)$ fits inside the budget \eqref{eq:Pn-budget}:
+\begin{itemize}
+\item From \eqref{eq:dn-def} and \eqref{eq:Pn-budget} at step $n-1$, $\log\lambda_{n-1} = \frac{1}{4(n+4) d_{n-2}}$ ($n \ge 2$, and $0$ for $n=1$), $\log(1/R_{n-1}) \le \frac{2}{100 C_1 (n+9)^3 d_{n-2}}$ ($n \ge 2$, and $\le 0$ for $n=1$), and $\log(1/w_{n-1}) \le \log\Gamma_{n-1} + (n+6)\log 2$. Since $d_{n-1}^{-1} = 1000 C_{\mathrm{univ}}^3 (n+9)^4 d_{n-2}^{-1}$, each of these three quantities is $\le \frac{1}{1000 C_1 (n+10)^3 d_{n-1}}$.
+\item The third term gives $\log\cP_{n-1} + 2\log(1/d_{n-1}) \le \frac{1.1}{100 C_1 (n+10)^3 d_{n-1}}$.
+\end{itemize}
+Hence $\log(1/R_n) \le \frac{2}{100 C_1 (n+10)^3 d_{n-1}}$.
+
+Moreover, on $[t_{n-1}, T^*]$, every backward characteristic $\Phi^U_{T^*\to t}(x)$ starting in $B_{R_n}(0)$ stays strictly inside the uniform-gradient spike strip $S_{n-1}$ of (I5): indeed, by (I5) the leading shear of $U$ is parallel to $k_{n-1}^\perp$ (leaving $k_{n-1}\cdot x$ invariant) with velocity magnitude $\le 2\Gamma_{n-1}\sin d_{n-1} R_n$ on $B_{R_n}(0)$, moving particles along $k_{n-1}^\perp$ by at most $2 R_n (\cot(d_{n-1}-d_n)+10) \le \frac{1}{20} R_{n-1}$ over $[t_{n-1}, T^*]$, while the non-shear deviation of $U$ changes $k_{n-1}\cdot x$ by at most $O(\ep_0 d_{n-1} R_n) \ll R_n$. Thus Lemma \ref{lem:ray-hessian} applies to $\phi_n, g_n$ on $[0,T^*]$.
+
+Construct the WKB expansion $\rho_{\mathrm{app}} = \rho_{\mathrm{app}}^{(n)}$ via Proposition \ref{prop:wkb-gevrey}. Its Gevrey-2 parameter $\cM_n \le C(\cP_{n-1}\Gamma_n d_n^{-1} R_n^{-1} 2^n)^{C_1}$ (independent of $\lambda_n$) satisfies
+\[
+\log \cM_n \le C_1\Big(\log\cP_{n-1} + \log\Gamma_n + \log(1/d_n) + \log(1/R_n) + n\Big) + C
+\le \frac{1}{25 (n + 10)^3 d_{n-1}},
+\]
+using $\log\Gamma_n = 6\sum_{j=1}^n \log(1/d_j) \le 12\log(1/d_n) \ll \frac{1}{1000 C_1 (n+10)^3 d_{n-1}}$ by \eqref{eq:dn-def}.
+
+Now choose the frequency $\lambda_n$ and optimal truncation order $K_n$:
+\begin{equation}\label{eq:lambda-Kn-choice}
+\log \lambda_n := \frac{1}{4(n + 5) d_{n-1}}, \qquad K_n := \left\lfloor \sqrt{\frac{\lambda_n}{16 \cM_n}} \right\rfloor.
+\end{equation}
+Verify both ends of the frequency window immediately:
+\begin{enumerate}
+\item \emph{Lower bound:} Since $(n + 6)\log\cM_n \le \frac{1}{25(n+10)^2 d_{n-1}} \ll \frac{1}{4(n+5) d_{n-1}} = \log\lambda_n$, we have $\lambda_n \gg \big(2^{n+20}((n+5)!)^2 \cM_n^{n+6} \Gamma_n d_n^{-1} R_n^{-1}\big)^{10}$. In particular, \eqref{eq:lambda-comp-hyp} holds on both $I_n^{\mathrm{top}}$ and $I_{n-1}$, Proposition \ref{prop:dynamic-hessian} applies (note \eqref{eq:wrong-sign-cond} holds because $\log\Gamma_n + \log L_{\mathrm{bg},n-1} \ll \frac{1}{10 d_{n-1}} \ll \frac{(1-4\ep_0)\pi}{2 d_{n-1}}$), the residual $\ep_{K_n} := C(1+T^*)\Gamma_n^2 \lambda_n^4 \exp(-\sqrt{\lambda_n/(4\cM_n)})$ crushes all polynomial thresholds \eqref{eq:eps-smallness} across all $n+1$ epochs, and the mean WKB terms satisfy uniformly on $[0,T^*]$:
+\[
+\sup_{t\in[0,T^*]} \left\|\sum_{m=1}^{K_n} \lambda_n^{-m-1}\bar\rho_m^{(n)}(t)\right\|_{C^{n+5}(\R^2)} \le C \lambda_n^{-2} \Gamma_n ((n+5)!)^2 \cM_n^{n+6} \le 2^{-n-20}.
+\]
+\item \emph{Upper bound:} By Lemma \ref{lem:ray-hessian}(iii) and Proposition \ref{prop:wkb-gevrey}(i)--(ii), every oscillatory term $\tilde\rho_m^{(n)} = g_n \hat\rho_m^{(n)}$ carries the uniform factor $g_n(t,x) \le C L_{\mathrm{bg},n-1} e^{C_* T^*}\exp(-\frac{2.85}{d_{n-1}})$ on the \emph{entire} past interval $[0, t_{n-1}]$. Since $(n+5)(\log\lambda_n + \log\cM_n) + \log\Gamma_n + \log L_{\mathrm{bg},n-1} \le \frac{0.30}{d_{n-1}} \ll \frac{2.85}{d_{n-1}}$, we obtain uniformly on $[0, t_{n-1}]$:
+\begin{align*}
+\sup_{t\in[0, t_{n-1}]} \left\|\sum_{m=0}^{K_n} \lambda_n^{-m-1}\tilde\rho_m^{(n)}(t,\cdot,\lambda_n\phi_n(t,\cdot))\right\|_{C^{n+5}(\R^2)}
+&\le C \Gamma_n (\lambda_n\cM_n)^{n+5} L_{\mathrm{bg},n-1} e^{C_* T^*}\exp\!\left(-\frac{2.85}{d_{n-1}}\right) \\
+&\le 2^{-n-20}.
+\end{align*}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Step 2: Composite shear flows on all $n+1$ epochs.}
+Set $\bar\rho := P + \rho_{\mathrm{app}}^{(n)}$, $\bar u := -\Pj(\bar\rho e_2)$. By Proposition \ref{prop:dynamic-hessian} and (I3) at step $n-1$,
+\[
+\nabla^2 \bar p(t,x) \preceq \big(C_{n-1} + \tfrac{3}{2}\eta_n\big) I < C_* I \qquad \forall (t,x) \in [0,T^*]\times\R^2.
+\]
+We construct the updated composite shear flow $\Psi^{(n,j)}_t$ on each of the $n+1$ epochs $I_n^{\mathrm{top}} = [t_n, T^*]$, $I_{n-1} = [t_{n-1}, t_n]$, \dots, $I_0 = [0, t_1]$:
+\begin{itemize}
+\item \emph{On $I_n^{\mathrm{top}} = [t_n, T^*]$ (length $T^* - t_n \le 2\Delta t_n \asymp (\Gamma_n d_n^2)^{-1}$):} By (I5) and \eqref{eq:Gamman-def}, $\int_{I_n^{\mathrm{top}}} \|\nabla U\|_{G^\infty_{\cP_{n-1}}}\,dt \lesssim \frac{\Gamma_{n-1} d_{n-1}}{\Gamma_n d_n^2} = d_n^4 d_{n-1} \ll 1$, so the background flow of $U$ on $I_n^{\mathrm{top}}$ has $L_{\mathrm{bg}} \le 2$. Applying Proposition \ref{prop:comp-flow} to the leading Layer-$n$ velocity $\nabla^\perp(b_n(t,x)\lambda_n^{-1} F_n(\lambda_n\phi_n))$ ($b_n := -\frac{v_1}{|v|^2} a_0$, with integrated shear $L_n^{\mathrm{top}} = 1 + \int_{I_n^{\mathrm{top}}} \Gamma_n\sin d_n\,dt \le C d_n^{-1}$) yields $\Psi^{(n,n)}_t$ ($\Psi^{(n,n)}_{T^*} = \Id$) with $\|D\Psi^{(n,n)}_t\|_{L^\infty} \le C d_n^{-1}$ and Gevrey parameter $A_{M,n} \le C(\lambda_n \cM_n \Gamma_n d_n^{-1})^{C_2}$.
+\item \emph{On $I_{n-1} = [t_{n-1}, t_n]$ (length $\Delta t_{n-1} \asymp (\Gamma_{n-1} d_{n-1}^2)^{-1}$):} Applying Proposition \ref{prop:comp-flow} on top of the existing parent flow $\Psi^{(n-1, n-1)}_t$ (which has $L_{\mathrm{bg}} \le \cP_{n-1}$), with Layer-$n$ integrated shear $L_{n-1}^{\mathrm{add}} \le C \frac{\Gamma_n}{\Gamma_{n-1} d_{n-1}} = C d_n^{-6} d_{n-1}^{-1}$, yields $\Psi^{(n, n-1)}_t = \Psi^{(n-1,n-1)}_t \circ \Xi^{(n)}_t$ ($\Psi^{(n,n-1)}_{t_n} = \Id$) with $\|D\Psi^{(n,n-1)}_t\|_{L^\infty} \le C \cP_{n-1} d_n^{-6} d_{n-1}^{-1}$ and Gevrey parameter $A_{M,n-1} \le C(\lambda_n \cM_n \Gamma_n d_n^{-1}\cP_{n-1})^{C_2}$.
+\item \emph{On every earlier epoch $I_j = [t_j, t_{j+1}]$ ($0 \le j \le n-2$):} By Lemma \ref{lem:ray-hessian}(iii), on $[0, t_{n-1}]$ the added velocity $u_{\mathrm{app}}^{(n)}$ has $\|D_x u_{\mathrm{app}}^{(n)}\|_{G^\infty_{C\lambda_n\cM_n}} \le 2^{-n-20}$, so we reuse the existing flow $\Psi^{(n,j)}_t := \Psi^{(n-1,j)}_t$ and absorb $M^{(n-1,j)}(u_{\mathrm{app}}^{(n)}\circ\Psi^{(n-1,j)}_t)$ into $W_{\mathrm{sub}}^{(n,j)}$ (changing its integral by $\le 2^{-n-15} \ll \frac{1}{100 C_{\mathrm{rad}}}$).
+\end{itemize}
+In all $n+1$ epochs, the difference $\bar u - u_{\mathrm{dom}}^{(n,j)}$ consists of the $O(\lambda_n^{-1})$ streamfunction remainder, $m \ge 1$ WKB terms, and $\nabla p_{\mathrm{err}}$ plus the pre-existing $W_{\mathrm{sub}}^{(n-1,j)}$, so hypothesis (H2) of Theorem \ref{thm:nonlinear-backward} holds on every epoch.
+
+\medskip
+\noindent\textbf{Step 3: Backward existence and multi-subinterval stitching via Lemma \ref{lem:stitch}.}
+Prescribe the exact odd compactly supported $G^2$ terminal datum
+\[
+\rho^{(n)}(T^*, x) := \bar\rho(T^*, x) = \rho^{(n-1)}(T^*, x) + \chi_n(x) f_n(\lambda_n k_n\cdot x),
+\]
+so $Q_r(T^*) \equiv 0$, $\eta(T^*) \equiv 0$, and $r^{(n)}(T^*) \equiv 0$ identically. By Step 1, $\sqrt{\lambda_n/(4\cM_n)} \gg \exp(\frac{1}{10(n+5) d_{n-1}})$ whereas $\log\cP_n \le \frac{C_4}{(n+5) d_{n-1}}$, so $\ep_{K_n} = C(1+T^*)\Gamma_n^2 \lambda_n^4 \exp(-\sqrt{\lambda_n/(4\cM_n)})$ satisfies all smallness hypotheses of Lemma \ref{lem:stitch} across every epoch $I_j$. Lemma \ref{lem:stitch} therefore yields a smooth backward solution $\rho^{(n)}$ on $[0,T^*]$ obeying \eqref{eq:Pn-recurrence} with $C_4 = 32$ and
+\begin{equation}\label{eq:rn-final-bound}
+\sup_{t \in [0, T^*]} \|r^{(n)}(t)\|_{\cG^2_{\cP_n}} \le \exp\!\left(-\frac{1}{2}\sqrt{\frac{\lambda_n}{4\cM_n}}\right) \implies \sup_{t \in [0,T^*]} \|r^{(n)}(t)\|_{C^{n+5}(\R^2)} \le 2^{-n-20}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4: Verification of (I1)--(I6) for $\mathcal{H}(n)$.}
+\begin{itemize}
+\item \emph{(I1):} Immediate from $r^{(n)}(T^*) = 0$, $\tilde\rho_m^{(n)}(T^*) = 0$, $\bar\rho_m^{(n)}(T^*) = 0$ ($m \ge 1$).
+\item \emph{(I2):} On $[0,T^*]$, $\|u^{(n)} - u^{(n-1)}\|_{L^\infty} \le \|u_{\mathrm{app}}^{(n)}\|_{L^\infty} + \|u_{r^{(n)}}\|_{L^\infty} \le \frac{8\pi\eta_n}{\lambda_n} + C 2^{-n-20} \le 2^{-n-10}$, giving $\|u^{(n)}(t)\|_{L^\infty} \le 1 + \sum_{j=1}^n 2^{-j-10} < 2$. Since $\supp(\rho^{(n)}(T^*)) \subset B_{R_0}(0)$ and $R_0 \ge 100 T^*$, every backward characteristic moves by at most $2 T^* \le 0.02 R_0$, so $\supp(\rho^{(n)}(t)) \subset B_{1.02 R_0}(0) \subset B_{1.5 R_0}(0)$ for all $t \in [0,T^*]$.
+\item \emph{(I3):} By \eqref{eq:rn-final-bound}, $\|\nabla^2 p_{r^{(n)}}(t)\|_{L^\infty} \le C\|r^{(n)}(t)\|_{H^3} \le 2^{-n-18} \le \frac{1}{2}\eta_n$; adding this to $\nabla^2 \bar p \preceq (C_{n-1} + \frac{3}{2}\eta_n) I$ gives $\nabla^2 p^{(n)} \preceq (C_{n-1} + 2\eta_n) I \preceq C_n I < C_* I$ globally on $[0,T^*]\times\R^2$.
+\item \emph{(I4):} From \eqref{eq:Pn-recurrence} and $\sum_{j=0}^{n-1}\log\cP_j \le 2\log\cP_{n-1} \ll \log\lambda_n$,
+\[
+\log\cP_n \le 2 C_4 \log\lambda_n = \frac{C_4}{2(n+5) d_{n-1}}.
+\]
+By \eqref{eq:dn-def}, $\frac{1}{100 C_1 (n+11)^3 d_n} = \frac{10 (100 C_1 C_4)^3 (n+10)^4}{C_1 (n+11)^3 d_{n-1}} \gg \frac{C_4}{2(n+5) d_{n-1}}$, verifying \eqref{eq:Pn-budget} at step $n$.
+\item \emph{(I5):} On $I_n^{\mathrm{top}} = [t_n, T^*]$ and $x \in S_n$: by \eqref{eq:Gamman-def} and \eqref{eq:tail-time}, $|\nabla\rho^{(n-1)}(t,x)| \le 2\Gamma_{n-1} \ll \ep_0\Gamma_n$, $g_n(t,x) = 1 + O(d_n^2)$, $v(t,x) = k_n + O(d_n^2)$, $f_n'(\lambda_n\phi_n(t,x)) = \Gamma_n(1 + O(\ep_0))$ on $S_n$ (since $h_{w_n}(s)/h_{w_n}(0) \ge 1 - \ep_0$ for $|s| \le \frac{1}{2}\sqrt{\ep_0}\, w_n$), and all $m \ge 1$ and $r^{(n)}$ gradients are $O(\lambda_n^{-1}\Gamma_n\cM_n^4 + 2^{-n-20}) \ll \ep_0\Gamma_n$, verifying (I5).
+\item \emph{(I6):} Summing the three bounds from Step 1 and \eqref{eq:rn-final-bound} gives
+\[
+\sup_{t\in[0, t_{n-1}]} \|\rho^{(n)}(t) - \rho^{(n-1)}(t)\|_{C^{n+5}(\R^2)} \le 3 \cdot 2^{-n-20} \le 2^{-n-15},
+\]
+while on all of $[0,T^*]$, $\|\rho^{(n)} - \rho^{(n-1)}\|_{L^\infty} \le \|\lambda_n^{-1}\tilde\rho_0^{(n)}\|_{L^\infty} + 2^{-n-18} \le \frac{8\pi\eta_n}{\lambda_n}$.
+\end{itemize}
+This completes the proof of $\mathcal{H}(n)$.
+\end{proof}
+
+\subsection{Passing to the limit and proof of Theorem \ref{thm:main}}\label{subsec:limit}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Proposition \ref{prop:seed} and Proposition \ref{prop:inductive-step}, $\mathcal{H}(n)$ holds for every $n \ge 0$, producing a sequence of odd exact smooth solutions $\tilde\rho^{(n)} \in C^\infty([0,T^*]; C_c^\infty(B_{3R_0}(0)))$ of \eqref{eq:ipm} in unshrunk coordinates.
+
+\medskip
+\noindent\textbf{1. Convergence to a smooth compactly supported solution on $[0, T^*)$.}
+Fix any integer $m \ge 1$. For every $n > m$, we have $[0, t_m] \subseteq [0, t_{n-1}]$, so \eqref{eq:C-increment} gives
+\[
+\sup_{t \in [0, t_m]} \big\|\tilde\rho^{(n)}(t) - \tilde\rho^{(n-1)}(t)\big\|_{C^{m+5}(\R^2)}
+\le \sup_{t \in [0, t_{n-1}]} \big\|\tilde\rho^{(n)}(t) - \tilde\rho^{(n-1)}(t)\big\|_{C^{n+5}(\R^2)} \le 2^{-n-15}.
+\]
+Because $t_m \uparrow T^*$ and $\supp(\tilde\rho^{(n)}(t)) \subset B_{1.5 R_0}(0)$ uniformly in $n$ and $t$ by (I2), the sequence $\{\tilde\rho^{(n)}\}_{n\ge 0}$ is Cauchy in $C([0,t_m]; C^{m+5}(\R^2))$ for every $m \ge 1$ and converges to an odd smooth limit
+\[
+\tilde\rho^\infty \in C^\infty\big([0,T^*); C_c^\infty(B_{3R_0}(0))\big)
+\]
+solving the unforced 2D IPM equation \eqref{eq:ipm} classically on $[0,T^*)\times\R^2$, with odd initial datum $\tilde\rho^\infty_0 := \lim_{n\to\infty}\tilde\rho^{(n)}(0) \in C_c^\infty(B_{3R_0}(0))$.
+
+\medskip
+\noindent\textbf{2. Continuous $C_c^\eta$ extension up to $T^*$.}
+Fix any $\eta \in (0,1)$. On the entire closed interval $[0,T^*]$, we have $\|\tilde\rho^{(n)} - \tilde\rho^{(n-1)}\|_{L^\infty} \le \frac{8\pi\eta_n}{\lambda_n}$ and $\|\nabla(\tilde\rho^{(n)} - \tilde\rho^{(n-1)})\|_{L^\infty} \le 3\Gamma_n$. By interpolation,
+\[
+\sup_{t \in [0,T^*]} \big\|\tilde\rho^{(n)}(t) - \tilde\rho^{(n-1)}(t)\big\|_{C^\eta(\R^2)}
+\le C \left(\frac{\eta_n}{\lambda_n}\right)^{1-\eta} \Gamma_n^\eta.
+\]
+Since $\log\lambda_n = \frac{1}{4(n+5) d_{n-1}}$ while $\log\Gamma_n = O(\log(1/d_n)) \ll \log\lambda_n$, we have $\sum_{n=1}^\infty (\eta_n/\lambda_n)^{1-\eta}\Gamma_n^\eta < \infty$ for every $\eta \in (0,1)$. Thus $\tilde\rho^{(n)} \to \tilde\rho^\infty$ in $C([0,T^*]; C_c^\eta(B_{3R_0}(0)))$ for every $\eta \in (0,1)$ (with exact terminal profile $\tilde\rho^\infty(T^*, x) = \phi(x/R_0) f_0(k_0\cdot x) + \sum_{j=1}^\infty \chi_j(x) f_j(\lambda_j k_j\cdot x)$).
+
+\medskip
+\noindent\textbf{3. Finite-time gradient blow-up at the origin.}
+Fix any $m \ge 1$ and evaluate $\nabla\tilde\rho^\infty(t, 0)$ for any $t \in [t_m, t_{m+1}]$. By (I5) at step $m$, $|\nabla\tilde\rho^{(m)}(t, 0) - \Gamma_m k_m| \le 2\ep_0\Gamma_m$ for all $t \in [t_m, t_{m+1}]$, and in particular $\partial_{x_2}\tilde\rho^{(m)}(t,0) \ge (\cos d_m - 2\ep_0)\Gamma_m \ge \frac{1}{2}\Gamma_m$. For every $n \ge m + 2$, since $t_{m+1} \le t_{n-1}$, \eqref{eq:C-increment} gives $|\nabla(\tilde\rho^{(n)} - \tilde\rho^{(n-1)})(t,0)| \le 2^{-n-15}$. For the single intermediate increment $n = m + 1$ on $[t_m, t_{m+1}]$, oddness implies $\phi_{m+1}(t,0) \equiv 0$ and $f_{m+1}(0) = 0$ (so the amplitude-gradient term $(\nabla a_0) f_{m+1}(0)$ vanishes identically at $x = 0$), while $\chi_{m+1}(0) = 1$ and $\lambda_{m+1} f_{m+1}'(0) = \Gamma_{m+1}$, giving $\nabla\tilde\rho^{(m+1)}(t,0) - \nabla\tilde\rho^{(m)}(t,0) = \Gamma_{m+1} g_{m+1}(t,0) v_{m+1}(t,0) + O(2^{-m-15})$:
+\begin{itemize}
+\item For $t \in [t_m, t_{\mathrm{flip}, m+1}]$: Lemma \ref{lem:ray-hessian}(ii) and \eqref{eq:dn-def}--\eqref{eq:Gamman-def} (since $\log\Gamma_{m+1} \ll d_m^{-1}$) give $\Gamma_{m+1}|v_{m+1}(t,0)| g_{m+1}(t,0) \le C e^{C_* T^*}\Gamma_{m+1}\exp(-\frac{(1-4\ep_0)\pi}{2 d_m}) \le 2^{-m-10}$, so $|\nabla\tilde\rho^{(m+1)}(t,0) - \nabla\tilde\rho^{(m)}(t,0)| \le 2^{-m}$.
+\item For $t \in [t_{\mathrm{flip}, m+1}, t_{m+1}]$: we have $v_{m+1, 2}(t,0) \ge 0$ and $g_{m+1}(t,0) > 0$, so $\partial_{x_2}(\tilde\rho^{(m+1)} - \tilde\rho^{(m)})(t,0) \ge \Gamma_{m+1} g_{m+1}(t,0) v_{m+1,2}(t,0) - 2^{-m} \ge -2^{-m}$ reinforces the positive vertical gradient $\partial_{x_2}\tilde\rho^{(m)}(t,0) \ge \frac{1}{2}\Gamma_m$.
+\end{itemize}
+Summing over all $n \ge m + 1$ therefore yields uniformly across the entire epoch $[t_m, t_{m+1}]$:
+\[
+|\nabla\tilde\rho^\infty(t,0)| \ge \partial_{x_2}\tilde\rho^\infty(t,0) \ge \frac{1}{2}\Gamma_m - 2^{-m+2} \ge \frac{1}{4}\Gamma_m \qquad \forall t \in [t_m, t_{m+1}].
+\]
+Consequently, $\lim_{t \uparrow T^*} |\nabla\tilde\rho^\infty(t,0)| = +\infty$ continuously as $t \uparrow T^*$. Moreover, since $\Gamma_m \Delta t_m \ge \frac{1}{d_m^2} \to +\infty$,
+\[
+\int_0^{T^*} \|\nabla\tilde\rho^\infty(t)\|_{L^\infty(\R^2)}\,dt \ge \sum_{m=1}^\infty \int_{t_m}^{t_{m+1}} \frac{1}{4}\Gamma_m\,dt \ge \sum_{m=1}^\infty \frac{1}{4 d_m^2} = +\infty.
+\]
+
+\medskip
+\noindent\textbf{4. Final exact rescaling into $B_1(0)$.}
+Set $c := (3 R_0)^{-1}$ and define
+\[
+\rho(t, x) := c\,\tilde\rho^\infty(t, c^{-1} x) = (3 R_0)^{-1} \tilde\rho^\infty(t, 3 R_0 x).
+\]
+Because $\Pj$ is $0$-homogeneous, $u(t,x) = -\Pj(\rho e_2)(t,x) = c\,\tilde u^\infty(t, c^{-1} x)$, while $\nabla_x\rho(t,x) = (\nabla_X\tilde\rho^\infty)(t, c^{-1} x)$ and $\partial_t\rho(t,x) = c\,(\partial_t\tilde\rho^\infty)(t, c^{-1} x)$. Thus
+\[
+\partial_t\rho(t,x) + u(t,x)\cdot\nabla_x\rho(t,x) = c\Big(\partial_t\tilde\rho^\infty + \tilde u^\infty\cdot\nabla_X\tilde\rho^\infty\Big)(t, c^{-1} x) = 0,
+\]
+so $\rho$ is an exact odd solution of \eqref{eq:ipm} on $[0,T^*)\times\R^2$ with $\supp(\rho(t)) \subset B_{1/2}(0) \subset B_1(0)$, $\rho_0 := \rho(0,\cdot) \in C_c^\infty(B_1(0))$, $\rho \in C([0,T^*]; \bigcap_{\eta\in(0,1)} C_c^\eta(B_1(0)))$, and $\nabla\rho(t,0) = \nabla\tilde\rho^\infty(t,0)$ satisfying $\lim_{t \uparrow T^*} |\nabla\rho(t,0)| = +\infty$ and $\int_0^{T^*} \|\nabla\rho(t)\|_{L^\infty(\R^2)}\,dt = +\infty$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABC26}
+L.~Alp\"oge, T.~Buckmaster, and M.~Coiculescu,
+\emph{Finite-time blow-up for the 3D incompressible Euler equations on $\mathbb{T}^3$},
+arXiv:2611.26772 (2026).
+
+\bibitem{CHX26}
+X.~Chen, H.~Hou, and H.~Xiang,
+\emph{Finite-time singularity formation for the 2D inviscid Boussinesq equations on the torus},
+preprint, 2026.
+
+\bibitem{CGO07}
+D.~C\'ordoba, F.~Gancedo, and R.~Orive,
+\emph{Analytical behavior of two-dimensional incompressible flow in porous media},
+J.~Math.~Phys. \textbf{48} (2007), 065206, 19 pp.
+
+\bibitem{CMZ24}
+D.~C\'ordoba and L.~Mart\'inez-Zoroa,
+\emph{Finite time singularities of smooth solutions for the 2D incompressible porous media (IPM) equation with a smooth source},
+arXiv:2410.22920 (2024).
+
+\bibitem{Dai26}
+M.~Dai,
+\emph{Finite-time blow-up for smooth solutions of the 2D incompressible porous media equation on $\mathbb{T}^2$},
+arXiv:2610.06712 (2026).
+
+\bibitem{Elg17}
+T.~M.~Elgindi,
+\emph{On the asymptotic stability of stationary solutions of the inviscid incompressible porous medium equation},
+Arch.~Ration.~Mech.~Anal. \textbf{225} (2017), 573--599.
+
+\bibitem{KY23}
+A.~Kiselev and Y.~Yao,
+\emph{Small scale formations in the incompressible porous media equation},
+Arch.~Ration.~Mech.~Anal. \textbf{247} (2023), Paper No.~1, 25 pp.
+
+\bibitem{Kom79}
+H.~Komatsu,
+\emph{The implicit function theorem for ultradifferentiable mappings},
+Proc.~Japan Acad.~Ser.~A Math.~Sci. \textbf{55} (1979), 69--72.
+
+\bibitem{KV11}
+I.~Kukavica and V.~Vicol,
+\emph{The domain of analyticity of solutions to the three-dimensional Euler equations in a half space},
+Discrete Contin.~Dyn.~Syst. \textbf{29} (2011), 285--303.
+
+\bibitem{Rod93}
+L.~Rodino,
+\emph{Linear Partial Differential Operators in Gevrey Spaces},
+World Scientific, River Edge, NJ, 1993.
+
+\bibitem{Zhe26}
+F.~Zheng,
+\emph{Finite-time blow-up for the 2D incompressible porous media equation on the torus},
+arXiv:2610.06544 (2026).
+
+\end{thebibliography}
+
+\end{document}
